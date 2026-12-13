@@ -583,25 +583,25 @@ export default function Home() {
 							style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", fontSize: "12.5px" }}
 						>
 							<div style={{ padding: "18px 24px", borderRight: "1px solid #1f1f1f" }}>
-								<div style={{ color: "#fff", marginBottom: "6px" }}>{"open_session"}</div>
+								<div style={{ color: "#fff", marginBottom: "6px" }}>{"open"}</div>
 								<div style={{ color: "#8a8a8a", fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "13px" }}>
 									{"Start Chrome on a connected app"}
 								</div>
 							</div>
 							<div style={{ padding: "18px 24px", borderRight: "1px solid #1f1f1f" }}>
-								<div style={{ color: "#fff", marginBottom: "6px" }}>{"look · act"}</div>
+								<div style={{ color: "#fff", marginBottom: "6px" }}>{"look · click · type"}</div>
 								<div style={{ color: "#8a8a8a", fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "13px" }}>
 									{"Read the page, click and type by id"}
 								</div>
 							</div>
 							<div style={{ padding: "18px 24px", borderRight: "1px solid #1f1f1f" }}>
-								<div style={{ color: "#fff", marginBottom: "6px" }}>{"screenshot · snapshot"}</div>
+								<div style={{ color: "#fff", marginBottom: "6px" }}>{"read · screenshot"}</div>
 								<div style={{ color: "#8a8a8a", fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "13px" }}>
-									{"Images and the raw DOM"}
+									{"The page as markdown, and as an image"}
 								</div>
 							</div>
 							<div style={{ padding: "18px 24px" }}>
-								<div style={{ color: "#fff", marginBottom: "6px" }}>{"close_session"}</div>
+								<div style={{ color: "#fff", marginBottom: "6px" }}>{"close"}</div>
 								<div style={{ color: "#8a8a8a", fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "13px" }}>{"Wipe the browser"}</div>
 							</div>
 						</div>
