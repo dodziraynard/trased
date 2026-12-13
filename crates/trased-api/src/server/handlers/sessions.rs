@@ -4,7 +4,7 @@
 use std::sync::Arc;
 
 use axum::Json;
-use axum::extract::{Path, State};
+use axum::extract::{Path, Query, State};
 use axum::http::{HeaderMap, StatusCode, header};
 use axum::response::{IntoResponse, Response};
 use serde::Deserialize;
@@ -12,7 +12,9 @@ use serde_json::{Value, json};
 
 use super::super::auth::api_key;
 use super::super::state::AppState;
-use crate::browser::session::{self, OpenError};
+use base64::Engine;
+
+use crate::browser::session::{self, OpenError, OpenOptions};
 use crate::browser::{Session, net, page, snapshot};
 
 fn error(status: StatusCode, message: impl Into<String>) -> Response {
@@ -38,6 +40,25 @@ async fn owned(state: &AppState, headers: &HeaderMap, id: &str) -> Result<Arc<Se
 #[derive(Debug, Deserialize)]
 pub struct OpenRequest {
     pub url: String,
+    #[serde(default)]
+    pub viewport: Viewport,
+    /// Refuse requests to ad and tracker hosts.
+    #[serde(default)]
+    pub block_ads: bool,
+}
+
+#[derive(Debug, Default, Deserialize)]
+pub struct Viewport {
+    pub width: Option<u32>,
+    pub height: Option<u32>,
+}
+
+fn open_error(e: OpenError) -> Response {
+    match e {
+        OpenError::Rejected(why) => error(StatusCode::BAD_REQUEST, why),
+        OpenError::Busy => error(StatusCode::SERVICE_UNAVAILABLE, "No browser is free right now. Try again shortly."),
+        OpenError::Failed(e) => browser_error(e),
+    }
 }
 
 /// POST /v1/sessions
@@ -46,7 +67,8 @@ pub async fn open(State(state): State<Arc<AppState>>, headers: HeaderMap, Json(b
         Ok(k) => k,
         Err(r) => return r,
     };
-    match session::open(&state.browser, &state.db, &key, &body.url).await {
+    let opts = OpenOptions::sized(body.viewport.width, body.viewport.height, body.block_ads);
+    match session::open(&state.browser, &state.db, &key, &body.url, opts).await {
         Ok((s, page)) => {
             tracing::info!(session = s.id, "session opened");
             let body = json!({
@@ -59,9 +81,7 @@ pub async fn open(State(state): State<Arc<AppState>>, headers: HeaderMap, Json(b
             });
             (StatusCode::CREATED, Json(body)).into_response()
         }
-        Err(OpenError::Rejected(why)) => error(StatusCode::BAD_REQUEST, why),
-        Err(OpenError::Busy) => error(StatusCode::SERVICE_UNAVAILABLE, "No browser is free right now. Try again shortly."),
-        Err(OpenError::Failed(e)) => browser_error(e),
+        Err(e) => open_error(e),
     }
 }
 
@@ -151,15 +171,108 @@ pub async fn act(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(id
     }
 }
 
+#[derive(Debug, Default, Deserialize)]
+pub struct ScreenshotQuery {
+    /// The whole page from top to bottom, where the default is what is on screen.
+    #[serde(default)]
+    pub full_page: bool,
+}
+
 /// GET /v1/sessions/{id}/screenshot
-pub async fn screenshot(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(id): Path<String>) -> Response {
+pub async fn screenshot(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(id): Path<String>, Query(q): Query<ScreenshotQuery>) -> Response {
     let s = match owned(&state, &headers, &id).await {
         Ok(s) => s,
         Err(r) => return r,
     };
     let _turn = s.turn.lock().await;
-    match page::screenshot(&s).await {
+    match page::screenshot(&s, q.full_page).await {
         Ok(png) => ([(header::CONTENT_TYPE, "image/png"), (header::CACHE_CONTROL, "no-store")], png).into_response(),
+        Err(e) => browser_error(e),
+    }
+}
+
+/// The most markdown one read returns.
+const MAX_MARKDOWN: usize = 400_000;
+
+#[derive(Debug, Default, Deserialize)]
+pub struct MarkdownQuery {
+    pub max_chars: Option<usize>,
+}
+
+/// GET /v1/sessions/{id}/markdown
+pub async fn markdown(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(id): Path<String>, Query(q): Query<MarkdownQuery>) -> Response {
+    let s = match owned(&state, &headers, &id).await {
+        Ok(s) => s,
+        Err(r) => return r,
+    };
+    let _turn = s.turn.lock().await;
+    match page::markdown(&s, q.max_chars.unwrap_or(MAX_MARKDOWN).min(MAX_MARKDOWN)).await {
+        Ok(v) => Json(v).into_response(),
+        Err(e) => browser_error(e),
+    }
+}
+
+#[derive(Debug, Deserialize)]
+pub struct CaptureRequest {
+    pub url: String,
+    #[serde(default)]
+    pub viewport: Viewport,
+    /// Return the page as markdown.
+    #[serde(default)]
+    pub markdown: bool,
+    /// Return a PNG screenshot.
+    #[serde(default)]
+    pub screenshot: bool,
+    #[serde(default)]
+    pub full_page: bool,
+    /// Wait this long after the page loads before capturing. At most 10 seconds.
+    #[serde(default)]
+    pub delay_ms: u64,
+    /// Ads and trackers are blocked unless this is false.
+    pub block_ads: Option<bool>,
+    pub max_chars: Option<usize>,
+}
+
+/// POST /v1/capture
+///
+/// One call for a page you only want to read or picture: a browser is opened
+/// on the URL, the capture is taken, and the browser is destroyed.
+pub async fn capture(State(state): State<Arc<AppState>>, headers: HeaderMap, Json(body): Json<CaptureRequest>) -> Response {
+    let key = match api_key(&state, &headers).await {
+        Ok(k) => k,
+        Err(r) => return r,
+    };
+    if !body.markdown && !body.screenshot {
+        return error(StatusCode::BAD_REQUEST, "Ask for markdown, a screenshot, or both");
+    }
+    let opts = OpenOptions::sized(body.viewport.width, body.viewport.height, body.block_ads.unwrap_or(true));
+    let (s, page) = match session::open(&state.browser, &state.db, &key, &body.url, opts).await {
+        Ok(ok) => ok,
+        Err(e) => return open_error(e),
+    };
+
+    let taken = async {
+        let _turn = s.turn.lock().await;
+        tokio::time::sleep(std::time::Duration::from_millis(body.delay_ms.min(10_000))).await;
+        let mut out = json!({ "url": page["url"], "title": page["title"], "status": page["status"], "viewport": page["viewport"] });
+        if body.markdown {
+            let md = page::markdown(&s, body.max_chars.unwrap_or(MAX_MARKDOWN).min(MAX_MARKDOWN)).await?;
+            out["url"] = md["url"].clone();
+            out["title"] = md["title"].clone();
+            out["markdown"] = md["markdown"].clone();
+            out["truncated"] = md["truncated"].clone();
+        }
+        if body.screenshot {
+            let png = page::screenshot(&s, body.full_page).await?;
+            out["screenshot"] = json!({ "format": "png", "data": base64::engine::general_purpose::STANDARD.encode(png) });
+        }
+        anyhow::Ok(out)
+    }
+    .await;
+    session::close(&state.browser, &state.db, &s.id, "captured").await;
+
+    match taken {
+        Ok(v) => Json(v).into_response(),
         Err(e) => browser_error(e),
     }
 }

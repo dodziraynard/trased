@@ -25,7 +25,12 @@ pub async fn prepare(s: &Session) -> anyhow::Result<()> {
     s.call("Network.enable", json!({})).await?;
     // Frames from other sites run in their own process; attach to each as it appears.
     s.call("Target.setAutoAttach", json!({ "autoAttach": true, "waitForDebuggerOnStart": false, "flatten": true })).await?;
-    s.call("Emulation.setDeviceMetricsOverride", json!({ "width": 1280, "height": 800, "deviceScaleFactor": 1, "mobile": false })).await?;
+    if s.block_ads {
+        s.call("Network.setBlockedURLs", json!({ "urls": super::blocklist::patterns() })).await?;
+    }
+    // No scrollbars: they take width from the page and show up in pictures.
+    s.call("Emulation.setScrollbarsHidden", json!({ "hidden": true })).await?;
+    s.call("Emulation.setDeviceMetricsOverride", json!({ "width": s.viewport.0, "height": s.viewport.1, "deviceScaleFactor": 1, "mobile": false })).await?;
     Ok(())
 }
 
@@ -83,12 +88,32 @@ fn clip(text: &str) -> String {
 }
 
 /// A frame from another site, placed on the page.
-struct Placed {
-    frame: super::session::Frame,
-    /// Where its top edge is in the viewport.
-    y: f64,
+pub(super) struct Placed {
+    pub frame: super::session::Frame,
+    /// Where its top-left corner is in the viewport.
+    pub x: f64,
+    pub y: f64,
     /// It sits over the middle of the screen: most likely a dialog in the way.
-    central: bool,
+    pub central: bool,
+}
+
+/// Every frame embedded in the page. Whatever reads the page (`look`, a
+/// snapshot, the cookie-banner pass) starts from this one list, so none of
+/// them can see a frame the others miss.
+pub(super) struct Frames {
+    /// Frames from the page's own site: same process, reached by frame id.
+    pub same_site: Vec<String>,
+    /// Frames from other sites that are on screen: each has its own CDP session.
+    pub elsewhere: Vec<Placed>,
+}
+
+pub(super) async fn frames(s: &Session, width: f64, height: f64) -> Frames {
+    let mut ids = Vec::new();
+    if let Ok(tree) = s.call("Page.getFrameTree", json!({})).await {
+        child_frame_ids(&tree["frameTree"], &mut ids);
+    }
+    let attached: std::collections::HashSet<String> = s.frames.lock().await.iter().map(|f| f.frame_id.clone()).collect();
+    Frames { same_site: ids.into_iter().filter(|id| !attached.contains(id)).take(60).collect(), elsewhere: placed_frames(s, width, height).await }
 }
 
 /// The out-of-process frames that are on screen and big enough to matter.
@@ -115,7 +140,7 @@ async fn placed_frames(s: &Session, width: f64, height: f64) -> Vec<Placed> {
         if let Ok(r) = s.call_in(Some(&frame.session), "Runtime.evaluate", json!({ "expression": "document.title", "returnByValue": true })).await {
             frame.title = r["result"]["value"].as_str().unwrap_or_default().to_string();
         }
-        out.push(Placed { frame, y, central });
+        out.push(Placed { frame, x, y, central });
     }
     out
 }
@@ -245,7 +270,7 @@ pub async fn look(s: &Session) -> anyhow::Result<Value> {
     let page = info(s).await?;
     let height = page["viewport"]["height"].as_f64().unwrap_or(800.0);
     let width = page["viewport"]["width"].as_f64().unwrap_or(1280.0);
-    let placed = placed_frames(s, width, height).await;
+    let Frames { same_site, elsewhere: placed } = frames(s, width, height).await;
     let mut out = Reading { lines: Vec::new(), said: Default::default(), controls: 0, full: false };
 
     let header = |p: &Placed| {
@@ -258,12 +283,7 @@ pub async fn look(s: &Session) -> anyhow::Result<Value> {
     }
     read_tree(s, None, None, height, &mut out).await;
     // Frames from the page's own site share its process, and its node ids.
-    let mut same_site = Vec::new();
-    if let Ok(tree) = s.call("Page.getFrameTree", json!({})).await {
-        child_frame_ids(&tree["frameTree"], &mut same_site);
-    }
-    let elsewhere: std::collections::HashSet<&str> = s_frames(&placed);
-    for id in same_site.iter().filter(|id| !elsewhere.contains(id.as_str())) {
+    for id in &same_site {
         read_tree(s, None, Some(id), height, &mut out).await;
     }
     for p in placed.iter().filter(|p| !p.central) {
@@ -278,10 +298,6 @@ pub async fn look(s: &Session) -> anyhow::Result<Value> {
     let notes: Vec<String> = std::mem::take(&mut *s.notes.lock().await);
     let text = out.lines.join("\n");
     Ok(json!({ "url": page["url"], "title": page["title"], "controls": out.controls, "bytes": text.len(), "text": text, "notes": notes }))
-}
-
-fn s_frames(placed: &[Placed]) -> std::collections::HashSet<&str> {
-    placed.iter().map(|p| p.frame.frame_id.as_str()).collect()
 }
 
 /// Finds a cookie or consent banner's accept button in one document and clicks
@@ -331,13 +347,11 @@ async fn accept_banner(s: &Session) -> Option<String> {
         return Some(label);
     }
 
+    let page = info(s).await.ok()?;
+    let (width, height) = (page["viewport"]["width"].as_f64().unwrap_or(1280.0), page["viewport"]["height"].as_f64().unwrap_or(800.0));
+    let all = frames(s, width, height).await;
     // Same-site frames run in the page's process; each needs its own script context.
-    let mut same_site = Vec::new();
-    if let Ok(tree) = s.call("Page.getFrameTree", json!({})).await {
-        child_frame_ids(&tree["frameTree"], &mut same_site);
-    }
-    let elsewhere: std::collections::HashSet<String> = s.frames.lock().await.iter().map(|f| f.frame_id.clone()).collect();
-    for frame_id in same_site.iter().filter(|id| !elsewhere.contains(*id)).take(30) {
+    for frame_id in all.same_site.iter().take(30) {
         let Ok(world) = s.call("Page.createIsolatedWorld", json!({ "frameId": frame_id, "worldName": "trased" })).await else { continue };
         let mut run = run.clone();
         run["contextId"] = world["executionContextId"].clone();
@@ -345,10 +359,7 @@ async fn accept_banner(s: &Session) -> Option<String> {
             return Some(label);
         }
     }
-
-    let page = info(s).await.ok()?;
-    let (width, height) = (page["viewport"]["width"].as_f64().unwrap_or(1280.0), page["viewport"]["height"].as_f64().unwrap_or(800.0));
-    for placed in placed_frames(s, width, height).await {
+    for placed in all.elsewhere {
         if let Some(label) = clicked(s.call_in(Some(&placed.frame.session), "Runtime.evaluate", run.clone()).await) {
             return Some(label);
         }
@@ -527,8 +538,123 @@ pub async fn press(s: &Session, key: &str) -> anyhow::Result<Value> {
     done(s).await
 }
 
-/// The viewport as a PNG.
-pub async fn screenshot(s: &Session) -> anyhow::Result<Vec<u8>> {
-    let r = s.call("Page.captureScreenshot", json!({ "format": "png" })).await?;
+/// Scrolls the whole page once, top to bottom and back, so images that load
+/// only when they come into view are there for a full-page capture.
+const SCROLL_THROUGH: &str = r#"(async () => {
+  const step = innerHeight, max = Math.min(document.documentElement.scrollHeight, 30 * step);
+  for (let y = 0; y < max; y += step) { scrollTo(0, y); await new Promise(r => setTimeout(r, 80)); }
+  scrollTo(0, 0);
+  await new Promise(r => setTimeout(r, 150));
+})()"#;
+
+/// The tallest full-page capture, in CSS pixels. Past this the picture is cut off.
+const MAX_FULL_PAGE: f64 = 16_000.0;
+
+/// A PNG of the viewport, or of the whole page from top to bottom.
+pub async fn screenshot(s: &Session, full_page: bool) -> anyhow::Result<Vec<u8>> {
+    accept_banners(s).await;
+    let mut params = json!({ "format": "png" });
+    if full_page {
+        s.call("Runtime.evaluate", json!({ "expression": SCROLL_THROUGH, "awaitPromise": true })).await?;
+        let m = s.call("Page.getLayoutMetrics", json!({})).await?;
+        let size = &m["cssContentSize"];
+        let (w, h) = (size["width"].as_f64().unwrap_or(s.viewport.0 as f64), size["height"].as_f64().unwrap_or(s.viewport.1 as f64));
+        params["captureBeyondViewport"] = json!(true);
+        params["clip"] = json!({ "x": 0, "y": 0, "width": w.max(s.viewport.0 as f64), "height": h.clamp(1.0, MAX_FULL_PAGE), "scale": 1 });
+    }
+    let r = s.call("Page.captureScreenshot", params).await?;
     Ok(base64::engine::general_purpose::STANDARD.decode(r["data"].as_str().unwrap_or_default())?)
+}
+
+/// Turns the document into markdown: headings, paragraphs, links, lists,
+/// tables, images, code. Hidden elements are left out; so are form fields.
+const TO_MARKDOWN: &str = r#"(() => {
+  const SKIP = new Set(['SCRIPT','STYLE','NOSCRIPT','TEMPLATE','SVG','CANVAS','IFRAME','HEAD','LINK','META','INPUT','TEXTAREA','SELECT','BUTTON']);
+  const BLOCK = new Set(['P','DIV','SECTION','ARTICLE','MAIN','HEADER','FOOTER','NAV','ASIDE','UL','OL','LI','TABLE','BLOCKQUOTE','PRE','FIGURE','FIGCAPTION','H1','H2','H3','H4','H5','H6','FORM','DL','DT','DD','HR','DETAILS','SUMMARY','ADDRESS']);
+  const hidden = el => { if (el.hidden || el.getAttribute('aria-hidden') === 'true') return true; const cs = getComputedStyle(el); return cs.display === 'none' || cs.visibility === 'hidden'; };
+  const abs = u => { try { return new URL(u, location.href).href; } catch (e) { return u; } };
+  const kids = el => el.shadowRoot ? [...el.childNodes, ...el.shadowRoot.childNodes] : [...el.childNodes];
+  const out = [];
+  function inline(node) {
+    if (node.nodeType === 3) return node.nodeValue.replace(/\s+/g, ' ');
+    if (node.nodeType !== 1) return '';
+    const tag = node.tagName.toUpperCase();
+    if (SKIP.has(tag) || hidden(node)) return '';
+    if (tag === 'BR') return '\n';
+    if (tag === 'IMG') {
+      const alt = (node.getAttribute('alt') || '').trim(), src = node.currentSrc || node.src || '';
+      return src && !src.startsWith('data:') ? '![' + alt + '](' + abs(src) + ')' : '';
+    }
+    let inner = '';
+    for (const c of kids(node)) inner += c.nodeType === 1 && BLOCK.has(c.tagName.toUpperCase()) ? ' ' + inline(c) + ' ' : inline(c);
+    const t = inner.replace(/[ \t]+/g, ' ').trim();
+    if (!t) return /\s/.test(inner) ? ' ' : '';
+    const pad = s => (/^\s/.test(inner) ? ' ' : '') + s + (/\s$/.test(inner) ? ' ' : '');
+    if (tag === 'A') { const h = node.getAttribute('href'); return pad(h && !h.startsWith('javascript:') && !h.startsWith('#') ? '[' + t.replace(/\n/g, ' ') + '](' + abs(h) + ')' : t); }
+    if (tag === 'STRONG' || tag === 'B') return pad('**' + t + '**');
+    if (tag === 'EM' || tag === 'I') return pad('*' + t + '*');
+    if (tag === 'CODE') return pad('`' + t + '`');
+    return inner;
+  }
+  const tidy = s => s.replace(/[ \t]*\n[ \t]*/g, '\n').replace(/[ \t]{2,}/g, ' ').trim();
+  function list(el, depth, ordered) {
+    const items = []; let i = 1;
+    for (const li of el.children) {
+      if (li.tagName !== 'LI' || hidden(li)) continue;
+      let t = ''; const nested = [];
+      for (const c of kids(li)) { if (c.nodeType === 1 && (c.tagName === 'UL' || c.tagName === 'OL')) nested.push(c); else t += inline(c); }
+      t = t.replace(/\s+/g, ' ').trim();
+      if (t) items.push('  '.repeat(depth) + (ordered ? (i++) + '. ' : '- ') + t);
+      for (const n of nested) { const at = out.length; list(n, depth + 1, n.tagName === 'OL'); items.push(...out.splice(at)); }
+    }
+    if (items.length) out.push(items.join('\n'));
+  }
+  function table(el) {
+    const rows = [...el.rows].filter(r => !hidden(r)).map(r => [...r.cells].map(c => inline(c).replace(/\s+/g, ' ').replace(/\|/g, '\\|').trim()));
+    if (!rows.length) return;
+    const w = Math.max(...rows.map(r => r.length));
+    const line = r => '| ' + Array.from({ length: w }, (_, i) => r[i] || '').join(' | ') + ' |';
+    out.push([line(rows[0]), '| ' + Array(w).fill('---').join(' | ') + ' |', ...rows.slice(1).map(line)].join('\n'));
+  }
+  function block(node, depth) {
+    let run = '';
+    const flush = () => { const t = tidy(run); if (t) out.push(t); run = ''; };
+    for (const c of kids(node)) {
+      if (c.nodeType === 3) { run += c.nodeValue.replace(/\s+/g, ' '); continue; }
+      if (c.nodeType !== 1) continue;
+      const tag = c.tagName.toUpperCase();
+      if (SKIP.has(tag) || hidden(c)) continue;
+      if (/^H[1-6]$/.test(tag)) { flush(); const t = tidy(inline(c)).replace(/\n/g, ' '); if (t) out.push('#'.repeat(+tag[1]) + ' ' + t); continue; }
+      if (tag === 'UL' || tag === 'OL') { flush(); list(c, depth, tag === 'OL'); continue; }
+      if (tag === 'PRE') { flush(); out.push('```\n' + c.innerText.replace(/\n+$/, '') + '\n```'); continue; }
+      if (tag === 'BLOCKQUOTE') { flush(); const t = c.innerText.trim(); if (t) out.push(t.split('\n').map(l => '> ' + l).join('\n')); continue; }
+      if (tag === 'TABLE') { flush(); table(c); continue; }
+      if (tag === 'HR') { flush(); out.push('---'); continue; }
+      const display = getComputedStyle(c).display;
+      if (BLOCK.has(tag) || /^(block|flex|grid|list-item|table|flow-root)/.test(display)) {
+        flush();
+        if (c.querySelector('p,div,ul,ol,table,h1,h2,h3,h4,h5,h6,pre,blockquote,section,article')) block(c, depth);
+        else { const t = tidy(inline(c)); if (t) out.push(t); }
+        continue;
+      }
+      run += inline(c);
+    }
+    flush();
+  }
+  block(document.body, 0);
+  return out.join('\n\n').replace(/\n{3,}/g, '\n\n');
+})()"#;
+
+/// The whole page as markdown, on screen or not, cut to `max_chars`.
+pub async fn markdown(s: &Session, max_chars: usize) -> anyhow::Result<Value> {
+    accept_banners(s).await;
+    let page = info(s).await?;
+    let r = s.call("Runtime.evaluate", json!({ "expression": TO_MARKDOWN, "returnByValue": true })).await?;
+    if let Some(problem) = r["exceptionDetails"]["text"].as_str() {
+        anyhow::bail!("the page could not be read ({problem})");
+    }
+    let full = r["result"]["value"].as_str().unwrap_or_default();
+    let cut: String = full.chars().take(max_chars).collect();
+    let truncated = cut.len() < full.len();
+    Ok(json!({ "url": page["url"], "title": page["title"], "markdown": cut, "truncated": truncated }))
 }

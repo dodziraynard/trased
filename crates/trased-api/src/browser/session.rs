@@ -33,6 +33,10 @@ pub struct Session {
     /// Things done on the caller's behalf since they last read the page.
     pub notes: Mutex<Vec<String>>,
     pub accept_cookie_banners: bool,
+    /// The size of the window pages are laid out in.
+    pub viewport: (u32, u32),
+    /// Requests to ad and tracker hosts are refused.
+    pub block_ads: bool,
 }
 
 /// A frame rendered out of process, reached through its own CDP session.
@@ -135,6 +139,27 @@ impl Sessions {
     }
 }
 
+/// How a session is set up. The defaults suit an agent working in an app.
+#[derive(Clone, Copy)]
+pub struct OpenOptions {
+    pub viewport: (u32, u32),
+    pub block_ads: bool,
+}
+
+impl Default for OpenOptions {
+    fn default() -> Self {
+        Self { viewport: (1280, 800), block_ads: false }
+    }
+}
+
+impl OpenOptions {
+    /// Sizes outside what a real screen has are pulled back into range.
+    pub fn sized(width: Option<u32>, height: Option<u32>, block_ads: bool) -> Self {
+        let d = Self::default();
+        Self { viewport: (width.unwrap_or(d.viewport.0).clamp(320, 2560), height.unwrap_or(d.viewport.1).clamp(240, 2000)), block_ads }
+    }
+}
+
 pub enum OpenError {
     /// What the caller did wrong, in words they can act on.
     Rejected(String),
@@ -143,7 +168,7 @@ pub enum OpenError {
 }
 
 /// Leases a browser, opens `url` in it and registers the session.
-pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, raw_url: &str) -> Result<(Arc<Session>, Value), OpenError> {
+pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, raw_url: &str, opts: OpenOptions) -> Result<(Arc<Session>, Value), OpenError> {
     let url = super::net::check_url(raw_url, browser.allow_private).await.map_err(OpenError::Rejected)?;
 
     let (slot, ws) = browser.pool.lease("headless").await.map_err(|e| match e {
@@ -171,6 +196,8 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, raw_url: &str) -
             elements: Mutex::default(),
             notes: Mutex::default(),
             accept_cookie_banners: browser.accept_cookie_banners,
+            viewport: opts.viewport,
+            block_ads: opts.block_ads,
         });
         watch_frames(&session);
         page::prepare(&session).await?;
@@ -222,6 +249,10 @@ fn watch_frames(session: &Arc<Session>) {
                         title: info["title"].as_str().unwrap_or_default().to_string(),
                     });
                     let _ = session.cdp.call("DOM.enable", json!({}), Some(child)).await;
+                    if session.block_ads {
+                        let _ = session.cdp.call("Network.enable", json!({}), Some(child)).await;
+                        let _ = session.cdp.call("Network.setBlockedURLs", json!({ "urls": super::blocklist::patterns() }), Some(child)).await;
+                    }
                 }
                 // An alert or confirm box freezes the page until it is answered, and nobody is there to answer it.
                 "Page.javascriptDialogOpening" => {

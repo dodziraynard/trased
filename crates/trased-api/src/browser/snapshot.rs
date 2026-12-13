@@ -1,5 +1,6 @@
 //! A snapshot is the page itself, as raw as the browser has it: the DOM with
-//! computed styles and paint order, the accessibility tree, and a screenshot.
+//! computed styles and paint order, the accessibility tree, and a screenshot,
+//! for the page and for every frame embedded in it.
 //! Interpreting it is the caller's job. Secrets typed into the page are removed
 //! before it leaves.
 
@@ -101,11 +102,32 @@ pub fn scrub(dom: &mut Value, ax: &mut Value) -> usize {
 
 pub async fn capture(s: &Session) -> anyhow::Result<Value> {
     let page = page::info(s).await?;
-    let mut dom = s
-        .call("DOMSnapshot.captureSnapshot", json!({ "computedStyles": STYLES, "includePaintOrder": true, "includeDOMRects": true }))
-        .await?;
-    let mut ax = s.call("Accessibility.getFullAXTree", json!({})).await?;
-    let scrubbed = scrub(&mut dom, &mut ax);
+    let (width, height) = (page["viewport"]["width"].as_f64().unwrap_or(1280.0), page["viewport"]["height"].as_f64().unwrap_or(800.0));
+    let frames = page::frames(s, width, height).await;
+    let capture = json!({ "computedStyles": STYLES, "includePaintOrder": true, "includeDOMRects": true });
+
+    // The page's process: one DOM capture covers it and its same-site frames;
+    // their accessibility trees are asked for frame by frame.
+    let mut dom = s.call("DOMSnapshot.captureSnapshot", capture.clone()).await?;
+    let mut same_site = Vec::new();
+    for id in &frames.same_site {
+        if let Ok(ax) = s.call("Accessibility.getFullAXTree", json!({ "frameId": id })).await {
+            same_site.push(json!({ "frame_id": id, "ax": ax["nodes"] }));
+        }
+    }
+    let mut ax = json!({ "page": s.call("Accessibility.getFullAXTree", json!({})).await?["nodes"], "frames": same_site });
+    let mut scrubbed = scrub(&mut dom, &mut ax);
+
+    // Frames from other sites: each is its own process, captured and scrubbed on its own.
+    let mut elsewhere = Vec::new();
+    for placed in &frames.elsewhere {
+        let frame = Some(placed.frame.session.as_str());
+        let Ok(mut dom) = s.call_in(frame, "DOMSnapshot.captureSnapshot", capture.clone()).await else { continue };
+        let mut ax = s.call_in(frame, "Accessibility.getFullAXTree", json!({})).await.map(|v| v["nodes"].clone()).unwrap_or(Value::Null);
+        scrubbed += scrub(&mut dom, &mut ax);
+        elsewhere.push(json!({ "frame_id": placed.frame.frame_id, "title": placed.frame.title, "x": placed.x, "y": placed.y, "dom": dom, "ax": ax }));
+    }
+
     let shot = s.call("Page.captureScreenshot", json!({ "format": "png" })).await?;
     Ok(json!({
         "url": page["url"],
@@ -114,7 +136,11 @@ pub async fn capture(s: &Session) -> anyhow::Result<Value> {
         "computed_styles": STYLES,
         "scrubbed_fields": scrubbed,
         "dom": dom,
-        "ax": ax["nodes"],
+        "ax": ax["page"],
+        // Same-site frames: their DOM is a document inside `dom`; here are their accessibility trees.
+        "same_site_frames": ax["frames"],
+        // Frames from other sites, each placed at (x, y) in the viewport.
+        "frames": elsewhere,
         "screenshot": { "format": "png", "data": shot["data"] }
     }))
 }
