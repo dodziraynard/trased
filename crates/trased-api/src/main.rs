@@ -64,6 +64,7 @@ async fn main() -> anyhow::Result<()> {
         pool,
         sessions: Sessions::default(),
         allow_private,
+        accept_cookie_banners: !cli.cookie_banners.eq_ignore_ascii_case("leave"),
         idle: Duration::from_secs(cli.idle_seconds),
         max_age: Duration::from_secs(cli.session_minutes * 60),
     });

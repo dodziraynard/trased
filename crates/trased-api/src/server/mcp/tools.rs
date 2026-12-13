@@ -89,7 +89,8 @@ async fn page_text(s: &session::Session, status: Option<i64>) -> Value {
     match page::look(s).await {
         Ok(v) => {
             let status = status.filter(|c| *c >= 400).map(|c| format!(" (the site answered {c})")).unwrap_or_default();
-            text(format!("session_id: {}\nurl: {}{status}\ntitle: {}\n\n{}", s.id, v["url"].as_str().unwrap_or(""), v["title"].as_str().unwrap_or(""), v["text"].as_str().unwrap_or("")))
+            let notes: String = v["notes"].as_array().into_iter().flatten().filter_map(Value::as_str).map(|n| format!("note: {n}\n")).collect();
+            text(format!("session_id: {}\nurl: {}{status}\ntitle: {}\n{notes}\n{}", s.id, v["url"].as_str().unwrap_or(""), v["title"].as_str().unwrap_or(""), v["text"].as_str().unwrap_or("")))
         }
         Err(e) => browser_failed(e),
     }

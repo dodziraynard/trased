@@ -18,6 +18,8 @@ pub struct Browser {
     pub sessions: Sessions,
     /// Lets sessions open private and loopback addresses. For testing your own local app only.
     pub allow_private: bool,
+    /// Accept cookie and consent banners as pages load, so they are out of the agent's way.
+    pub accept_cookie_banners: bool,
     /// A session nobody has called for this long is closed.
     pub idle: Duration,
     /// A session is closed at this age whatever it is doing.

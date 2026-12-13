@@ -22,11 +22,67 @@ pub struct Session {
     last_used: Mutex<Instant>,
     /// One action at a time per page: a `look` in the middle of a click would read a half-changed page.
     pub turn: Mutex<()>,
+    /// Embedded frames that live in their own process (anything from another
+    /// site: consent dialogs, sign-in widgets, payment forms).
+    pub frames: Mutex<Vec<Frame>>,
+    /// The ids handed out for controls inside those frames.
+    pub elements: Mutex<Elements>,
+    /// Things done on the caller's behalf since they last read the page.
+    pub notes: Mutex<Vec<String>>,
+    pub accept_cookie_banners: bool,
+}
+
+/// A frame rendered out of process, reached through its own CDP session.
+#[derive(Clone)]
+pub struct Frame {
+    /// The CDP session attached to it.
+    pub session: String,
+    /// Its frame id in the page that embeds it.
+    pub frame_id: String,
+    pub title: String,
+}
+
+/// Ids for controls in embedded frames. Inside one frame the browser's own
+/// node id is unique, but two frames can reuse a number, so each control in a
+/// frame is given an id of its own, stable for the life of the session.
+#[derive(Default)]
+pub struct Elements {
+    by_node: HashMap<(String, i64), i64>,
+    by_id: HashMap<i64, (String, i64)>,
+}
+
+impl Elements {
+    /// Ids below this are the main page's own node ids.
+    const FIRST: i64 = 10_000_000;
+
+    pub fn id_for(&mut self, frame_session: &str, node: i64) -> i64 {
+        let key = (frame_session.to_string(), node);
+        if let Some(id) = self.by_node.get(&key) {
+            return *id;
+        }
+        let id = Self::FIRST + self.by_id.len() as i64;
+        self.by_node.insert(key.clone(), id);
+        self.by_id.insert(id, key);
+        id
+    }
+
+    /// Where an id points: the frame's CDP session (None for the main page) and the node in it.
+    pub fn resolve(&self, id: i64) -> Option<(Option<String>, i64)> {
+        if id < Self::FIRST {
+            return Some((None, id));
+        }
+        self.by_id.get(&id).map(|(session, node)| (Some(session.clone()), *node))
+    }
 }
 
 impl Session {
     pub async fn call(&self, method: &str, params: Value) -> anyhow::Result<Value> {
         self.cdp.call(method, params, Some(&self.target)).await
+    }
+
+    /// A call in an embedded frame's session, or the page's own when `frame` is None.
+    pub async fn call_in(&self, frame: Option<&str>, method: &str, params: Value) -> anyhow::Result<Value> {
+        self.cdp.call(method, params, Some(frame.unwrap_or(&self.target))).await
     }
 
     pub async fn touch(&self) {
@@ -97,7 +153,12 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, raw_url: &str) -
             opened: now,
             last_used: Mutex::new(now),
             turn: Mutex::new(()),
+            frames: Mutex::default(),
+            elements: Mutex::default(),
+            notes: Mutex::default(),
+            accept_cookie_banners: browser.accept_cookie_banners,
         });
+        watch_frames(&session);
         page::prepare(&session).await?;
         let info = page::navigate(&session, url.as_str()).await?;
         anyhow::Ok((session, info))
@@ -118,6 +179,44 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, raw_url: &str) -
     }
     browser.sessions.map.write().await.insert(session.id.clone(), session.clone());
     Ok((session, info))
+}
+
+/// Keeps `session.frames` in step with the frames the browser attaches and
+/// detaches as the page changes. Ends when the session or the browser goes.
+fn watch_frames(session: &Arc<Session>) {
+    let mut events = session.cdp.subscribe();
+    let weak = Arc::downgrade(session);
+    let page = session.target.clone();
+    tokio::spawn(async move {
+        loop {
+            let event = match events.recv().await {
+                Ok(e) => e,
+                Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
+                Err(_) => break,
+            };
+            if event.session_id.as_deref() != Some(page.as_str()) {
+                continue;
+            }
+            let Some(session) = weak.upgrade() else { break };
+            match event.method.as_str() {
+                "Target.attachedToTarget" if event.params["targetInfo"]["type"] == "iframe" => {
+                    let Some(child) = event.params["sessionId"].as_str() else { continue };
+                    let info = &event.params["targetInfo"];
+                    session.frames.lock().await.push(Frame {
+                        session: child.to_string(),
+                        frame_id: info["targetId"].as_str().unwrap_or_default().to_string(),
+                        title: info["title"].as_str().unwrap_or_default().to_string(),
+                    });
+                    let _ = session.cdp.call("DOM.enable", json!({}), Some(child)).await;
+                }
+                "Target.detachedFromTarget" => {
+                    let gone = event.params["sessionId"].as_str().unwrap_or_default().to_string();
+                    session.frames.lock().await.retain(|f| f.session != gone);
+                }
+                _ => {}
+            }
+        }
+    });
 }
 
 /// Ends a session: the browser is killed and its profile wiped. Safe to call twice.

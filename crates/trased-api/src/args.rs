@@ -42,6 +42,11 @@ pub struct Cli {
     /// `on` lets sessions open private and loopback addresses. For testing your own local app only.
     #[arg(long, env = "TRASED_ALLOW_PRIVATE", default_value = "off")]
     pub allow_private: String,
+
+    /// What to do with cookie and consent banners: `accept` clicks their accept button as pages
+    /// load; `leave` leaves them for the agent.
+    #[arg(long, env = "TRASED_COOKIE_BANNERS", default_value = "accept")]
+    pub cookie_banners: String,
 }
 
 #[derive(Subcommand, Debug)]
