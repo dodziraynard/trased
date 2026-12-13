@@ -301,10 +301,14 @@ async fn frame_origin(s: &Session, t: &Target) -> anyhow::Result<(f64, f64, Opti
     Ok((f(0), f(1), Some(owner)))
 }
 
-/// The element's centre on screen, after scrolling it into view.
-async fn centre(s: &Session, t: &Target) -> anyhow::Result<(f64, f64, Option<i64>)> {
+/// The element's centre on screen, after scrolling it into view: only as far as needed,
+/// or to the top, middle or bottom of the screen.
+async fn centre(s: &Session, t: &Target, at: Option<&str>) -> anyhow::Result<(f64, f64, Option<i64>)> {
     let frame = t.frame.as_deref();
-    s.call_in(frame, "DOM.scrollIntoViewIfNeeded", json!({ "backendNodeId": t.node })).await?;
+    match at {
+        None => _ = s.call_in(frame, "DOM.scrollIntoViewIfNeeded", json!({ "backendNodeId": t.node })).await?,
+        Some(block) => _ = ask(s, frame, t.node, "function(block) { this.scrollIntoView({ block, inline: 'nearest' }); }", json!([{ "value": block }])).await?,
+    }
     let m = s.call_in(frame, "DOM.getBoxModel", json!({ "backendNodeId": t.node })).await?;
     let q = m["model"]["content"].as_array().cloned().unwrap_or_default();
     let f = |i: usize| q.get(i).and_then(Value::as_f64).unwrap_or(0.0);
@@ -314,11 +318,26 @@ async fn centre(s: &Session, t: &Target) -> anyhow::Result<(f64, f64, Option<i64
 
 /// Run on an element: null when it is the top thing at its own centre (through
 /// shadow roots and same-site frames), else a few words for what is on top.
-const ON_TOP_AT_CENTRE: &str = r#"function() {
+/// With "close", the button that closes what is on top, when it has one.
+const ON_TOP_AT_CENTRE: &str = r#"function(mode) {
   const up = n => n.parentNode || n.host || null;
   const within = (t, el) => { for (let n = t; n; n = up(n)) if (n === el) return true; return false; };
-  const say = t => t.tagName === 'IFRAME' ? 'an embedded frame' : 'a <' + t.tagName.toLowerCase() + '>';
-  let el = this, doc = el.ownerDocument;
+  // The outermost thing around t that stays put on screen: a banner, a dialog, a sticky header.
+  const pinned = t => { let o = null; for (let n = t; n; n = up(n)) if (n.nodeType === 1 && /^(fixed|sticky)$/.test(getComputedStyle(n).position)) o = n; return o; };
+  const words = n => (n.getAttribute('aria-label') || n.innerText || n.title || '').trim().split('\n')[0].replace(/\s+/g, ' ').slice(0, 60);
+  const say = t => {
+    if (t.tagName === 'IFRAME') return 'an embedded frame';
+    const o = pinned(t);
+    if (!o) return 'a <' + t.tagName.toLowerCase() + '>';
+    const name = words(o.matches('[aria-label]') ? o : o.querySelector('[role=dialog][aria-label], h1, h2, h3, [role=heading]') || o);
+    return name ? 'something fixed to the screen ("' + name + '")' : 'something fixed to the screen';
+  };
+  const CLOSE = /^(close|dismiss|no,? thanks|not now|maybe later|skip|hide|collapse|×|✕|x)\b/i;
+  const closer = t => {
+    const o = pinned(t);
+    return o && [...o.querySelectorAll('button, a, [role=button]')].find(b => b.getClientRects().length && CLOSE.test(words(b))) || null;
+  };
+  let el = this, doc = el.ownerDocument, first = true;
   const r = el.getBoundingClientRect();
   let x = r.left + r.width / 2, y = r.top + r.height / 2;
   for (;;) {
@@ -327,14 +346,14 @@ const ON_TOP_AT_CENTRE: &str = r#"function() {
     for (let root = el.getRootNode(); root instanceof ShadowRoot; root = root.host.getRootNode()) roots.set(root.host, root);
     let t = doc.elementFromPoint(x, y);
     for (;;) { const sr = t && (t.shadowRoot || roots.get(t)); const d = sr && sr.elementFromPoint(x, y); if (!d || d === t) break; t = d; }
-    if (!t) return 'OFFSCREEN';
-    if (!within(t, el)) return say(t);
+    if (!t) return mode === 'close' ? null : 'OFFSCREEN';
+    if (!within(t, el)) return mode === 'close' ? (first ? closer(t) : null) : say(t);
     let holder = null;
     try { holder = doc.defaultView.frameElement; } catch (e) {}
     if (!holder) return null;
     const fr = holder.getBoundingClientRect();
     x += fr.left + holder.clientLeft; y += fr.top + holder.clientTop;
-    el = holder; doc = holder.ownerDocument;
+    el = holder; doc = holder.ownerDocument; first = false;
   }
 }"#;
 
@@ -361,7 +380,22 @@ async fn covered_by(s: &Session, t: &Target, x: f64, y: f64, owner: Option<i64>)
     {
         return Ok(Some(what));
     }
-    ask(s, t.frame.as_deref(), t.node, ON_TOP_AT_CENTRE, json!([])).await
+    ask(s, t.frame.as_deref(), t.node, ON_TOP_AT_CENTRE, json!([{ "value": "say" }])).await
+}
+
+/// The button that closes what covers the target, as `[id name]`, when there is one.
+async fn closer(s: &Session, t: &Target) -> Option<String> {
+    let frame = t.frame.as_deref();
+    let obj = s.call_in(frame, "DOM.resolveNode", json!({ "backendNodeId": t.node })).await.ok()?;
+    let r = s
+        .call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": obj["object"]["objectId"], "functionDeclaration": ON_TOP_AT_CENTRE, "arguments": [{ "value": "close" }] }))
+        .await
+        .ok()?;
+    let found = r["result"]["objectId"].as_str()?;
+    let node = s.call_in(frame, "DOM.describeNode", json!({ "objectId": found })).await.ok()?["node"]["backendNodeId"].as_i64()?;
+    let name = ask(s, frame, node, "function() { return (this.getAttribute('aria-label') || this.innerText || this.title || '').trim(); }", json!([])).await.ok()??;
+    let id = s.elements.lock().await.id_for(frame, node);
+    Some(format!("[{id} {}]", super::view::clip(&name)))
 }
 
 /// Result of an action: `{ ok: true, url, title }`, or `{ ok: false, error }` when the page refused it.
@@ -379,10 +413,23 @@ pub async fn click(s: &Session, id: i64) -> anyhow::Result<Value> {
     accept_banners(s).await;
     const GONE: &str = "No element with that id is on the page. Look again.";
     let Some(t) = target(s, id).await else { return Ok(refused(GONE)) };
-    let Ok((x, y, owner)) = centre(s, &t).await else { return Ok(refused(GONE)) };
-    match covered_by(s, &t, x, y, owner).await?.as_deref() {
+    let Ok((mut x, mut y, owner)) = centre(s, &t, None).await else { return Ok(refused(GONE)) };
+    let mut cover = covered_by(s, &t, x, y, owner).await?;
+    // Something fixed to the screen, a header or a banner, may cover it where it landed: try it elsewhere on screen.
+    for at in ["start", "center", "end"] {
+        if cover.is_none() || cover.as_deref() == Some("OFFSCREEN") {
+            break;
+        }
+        let Ok(moved) = centre(s, &t, Some(at)).await else { return Ok(refused(GONE)) };
+        (x, y) = (moved.0, moved.1);
+        cover = covered_by(s, &t, x, y, owner).await?;
+    }
+    match cover.as_deref() {
         Some("OFFSCREEN") => return Ok(refused("This element is off screen and the page would not scroll to it. A dialog may have locked the page: deal with that first.")),
-        Some(what) => return Ok(refused(format!("covered: {what} is on top of this element"))),
+        Some(what) => {
+            let close = closer(s, &t).await.map(|c| format!(" Close it with {c} first.")).unwrap_or_default();
+            return Ok(refused(format!("covered: {what} is on top of this element.{close}")));
+        }
         None => {}
     }
     let mut events = s.cdp.subscribe();
