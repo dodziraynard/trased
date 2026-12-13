@@ -4,12 +4,12 @@ use std::time::Duration;
 use axum::Router;
 use axum::extract::{DefaultBodyLimit, State};
 use axum::http::StatusCode;
-use axum::routing::{get, post};
+use axum::routing::{delete, get, post};
 use tower_http::cors::{Any, CorsLayer};
 use tower_http::trace::TraceLayer;
 
 use super::config::ServerConfig;
-use super::handlers::waitlist;
+use super::handlers::{sessions, waitlist};
 use super::state::AppState;
 
 pub fn router(state: Arc<AppState>) -> Router {
@@ -25,7 +25,16 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/health", get(health))
         // Waitlist
         .route("/v1/waitlist", post(waitlist::join))
-        .layer(DefaultBodyLimit::max(4 * 1024))
+        // Browser sessions
+        .route("/v1/sessions", post(sessions::open))
+        .route("/v1/sessions/{id}", get(sessions::get))
+        .route("/v1/sessions/{id}", delete(sessions::close))
+        .route("/v1/sessions/{id}/navigate", post(sessions::navigate))
+        .route("/v1/sessions/{id}/look", get(sessions::look))
+        .route("/v1/sessions/{id}/act", post(sessions::act))
+        .route("/v1/sessions/{id}/screenshot", get(sessions::screenshot))
+        .route("/v1/sessions/{id}/snapshots", post(sessions::snapshot))
+        .layer(DefaultBodyLimit::max(64 * 1024))
         .layer(cors)
         .layer(TraceLayer::new_for_http())
         .with_state(state)
@@ -42,7 +51,14 @@ async fn health(State(state): State<Arc<AppState>>) -> (StatusCode, &'static str
 pub async fn serve(config: ServerConfig) -> anyhow::Result<()> {
     let port = config.port;
     let db = config.db.clone();
-    let state = Arc::new(AppState { db, config: Arc::new(config) });
+    let browser = config.browser.clone();
+    let orphans = crate::db::sessions::close_orphans(&db).await?;
+    if orphans > 0 {
+        tracing::info!(orphans, "closed session records left open by a previous run");
+    }
+    browser.spawn_reaper(db.clone());
+    tracing::info!(slots = browser.pool.len(), "browser pool ready");
+    let state = Arc::new(AppState { db, browser, config: Arc::new(config) });
 
     let listener = tokio::net::TcpListener::bind(("0.0.0.0", port)).await?;
     tracing::info!(port, "trased-api listening");

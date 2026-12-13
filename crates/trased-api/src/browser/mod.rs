@@ -1,0 +1,42 @@
+//! The browser core: a fixed pool of `trased-browser` containers, the sessions
+//! leased from it, and what a session can do with its page.
+
+pub mod net;
+pub mod page;
+pub mod pool;
+pub mod session;
+pub mod snapshot;
+
+use std::sync::Arc;
+use std::time::Duration;
+
+pub use pool::{Pool, PoolError};
+pub use session::{Session, Sessions};
+
+pub struct Browser {
+    pub pool: Pool,
+    pub sessions: Sessions,
+    /// Lets sessions open private and loopback addresses. For testing your own local app only.
+    pub allow_private: bool,
+    /// A session nobody has called for this long is closed.
+    pub idle: Duration,
+    /// A session is closed at this age whatever it is doing.
+    pub max_age: Duration,
+}
+
+impl Browser {
+    /// Closes sessions that are idle or too old. Runs for the life of the server.
+    pub fn spawn_reaper(self: &Arc<Self>, db: sqlx::PgPool) {
+        let browser = self.clone();
+        tokio::spawn(async move {
+            let mut tick = tokio::time::interval(Duration::from_secs(5));
+            loop {
+                tick.tick().await;
+                for (id, reason) in browser.sessions.expired(browser.idle, browser.max_age).await {
+                    tracing::info!(session = id, reason, "closing session");
+                    session::close(&browser, &db, &id, reason).await;
+                }
+            }
+        });
+    }
+}

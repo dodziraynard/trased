@@ -1,0 +1,223 @@
+//! browserd: the one process in a `trased-browser` container. It owns at most
+//! one Chrome at a time.
+//!
+//! - `POST /lease` starts Chrome on a fresh profile and reports it ready.
+//! - `GET  /cdp` is Chrome's DevTools socket, proxied, so Chrome itself only
+//!   ever listens on loopback.
+//! - `POST /release` kills Chrome and wipes the profile.
+//!
+//! It trusts its callers: it must only be reachable from `trased-api`, on the
+//! internal `browser-ctl` network.
+
+use std::path::PathBuf;
+use std::sync::Arc;
+use std::time::Duration;
+
+use axum::extract::State;
+use axum::extract::ws::{Message as ClientMsg, WebSocket, WebSocketUpgrade};
+use axum::http::StatusCode;
+use axum::response::{IntoResponse, Response};
+use axum::routing::{get, post};
+use axum::{Json, Router};
+use futures_util::{SinkExt, StreamExt};
+use serde_json::{Value, json};
+use tokio::process::{Child, Command};
+use tokio::sync::Mutex;
+use tokio_tungstenite::tungstenite::Message as ChromeMsg;
+
+const DEBUG_PORT: u16 = 9222;
+const START_TIMEOUT: Duration = Duration::from_secs(20);
+
+struct Lease {
+    child: Child,
+    profile: PathBuf,
+    ws_url: String,
+    version: String,
+}
+
+struct Daemon {
+    mode: String,
+    chrome_bin: String,
+    extra_flags: Vec<String>,
+    profiles: PathBuf,
+    lease: Mutex<Option<Lease>>,
+}
+
+impl Daemon {
+    async fn release(&self) {
+        let Some(mut lease) = self.lease.lock().await.take() else { return };
+        // Chrome runs in its own process group, so its renderers go with it.
+        if let Some(pid) = lease.child.id() {
+            unsafe { libc::killpg(pid as i32, libc::SIGKILL) };
+        }
+        let _ = lease.child.kill().await;
+        let _ = tokio::fs::remove_dir_all(&lease.profile).await;
+        tracing::info!("released");
+    }
+
+    async fn start(&self) -> anyhow::Result<Value> {
+        self.release().await;
+        let n = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_nanos();
+        let profile = self.profiles.join(format!("p{n}"));
+        tokio::fs::create_dir_all(&profile).await?;
+
+        let mut cmd = Command::new(&self.chrome_bin);
+        if self.mode == "headless" {
+            cmd.arg("--headless=new");
+        }
+        cmd.arg(format!("--remote-debugging-port={DEBUG_PORT}"))
+            .arg(format!("--user-data-dir={}", profile.display()))
+            .args([
+                "--no-first-run",
+                "--no-default-browser-check",
+                "--disable-gpu",
+                "--disable-sync",
+                "--disable-extensions",
+                "--disable-component-update",
+                "--disable-background-networking",
+                "--metrics-recording-only",
+                "--password-store=basic",
+                "--window-size=1280,800",
+            ])
+            .args(&self.extra_flags)
+            .arg("about:blank")
+            .stdin(std::process::Stdio::null())
+            .stdout(std::process::Stdio::null())
+            .process_group(0)
+            .kill_on_drop(true);
+        let mut child = cmd.spawn().map_err(|e| anyhow::anyhow!("could not start {}: {e}", self.chrome_bin))?;
+
+        let http = reqwest::Client::new();
+        let deadline = tokio::time::Instant::now() + START_TIMEOUT;
+        let info = loop {
+            if let Some(status) = child.try_wait()? {
+                let _ = tokio::fs::remove_dir_all(&profile).await;
+                anyhow::bail!("Chrome exited at startup ({status})");
+            }
+            if let Ok(res) = http.get(format!("http://127.0.0.1:{DEBUG_PORT}/json/version")).send().await
+                && let Ok(v) = res.json::<Value>().await
+                && v.get("webSocketDebuggerUrl").is_some()
+            {
+                break v;
+            }
+            if tokio::time::Instant::now() > deadline {
+                let _ = child.kill().await;
+                let _ = tokio::fs::remove_dir_all(&profile).await;
+                anyhow::bail!("Chrome did not open its DevTools port in {}s", START_TIMEOUT.as_secs());
+            }
+            tokio::time::sleep(Duration::from_millis(100)).await;
+        };
+        let ws_url = info["webSocketDebuggerUrl"].as_str().unwrap_or_default().to_string();
+        let version = info["Browser"].as_str().unwrap_or_default().to_string();
+        tracing::info!(version, "leased");
+        *self.lease.lock().await = Some(Lease { child, profile, ws_url, version: version.clone() });
+        Ok(json!({ "cdp_path": "/cdp", "browser": version, "mode": self.mode }))
+    }
+}
+
+async fn health(State(d): State<Arc<Daemon>>) -> Json<Value> {
+    let lease = d.lease.lock().await;
+    Json(json!({ "mode": d.mode, "leased": lease.is_some(), "browser": lease.as_ref().map(|l| l.version.clone()) }))
+}
+
+async fn lease(State(d): State<Arc<Daemon>>) -> Response {
+    match d.start().await {
+        Ok(v) => Json(v).into_response(),
+        Err(e) => {
+            tracing::error!(error = format!("{e:#}"), "lease failed");
+            (StatusCode::INTERNAL_SERVER_ERROR, Json(json!({ "error": e.to_string() }))).into_response()
+        }
+    }
+}
+
+async fn release(State(d): State<Arc<Daemon>>) -> StatusCode {
+    d.release().await;
+    StatusCode::NO_CONTENT
+}
+
+async fn cdp(State(d): State<Arc<Daemon>>, ws: WebSocketUpgrade) -> Response {
+    let Some(url) = d.lease.lock().await.as_ref().map(|l| l.ws_url.clone()) else {
+        return (StatusCode::CONFLICT, "no browser is leased").into_response();
+    };
+    ws.max_message_size(256 << 20).max_frame_size(256 << 20).on_upgrade(move |client| proxy(client, url))
+}
+
+/// Copies frames both ways until either side closes.
+async fn proxy(client: WebSocket, chrome_url: String) {
+    let Ok((chrome, _)) = tokio_tungstenite::connect_async_with_config(&chrome_url, Some(trased_cdp::ws_config()), false).await else {
+        return;
+    };
+    let (mut chrome_tx, mut chrome_rx) = chrome.split();
+    let (mut client_tx, mut client_rx) = client.split();
+
+    let up = async {
+        while let Some(Ok(msg)) = client_rx.next().await {
+            let out = match msg {
+                ClientMsg::Text(t) => ChromeMsg::Text(t.as_str().into()),
+                ClientMsg::Binary(b) => ChromeMsg::Binary(b),
+                ClientMsg::Close(_) => break,
+                _ => continue,
+            };
+            if chrome_tx.send(out).await.is_err() {
+                break;
+            }
+        }
+    };
+    let down = async {
+        while let Some(Ok(msg)) = chrome_rx.next().await {
+            let out = match msg {
+                ChromeMsg::Text(t) => ClientMsg::Text(t.as_str().into()),
+                ChromeMsg::Binary(b) => ClientMsg::Binary(b),
+                ChromeMsg::Close(_) => break,
+                _ => continue,
+            };
+            if client_tx.send(out).await.is_err() {
+                break;
+            }
+        }
+    };
+    tokio::select! { _ = up => {}, _ = down => {} }
+}
+
+fn env(key: &str, default: &str) -> String {
+    std::env::var(key).ok().filter(|v| !v.trim().is_empty()).unwrap_or_else(|| default.to_string())
+}
+
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    tracing_subscriber::fmt()
+        .with_env_filter(tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| "browserd=info".into()))
+        .with_writer(std::io::stderr)
+        .init();
+
+    let mode = env("BROWSER_MODE", "headless");
+    anyhow::ensure!(mode == "headless" || mode == "headful", "BROWSER_MODE must be headless or headful");
+    let daemon = Arc::new(Daemon {
+        mode,
+        chrome_bin: env("CHROME_BIN", "/usr/bin/google-chrome"),
+        extra_flags: env("BROWSERD_CHROME_FLAGS", "").split_whitespace().map(str::to_string).collect(),
+        profiles: PathBuf::from(env("BROWSERD_PROFILE_DIR", "/tmp/trased-profiles")),
+        lease: Mutex::new(None),
+    });
+    // Anything left by a previous run is someone else's session data.
+    let _ = tokio::fs::remove_dir_all(&daemon.profiles).await;
+
+    let port: u16 = env("BROWSERD_PORT", "7400").parse()?;
+    let app = Router::new()
+        .route("/health", get(health))
+        .route("/lease", post(lease))
+        .route("/release", post(release))
+        .route("/cdp", get(cdp))
+        .with_state(daemon.clone());
+
+    let listener = tokio::net::TcpListener::bind(("0.0.0.0", port)).await?;
+    tracing::info!(port, mode = daemon.mode, "browserd listening");
+    axum::serve(listener, app)
+        .with_graceful_shutdown(async {
+            let mut term = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()).expect("SIGTERM handler");
+            tokio::select! { _ = term.recv() => {}, _ = tokio::signal::ctrl_c() => {} }
+        })
+        .await?;
+    daemon.release().await;
+    Ok(())
+}

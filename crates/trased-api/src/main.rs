@@ -1,13 +1,16 @@
 mod args;
 
 use std::io;
+use std::sync::Arc;
+use std::time::Duration;
 
 use clap::Parser;
 
+use trased_api::browser::{Browser, Pool, Sessions};
 use trased_api::db;
 use trased_api::server::{self, ServerConfig};
 
-use args::Cli;
+use args::{Cli, Command, KeyAction};
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
@@ -26,10 +29,44 @@ async fn main() -> anyhow::Result<()> {
     let db = db::open(&db_url).await?;
     tracing::info!("Connected to database");
 
+    if let Some(Command::Keys { action }) = &cli.command {
+        match action {
+            KeyAction::Create { name } => {
+                let (id, key) = db::api_keys::create(&db, name).await?;
+                println!("id:  {id}\nkey: {key}\n\nStore the key now. It is not shown again.");
+            }
+            KeyAction::List => {
+                for (id, name, revoked) in db::api_keys::list(&db).await? {
+                    println!("{id}  {}  {name}", if revoked { "revoked" } else { "active " });
+                }
+            }
+            KeyAction::Revoke { id } => {
+                println!("{}", if db::api_keys::revoke(&db, id).await? { "revoked" } else { "no active key with that id" });
+            }
+        }
+        return Ok(());
+    }
+
     let resend_api_key = cli.outbound_email_key();
     if resend_api_key.is_none() {
         tracing::warn!("RESEND_API_KEY is not set: waitlist signups are stored without a confirmation email");
     }
+
+    let pool = Pool::parse(&cli.browser_slots)?;
+    if pool.is_empty() {
+        tracing::warn!("TRASED_BROWSER_SLOTS is empty: sessions can't be opened");
+    }
+    let allow_private = cli.allow_private.eq_ignore_ascii_case("on");
+    if allow_private {
+        tracing::warn!("TRASED_ALLOW_PRIVATE is on: sessions may open private and loopback addresses");
+    }
+    let browser = Arc::new(Browser {
+        pool,
+        sessions: Sessions::default(),
+        allow_private,
+        idle: Duration::from_secs(cli.idle_seconds),
+        max_age: Duration::from_secs(cli.session_minutes * 60),
+    });
 
     server::serve(ServerConfig {
         port: cli.port,
@@ -38,6 +75,7 @@ async fn main() -> anyhow::Result<()> {
         db,
         resend_api_key,
         resend_from_email: cli.resend_from_email,
+        browser,
     })
     .await
 }

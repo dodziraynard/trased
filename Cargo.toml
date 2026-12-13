@@ -1,6 +1,8 @@
 [workspace]
 members = [
-	"crates/trased-api"
+	"crates/trased-api",
+	"crates/trased-cdp",
+	"crates/browserd"
 ]
 
 resolver = "2"

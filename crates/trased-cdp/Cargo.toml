@@ -1,0 +1,12 @@
+[package]
+name = "trased-cdp"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+futures-util = "0.3"
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+tokio-tungstenite = "0.26"
+tracing = "0.1"

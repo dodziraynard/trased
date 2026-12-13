@@ -30,5 +30,34 @@ async fn migrate(pool: &PgPool) -> anyhow::Result<()> {
         .execute(pool)
         .await?;
 
+    sqlx::query(
+        "CREATE TABLE IF NOT EXISTS api_keys (
+            id          TEXT PRIMARY KEY,
+            name        TEXT NOT NULL,
+            key_hash    TEXT NOT NULL UNIQUE,
+            created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            revoked_at  TIMESTAMPTZ
+        )",
+    )
+    .execute(pool)
+    .await?;
+
+    sqlx::query(
+        "CREATE TABLE IF NOT EXISTS browser_sessions (
+            id          TEXT PRIMARY KEY,
+            api_key_id  TEXT NOT NULL,
+            url         TEXT NOT NULL,
+            started_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            ended_at    TIMESTAMPTZ,
+            end_reason  TEXT
+        )",
+    )
+    .execute(pool)
+    .await?;
+
+    sqlx::query("CREATE INDEX IF NOT EXISTS idx_browser_sessions_key ON browser_sessions (api_key_id, started_at)")
+        .execute(pool)
+        .await?;
+
     Ok(())
 }
