@@ -176,9 +176,9 @@ export default function Home() {
 					>
 						<div style={{ flex: "1 1 460px", maxWidth: "600px" }}>
 							<p style={{ margin: "0 0 22px", fontSize: "19px", lineHeight: "1.75" }}>
-								<span className="hl">{"Sign in to any web app, read it, click through it, snapshot it."}</span>
+								<span className="hl">{"Your agent signs in to your app and does the work there."}</span>
 								<br />
-								<span className="hl">{"Connect an app once and every session starts signed in."}</span>
+								<span className="hl">{"You connect the app once. Your agent never sees the password."}</span>
 							</p>
 							{notJoined && (
 								<>
@@ -291,7 +291,7 @@ export default function Home() {
 						{"Demo"}
 					</div>
 					<h2 style={{ margin: "0 0 40px", fontSize: "40px", lineHeight: "1.1", letterSpacing: "-1.2px", fontWeight: "500" }}>
-						{"Watch an agent get past a login."}
+						{"Watch your agent get past the login."}
 					</h2>
 					<div style={{ border: "1px solid #1f1f1f", background: "#0a0a0a", aspectRatio: "16 / 9", overflow: "hidden" }}>
 						<DemoVideo
@@ -308,7 +308,7 @@ export default function Home() {
 						{"Browser automation"}
 					</div>
 					<h2 style={{ margin: "0 0 40px", fontSize: "40px", lineHeight: "1.1", letterSpacing: "-1.2px", fontWeight: "500" }}>
-						{"One browser. Four ways to use it."}
+						{"Everything your agent needs from a page."}
 					</h2>
 					<div
 						style={{
@@ -329,7 +329,7 @@ export default function Home() {
 								<span style={{ color: "#a3a3a3" }}>{"Text view"}</span>
 							</div>
 							<p style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#bdbdbd", maxWidth: "420px" }}>
-								{"The page as compact text in reading order, every control numbered and tied to its row."}
+								{"Your agent reads a whole page in about 1 KB, with every button numbered so it knows what it can press."}
 							</p>
 							<pre
 								className="mono"
@@ -362,7 +362,9 @@ export default function Home() {
 								<span style={{ color: "#a3a3a3" }}>{"Input"}</span>
 							</div>
 							<p style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#bdbdbd", maxWidth: "420px" }}>
-								{"Real mouse and keyboard events by element id. Clicks on anything hidden under a dialog come back as covered."}
+								{
+									"Your agent clicks and types the way a person does. When a dialog is in the way, it is told so before it presses the wrong thing."
+								}
 							</p>
 							<div
 								style={{
@@ -415,7 +417,7 @@ export default function Home() {
 							</div>
 							<p style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#bdbdbd", maxWidth: "420px" }}>
 								{
-									"DOM with computed styles and paint order, the accessibility tree, a screenshot, and the page's images and fonts. Passwords scrubbed."
+									"You get the page itself: DOM with styles, accessibility tree, screenshot, images and fonts. Passwords are removed before it reaches you."
 								}
 							</p>
 							<div
@@ -494,7 +496,9 @@ export default function Home() {
 								<span style={{ color: "#a3a3a3" }}>{"Embed"}</span>
 							</div>
 							<p style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#bdbdbd", maxWidth: "420px" }}>
-								{"One iframe shows the session. When SSO or a code needs a human, they take over and hand it back."}
+								{
+									"Put the session inside your product with one iframe. When SSO or a code needs a person, your user steps in and hands it back."
+								}
 							</p>
 							<div
 								style={{
@@ -550,7 +554,7 @@ export default function Home() {
 						</div>
 						<p style={{ flex: "1 1 380px", margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#a3a3a3", maxWidth: "480px" }}>
 							{
-								"Give Claude Code, Cursor or any MCP client a cloud browser. It opens your app with a vaulted login, reads it, clicks through it and snapshots it."
+								"Add one line and Claude Code, Cursor or any MCP client can open your app already signed in, read it, click through it and bring back what it finds."
 							}
 						</p>
 					</div>
@@ -621,7 +625,7 @@ export default function Home() {
 								{"Agent view"}
 							</div>
 							<h2 style={{ margin: "0", fontSize: "40px", lineHeight: "1.1", letterSpacing: "-1.2px", fontWeight: "500" }}>
-								{"The same page, read two ways."}
+								{"What your user sees. What your agent reads."}
 							</h2>
 						</div>
 						<div
@@ -853,7 +857,7 @@ export default function Home() {
 						{"Measured in our test runs"}
 					</div>
 					<h2 style={{ margin: "0 0 32px", fontSize: "40px", lineHeight: "1.1", letterSpacing: "-1.2px", fontWeight: "500" }}>
-						{"Fast enough to sit inside a model turn."}
+						{"Your agent doesn't wait on the browser."}
 					</h2>
 					<div
 						style={{
@@ -903,12 +907,12 @@ export default function Home() {
 								{"Security"}
 							</div>
 							<h2 style={{ margin: "0", fontSize: "40px", lineHeight: "1.1", letterSpacing: "-1.2px", fontWeight: "500" }}>
-								{"Every write stops at the wire."}
+								{"You decide what your agent is allowed to do."}
 							</h2>
 						</div>
 						<p style={{ flex: "1 1 380px", margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#a3a3a3", maxWidth: "480px" }}>
 							{
-								"A confused or hijacked agent still can't change data, leave the app or reach your network. Each refusal lands in the session log for your security review."
+								"Keep a connection on its own site, make it read-only, or hold destructive clicks for a person. Every refusal is in the session log for your security review."
 							}
 						</p>
 					</div>
@@ -1058,7 +1062,7 @@ export default function Home() {
 					>
 						<span style={{ position: "absolute", top: "-1px", left: "0", width: "18px", height: "2px", background: "#fff" }}></span>
 						<div style={{ flex: "1 1 420px" }}>
-							<h3 style={{ margin: "0 0 18px", fontSize: "20px", fontWeight: "500" }}>{"Build with the API and MCP server."}</h3>
+							<h3 style={{ margin: "0 0 18px", fontSize: "20px", fontWeight: "500" }}>{"Give your agent a browser."}</h3>
 							{notJoined && (
 								<>
 									<div style={{ display: "flex", gap: "8px", flexWrap: "wrap", maxWidth: "480px" }}>
@@ -1172,7 +1176,7 @@ export default function Home() {
 					>
 						<span style={{ position: "absolute", top: "-1px", left: "0", width: "18px", height: "2px", background: "#fff" }}></span>
 						<div style={{ flex: "1 1 420px" }}>
-							<h3 style={{ margin: "0 0 18px", fontSize: "20px", fontWeight: "500" }}>{"Building a platform on Trased?"}</h3>
+							<h3 style={{ margin: "0 0 18px", fontSize: "20px", fontWeight: "500" }}>{"Run browsers for your own customers."}</h3>
 							<a
 								href="#start"
 								style={{
@@ -1209,7 +1213,7 @@ export default function Home() {
 										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
 										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
 									</svg>
-									{"Your users' logins stay in Trased's vault"}
+									{"Your users' logins stay in the vault, out of your database"}
 								</span>
 								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
 									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
