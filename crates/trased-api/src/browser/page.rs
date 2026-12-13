@@ -180,9 +180,29 @@ async fn read_tree(s: &Session, placed: Option<&Placed>, frame_id: Option<&str>,
         }
     }
 
+    // What is worth a line of its own: a control, or a heading.
+    let listed = |n: &Value| {
+        let role = n["role"]["value"].as_str().unwrap_or("");
+        n["ignored"].as_bool() != Some(true) && (INTERACTIVE.contains(&role) || role == "heading")
+    };
+    let children = |n: &Value| -> Vec<String> { n["childIds"].as_array().into_iter().flatten().filter_map(Value::as_str).map(str::to_string).collect() };
+    // Nodes with a listed node somewhere beneath them. The list is parents-first, so read it backwards.
+    let mut holds_listed: std::collections::HashSet<String> = Default::default();
+    for n in ordered.iter().rev() {
+        if children(n).iter().any(|c| holds_listed.contains(c) || by_id.get(c.as_str()).is_some_and(|c| listed(c))) {
+            holds_listed.insert(n["nodeId"].as_str().unwrap_or_default().to_string());
+        }
+    }
+    // Nodes under something already printed: their text is in that line's name.
+    let mut spoken_for: std::collections::HashSet<String> = Default::default();
+
     for n in ordered {
         if out.full {
             return;
+        }
+        let under_printed = spoken_for.contains(n["nodeId"].as_str().unwrap_or_default());
+        if under_printed {
+            spoken_for.extend(children(n));
         }
         if n["ignored"].as_bool() == Some(true) {
             continue;
@@ -193,7 +213,17 @@ async fn read_tree(s: &Session, placed: Option<&Placed>, frame_id: Option<&str>,
             continue;
         }
         let name = n["name"]["value"].as_str().unwrap_or("");
-        if role == "StaticText" && (name.trim().is_empty() || out.said.contains(name)) {
+        // Loose text made only of punctuation (the brackets and bars between links) carries nothing.
+        if role == "StaticText" && (under_printed || !name.chars().any(char::is_alphanumeric) || out.said.contains(name)) {
+            continue;
+        }
+        // A table cell that holds links or buttons is only a wrapper: its
+        // name is their text run together. Let them speak for themselves.
+        if matches!(role, "cell" | "columnheader") && holds_listed.contains(n["nodeId"].as_str().unwrap_or_default()) {
+            continue;
+        }
+        // A context line with nothing in it says nothing. (A nameless control stays: it can still be clicked.)
+        if !interactive && name.trim().is_empty() {
             continue;
         }
         let node = n["backendDOMNodeId"].as_i64();
@@ -245,8 +275,12 @@ async fn read_tree(s: &Session, placed: Option<&Placed>, frame_id: Option<&str>,
             }
             out.lines.push(line);
             out.controls += 1;
+            spoken_for.extend(children(n));
         } else {
             out.lines.push(format!("  {role} \"{}\"", clip(name)));
+            if role != "StaticText" && role != "dialog" {
+                spoken_for.extend(children(n));
+            }
         }
     }
 }
@@ -571,6 +605,7 @@ pub async fn screenshot(s: &Session, full_page: bool) -> anyhow::Result<Vec<u8>>
 /// through shadow roots, and make every link and image address absolute.
 const VISIBLE_HTML: &str = r#"(() => {
   const SKIP = new Set(['SCRIPT','STYLE','NOSCRIPT','TEMPLATE','SVG','CANVAS','IFRAME','HEAD','LINK','META','INPUT','TEXTAREA','SELECT','BUTTON']);
+  const INLINE = new Set(['A','SPAN','B','STRONG','I','EM','CODE','SMALL','LABEL','ABBR','TIME','MARK','U','S','SUB','SUP','KBD','CITE','Q']);
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const attr = s => esc(s).replace(/"/g, '&quot;');
   const abs = u => { try { return new URL(u, location.href).href; } catch (e) { return u; } };
@@ -593,9 +628,15 @@ const VISIBLE_HTML: &str = r#"(() => {
     let inner = '';
     for (const c of node.childNodes) inner += walk(c);
     if (node.shadowRoot) for (const c of node.shadowRoot.childNodes) inner += walk(c);
+    // A converter goes by tag names, but pages lay things out with CSS: a row of
+    // links in a flex nav are separate items, not one run of text. Say so.
+    const display = getComputedStyle(node).display;
+    const parent = node.parentElement ? getComputedStyle(node.parentElement).display : '';
+    const boxed = !display.startsWith('inline') && display !== 'contents' || /flex|grid/.test(parent);
     // A custom element has no meaning to a converter; pass it on as a plain box.
-    const name = tag.includes('-') ? (getComputedStyle(node).display === 'inline' ? 'span' : 'div') : tag.toLowerCase();
-    return '<' + name + attrs + '>' + inner + '</' + name + '>';
+    if (tag.includes('-')) return boxed ? '<div>' + inner + '</div>' : '<span>' + inner + '</span>';
+    const html = '<' + tag.toLowerCase() + attrs + '>' + inner + '</' + tag.toLowerCase() + '>';
+    return boxed && INLINE.has(tag) ? '<div>' + html + '</div>' : html;
   }
   return walk(document.body);
 })()"#;
