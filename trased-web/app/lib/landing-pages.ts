@@ -271,7 +271,10 @@ export const landingPages: LandingPage[] = [
 			},
 			CAPTCHA_FAQ,
 			PERSIST_FAQ,
-			{ q: "Can I self-host it?", a: "No. Trased is a hosted service." }
+			{
+				q: "Can I self-host it?",
+				a: "Talk to us. Trased is a hosted service today; if you need it running in your own cloud or on your own machines, write to founders@trased.dev and tell us what you are building."
+			}
 		],
 		related: ["/cloud-browser-for-ai-agents", "/playwright-mcp-alternative", "/pricing"],
 		updated: UPDATED
