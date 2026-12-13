@@ -1,0 +1,16 @@
+target
+dist
+node_modules
+.DS_Store
+.DS_Store?
+._*
+.env
+.env.*
+.claude
+.codex
+.agents
+.mcp.json
+.vscode
+docker-compose.yml
+build
+.react-router
