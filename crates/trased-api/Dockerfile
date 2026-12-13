@@ -26,7 +26,8 @@ FROM buildpack-deps:trixie-curl
 WORKDIR /app
 
 COPY --from=builder /app/target/release/trased-api /usr/local/bin/trased-api
-RUN chmod +x /usr/local/bin/trased-api
+COPY ./crates/trased-api/scripts/smoke.sh /usr/local/bin/trased-smoke
+RUN chmod +x /usr/local/bin/trased-api /usr/local/bin/trased-smoke
 
 USER 1001:1001
 
