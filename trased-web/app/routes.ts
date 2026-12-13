@@ -12,6 +12,8 @@ export default [
 	]),
 	route("/docs/api/scalar.js", "routes/docs-page.ts", { id: "docs-script" }),
 	route("/openapi.json", "routes/openapi-json.ts"),
+	route("/privacy-policy", "routes/privacy-policy.tsx"),
+	route("/terms", "routes/terms.tsx"),
 	route("/login", "routes/login.tsx"),
 	route("/auth/done", "routes/auth-done.tsx"),
 	route("/dashboard", "routes/dashboard.tsx"),

@@ -1471,7 +1471,15 @@ export default function Home() {
 						}}
 					>
 						<span>{"trased.dev"}</span>
-						<span>{"© 2026 Trased"}</span>
+						<span style={{ display: "flex", gap: "18px", flexWrap: "wrap" }}>
+							<a href="/privacy-policy" style={{ color: "#777" }}>
+								{"Privacy"}
+							</a>
+							<a href="/terms" style={{ color: "#777" }}>
+								{"Terms"}
+							</a>
+							<span>{"© 2026 Trased"}</span>
+						</span>
 					</div>
 				</footer>
 			</div>

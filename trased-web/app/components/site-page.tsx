@@ -81,6 +81,12 @@ export default function SitePage({
 								{n.label}
 							</Link>
 						))}
+						<Link to="/privacy-policy" className="text-neutral-400 hover:text-white">
+							Privacy
+						</Link>
+						<Link to="/terms" className="text-neutral-400 hover:text-white">
+							Terms
+						</Link>
 						<a href="mailto:founders@trased.dev" className="text-neutral-400 hover:text-white">
 							founders@trased.dev
 						</a>

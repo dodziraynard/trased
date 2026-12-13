@@ -121,6 +121,17 @@ export default function Login() {
 						</form>
 					</>
 				)}
+				<p className="mt-6 text-[13px] leading-relaxed text-neutral-500">
+					By continuing you agree to the{" "}
+					<a href="/terms" className="text-neutral-300 underline">
+						Terms
+					</a>{" "}
+					and{" "}
+					<a href="/privacy-policy" className="text-neutral-300 underline">
+						Privacy Policy
+					</a>
+					.
+				</p>
 				{problem && (
 					<p className="mt-4 text-sm text-red-300" role="alert">
 						{problem}
