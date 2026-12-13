@@ -72,6 +72,9 @@ function Tile({ label, value, note }: { label: string; value: string | number; n
 	);
 }
 
+/** Sessions listed before "Show all". */
+const SHOWN = 10;
+
 const TH = "px-4 py-2.5 text-left font-mono text-[11px] font-normal uppercase tracking-widest text-neutral-500 whitespace-nowrap";
 const TD = "px-4 py-2.5 whitespace-nowrap";
 
@@ -80,6 +83,7 @@ export default function Admin() {
 	const [data, setData] = useState<Overview | null>(null);
 	const [problem, setProblem] = useState<string | null>(null);
 	const [find, setFind] = useState("");
+	const [allSessions, setAllSessions] = useState(false);
 
 	async function load() {
 		try {
@@ -283,7 +287,7 @@ export default function Admin() {
 								</tr>
 							</thead>
 							<tbody className="divide-y divide-neutral-900">
-								{data.sessions.map((s) => (
+								{(allSessions ? data.sessions : data.sessions.slice(0, SHOWN)).map((s) => (
 									<tr key={s.id}>
 										<td className={`${TD} text-neutral-400`}>{when(s.started_at)}</td>
 										<td className={TD}>{s.email ?? <span className="text-neutral-500">key "{s.key_name ?? "deleted"}"</span>}</td>
@@ -310,6 +314,11 @@ export default function Admin() {
 							</tbody>
 						</table>
 					</div>
+					{data.sessions.length > SHOWN && (
+						<button type="button" onClick={() => setAllSessions(!allSessions)} className="mt-3 text-sm text-neutral-400 hover:text-white">
+							{allSessions ? `Show the latest ${SHOWN}` : `Show all ${data.sessions.length}`}
+						</button>
+					)}
 				</section>
 			</div>
 		</main>

@@ -9,6 +9,10 @@ async fn json(pool: &PgPool, sql: &str) -> anyhow::Result<Value> {
     Ok(serde_json::from_str(&text)?)
 }
 
+/// Sessions the server's own smoke test opened (`trased-smoke`, with a key of this name) are
+/// not customers' use, so nothing on the admin page counts or lists them.
+const REAL: &str = "b.api_key_id NOT IN (SELECT id FROM api_keys WHERE name = 'smoke-test' AND user_id IS NULL)";
+
 /// Seconds a session has run, open ones counted up to now.
 const SECONDS: &str = "EXTRACT(EPOCH FROM (COALESCE(b.ended_at, NOW()) - b.started_at))";
 
@@ -22,11 +26,11 @@ pub async fn totals(pool: &PgPool) -> anyhow::Result<Value> {
                 'plans', (SELECT COALESCE(json_object_agg(plan, n), '{{}}'::json) FROM (SELECT plan, COUNT(*) AS n FROM users GROUP BY plan) p),
                 'active_users_7d', (SELECT COUNT(DISTINCT k.user_id) FROM browser_sessions b JOIN api_keys k ON k.id = b.api_key_id
                                     WHERE k.user_id IS NOT NULL AND b.started_at >= NOW() - INTERVAL '7 days'),
-                'sessions_today', (SELECT COUNT(*) FROM browser_sessions WHERE started_at >= date_trunc('day', NOW())),
-                'sessions_7d', (SELECT COUNT(*) FROM browser_sessions WHERE started_at >= NOW() - INTERVAL '7 days'),
-                'sessions_month', (SELECT COUNT(*) FROM browser_sessions WHERE started_at >= date_trunc('month', NOW())),
-                'minutes_today', (SELECT COALESCE(ROUND((SUM({SECONDS}) / 60)::numeric, 1), 0) FROM browser_sessions b WHERE b.started_at >= date_trunc('day', NOW())),
-                'minutes_month', (SELECT COALESCE(ROUND((SUM({SECONDS}) / 60)::numeric, 1), 0) FROM browser_sessions b WHERE b.started_at >= date_trunc('month', NOW())),
+                'sessions_today', (SELECT COUNT(*) FROM browser_sessions b WHERE {REAL} AND b.started_at >= date_trunc('day', NOW())),
+                'sessions_7d', (SELECT COUNT(*) FROM browser_sessions b WHERE {REAL} AND b.started_at >= NOW() - INTERVAL '7 days'),
+                'sessions_month', (SELECT COUNT(*) FROM browser_sessions b WHERE {REAL} AND b.started_at >= date_trunc('month', NOW())),
+                'minutes_today', (SELECT COALESCE(ROUND((SUM({SECONDS}) / 60)::numeric, 1), 0) FROM browser_sessions b WHERE {REAL} AND b.started_at >= date_trunc('day', NOW())),
+                'minutes_month', (SELECT COALESCE(ROUND((SUM({SECONDS}) / 60)::numeric, 1), 0) FROM browser_sessions b WHERE {REAL} AND b.started_at >= date_trunc('month', NOW())),
                 'waitlist', (SELECT COUNT(*) FROM waitlist)
             )::text"
         ),
@@ -43,7 +47,7 @@ pub async fn days(pool: &PgPool) -> anyhow::Result<Value> {
                 SELECT to_char(g.day, 'YYYY-MM-DD') AS day, COUNT(b.id) AS sessions, COALESCE(ROUND((SUM({SECONDS}) / 60)::numeric, 1), 0) AS minutes,
                        (SELECT COUNT(*) FROM users u WHERE u.created_at >= g.day AND u.created_at < g.day + INTERVAL '1 day') AS signups
                 FROM generate_series(date_trunc('day', NOW()) - INTERVAL '13 days', date_trunc('day', NOW()), INTERVAL '1 day') AS g(day)
-                LEFT JOIN browser_sessions b ON b.started_at >= g.day AND b.started_at < g.day + INTERVAL '1 day'
+                LEFT JOIN browser_sessions b ON b.started_at >= g.day AND b.started_at < g.day + INTERVAL '1 day' AND {REAL}
                 GROUP BY g.day
             ) d"
         ),
@@ -87,6 +91,7 @@ pub async fn sessions(pool: &PgPool) -> anyhow::Result<Value> {
                 FROM browser_sessions b
                 LEFT JOIN api_keys k ON k.id = b.api_key_id
                 LEFT JOIN users u ON u.id = k.user_id
+                WHERE {REAL}
                 ORDER BY b.started_at DESC
                 LIMIT 100
             ) s"
