@@ -32,13 +32,26 @@ export interface LandingPage {
 const UPDATED = "2026-12-13";
 const MCP = `${API}/mcp`;
 
-const PRICE_FAQ = {
-	q: "What does it cost?",
-	a: "Free includes 100 browser minutes a month with no card. Starter is $19 a month for 100 browser hours and Pro is $79 for 500. You pay for the time a browser is open, counted to the second."
-};
+// Questions people ask about cloud browsers, answered once.
 const LOGIN_FAQ = {
 	q: "Can it get through a sign-in?",
 	a: "Yes. Open a session, and your agent types into the sign-in form and clicks through it like a person. The session keeps its cookies until it closes, so every later step is signed in. What is typed into password and one-time-code fields never comes back in what the agent reads."
+};
+const CAPTCHA_FAQ = {
+	q: "Does it solve CAPTCHAs or get past bot detection?",
+	a: "No. Trased runs a standard Chrome and does not disguise it or solve challenges. It is built for your own apps, staging sites, internal tools and sites that accept automated visitors. If a page shows a challenge, your agent sees it in the page text and can stop or hand over."
+};
+const PERSIST_FAQ = {
+	q: "Do logins carry over between sessions?",
+	a: "Within a session, yes: cookies and sign-ins last until it closes, for up to 20 minutes. Each new session starts with a clean browser, so an agent signs in again at the start of its next one."
+};
+const IDLE_FAQ = {
+	q: "Am I charged while a browser sits idle?",
+	a: "Browser time counts from the moment a session opens until it closes, to the second. A session with no calls for 5 minutes is closed for you, and a capture call only holds a browser for the few seconds it runs."
+};
+const PROXY_FAQ = {
+	q: "Can I choose a country or bring a proxy?",
+	a: "Not today. Every session goes out from Trased's own network, so sites see the same location for all of them."
 };
 
 const CURL_MARKDOWN = `curl ${API}/v1/capture \\
@@ -113,16 +126,15 @@ export const landingPages: LandingPage[] = [
 			}
 		],
 		faq: [
-			{
-				q: "Is it a real browser?",
-				a: "Yes. Each session is its own Chrome, a pinned Chrome for Testing build, running with Chrome's sandbox on. Pages see a normal browser and run their JavaScript as usual."
-			},
 			LOGIN_FAQ,
+			CAPTCHA_FAQ,
+			PERSIST_FAQ,
 			{
-				q: "How long can a session stay open?",
-				a: "Up to 20 minutes. A session with no calls for 5 minutes is closed, and browser time stops counting when it closes."
+				q: "How many browsers can run at once?",
+				a: "One on the free plan, two on Starter and five on Pro. A request past that is refused with a clear message, and it goes through as soon as one of your sessions closes."
 			},
-			PRICE_FAQ
+			IDLE_FAQ,
+			PROXY_FAQ
 		],
 		related: ["/browser-mcp", "/url-to-markdown-api", "/browserbase-alternative"],
 		updated: UPDATED
@@ -179,15 +191,23 @@ export const landingPages: LandingPage[] = [
 		],
 		faq: [
 			{
-				q: "Do I need to install anything?",
-				a: `No. Add ${MCP} to your MCP client. A client that only runs local commands can connect through "npx mcp-remote" with the same address.`
+				q: "Can I use it from Claude on the web or ChatGPT, where local servers don't run?",
+				a: "Yes for Claude: add https://api.trased.dev/mcp as a custom connector in Claude's settings and it works on the web, desktop and phone. Any client that accepts a remote MCP server over HTTP connects the same way."
 			},
 			{
-				q: "Can it open my localhost?",
-				a: "No. The browser runs in Trased's cloud and private addresses are refused. To test a local app, expose it at a public URL or use a staging site."
+				q: "Can it open my localhost or a site on my private network?",
+				a: "No. The browser runs in Trased's cloud and private addresses are refused. To test a local app, expose it at a public URL or point the agent at a staging site."
+			},
+			{
+				q: "Does it work in CI or on a server with no display?",
+				a: "Yes. There is no browser on your side at all: the runner only makes HTTPS calls, so there is nothing to install and no headless flag to set."
+			},
+			{
+				q: "Which browsers does it run?",
+				a: "Chrome. Playwright MCP can also drive Firefox, WebKit and Edge, so use it when you need to test in those."
 			},
 			LOGIN_FAQ,
-			PRICE_FAQ
+			CAPTCHA_FAQ
 		],
 		related: ["/browser-mcp", "/cloud-browser-for-ai-agents", "/browserbase-alternative"],
 		updated: UPDATED
@@ -241,15 +261,17 @@ export const landingPages: LandingPage[] = [
 		],
 		faq: [
 			{
-				q: "Can I use Playwright or Puppeteer with Trased?",
-				a: "No. Trased is driven through its own API and MCP tools: look, click, type, press, navigate. That is what keeps an agent's instructions short."
+				q: "Will my existing Playwright or Puppeteer code run on Trased?",
+				a: "No. Trased has no CDP or Playwright endpoint to connect a library to. It is driven through its own calls (look, click, type, press, navigate), which is what keeps an agent's instructions short. Keep Browserbase or a similar service for scripted suites."
 			},
+			IDLE_FAQ,
 			{
-				q: "Does Trased have an MCP server?",
-				a: `Yes, at ${MCP}. It works in Claude Code, Claude Desktop, Cursor, VS Code and other MCP clients, with the same key as the API.`
+				q: "How many browsers can run at once?",
+				a: "One on the free plan, two on Starter and five on Pro. Browserbase's paid plans allow 25 and 100, so it is the better fit for large parallel runs."
 			},
-			LOGIN_FAQ,
-			PRICE_FAQ
+			CAPTCHA_FAQ,
+			PERSIST_FAQ,
+			{ q: "Can I self-host it?", a: "No. Trased is a hosted service." }
 		],
 		related: ["/cloud-browser-for-ai-agents", "/playwright-mcp-alternative", "/pricing"],
 		updated: UPDATED
@@ -305,15 +327,23 @@ export const landingPages: LandingPage[] = [
 		],
 		faq: [
 			{
-				q: "Does it run JavaScript?",
-				a: "Yes. The page loads in Chrome and Trased waits for it to settle before reading, so client-rendered content is included."
+				q: "Does it return only the main article, or the whole page?",
+				a: "The whole visible page: navigation, article, sidebars and footer, in reading order, with hidden elements left out. There is no article-only mode yet, so use max_chars or trim in your own code if you only want the body."
 			},
 			{
-				q: "How much does one page cost?",
-				a: "A capture holds a browser for the few seconds it takes, usually under ten. On the free plan's 100 minutes that is several hundred pages a month."
+				q: "Does it run JavaScript?",
+				a: "Yes. The page loads in Chrome and Trased waits for it to settle before reading, so content rendered in the browser is included. Add delay_ms for pages that fill in late."
 			},
-			{ q: "Is there a size limit?", a: "A page returns up to 400,000 characters of markdown. Set max_chars to cut it shorter." },
-			PRICE_FAQ
+			{ q: "Are links and images kept?", a: "Yes. Links and images come back in markdown with absolute URLs, so a model can follow them." },
+			{ q: "Can it convert PDFs?", a: "No. It reads web pages. A URL that serves a PDF is not turned into markdown." },
+			{
+				q: "Does it follow robots.txt?",
+				a: "Trased is a browser, not a crawler: it opens the one URL you give it and does not read robots.txt or follow links. Which pages you open, and how often, is up to you and the site's terms."
+			},
+			{
+				q: "Is there a rate limit?",
+				a: "There is no per-second limit. Your plan sets how many browsers run at once (one, two or five) and how much browser time you have each month. A capture usually takes under ten seconds."
+			}
 		],
 		related: ["/website-screenshot-api", "/cloud-browser-for-ai-agents", "/docs/api"],
 		updated: UPDATED
@@ -361,15 +391,29 @@ export const landingPages: LandingPage[] = [
 		],
 		faq: [
 			{
-				q: "What format are screenshots?",
-				a: "PNG. From /v1/capture the picture is base64 inside the JSON answer; from a session's screenshot endpoint it is the image file itself."
+				q: "Do lazy-loaded images show up in full-page screenshots?",
+				a: "Yes. For a full-page capture Trased scrolls the page from top to bottom and back first, so images that load on scroll are in the picture. A very long page is pictured down to 16,000 pixels."
 			},
-			{ q: "Can I screenshot at a phone's size?", a: 'Yes. Set viewport to the size you want, such as {"width": 390, "height": 844}.' },
+			{
+				q: "Are cookie banners removed?",
+				a: "They are accepted, the way a visitor would, before the picture is taken. This covers banners in the page, in frames, and full-page consent walls, in English."
+			},
+			{
+				q: "Can I capture one element, or get retina, dark mode, JPEG or PDF?",
+				a: "Not today. Screenshots are PNG at 1× scale of the screen or the whole page, in the page's default theme. For a sharper picture, ask for a larger viewport, up to 3840 pixels on either side."
+			},
+			{
+				q: "Can I screenshot a page that needs a sign-in?",
+				a: "Yes. Open a session, sign in through the page, and take the screenshot from that session. It keeps its cookies until it closes."
+			},
+			{
+				q: "Are screenshots cached?",
+				a: "No. Every call opens a new browser and loads the page again, so you always get the page as it is now."
+			},
 			{
 				q: "How much does one screenshot cost?",
 				a: "A capture holds a browser for the few seconds it takes, usually under ten. On the free plan's 100 minutes that is several hundred screenshots a month."
-			},
-			PRICE_FAQ
+			}
 		],
 		related: ["/url-to-markdown-api", "/cloud-browser-for-ai-agents", "/docs/api"],
 		updated: UPDATED
