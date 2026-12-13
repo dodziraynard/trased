@@ -24,6 +24,9 @@ const arg = (name) => {
   return i > 0 ? process.argv[i + 1] : undefined;
 };
 const MAX_SCROLLS = 40;
+
+/** The words an agent would type into a find for a name or a fact: the text, or each alternative of a pattern that is only words. */
+const words = (x) => (typeof x === 'string' ? [x] : x instanceof RegExp && /^[\w ]+(\|[\w ]+)*$/.test(x.source) ? x.source.split('|') : []);
 const CONSENT = /^(accept( all| additional| optional)?( cookies)?|allow all( cookies)?|i agree|agree( and continue)?|yes,? i['’]m happy|accept (and|&) (continue|close)|got it|ok)\.?$/i;
 
 /** Waits until the page stops adding elements: the count holds for half a second, or 6 s pass. */
@@ -130,9 +133,10 @@ async function task(make, page, url, steps) {
     seen = r.view ? [r.text] : [];
     whole = !!r.view && r.full !== false;
   };
-  const search = async (i, test, anchor, reading) => {
+  // `anchors`: the words to find it by, as an agent would type them.
+  const search = async (i, test, anchors, reading) => {
     for (const text of [...seen].reverse()) if (test(text)) return text;
-    if (reader.canFind && typeof anchor === 'string') {
+    for (const anchor of reader.canFind ? anchors : []) {
       const f = await t.call(i, 'find', () => reader.find(anchor));
       if (!f.error && test(f.text)) return f.text;
     }
@@ -163,9 +167,7 @@ async function task(make, page, url, steps) {
   };
   const locate = async (i, target) => {
     let found = null;
-    // The words an agent would look for: the name, or a pattern that is only words.
-    const words = typeof target.name === 'string' ? target.name : /^[\w ]+$/.test(target.name?.source ?? '') ? target.name.source : undefined;
-    await search(i, (text) => (found = findControl(reader.format, text, target)), target.after ?? words);
+    await search(i, (text) => (found = findControl(reader.format, text, target)), target.after ? [target.after] : words(target.name));
     return found;
   };
   try {
@@ -178,8 +180,8 @@ async function task(make, page, url, steps) {
       let note = '';
       if (step.read !== undefined) {
         // With no anchor, the words looked for are the fact itself: what an agent would type into a find.
-        const anchor = step.anchor ?? (typeof step.read === 'string' ? step.read : undefined);
-        ok = step.read != null && !!(await search(i, (text) => hasFact(text, step.read), anchor, true));
+        const anchors = step.anchor ? [step.anchor] : words(step.read);
+        ok = step.read != null && !!(await search(i, (text) => hasFact(text, step.read), anchors, true));
       } else if (step.consent) {
         if (!whole && !seen.length) saw(await t.call(i, 'observe', () => reader.observe()));
         const prompt = seen.map((text) => findControl(reader.format, text, { name: CONSENT, role: ['button', 'link'] })).find(Boolean);

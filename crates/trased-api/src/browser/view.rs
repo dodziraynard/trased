@@ -543,6 +543,30 @@ fn drop_echoes(items: &mut Vec<Item>) {
             _ => false,
         })
     };
+    // A heading that repeats the link beside it, as a news card does: the link says it once,
+    // and what the heading adds (a kicker such as "Opinion") stays, before the link.
+    let mut i = 0;
+    while i < items.len() {
+        if items[i].kind == Kind::Heading {
+            let (marks, body) = items[i].text.split_once(' ').unwrap_or_default();
+            let echo = [i.checked_sub(1), Some(i + 1)].into_iter().flatten().find_map(|j| match items.get(j).map(|o| &o.kind) {
+                Some(Kind::Control { name, .. }) if (12..=MAX_NAME).contains(&name.chars().count()) && body.ends_with(name.as_str()) => Some((j, body.len() - name.len())),
+                _ => None,
+            });
+            if let Some((j, at)) = echo {
+                let rest = body[..at].trim_end().to_string();
+                if rest.is_empty() {
+                    items.remove(i);
+                    continue;
+                }
+                items[i].text = format!("{marks} {rest}");
+                if j + 1 == i {
+                    items.swap(j, i);
+                }
+            }
+        }
+        i += 1;
+    }
     let mut keep = vec![true; items.len()];
     for i in 0..items.len() {
         if items[i].kind == Kind::Text {
@@ -1053,6 +1077,20 @@ mod tests {
 
     fn texts(lines: &[Line]) -> Vec<&str> {
         lines.iter().map(|l| l.text.as_str()).collect()
+    }
+
+    #[test]
+    fn a_heading_that_repeats_its_link_keeps_only_what_it_adds() {
+        let mut items = vec![
+            link(1, "Tuvalu votes on its future", "https://x.test/1", at(0.0, 0.0, 300.0)),
+            item(Kind::Heading, "### Pacific Tuvalu votes on its future", at(0.0, 30.0, 300.0)),
+            link(2, "Second story in the list", "https://x.test/2", at(0.0, 60.0, 300.0)),
+            item(Kind::Heading, "### Second story in the list", at(0.0, 90.0, 300.0)),
+            item(Kind::Heading, "## A section heading", at(0.0, 120.0, 300.0)),
+        ];
+        drop_echoes(&mut items);
+        let texts: Vec<&str> = items.iter().map(|i| i.text.as_str()).collect();
+        assert_eq!(texts, ["### Pacific", "[1 Tuvalu votes on its future]", "[2 Second story in the list]", "## A section heading"]);
     }
 
     #[test]
