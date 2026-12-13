@@ -57,6 +57,20 @@ async fn stripe_post(key: &str, path: &str, form: &[(&str, &str)]) -> anyhow::Re
     stripe_post_as(key, path, form, None).await
 }
 
+/// Whether this Stripe account has a live customer with that id.
+async fn customer_exists(key: &str, id: &str) -> anyhow::Result<bool> {
+    let res = reqwest::Client::new().get(format!("{STRIPE}/customers/{id}")).bearer_auth(key).send().await?;
+    let status = res.status();
+    let body: Value = res.json().await.unwrap_or(Value::Null);
+    if status.is_success() {
+        return Ok(body["deleted"].as_bool() != Some(true));
+    }
+    if status.as_u16() == 404 || body["error"]["code"] == "resource_missing" {
+        return Ok(false);
+    }
+    anyhow::bail!("Stripe customer lookup failed ({status}): {}", body["error"]["message"].as_str().unwrap_or("no message"))
+}
+
 /// The first API version whose Checkout Sessions take `branding_settings`.
 const BRANDING_VERSION: &str = "2025-09-30.clover";
 
@@ -108,7 +122,20 @@ pub async fn checkout(State(state): State<Arc<AppState>>, headers: HeaderMap, Js
     // The customer is created by us, tagged as ours, before the checkout. The Stripe
     // account is shared with another product, and this tag is how each tells its
     // customers from the other's.
-    let customer = match user.stripe_customer_id.clone() {
+    // A stored customer id is only good on the Stripe account it was made in. If the
+    // account behind our key has changed, or the customer was deleted, start a new one.
+    let stored = match user.stripe_customer_id.clone() {
+        Some(id) => match customer_exists(&stripe.secret_key, &id).await {
+            Ok(true) => Some(id),
+            Ok(false) => {
+                tracing::warn!(user = user.id, "stored Stripe customer is not on this account; creating a new one");
+                None
+            }
+            Err(e) => return server_error(e),
+        },
+        None => None,
+    };
+    let customer = match stored {
         Some(id) => id,
         None => {
             let made = stripe_post(&stripe.secret_key, "/customers", &[("email", user.email.as_str()), ("metadata[product]", "trased"), ("metadata[user_id]", user.id.as_str())]).await;
