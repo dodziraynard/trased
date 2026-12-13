@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type KeyboardEvent } from "react";
 import type { MetaFunction } from "react-router";
+import DemoVideo from "~/components/demo-video";
 import WaveField from "~/components/wave-field";
 import { joinWaitlist } from "~/lib/api";
 import { DESCRIPTION, SITE, TITLE } from "~/lib/site";
@@ -90,6 +91,9 @@ export default function Home() {
 								<span style={{ fontSize: "17px", fontWeight: "600", letterSpacing: "-0.3px" }}>{"trased"}</span>
 							</a>
 							<div style={{ display: "flex", gap: "28px", fontSize: "14px", flexWrap: "wrap" }}>
+								<a href="#demo" style={{ color: "#a3a3a3" }}>
+									{"Demo"}
+								</a>
 								<a href="#product" style={{ color: "#a3a3a3" }}>
 									{"Product"}
 								</a>
@@ -268,6 +272,23 @@ export default function Home() {
 								<path d="M3.5 1.5L7 5 3.5 8.5" fill="none" stroke="#fff" strokeWidth="1.4" />
 							</svg>
 						</a>
+					</div>
+				</section>
+				{/* DEMO */}
+				<section id="demo" style={{ maxWidth: "1280px", margin: "0 auto", padding: "112px 32px 0" }}>
+					<div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "#a3a3a3", marginBottom: "14px" }}>
+						<span style={{ width: "8px", height: "8px", border: "1px solid #fff" }}></span>
+						{"Demo"}
+					</div>
+					<h2 style={{ margin: "0 0 40px", fontSize: "40px", lineHeight: "1.1", letterSpacing: "-1.2px", fontWeight: "500" }}>
+						{"Watch an agent get past a login."}
+					</h2>
+					<div style={{ border: "1px solid #1f1f1f", background: "#0a0a0a", aspectRatio: "16 / 9", overflow: "hidden" }}>
+						<DemoVideo
+							src="/demo.mp4"
+							poster="/demo-poster.jpg"
+							style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }}
+						/>
 					</div>
 				</section>
 				{/* PRODUCT GRID */}
