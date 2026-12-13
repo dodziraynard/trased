@@ -54,7 +54,19 @@ fn error(status: StatusCode, message: &str) -> Response {
 }
 
 async fn stripe_post(key: &str, path: &str, form: &[(&str, &str)]) -> anyhow::Result<Value> {
-    let res = reqwest::Client::new().post(format!("{STRIPE}{path}")).bearer_auth(key).form(form).send().await?;
+    stripe_post_as(key, path, form, None).await
+}
+
+/// The first API version whose Checkout Sessions take `branding_settings`.
+const BRANDING_VERSION: &str = "2025-09-30.clover";
+
+/// A Stripe call, optionally pinned to an API version newer than the account's default.
+async fn stripe_post_as(key: &str, path: &str, form: &[(&str, &str)], version: Option<&str>) -> anyhow::Result<Value> {
+    let mut req = reqwest::Client::new().post(format!("{STRIPE}{path}")).bearer_auth(key).form(form);
+    if let Some(version) = version {
+        req = req.header("Stripe-Version", version);
+    }
+    let res = req.send().await?;
     let status = res.status();
     let body: Value = res.json().await.unwrap_or(Value::Null);
     if !status.is_success() {
@@ -112,7 +124,26 @@ pub async fn checkout(State(state): State<Arc<AppState>>, headers: HeaderMap, Js
         }
     };
     form.push(("customer", customer.as_str()));
-    match stripe_post(&stripe.secret_key, "/checkout/sessions", &form).await {
+    // The Stripe account's own branding is another product's, so the page says whose checkout this is.
+    let icon = format!("{site}/apple-touch-icon.png");
+    let mut branded = form.clone();
+    branded.extend([
+        ("branding_settings[display_name]", "Trased"),
+        ("branding_settings[icon][type]", "url"),
+        ("branding_settings[icon][url]", icon.as_str()),
+        ("branding_settings[background_color]", "#000000"),
+        ("branding_settings[button_color]", "#ffffff"),
+        ("branding_settings[border_style]", "rectangular"),
+    ]);
+    let session = match stripe_post_as(&stripe.secret_key, "/checkout/sessions", &branded, Some(BRANDING_VERSION)).await {
+        Ok(session) => Ok(session),
+        // Never lose a sale to a styling option: without it the page still works, under the account's name.
+        Err(e) => {
+            tracing::warn!(error = format!("{e:#}"), "checkout could not be branded; opening it unbranded");
+            stripe_post(&stripe.secret_key, "/checkout/sessions", &form).await
+        }
+    };
+    match session {
         Ok(session) => Json(json!({ "url": session["url"] })).into_response(),
         Err(e) => server_error(e),
     }
