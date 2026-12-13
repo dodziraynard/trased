@@ -3,7 +3,7 @@
 use base64::Engine;
 use serde_json::{Value, json};
 
-use crate::browser::session::{self, OpenError, OpenOptions};
+use crate::browser::session::{self, OpenError, OpenOptions, Refused};
 use crate::browser::{net, page};
 use crate::server::state::AppState;
 
@@ -108,15 +108,16 @@ async fn page_text(s: &session::Session, status: Option<i64>) -> Value {
 pub async fn call(state: &AppState, key_id: &str, name: &str, args: &Value) -> Option<Value> {
     if name == "open" {
         let Some(url) = args["url"].as_str() else { return Some(failed("open needs a url")) };
-        return Some(match session::open(&state.browser, &state.db, key_id, url, OpenOptions::default()).await {
+        return Some(match session::open_within_plan(&state.browser, &state.db, key_id, url, OpenOptions::default()).await {
             Ok((s, info)) => {
                 tracing::info!(session = s.id, "session opened over MCP");
                 let _turn = s.turn.lock().await;
                 page_text(&s, info["status"].as_i64()).await
             }
-            Err(OpenError::Rejected(why)) => failed(why),
-            Err(OpenError::Busy) => failed("No browser is free right now. Close a session you no longer need, or try again shortly."),
-            Err(OpenError::Failed(e)) => browser_failed(e),
+            Err(Refused::Plan(why)) => failed(why),
+            Err(Refused::Open(OpenError::Rejected(why))) => failed(why),
+            Err(Refused::Open(OpenError::Busy)) => failed("No browser is free right now. Close a session you no longer need, or try again shortly."),
+            Err(Refused::Open(OpenError::Failed(e))) => browser_failed(e),
         });
     }
     if !matches!(name, "look" | "read" | "click" | "type" | "press" | "navigate" | "screenshot" | "close") {

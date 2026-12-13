@@ -3,6 +3,7 @@ pub mod browser_sessions;
 pub mod oauth;
 pub mod sessions;
 pub mod store;
+pub mod users;
 pub mod waitlist;
 
 pub use store::open;

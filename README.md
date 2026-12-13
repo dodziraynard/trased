@@ -35,7 +35,7 @@ Environment, read by `crates/trased-api/src/args.rs`:
 | `TRASED_PUBLIC_URL` | `http://localhost:2030` | |
 | `TRASED_SITE_URL` | `https://trased.dev` | Linked from emails. |
 | `RESEND_API_KEY` | unset | Without it, signups are stored and no email goes out. |
-| `RESEND_FROM_EMAIL` | `Trased <hello@trased.dev>` | Must be a verified Resend sender. |
+| `RESEND_FROM_EMAIL` | `Trased <founders@trased.dev>` | Must be a verified Resend sender. |
 
 ## Deploy
 

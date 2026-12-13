@@ -8,6 +8,8 @@ use clap::Parser;
 
 use trased_api::browser::{Browser, Pool, Sessions};
 use trased_api::db;
+use trased_api::server::billing::StripeConfig;
+use trased_api::server::config::GoogleConfig;
 use trased_api::server::{self, ServerConfig};
 
 use args::{Cli, Command, KeyAction};
@@ -69,6 +71,19 @@ async fn main() -> anyhow::Result<()> {
         max_age: Duration::from_secs(cli.session_minutes * 60),
     });
 
+    let set = |v: &Option<String>| v.clone().filter(|v| !v.trim().is_empty());
+    let google = match (set(&cli.google_client_id), set(&cli.google_client_secret)) {
+        (Some(client_id), Some(client_secret)) => Some(GoogleConfig { client_id, client_secret }),
+        _ => None,
+    };
+    let stripe = set(&cli.stripe_secret_key).map(|secret_key| StripeConfig {
+        secret_key,
+        webhook_secret: set(&cli.stripe_webhook_secret),
+        price_starter: set(&cli.stripe_price_starter),
+        price_pro: set(&cli.stripe_price_pro),
+    });
+    tracing::info!(google = google.is_some(), stripe = stripe.is_some(), "sign-in and billing");
+
     server::serve(ServerConfig {
         port: cli.port,
         public_url: cli.public_url,
@@ -77,6 +92,8 @@ async fn main() -> anyhow::Result<()> {
         resend_api_key,
         resend_from_email: cli.resend_from_email,
         browser,
+        google,
+        stripe,
     })
     .await
 }

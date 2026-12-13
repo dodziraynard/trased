@@ -14,7 +14,7 @@ use super::super::auth::api_key;
 use super::super::state::AppState;
 use base64::Engine;
 
-use crate::browser::session::{self, OpenError, OpenOptions};
+use crate::browser::session::{self, OpenError, OpenOptions, Refused};
 use crate::browser::{Session, net, page, snapshot};
 
 fn error(status: StatusCode, message: impl Into<String>) -> Response {
@@ -53,11 +53,13 @@ pub struct Viewport {
     pub height: Option<u32>,
 }
 
-fn open_error(e: OpenError) -> Response {
+fn open_error(e: Refused) -> Response {
     match e {
-        OpenError::Rejected(why) => error(StatusCode::BAD_REQUEST, why),
-        OpenError::Busy => error(StatusCode::SERVICE_UNAVAILABLE, "No browser is free right now. Try again shortly."),
-        OpenError::Failed(e) => browser_error(e),
+        // The account is at its plan's limit: 402, so a client can tell it from a busy pool.
+        Refused::Plan(why) => error(StatusCode::PAYMENT_REQUIRED, why),
+        Refused::Open(OpenError::Rejected(why)) => error(StatusCode::BAD_REQUEST, why),
+        Refused::Open(OpenError::Busy) => error(StatusCode::SERVICE_UNAVAILABLE, "No browser is free right now. Try again shortly."),
+        Refused::Open(OpenError::Failed(e)) => browser_error(e),
     }
 }
 
@@ -68,7 +70,7 @@ pub async fn open(State(state): State<Arc<AppState>>, headers: HeaderMap, Json(b
         Err(r) => return r,
     };
     let opts = OpenOptions::sized(body.viewport.width, body.viewport.height, body.block_ads);
-    match session::open(&state.browser, &state.db, &key, &body.url, opts).await {
+    match session::open_within_plan(&state.browser, &state.db, &key, &body.url, opts).await {
         Ok((s, page)) => {
             tracing::info!(session = s.id, "session opened");
             let body = json!({
@@ -246,7 +248,7 @@ pub async fn capture(State(state): State<Arc<AppState>>, headers: HeaderMap, Jso
         return error(StatusCode::BAD_REQUEST, "Ask for markdown, a screenshot, or both");
     }
     let opts = OpenOptions::sized(body.viewport.width, body.viewport.height, body.block_ads.unwrap_or(true));
-    let (s, page) = match session::open(&state.browser, &state.db, &key, &body.url, opts).await {
+    let (s, page) = match session::open_within_plan(&state.browser, &state.db, &key, &body.url, opts).await {
         Ok(ok) => ok,
         Err(e) => return open_error(e),
     };

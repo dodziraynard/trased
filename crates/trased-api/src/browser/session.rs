@@ -17,6 +17,8 @@ pub struct Session {
     pub id: String,
     /// The API key that opened it; nobody else can see or use it.
     pub key_id: String,
+    /// The account the key belongs to, if it belongs to one.
+    pub owner: Option<String>,
     pub slot: usize,
     pub cdp: Arc<Cdp>,
     /// The flat-mode session id of the page's target.
@@ -119,6 +121,11 @@ impl Sessions {
         self.map.read().await.get(id).filter(|s| s.key_id == key_id).cloned()
     }
 
+    /// How many sessions an account has open.
+    pub async fn open_for(&self, owner: &str) -> usize {
+        self.map.read().await.values().filter(|s| s.owner.as_deref() == Some(owner)).count()
+    }
+
     pub async fn count(&self) -> usize {
         self.map.read().await.len()
     }
@@ -146,6 +153,23 @@ pub struct OpenOptions {
     pub block_ads: bool,
 }
 
+/// What stops a session opening, as the caller should hear it.
+pub enum Refused {
+    /// The account is at its plan's limit.
+    Plan(String),
+    Open(OpenError),
+}
+
+/// `open`, after checking the key's account is inside its plan.
+pub async fn open_within_plan(browser: &Browser, db: &PgPool, key_id: &str, raw_url: &str, opts: OpenOptions) -> Result<(Arc<Session>, Value), Refused> {
+    let owner = match crate::server::plans::admit(db, browser, key_id).await {
+        Ok(Ok(owner)) => owner,
+        Ok(Err(over)) => return Err(Refused::Plan(over.message())),
+        Err(e) => return Err(Refused::Open(OpenError::Failed(e))),
+    };
+    open(browser, db, key_id, owner, raw_url, opts).await.map_err(Refused::Open)
+}
+
 impl Default for OpenOptions {
     fn default() -> Self {
         Self { viewport: (1280, 800), block_ads: false }
@@ -168,7 +192,7 @@ pub enum OpenError {
 }
 
 /// Leases a browser, opens `url` in it and registers the session.
-pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, raw_url: &str, opts: OpenOptions) -> Result<(Arc<Session>, Value), OpenError> {
+pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<String>, raw_url: &str, opts: OpenOptions) -> Result<(Arc<Session>, Value), OpenError> {
     let url = super::net::check_url(raw_url, browser.allow_private).await.map_err(OpenError::Rejected)?;
 
     let (slot, ws) = browser.pool.lease("headless").await.map_err(|e| match e {
@@ -186,6 +210,7 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, raw_url: &str, o
         let session = Arc::new(Session {
             id: db::generate_id(),
             key_id: key_id.to_string(),
+            owner: owner.clone(),
             slot,
             cdp,
             target: sid,

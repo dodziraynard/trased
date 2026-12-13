@@ -23,7 +23,7 @@ pub struct Cli {
     pub resend_api_key: Option<String>,
 
     /// "From" address for transactional email (must be a verified Resend sender)
-    #[arg(long, env = "RESEND_FROM_EMAIL", default_value = "Trased <hello@trased.dev>")]
+    #[arg(long, env = "RESEND_FROM_EMAIL", default_value = "Trased <founders@trased.dev>")]
     pub resend_from_email: String,
 
     /// The browser pool: comma-separated `mode:url` of each trased-browser container's browserd,
@@ -47,6 +47,24 @@ pub struct Cli {
     /// load; `leave` leaves them for the agent.
     #[arg(long, env = "TRASED_COOKIE_BANNERS", default_value = "accept")]
     pub cookie_banners: String,
+
+    /// Google OAuth client, for "Continue with Google". Redirect: <public url>/api/auth/google/callback
+    #[arg(long, env = "GOOGLE_CLIENT_ID")]
+    pub google_client_id: Option<String>,
+    #[arg(long, env = "GOOGLE_CLIENT_SECRET")]
+    pub google_client_secret: Option<String>,
+
+    /// Stripe secret key. Without it, paid plans can't be bought.
+    #[arg(long, env = "STRIPE_SECRET_KEY")]
+    pub stripe_secret_key: Option<String>,
+    /// Signing secret of the Stripe webhook endpoint at <public url>/api/webhooks/stripe
+    #[arg(long, env = "STRIPE_WEBHOOK_SECRET")]
+    pub stripe_webhook_secret: Option<String>,
+    /// Stripe price ids of the two paid plans
+    #[arg(long, env = "STRIPE_PRICE_STARTER")]
+    pub stripe_price_starter: Option<String>,
+    #[arg(long, env = "STRIPE_PRICE_PRO")]
+    pub stripe_price_pro: Option<String>,
 }
 
 #[derive(Subcommand, Debug)]

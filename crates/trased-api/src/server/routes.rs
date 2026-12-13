@@ -11,6 +11,7 @@ use tower_http::trace::TraceLayer;
 use super::config::ServerConfig;
 use super::handlers::{sessions, waitlist};
 use super::mcp;
+use super::{account, billing, login};
 use super::state::AppState;
 
 pub fn router(state: Arc<AppState>) -> Router {
@@ -37,6 +38,20 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/v1/sessions/{id}/markdown", get(sessions::markdown))
         .route("/v1/capture", post(sessions::capture))
         .route("/v1/sessions/{id}/snapshots", post(sessions::snapshot))
+        // Signing in, and the dashboard's account API
+        .route("/api/auth/providers", get(login::providers))
+        .route("/api/auth/google", get(login::google_start))
+        .route("/api/auth/google/callback", get(login::google_callback))
+        .route("/api/auth/email/request-link", post(login::email_start))
+        .route("/api/auth/email/verify", get(login::email_verify))
+        .route("/api/auth/logout", post(login::logout))
+        .route("/api/plans", get(account::plan_list))
+        .route("/api/auth/me", get(account::get))
+        .route("/api/keys", get(account::keys).post(account::create_key))
+        .route("/api/keys/{id}", delete(account::revoke_key))
+        .route("/api/billing/create-checkout-session", post(billing::checkout))
+        .route("/api/billing/create-portal-session", post(billing::portal))
+        .route("/api/webhooks/stripe", post(billing::webhook))
         // MCP, and the sign-in that connects a client to an API key
         .route("/mcp", post(mcp::handle).get(mcp::not_a_stream))
         .route("/.well-known/oauth-protected-resource", get(mcp::oauth::protected_resource))
@@ -69,7 +84,7 @@ pub async fn serve(config: ServerConfig) -> anyhow::Result<()> {
     }
     browser.spawn_reaper(db.clone());
     tracing::info!(slots = browser.pool.len(), "browser pool ready");
-    let state = Arc::new(AppState { db, browser, config: Arc::new(config), codes: Default::default() });
+    let state = Arc::new(AppState { db, browser, config: Arc::new(config), codes: Default::default(), oauth_states: Default::default() });
 
     let listener = tokio::net::TcpListener::bind(("0.0.0.0", port)).await?;
     tracing::info!(port, "trased-api listening");

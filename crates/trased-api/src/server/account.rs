@@ -1,0 +1,115 @@
+//! What a signed-in person can do from the dashboard: see their plan and
+//! usage, and manage their API keys.
+
+use std::sync::Arc;
+
+use axum::Json;
+use axum::extract::{Path, State};
+use axum::http::{HeaderMap, StatusCode, header::AUTHORIZATION};
+use axum::response::{IntoResponse, Response};
+use serde::Deserialize;
+use serde_json::{Value, json};
+
+use super::state::AppState;
+use super::{plans, server_error};
+use crate::db::{self, users::User};
+
+/// The most keys one account can hold at once.
+const MAX_KEYS: usize = 20;
+
+pub fn bearer(headers: &HeaderMap) -> Option<&str> {
+    headers.get(AUTHORIZATION).and_then(|v| v.to_str().ok()).and_then(|v| v.strip_prefix("Bearer ")).map(str::trim).filter(|t| t.len() <= 128)
+}
+
+fn error(status: StatusCode, message: &str) -> Response {
+    (status, Json(json!({ "error": message }))).into_response()
+}
+
+/// The signed-in user, or the response to send instead.
+pub async fn user(state: &AppState, headers: &HeaderMap) -> Result<User, Response> {
+    let signed_out = || error(StatusCode::UNAUTHORIZED, "Sign in to continue");
+    let token = bearer(headers).filter(|t| t.starts_with(db::sessions::PREFIX)).ok_or_else(signed_out)?;
+    let id = db::sessions::user_for_token(&state.db, token).await.map_err(server_error)?.ok_or_else(signed_out)?;
+    db::users::get(&state.db, &id).await.map_err(server_error)?.ok_or_else(signed_out)
+}
+
+fn plan_json(p: &plans::Plan) -> Value {
+    json!({ "id": p.id, "name": p.name, "price": p.price, "minutes": p.minutes, "browsers": p.browsers })
+}
+
+/// GET /api/plans
+pub async fn plan_list() -> Json<Value> {
+    Json(json!({ "plans": plans::ALL.iter().map(|p| plan_json(p)).collect::<Vec<_>>() }))
+}
+
+/// GET /api/auth/me
+pub async fn get(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
+    let user = match user(&state, &headers).await {
+        Ok(u) => u,
+        Err(r) => return r,
+    };
+    let seconds = match db::browser_sessions::seconds_this_month(&state.db, &user.id).await {
+        Ok(s) => s,
+        Err(e) => return server_error(e),
+    };
+    let plan = plans::get(&user.plan);
+    Json(json!({
+        "email": user.email,
+        "name": user.name,
+        "plan": plan_json(plan),
+        "usage": { "minutes_used": (seconds as f64 / 60.0 * 10.0).round() / 10.0, "minutes_included": plan.minutes, "browsers_open": state.browser.sessions.open_for(&user.id).await },
+        "billing": { "available": state.config.stripe.is_some(), "subscribed": user.stripe_subscription_id.is_some() && plan.price > 0 },
+    }))
+    .into_response()
+}
+
+/// GET /api/keys
+pub async fn keys(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
+    let user = match user(&state, &headers).await {
+        Ok(u) => u,
+        Err(r) => return r,
+    };
+    match db::api_keys::list_for_user(&state.db, &user.id).await {
+        Ok(keys) => Json(json!({ "keys": keys })).into_response(),
+        Err(e) => server_error(e),
+    }
+}
+
+#[derive(Deserialize)]
+pub struct NewKey {
+    #[serde(default)]
+    name: String,
+}
+
+/// POST /api/keys
+pub async fn create_key(State(state): State<Arc<AppState>>, headers: HeaderMap, Json(body): Json<NewKey>) -> Response {
+    let user = match user(&state, &headers).await {
+        Ok(u) => u,
+        Err(r) => return r,
+    };
+    let name: String = body.name.trim().chars().take(60).collect();
+    let name = if name.is_empty() { "API key".to_string() } else { name };
+    match db::api_keys::list_for_user(&state.db, &user.id).await {
+        Ok(existing) if existing.len() >= MAX_KEYS => return error(StatusCode::BAD_REQUEST, "You have the most keys an account can hold. Revoke one first."),
+        Ok(_) => {}
+        Err(e) => return server_error(e),
+    }
+    match db::api_keys::create_for_user(&state.db, &user.id, &name).await {
+        // The only time the key itself is ever sent.
+        Ok((id, key)) => (StatusCode::CREATED, Json(json!({ "id": id, "name": name, "key": key }))).into_response(),
+        Err(e) => server_error(e),
+    }
+}
+
+/// DELETE /api/keys/{id}
+pub async fn revoke_key(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(id): Path<String>) -> Response {
+    let user = match user(&state, &headers).await {
+        Ok(u) => u,
+        Err(r) => return r,
+    };
+    match db::api_keys::revoke_for_user(&state.db, &user.id, &id).await {
+        Ok(true) => StatusCode::NO_CONTENT.into_response(),
+        Ok(false) => error(StatusCode::NOT_FOUND, "No such key"),
+        Err(e) => server_error(e),
+    }
+}

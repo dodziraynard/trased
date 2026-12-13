@@ -2104,6 +2104,7 @@ dependencies = [
  "clap",
  "dotenvy",
  "hex",
+ "hmac",
  "htmd",
  "rand 0.8.8",
  "reqwest",

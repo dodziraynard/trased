@@ -81,5 +81,38 @@ async fn migrate(pool: &PgPool) -> anyhow::Result<()> {
     .execute(pool)
     .await?;
 
+    sqlx::query(
+        "CREATE TABLE IF NOT EXISTS users (
+            id                      TEXT PRIMARY KEY,
+            email                   TEXT NOT NULL UNIQUE,
+            name                    TEXT NOT NULL DEFAULT '',
+            google_sub              TEXT,
+            plan                    TEXT NOT NULL DEFAULT 'free',
+            stripe_customer_id      TEXT,
+            stripe_subscription_id  TEXT,
+            created_at              TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )",
+    )
+    .execute(pool)
+    .await?;
+
+    sqlx::query(
+        "CREATE TABLE IF NOT EXISTS login_links (
+            token_hash  TEXT PRIMARY KEY,
+            email       TEXT NOT NULL,
+            created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            used_at     TIMESTAMPTZ
+        )",
+    )
+    .execute(pool)
+    .await?;
+
+    // A key made from the dashboard belongs to a user. One made with the CLI has no owner and no plan limits.
+    sqlx::query("ALTER TABLE api_keys ADD COLUMN IF NOT EXISTS user_id TEXT").execute(pool).await?;
+    // A session token stands for an API key (a connected app) or for a signed-in user (the dashboard).
+    sqlx::query("ALTER TABLE sessions ALTER COLUMN api_key_id DROP NOT NULL").execute(pool).await?;
+    sqlx::query("ALTER TABLE sessions ADD COLUMN IF NOT EXISTS user_id TEXT").execute(pool).await?;
+    sqlx::query("ALTER TABLE sessions ADD COLUMN IF NOT EXISTS expires_at TIMESTAMPTZ").execute(pool).await?;
+
     Ok(())
 }

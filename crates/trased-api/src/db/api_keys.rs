@@ -43,3 +43,40 @@ pub async fn revoke(pool: &PgPool, id: &str) -> anyhow::Result<bool> {
 pub async fn list(pool: &PgPool) -> anyhow::Result<Vec<(String, String, bool)>> {
     Ok(sqlx::query_as("SELECT id, name, revoked_at IS NOT NULL FROM api_keys ORDER BY created_at").fetch_all(pool).await?)
 }
+
+/// A key as its owner sees it in the dashboard. The value itself is never stored.
+#[derive(Debug, sqlx::FromRow, serde::Serialize)]
+pub struct OwnedKey {
+    pub id: String,
+    pub name: String,
+    /// ISO 8601, UTC.
+    pub created_at: String,
+}
+
+/// Creates a key that belongs to `user_id`. The plaintext is returned once.
+pub async fn create_for_user(pool: &PgPool, user_id: &str, name: &str) -> anyhow::Result<(String, String)> {
+    let (id, key) = create(pool, name).await?;
+    sqlx::query("UPDATE api_keys SET user_id = $2 WHERE id = $1").bind(&id).bind(user_id).execute(pool).await?;
+    Ok((id, key))
+}
+
+pub async fn list_for_user(pool: &PgPool, user_id: &str) -> anyhow::Result<Vec<OwnedKey>> {
+    Ok(sqlx::query_as(
+        r#"SELECT id, name, to_char(created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS created_at
+           FROM api_keys WHERE user_id = $1 AND revoked_at IS NULL ORDER BY api_keys.created_at"#,
+    )
+    .bind(user_id)
+    .fetch_all(pool)
+    .await?)
+}
+
+pub async fn revoke_for_user(pool: &PgPool, user_id: &str, id: &str) -> anyhow::Result<bool> {
+    let done = sqlx::query("UPDATE api_keys SET revoked_at = NOW() WHERE id = $1 AND user_id = $2 AND revoked_at IS NULL").bind(id).bind(user_id).execute(pool).await?;
+    Ok(done.rows_affected() == 1)
+}
+
+/// The user a key belongs to. None for a key made with the CLI.
+pub async fn owner(pool: &PgPool, id: &str) -> anyhow::Result<Option<String>> {
+    let row: Option<(Option<String>,)> = sqlx::query_as("SELECT user_id FROM api_keys WHERE id = $1").bind(id).fetch_optional(pool).await?;
+    Ok(row.and_then(|r| r.0))
+}

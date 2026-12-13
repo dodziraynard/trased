@@ -2,7 +2,7 @@ import { useState, type ChangeEvent, type KeyboardEvent } from "react";
 import type { MetaFunction } from "react-router";
 import DemoVideo from "~/components/demo-video";
 import WaveField from "~/components/wave-field";
-import { joinWaitlist } from "~/lib/api";
+import { sendSignInLink } from "~/lib/api";
 import { capture } from "~/lib/posthog.client";
 import { DESCRIPTION, OG_IMAGE, SITE, TITLE } from "~/lib/site";
 
@@ -25,7 +25,7 @@ export const meta: MetaFunction = () => [
 	{ name: "twitter:image", content: OG_IMAGE }
 ];
 
-const HINT = "No spam. One email when your access is ready.";
+const HINT = "No card needed. 100 browser minutes free every month.";
 
 export default function Home() {
 	const [email, setEmail] = useState("");
@@ -61,9 +61,9 @@ export default function Home() {
 		}
 		setBusy(true);
 		try {
-			await joinWaitlist(address, "landing");
+			await sendSignInLink(address);
 			setJoined(true);
-			capture("waitlist_joined");
+			capture("signup_started", { via: "email", from: "landing" });
 		} catch {
 			setProblem("That did not go through. Try again in a moment.");
 		} finally {
@@ -116,13 +116,13 @@ export default function Home() {
 								<a href="#guard" style={{ color: "#a3a3a3" }}>
 									{"Security"}
 								</a>
-								<a href="#start" style={{ color: "#a3a3a3" }}>
-									{"Developers"}
+								<a href="#pricing" style={{ color: "#a3a3a3" }}>
+									{"Pricing"}
 								</a>
 							</div>
 						</div>
 						<a
-							href="#start"
+							href="/login"
 							style={{
 								background: "#fff",
 								color: "#000",
@@ -136,7 +136,7 @@ export default function Home() {
 								borderRadius: "4px"
 							}}
 						>
-							{"Join waitlist "}
+							{"Start free "}
 							<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
 								<path d="M3.5 1.5L7 5 3.5 8.5" fill="none" stroke="#000" strokeWidth="1.4" />
 							</svg>
@@ -228,7 +228,7 @@ export default function Home() {
 												gap: "8px"
 											}}
 										>
-											{"Join the waitlist "}
+											{"Start free "}
 											<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
 												<path d="M3.5 1.5L7 5 3.5 8.5" fill="none" stroke="#000" strokeWidth="1.4" />
 											</svg>
@@ -243,9 +243,9 @@ export default function Home() {
 								<>
 									<p style={{ margin: "0", fontSize: "15px" }}>
 										<span className="hl">
-											{"You're on the list. We'll write to "}
+											{"Check your inbox. We sent a sign-in link to "}
 											{email}
-											{" when your key is ready."}
+											{"."}
 										</span>
 									</p>
 								</>
@@ -1046,185 +1046,231 @@ export default function Home() {
 					</div>
 				</section>
 				{/* GET STARTED */}
-				<section id="start" style={{ maxWidth: "1280px", margin: "0 auto", padding: "128px 32px 120px" }}>
-					<h2 style={{ margin: "0 0 40px", fontSize: "40px", lineHeight: "1.1", letterSpacing: "-1.2px", fontWeight: "500" }}>
-						{"Choose how to get started."}
-					</h2>
+				<section id="pricing" style={{ maxWidth: "1280px", margin: "0 auto", padding: "128px 32px 120px" }}>
 					<div
-						style={{
-							borderTop: "1px solid #1f1f1f",
-							position: "relative",
-							display: "flex",
-							flexWrap: "wrap",
-							gap: "24px 64px",
-							padding: "28px 0 56px"
-						}}
+						className="mono"
+						style={{ fontSize: "12px", letterSpacing: "0.08em", textTransform: "uppercase", color: "#8a8a8a", marginBottom: "18px" }}
 					>
-						<span style={{ position: "absolute", top: "-1px", left: "0", width: "18px", height: "2px", background: "#fff" }}></span>
-						<div style={{ flex: "1 1 420px" }}>
-							<h3 style={{ margin: "0 0 18px", fontSize: "20px", fontWeight: "500" }}>{"Give your agent a browser."}</h3>
-							{notJoined && (
-								<>
-									<div style={{ display: "flex", gap: "8px", flexWrap: "wrap", maxWidth: "480px" }}>
-										<label
-											htmlFor="email-cta"
-											style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}
-										>
-											{"Work email"}
-										</label>
-										<input
-											id="email-cta"
-											type="email"
-											placeholder="you@company.com"
-											value={email}
-											onChange={onEmail}
-											style={{
-												flex: "1 1 220px",
-												height: "44px",
-												boxSizing: "border-box",
-												background: "#0d0d0d",
-												border: "1px solid #333",
-												borderRadius: "4px",
-												color: "#fff",
-												fontFamily: "inherit",
-												fontSize: "15px",
-												padding: "0 14px"
-											}}
-											onKeyDown={onKey}
-										/>
-										<button
-											type="button"
-											onClick={join}
-											style={{
-												height: "44px",
-												padding: "0 16px",
-												background: "#fff",
-												color: "#000",
-												border: "0",
-												borderRadius: "4px",
-												fontFamily: "inherit",
-												fontSize: "14px",
-												fontWeight: "500",
-												cursor: "pointer",
-												display: "inline-flex",
-												alignItems: "center",
-												gap: "8px"
-											}}
-										>
-											{"Join the waitlist "}
-											<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-												<path d="M3.5 1.5L7 5 3.5 8.5" fill="none" stroke="#000" strokeWidth="1.4" />
-											</svg>
-										</button>
-									</div>
-								</>
-							)}
-							{joined && (
-								<>
-									<p style={{ margin: "0", fontSize: "15px" }}>
-										<span className="hl">
-											{"You're on the list: "}
-											{email}
-										</span>
-									</p>
-								</>
-							)}
-						</div>
-						<div style={{ flex: "1 1 420px" }}>
-							<div style={{ fontSize: "14px", color: "#8a8a8a", marginBottom: "14px" }}>{"Early access includes:"}</div>
-							<div style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "15px" }}>
+						{"Pricing"}
+					</div>
+					<h2 style={{ margin: "0 0 14px", fontSize: "40px", lineHeight: "1.1", letterSpacing: "-1.2px", fontWeight: "500" }}>
+						{"Start free. Upgrade when your agent gets busy."}
+					</h2>
+					<p style={{ margin: "0 0 44px", fontSize: "17px", color: "#a3a3a3", maxWidth: "640px" }}>
+						{"You pay for the minutes a browser is open. Reading a page or taking a screenshot uses about ten seconds."}
+					</p>
+					<div style={{ border: "1px solid #1f1f1f", position: "relative", display: "flex", flexWrap: "wrap" }}>
+						<span style={{ position: "absolute", top: "-1px", left: "-1px", width: "18px", height: "2px", background: "#fff" }}></span>
+						<div style={{ flex: "1 1 300px", padding: "32px 32px 36px", display: "flex", flexDirection: "column" }}>
+							<div className="mono" style={{ fontSize: "12px", letterSpacing: "0.08em", textTransform: "uppercase", color: "#8a8a8a" }}>
+								{"Free"}
+							</div>
+							<div style={{ margin: "18px 0 6px", display: "flex", alignItems: "baseline", gap: "8px" }}>
+								<span style={{ fontSize: "48px", lineHeight: "1", letterSpacing: "-1.6px", fontWeight: "500" }}>{"$0"}</span>
+								<span style={{ fontSize: "14px", color: "#8a8a8a" }}>{"a month"}</span>
+							</div>
+							<p style={{ margin: "0 0 26px", fontSize: "15px", color: "#a3a3a3" }}>{"Build and test your integration."}</p>
+							<div style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "15px", marginBottom: "32px" }}>
 								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
 										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
 										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
 									</svg>
-									{"REST API with signed webhooks"}
+									{"100 browser minutes a month"}
 								</span>
 								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
 										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
 										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
 									</svg>
-									{"MCP server for Claude Code, Cursor and other agents"}
+									{"1 browser at a time"}
 								</span>
 								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
 										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
 										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
 									</svg>
-									{"Hosted connect page for apps behind a login"}
+									{"REST API and MCP server"}
 								</span>
 								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
 										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
 										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
 									</svg>
-									{"Live view embed with takeover"}
+									{"Screenshots, markdown, cookie banners handled"}
 								</span>
 							</div>
-						</div>
-					</div>
-					<div
-						style={{
-							borderTop: "1px solid #1f1f1f",
-							position: "relative",
-							display: "flex",
-							flexWrap: "wrap",
-							gap: "24px 64px",
-							padding: "28px 0 0"
-						}}
-					>
-						<span style={{ position: "absolute", top: "-1px", left: "0", width: "18px", height: "2px", background: "#fff" }}></span>
-						<div style={{ flex: "1 1 420px" }}>
-							<h3 style={{ margin: "0 0 18px", fontSize: "20px", fontWeight: "500" }}>{"Run browsers for your own customers."}</h3>
 							<a
-								href="#start"
+								href="/login"
 								style={{
+									marginTop: "auto",
 									display: "inline-flex",
 									alignItems: "center",
+									justifyContent: "center",
 									gap: "8px",
-									height: "36px",
-									padding: "0 14px",
+									height: "44px",
+									padding: "0 16px",
 									background: "#1c1c1c",
+									color: "#fff",
 									borderRadius: "4px",
-									fontSize: "14px"
+									fontSize: "14px",
+									fontWeight: "500"
 								}}
 							>
-								{"Join the waitlist "}
+								{"Start free "}
 								<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
 									<path d="M3.5 1.5L7 5 3.5 8.5" fill="none" stroke="#fff" strokeWidth="1.4" />
 								</svg>
 							</a>
 						</div>
-						<div style={{ flex: "1 1 420px" }}>
-							<div style={{ fontSize: "14px", color: "#8a8a8a", marginBottom: "14px" }}>
-								{"For products that run browsers for their own users:"}
+						<div
+							style={{
+								flex: "1 1 300px",
+								borderLeft: "1px solid #1f1f1f",
+								padding: "32px 32px 36px",
+								display: "flex",
+								flexDirection: "column"
+							}}
+						>
+							<div className="mono" style={{ fontSize: "12px", letterSpacing: "0.08em", textTransform: "uppercase", color: "#8a8a8a" }}>
+								{"Starter"}
 							</div>
-							<div style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "15px" }}>
+							<div style={{ margin: "18px 0 6px", display: "flex", alignItems: "baseline", gap: "8px" }}>
+								<span style={{ fontSize: "48px", lineHeight: "1", letterSpacing: "-1.6px", fontWeight: "500" }}>{"$19"}</span>
+								<span style={{ fontSize: "14px", color: "#8a8a8a" }}>{"a month"}</span>
+							</div>
+							<p style={{ margin: "0 0 26px", fontSize: "15px", color: "#a3a3a3" }}>{"For one agent doing real work."}</p>
+							<div style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "15px", marginBottom: "32px" }}>
 								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
 										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
 										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
 									</svg>
-									{"A workspace per customer, keyed by your own id"}
+									{"100 browser hours a month"}
 								</span>
 								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
 										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
 										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
 									</svg>
-									{"Your users' logins stay in the vault, out of your database"}
+									{"2 browsers at a time"}
 								</span>
 								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
 										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
 										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
 									</svg>
-									{"One invoice, with usage broken down by customer"}
+									{"Everything in Free"}
+								</span>
+								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
+										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
+										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
+									</svg>
+									{"Cancel any time"}
 								</span>
 							</div>
+							<a
+								href="/login?plan=starter"
+								style={{
+									marginTop: "auto",
+									display: "inline-flex",
+									alignItems: "center",
+									justifyContent: "center",
+									gap: "8px",
+									height: "44px",
+									padding: "0 16px",
+									background: "#fff",
+									color: "#000",
+									borderRadius: "4px",
+									fontSize: "14px",
+									fontWeight: "500"
+								}}
+							>
+								{"Start with Starter "}
+								<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+									<path d="M3.5 1.5L7 5 3.5 8.5" fill="none" stroke="#000" strokeWidth="1.4" />
+								</svg>
+							</a>
+						</div>
+						<div
+							style={{
+								flex: "1 1 300px",
+								borderLeft: "1px solid #1f1f1f",
+								padding: "32px 32px 36px",
+								display: "flex",
+								flexDirection: "column"
+							}}
+						>
+							<div className="mono" style={{ fontSize: "12px", letterSpacing: "0.08em", textTransform: "uppercase", color: "#8a8a8a" }}>
+								{"Pro"}
+							</div>
+							<div style={{ margin: "18px 0 6px", display: "flex", alignItems: "baseline", gap: "8px" }}>
+								<span style={{ fontSize: "48px", lineHeight: "1", letterSpacing: "-1.6px", fontWeight: "500" }}>{"$79"}</span>
+								<span style={{ fontSize: "14px", color: "#8a8a8a" }}>{"a month"}</span>
+							</div>
+							<p style={{ margin: "0 0 26px", fontSize: "15px", color: "#a3a3a3" }}>{"For agents that run all day."}</p>
+							<div style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "15px", marginBottom: "32px" }}>
+								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
+										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
+										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
+									</svg>
+									{"500 browser hours a month"}
+								</span>
+								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
+										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
+										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
+									</svg>
+									{"5 browsers at a time"}
+								</span>
+								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
+										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
+										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
+									</svg>
+									{"Everything in Starter"}
+								</span>
+								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
+										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
+										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
+									</svg>
+									{"Email support from the people who build it"}
+								</span>
+							</div>
+							<a
+								href="/login?plan=pro"
+								style={{
+									marginTop: "auto",
+									display: "inline-flex",
+									alignItems: "center",
+									justifyContent: "center",
+									gap: "8px",
+									height: "44px",
+									padding: "0 16px",
+									background: "#1c1c1c",
+									color: "#fff",
+									borderRadius: "4px",
+									fontSize: "14px",
+									fontWeight: "500"
+								}}
+							>
+								{"Start with Pro "}
+								<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+									<path d="M3.5 1.5L7 5 3.5 8.5" fill="none" stroke="#fff" strokeWidth="1.4" />
+								</svg>
+							</a>
 						</div>
 					</div>
+					<p style={{ margin: "22px 0 0", fontSize: "14px", color: "#8a8a8a" }}>
+						{"Running browsers for your own customers? Write to "}
+						<a href="mailto:founders@trased.dev" style={{ color: "#fff", textDecoration: "underline" }}>
+							{"founders@trased.dev"}
+						</a>
+						{"."}
+					</p>
 				</section>
 				{/* FOOTER */}
 				<footer style={{ borderTop: "1px solid #1a1a1a", position: "relative", overflow: "hidden" }}>
@@ -1262,8 +1308,8 @@ export default function Home() {
 							</div>
 							<div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
 								<span style={{ color: "#8a8a8a", fontSize: "13px" }}>{"Developers"}</span>
-								<a href="#start">{"Join the waitlist"}</a>
-								<a href="#start">{"For platforms"}</a>
+								<a href="#pricing">{"Pricing"}</a>
+								<a href="/login">{"Sign in"}</a>
 							</div>
 						</div>
 					</div>
