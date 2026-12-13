@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link, type MetaDescriptor } from "react-router";
+import { session } from "~/lib/api";
 import { OG_IMAGE, SITE } from "~/lib/site";
 
 /** Title, description, canonical and social tags for a content page. */
@@ -41,25 +42,27 @@ export default function SitePage({
 	lead: string;
 	children: ReactNode;
 }) {
+	const [signedIn, setSignedIn] = useState(false);
+	useEffect(() => setSignedIn(Boolean(session())), []);
 	return (
 		<div className="min-h-screen bg-black font-sans text-white">
 			<header className="border-b border-neutral-900">
 				<div className="mx-auto flex h-14 max-w-[1080px] items-center justify-between gap-4 px-5 sm:px-8">
-					<Link to="/" className="text-[17px] font-semibold tracking-tight">
+					<a href="/" aria-label="Trased home" className="text-[17px] font-semibold tracking-tight">
 						trased
-					</Link>
+					</a>
 					<nav aria-label="Main" className="flex items-center gap-5 text-sm sm:gap-7">
 						{NAV.map((n) => (
 							<Link key={n.to} to={n.to} className="hidden text-neutral-400 hover:text-white sm:inline">
 								{n.label}
 							</Link>
 						))}
-						<Link
-							to="/login"
+						<a
+							href={signedIn ? "/dashboard" : "/login"}
 							className="inline-flex h-8 items-center rounded bg-white px-3 text-[13px] font-medium whitespace-nowrap text-black hover:opacity-90"
 						>
-							Start free
-						</Link>
+							{signedIn ? "Dashboard" : "Start free"}
+						</a>
 					</nav>
 				</div>
 			</header>

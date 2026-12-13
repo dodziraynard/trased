@@ -52,9 +52,9 @@ export default function Login() {
 	return (
 		<main className="flex min-h-screen items-center justify-center bg-black px-6 py-16 font-sans text-white">
 			<div className="w-full max-w-[400px]">
-				<Link to="/" className="text-xl font-semibold tracking-tight">
+				<a href="/" aria-label="Trased home" className="text-xl font-semibold tracking-tight">
 					trased
-				</Link>
+				</a>
 				<h1 className="mt-10 text-[28px] font-medium leading-tight tracking-tight">Sign in or create your account</h1>
 				<p className="mt-3 text-neutral-400">100 browser minutes free every month. No card needed.</p>
 

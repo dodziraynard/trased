@@ -152,9 +152,9 @@ export default function Dashboard() {
 		<main className="min-h-screen bg-black font-sans text-white">
 			<header className="border-b border-neutral-900">
 				<div className="mx-auto flex h-14 max-w-[960px] items-center justify-between px-6">
-					<Link to="/" className="text-lg font-semibold tracking-tight">
+					<a href="/" aria-label="Trased home" className="text-lg font-semibold tracking-tight">
 						trased
-					</Link>
+					</a>
 					<div className="flex items-center gap-4 text-sm text-neutral-400">
 						<span className="hidden sm:inline">{account.email}</span>
 						<button type="button" onClick={signOut} className="text-white hover:underline">

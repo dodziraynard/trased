@@ -1,8 +1,8 @@
-import { useState, type ChangeEvent, type KeyboardEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type KeyboardEvent } from "react";
 import type { MetaFunction } from "react-router";
 import DemoVideo from "~/components/demo-video";
 import WaveField from "~/components/wave-field";
-import { sendSignInLink } from "~/lib/api";
+import { sendSignInLink, session } from "~/lib/api";
 import { capture } from "~/lib/posthog.client";
 import { DESCRIPTION, OG_IMAGE, SITE, TITLE } from "~/lib/site";
 
@@ -47,6 +47,12 @@ export default function Home() {
 	const [busy, setBusy] = useState(false);
 	// The "Agent view" section: the same page as your user sees it, or as an agent reads it.
 	const [view, setView] = useState<"agent" | "human">("agent");
+
+	// Someone already signed in is one click from their dashboard, not from a sign-in form.
+	const [signedIn, setSignedIn] = useState(false);
+	useEffect(() => setSignedIn(Boolean(session())), []);
+	const cta = signedIn ? "Dashboard" : "Start free";
+	const ctaHref = signedIn ? "/dashboard" : "/login";
 
 	const agent = view === "agent";
 	const notJoined = !joined;
@@ -106,7 +112,7 @@ export default function Home() {
 						}}
 					>
 						<div style={{ display: "flex", alignItems: "center", gap: "40px" }}>
-							<a href="#top" aria-label="Trased home" style={{ display: "flex", alignItems: "center", gap: "9px" }}>
+							<a href="/" aria-label="Trased home" style={{ display: "flex", alignItems: "center", gap: "9px" }}>
 								<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
 									<path d="M9 0v18M0 9h18" stroke="#fff" strokeWidth="1.4" />
 									<rect x="4.5" y="4.5" width="9" height="9" fill="#000" stroke="#fff" strokeWidth="1.4" />
@@ -138,7 +144,7 @@ export default function Home() {
 							</div>
 						</div>
 						<a
-							href="/login"
+							href={ctaHref}
 							style={{
 								background: "#fff",
 								color: "#000",
@@ -153,7 +159,7 @@ export default function Home() {
 								whiteSpace: "nowrap"
 							}}
 						>
-							{"Start free "}
+							{cta}{" "}
 							<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
 								<path d="M3.5 1.5L7 5 3.5 8.5" fill="none" stroke="#000" strokeWidth="1.4" />
 							</svg>
