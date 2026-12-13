@@ -76,7 +76,8 @@ R=$(c -d '{"url":"https://example.com","markdown":true,"max_chars":2000}' "$U/v1
 echo "$R" | grep -q 'Example Domain' && echo "$R" | grep -q '"status":200' && pass "capture as markdown" || fail "capture markdown: $R"
 
 c -d '{"url":"https://example.com","screenshot":true,"full_page":true,"viewport":{"width":390,"height":844},"delay_ms":500}' "$U/v1/capture" > /tmp/smoke.json
-grep -q '"format":"png"' /tmp/smoke.json && [ "$(wc -c < /tmp/smoke.json)" -gt 5000 ] && pass "capture as a screenshot" || fail "capture screenshot"
+# A plain page makes a small PNG, so check for the PNG itself (its first bytes, in base64), not a size.
+grep -q '"format":"png"' /tmp/smoke.json && grep -q '"data":"iVBORw0KGgo' /tmp/smoke.json && pass "capture as a screenshot" || fail "capture screenshot"
 
 [ "$(code -d '{"url":"https://example.com"}' "$U/v1/capture")" = 400 ] && pass "capture with nothing asked is refused" || fail "capture with nothing asked"
 
