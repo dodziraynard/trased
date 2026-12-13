@@ -112,7 +112,7 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, raw_url: &str) -
         }
     };
 
-    if let Err(e) = db::sessions::started(db, &session.id, key_id, url.as_str()).await {
+    if let Err(e) = db::browser_sessions::started(db, &session.id, key_id, url.as_str()).await {
         browser.pool.release(slot).await;
         return Err(OpenError::Failed(e));
     }
@@ -124,7 +124,7 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, raw_url: &str) -
 pub async fn close(browser: &Browser, db: &PgPool, id: &str, reason: &str) {
     let Some(session) = browser.sessions.map.write().await.remove(id) else { return };
     browser.pool.release(session.slot).await;
-    if let Err(e) = db::sessions::ended(db, id, reason).await {
+    if let Err(e) = db::browser_sessions::ended(db, id, reason).await {
         tracing::warn!(session = id, error = format!("{e:#}"), "session end not recorded");
     }
 }

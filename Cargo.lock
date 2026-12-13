@@ -1981,6 +1981,7 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "trased-cdp",
+ "url",
 ]
 
 [[package]]

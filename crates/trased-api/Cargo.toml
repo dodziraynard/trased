@@ -27,5 +27,6 @@ tower-http = { version = "0.6", features = ["cors", "trace"] }
 base64 = "0.22.1"
 sha2 = "0.10"
 hex = "0.4"
+url = "2"
 rand = "0.8"
 trased-cdp = { path = "../trased-cdp" }

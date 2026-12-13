@@ -1,0 +1,9 @@
+//! Model Context Protocol endpoint: the same browser sessions as `/v1`, as
+//! tools an agent can call.
+
+mod handler;
+pub mod oauth;
+mod protocol;
+mod tools;
+
+pub use handler::{handle, not_a_stream};

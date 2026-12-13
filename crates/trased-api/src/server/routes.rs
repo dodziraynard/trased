@@ -10,6 +10,7 @@ use tower_http::trace::TraceLayer;
 
 use super::config::ServerConfig;
 use super::handlers::{sessions, waitlist};
+use super::mcp;
 use super::state::AppState;
 
 pub fn router(state: Arc<AppState>) -> Router {
@@ -34,6 +35,14 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/v1/sessions/{id}/act", post(sessions::act))
         .route("/v1/sessions/{id}/screenshot", get(sessions::screenshot))
         .route("/v1/sessions/{id}/snapshots", post(sessions::snapshot))
+        // MCP, and the sign-in that connects a client to an API key
+        .route("/mcp", post(mcp::handle).get(mcp::not_a_stream))
+        .route("/.well-known/oauth-protected-resource", get(mcp::oauth::protected_resource))
+        .route("/.well-known/oauth-protected-resource/mcp", get(mcp::oauth::protected_resource))
+        .route("/.well-known/oauth-authorization-server", get(mcp::oauth::authorization_server))
+        .route("/oauth/register", post(mcp::oauth::register))
+        .route("/oauth/authorize", get(mcp::oauth::authorize_page).post(mcp::oauth::authorize_submit))
+        .route("/oauth/token", post(mcp::oauth::token))
         .layer(DefaultBodyLimit::max(64 * 1024))
         .layer(cors)
         .layer(TraceLayer::new_for_http())
@@ -52,13 +61,13 @@ pub async fn serve(config: ServerConfig) -> anyhow::Result<()> {
     let port = config.port;
     let db = config.db.clone();
     let browser = config.browser.clone();
-    let orphans = crate::db::sessions::close_orphans(&db).await?;
+    let orphans = crate::db::browser_sessions::close_orphans(&db).await?;
     if orphans > 0 {
         tracing::info!(orphans, "closed session records left open by a previous run");
     }
     browser.spawn_reaper(db.clone());
     tracing::info!(slots = browser.pool.len(), "browser pool ready");
-    let state = Arc::new(AppState { db, browser, config: Arc::new(config) });
+    let state = Arc::new(AppState { db, browser, config: Arc::new(config), codes: Default::default() });
 
     let listener = tokio::net::TcpListener::bind(("0.0.0.0", port)).await?;
     tracing::info!(port, "trased-api listening");

@@ -1,29 +1,36 @@
+//! Session tokens: what a connected app holds in place of an API key. One works
+//! on the REST API and on `/mcp` alike, until its key is revoked.
+
+use rand::RngCore;
 use sqlx::PgPool;
 
-/// Records that a browser session began. The row outlives the session: it is
-/// what usage is counted from.
-pub async fn started(pool: &PgPool, id: &str, api_key_id: &str, url: &str) -> anyhow::Result<()> {
-    sqlx::query("INSERT INTO browser_sessions (id, api_key_id, url, started_at) VALUES ($1, $2, $3, NOW())")
-        .bind(id)
+use super::api_keys::hash;
+
+pub const PREFIX: &str = "trss_";
+
+/// Issues a session token for `api_key_id`. Only its hash is stored. It works
+/// until the key is revoked.
+pub async fn issue(pool: &PgPool, api_key_id: &str, client_id: Option<&str>) -> anyhow::Result<String> {
+    let mut bytes = [0u8; 32];
+    rand::thread_rng().fill_bytes(&mut bytes);
+    let token = format!("{PREFIX}{}", hex::encode(bytes));
+    sqlx::query("INSERT INTO sessions (token_hash, api_key_id, client_id, created_at) VALUES ($1, $2, $3, NOW())")
+        .bind(hash(&token))
         .bind(api_key_id)
-        .bind(url)
+        .bind(client_id)
         .execute(pool)
         .await?;
-    Ok(())
+    Ok(token)
 }
 
-pub async fn ended(pool: &PgPool, id: &str, reason: &str) -> anyhow::Result<()> {
-    sqlx::query("UPDATE browser_sessions SET ended_at = NOW(), end_reason = $2 WHERE id = $1 AND ended_at IS NULL")
-        .bind(id)
-        .bind(reason)
-        .execute(pool)
-        .await?;
-    Ok(())
-}
-
-/// Sessions still open in the table belong to a server that has since
-/// restarted; their browsers are gone.
-pub async fn close_orphans(pool: &PgPool) -> anyhow::Result<u64> {
-    let done = sqlx::query("UPDATE browser_sessions SET ended_at = NOW(), end_reason = 'server_restart' WHERE ended_at IS NULL").execute(pool).await?;
-    Ok(done.rows_affected())
+/// The API key a session token stands for, while that key is live.
+pub async fn key_for_token(pool: &PgPool, token: &str) -> anyhow::Result<Option<String>> {
+    let row: Option<(String,)> = sqlx::query_as(
+        "SELECT k.id FROM sessions t JOIN api_keys k ON k.id = t.api_key_id
+         WHERE t.token_hash = $1 AND k.revoked_at IS NULL",
+    )
+    .bind(hash(token))
+    .fetch_optional(pool)
+    .await?;
+    Ok(row.map(|r| r.0))
 }

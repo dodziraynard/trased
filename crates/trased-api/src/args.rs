@@ -36,7 +36,7 @@ pub struct Cli {
     pub session_minutes: u64,
 
     /// A session nobody has called for this long is closed
-    #[arg(long, env = "TRASED_IDLE_SECONDS", default_value = "120")]
+    #[arg(long, env = "TRASED_IDLE_SECONDS", default_value = "300")]
     pub idle_seconds: u64,
 
     /// `on` lets sessions open private and loopback addresses. For testing your own local app only.

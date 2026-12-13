@@ -59,5 +59,27 @@ async fn migrate(pool: &PgPool) -> anyhow::Result<()> {
         .execute(pool)
         .await?;
 
+    sqlx::query(
+        "CREATE TABLE IF NOT EXISTS oauth_clients (
+            id            TEXT PRIMARY KEY,
+            name          TEXT,
+            redirect_uris TEXT NOT NULL,
+            created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )",
+    )
+    .execute(pool)
+    .await?;
+
+    sqlx::query(
+        "CREATE TABLE IF NOT EXISTS sessions (
+            token_hash  TEXT PRIMARY KEY,
+            api_key_id  TEXT NOT NULL,
+            client_id   TEXT,
+            created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )",
+    )
+    .execute(pool)
+    .await?;
+
     Ok(())
 }
