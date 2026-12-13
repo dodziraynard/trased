@@ -20,24 +20,17 @@ COPY ./crates ./crates
 WORKDIR /app/crates/trased-api
 RUN cargo build --release --bin trased-api
 
-FROM debian:trixie-slim
+# curl, wget and CA certificates are already in this image, so the runtime stage
+# installs nothing: the deployment host's route to the default apt mirrors is unreliable.
+FROM buildpack-deps:trixie-curl
 WORKDIR /app
-
-RUN apt-get update && apt-get install -y \
-    ca-certificates \
-    curl \
-    tini \
-    && rm -rf /var/lib/apt/lists/*
 
 COPY --from=builder /app/target/release/trased-api /usr/local/bin/trased-api
 RUN chmod +x /usr/local/bin/trased-api
 
-RUN addgroup --gid 1001 trased \
-    && adduser --uid 1001 --gid 1001 --home /app --disabled-password --gecos "" trased
-USER trased
+USER 1001:1001
 
 ENV TRASED_PORT=2030
 EXPOSE 2030
 
-ENTRYPOINT ["tini", "--"]
 CMD ["trased-api"]
