@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, type MetaDescriptor } from "react-router";
 import { session } from "~/lib/api";
+import { landingPages } from "~/lib/landing-pages";
 import { OG_IMAGE, SITE } from "~/lib/site";
 
 /** Title, description, canonical and social tags for a content page. */
@@ -73,6 +74,13 @@ export default function SitePage({
 				{children}
 			</main>
 			<footer className="border-t border-neutral-900">
+				<nav aria-label="Guides" className="mx-auto flex max-w-[1080px] flex-wrap gap-x-6 gap-y-2 px-5 pt-8 text-sm sm:px-8">
+					{landingPages.map((p) => (
+						<a key={p.path} href={p.path} className="text-neutral-500 hover:text-white">
+							{p.name}
+						</a>
+					))}
+				</nav>
 				<div className="mx-auto flex max-w-[1080px] flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-neutral-500 sm:px-8">
 					<span>© 2026 Trased</span>
 					<nav aria-label="Footer" className="flex flex-wrap gap-5">

@@ -1,4 +1,5 @@
 import { type RouteConfig, route } from "@react-router/dev/routes";
+import { landingPages } from "./lib/landing-pages";
 
 export default [
 	route("/", "routes/home.tsx"),
@@ -12,6 +13,7 @@ export default [
 	]),
 	route("/docs/api/scalar.js", "routes/docs-page.ts", { id: "docs-script" }),
 	route("/openapi.json", "routes/openapi-json.ts"),
+	...landingPages.map((p) => route(p.path, "routes/landing.tsx", { id: `landing${p.path}` })),
 	route("/privacy-policy", "routes/privacy-policy.tsx"),
 	route("/terms", "routes/terms.tsx"),
 	route("/login", "routes/login.tsx"),

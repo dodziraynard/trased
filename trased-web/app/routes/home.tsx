@@ -1453,6 +1453,14 @@ export default function Home() {
 								<a href="/pricing">{"Pricing"}</a>
 								<a href="/login">{"Sign in"}</a>
 							</div>
+							<div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+								<span style={{ color: "#8a8a8a", fontSize: "13px" }}>{"Guides"}</span>
+								<a href="/cloud-browser-for-ai-agents">{"Cloud browser for AI agents"}</a>
+								<a href="/playwright-mcp-alternative">{"Playwright MCP alternative"}</a>
+								<a href="/browserbase-alternative">{"Browserbase alternative"}</a>
+								<a href="/url-to-markdown-api">{"URL to markdown API"}</a>
+								<a href="/website-screenshot-api">{"Website screenshot API"}</a>
+							</div>
 						</div>
 					</div>
 					<div
