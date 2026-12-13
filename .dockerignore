@@ -1,0 +1,40 @@
+# Rust build artifacts
+target/
+**/.cargo/registry
+**/.cargo/git
+
+# Node dependencies
+node_modules
+.pnpm-store
+.pnpm-debug.log
+npm-debug.log
+
+# Build outputs
+dist
+build
+trased-web/build
+
+# Environment files
+.env
+.env.*
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Docker-related
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Git
+.git
+.gitignore
+.github
+
+# Editor
+.vscode
+.idea
