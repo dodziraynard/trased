@@ -138,7 +138,7 @@ export default function Home() {
 								<a href="#pricing" style={{ color: "#a3a3a3" }}>
 									{"Pricing"}
 								</a>
-								<a href="/docs" style={{ color: "#a3a3a3" }}>
+								<a href="/docs/api" style={{ color: "#a3a3a3" }}>
 									{"Docs"}
 								</a>
 							</div>
@@ -1448,7 +1448,7 @@ export default function Home() {
 							</div>
 							<div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
 								<span style={{ color: "#8a8a8a", fontSize: "13px" }}>{"Developers"}</span>
-								<a href="/docs">{"Docs"}</a>
+								<a href="/docs/api">{"Docs"}</a>
 								<a href="/browser-mcp">{"Browser MCP setup"}</a>
 								<a href="/pricing">{"Pricing"}</a>
 								<a href="/login">{"Sign in"}</a>

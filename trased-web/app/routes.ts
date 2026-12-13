@@ -3,8 +3,15 @@ import { type RouteConfig, route } from "@react-router/dev/routes";
 export default [
 	route("/", "routes/home.tsx"),
 	route("/pricing", "routes/pricing.tsx"),
-	route("/docs", "routes/docs.tsx"),
 	route("/browser-mcp", "routes/browser-mcp.tsx"),
+	// The docs are whole pages of their own (routes/docs-page.ts); a link inside the app reloads onto them.
+	route("/docs", "routes/docs-reload.tsx", { id: "reload/docs" }),
+	...["/docs/api", "/docs/mcp"].flatMap((path) => [
+		route(path, "routes/docs-reload.tsx", { id: `reload${path}` }),
+		route(`${path}/index.html`, "routes/docs-page.ts", { id: `docs-page${path}` })
+	]),
+	route("/docs/api/scalar.js", "routes/docs-page.ts", { id: "docs-script" }),
+	route("/openapi.json", "routes/openapi-json.ts"),
 	route("/login", "routes/login.tsx"),
 	route("/auth/done", "routes/auth-done.tsx"),
 	route("/dashboard", "routes/dashboard.tsx"),

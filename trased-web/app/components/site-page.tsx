@@ -26,7 +26,7 @@ export function pageMeta(path: string, title: string, description: string, extra
 
 const NAV = [
 	{ to: "/browser-mcp", label: "Browser MCP" },
-	{ to: "/docs", label: "Docs" },
+	{ to: "/docs/api", label: "Docs" },
 	{ to: "/pricing", label: "Pricing" }
 ];
 

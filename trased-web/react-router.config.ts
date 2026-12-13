@@ -5,6 +5,10 @@ export default {
   // Public pages ship as real HTML files so crawlers and link previews get
   // content instead of an empty SPA shell (see nginx/default.conf).
   async prerender() {
-    return ["/", "/pricing", "/docs", "/browser-mcp", "/login", "/auth/done", "/dashboard"];
+    return [
+      "/", "/pricing", "/browser-mcp", "/login", "/auth/done", "/dashboard",
+      // The docs are pages rendered whole by their own route: nginx serves each one's index.html.
+      "/docs/api/index.html", "/docs/mcp/index.html", "/docs/api/scalar.js", "/openapi.json",
+    ];
   },
 } satisfies Config;

@@ -84,6 +84,17 @@ export default function BrowserMcp() {
 				))}
 			</dl>
 			<P>
+				The full guide, with examples and limits, is in the{" "}
+				<a href="/docs/mcp" className="underline">
+					Browser MCP docs
+				</a>
+				. Calling the browser from code? See the{" "}
+				<a href="/docs/api" className="underline">
+					API reference
+				</a>
+				.
+			</P>
+			<P>
 				Cookie banners are accepted for the agent as pages load, passwords typed into a page never come back in what the agent reads, and
 				private network addresses are refused.
 			</P>

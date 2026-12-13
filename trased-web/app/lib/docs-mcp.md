@@ -1,0 +1,114 @@
+Give your agent a real Chrome in the cloud. Add one address to your MCP client and it can open a page, read it, click through it, type into it and bring back what it finds.
+
+```
+https://api.trased.dev/mcp
+```
+
+Works in Claude Code, Claude Desktop, Cursor, Codex, Windsurf, VS Code, Gemini CLI, Zed, Hermes and any other MCP client.
+
+## Connect Claude Code
+
+From your terminal:
+
+```bash
+claude mcp add --transport http trased https://api.trased.dev/mcp
+```
+
+Or add it to a project's `.mcp.json`:
+
+```json
+{
+	"mcpServers": {
+		"trased": { "type": "http", "url": "https://api.trased.dev/mcp" }
+	}
+}
+```
+
+Restart Claude Code and it opens Trased's page to connect. Paste an API key from your [dashboard](https://trased.dev/dashboard), and the tools appear.
+
+## Connect Claude Desktop or claude.ai
+
+Open Settings, then Connectors, add a custom connector pointing at `https://api.trased.dev/mcp`, and leave the OAuth fields blank. The first time you connect, Trased asks for an API key.
+
+## Connect Cursor
+
+Add it to `~/.cursor/mcp.json`:
+
+```json
+{
+	"mcpServers": {
+		"trased": { "url": "https://api.trased.dev/mcp" }
+	}
+}
+```
+
+## Connect VS Code
+
+Add it to `.vscode/mcp.json`:
+
+```json
+{
+	"servers": {
+		"trased": { "type": "http", "url": "https://api.trased.dev/mcp" }
+	}
+}
+```
+
+## Connect Codex, Windsurf, Gemini CLI, Zed, Hermes and others
+
+Add a remote MCP server over HTTP with the address `https://api.trased.dev/mcp`. For a client that only runs local commands, this bridge connects it:
+
+```bash
+npx mcp-remote https://api.trased.dev/mcp
+```
+
+## How connecting works
+
+The first time a client connects, it opens a Trased page where you paste an API key once. The client gets its own access and never sees the key. Revoke the key in your dashboard and every client connected with it stops working.
+
+A client that can't open a sign-in page can send the key itself, as a header:
+
+```
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Tools
+
+| Tool         | What it does                                                                                                                |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `open`       | Start a browser on a URL. Returns the session id and the page as text, with an id in brackets before each control.          |
+| `look`       | What is on screen now: headings, text, and the controls with their ids.                                                     |
+| `read`       | The whole page as markdown, below the fold included.                                                                        |
+| `click`      | A real mouse click on a control, by id. Returns the page afterwards. Refused with a reason if something covers the control. |
+| `type`       | Replace a field's contents. Set `submit` to press Enter afterwards.                                                         |
+| `press`      | Enter, Tab or Escape.                                                                                                       |
+| `navigate`   | Go to another URL in the same session, keeping its cookies and sign-in.                                                     |
+| `screenshot` | A PNG of the screen. Set `full_page` for the whole page.                                                                    |
+| `close`      | End the session. The browser is destroyed with its cookies and everything typed into it.                                    |
+
+## Examples
+
+Ask in your own words. Here are three things to try.
+
+**Read a page**
+
+> Open news.ycombinator.com and tell me the top five stories.
+
+**Work through a form**
+
+> Go to our staging site, sign in with the test account, and check that the export button on Reports downloads a CSV.
+
+**Check a layout**
+
+> Take a full-page screenshot of our pricing page and tell me if anything overlaps.
+
+## What Trased handles
+
+- **Cookie banners** are accepted as pages load, so your agent sees the page.
+- **Passwords and one-time codes** your agent types never come back in what it reads.
+- **Private addresses** such as localhost and cloud metadata are refused.
+- **Idle sessions** close after 5 minutes without a call, and every session closes at 20 minutes.
+
+## Limits
+
+Your plan sets how many browsers can be open at once and how much browser time you have each month: see [pricing](https://trased.dev/pricing). When a limit is reached, `open` answers with the reason.
