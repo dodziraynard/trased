@@ -8,6 +8,8 @@ const SITE = "https://trased.dev";
 const SESSION_ID = "lHOceqX1yR7D3NEB";
 const VIEWPORT = { width: 1280, height: 800 };
 const PIXEL = "iVBORw0KGgoAAAANSUhEUgAA…";
+const MARKDOWN = "# Example Domain\n\nThis domain is for use in documentation examples without needing permission.";
+const CAPTURED = { url: "https://example.com/", title: "Example Domain", status: 200, viewport: VIEWPORT };
 
 const DESCRIPTION = `Trased gives your code a real Chrome in the cloud.
 
@@ -23,6 +25,27 @@ curl ${API}/v1/capture \\
   -H "Content-Type: application/json" \\
   -d '{"url": "https://example.com", "markdown": true}'
 \`\`\`
+
+Ask for a screenshot instead and the picture comes back in the same JSON, base64-encoded:
+
+\`\`\`bash
+curl ${API}/v1/capture \\
+  -H "Authorization: Bearer $TRASED_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"url": "https://example.com", "screenshot": true, "full_page": true}'
+\`\`\`
+
+\`\`\`json
+{
+  "url": "https://example.com/",
+  "title": "Example Domain",
+  "status": 200,
+  "viewport": { "width": 1280, "height": 800 },
+  "screenshot": { "format": "png", "data": "iVBORw0KGgoAAAANSUhEUgAA…" }
+}
+\`\`\`
+
+Decode \`screenshot.data\` to get the PNG, for example with \`jq -r .screenshot.data | base64 -d > page.png\`. A session's own [screenshot](#tag/outputs/GET/v1/sessions/{id}/screenshot) endpoint answers with the PNG itself.
 
 For a page your agent has to sign in to or click through, open a session:
 
@@ -151,15 +174,24 @@ export const openapi = {
 				},
 				responses: {
 					"200": {
-						description: "The capture.",
-						content: json("Capture", {
-							url: "https://example.com/",
-							title: "Example Domain",
-							status: 200,
-							viewport: VIEWPORT,
-							markdown: "# Example Domain\n\nThis domain is for use in documentation examples without needing permission.",
-							truncated: false
-						})
+						description:
+							"The capture. `markdown` and `truncated` are present when you asked for markdown, and `screenshot` when you asked for a screenshot.",
+						content: {
+							"application/json": {
+								schema: { $ref: "#/components/schemas/Capture" },
+								examples: {
+									markdown: { summary: "Markdown", value: { ...CAPTURED, markdown: MARKDOWN, truncated: false } },
+									screenshot: {
+										summary: "Screenshot",
+										value: { ...CAPTURED, viewport: { width: 390, height: 844 }, screenshot: { format: "png", data: PIXEL } }
+									},
+									both: {
+										summary: "Markdown and screenshot",
+										value: { ...CAPTURED, markdown: MARKDOWN, truncated: false, screenshot: { format: "png", data: PIXEL } }
+									}
+								}
+							}
+						}
 					},
 					...opening
 				}
