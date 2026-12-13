@@ -1,0 +1,4 @@
+node_modules/
+# Recordings and full transcripts run to tens of megabytes a run: published with each release of results.
+results/recordings/
+results/runs/*/*/
