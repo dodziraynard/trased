@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* The landing page. Unlayered so it wins over the preflight reset. */
+html,body{overflow-x:clip}
+body{margin:0;background:#000}
+a{color:#fff;text-decoration:none}a:hover{color:#cfcfcf}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.ix{position:relative}
+.tag{display:none;position:absolute;top:-9px;left:-7px;background:#fff;color:#000;font:500 10px/1.3 'Geist Mono',monospace;padding:1px 4px;z-index:2;white-space:nowrap}
+.agent .ix{outline:1px dashed #fff;outline-offset:3px}
+.agent .tag{display:block}
+.agent .dim{opacity:.2}
+.fx{transition:opacity .25s}
+.hl{background:#1c1c1c;padding:3px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+input::placeholder{color:#8a8a8a}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+pre{margin:0;white-space:pre-wrap;word-break:break-word}
