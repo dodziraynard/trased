@@ -62,7 +62,34 @@ if [ -n "$DBHOST" ]; then
     [ "$(code -d "{\"url\":\"http://$DBHOST/\"}" "$U/v1/sessions/$S/navigate")" = 400 ] && pass "internal host refused" || fail "internal host refused"
 fi
 
+R=$(c "$U/v1/sessions/$S/markdown?max_chars=4000")
+echo "$R" | grep -q '"markdown":"' && echo "$R" | grep -qi 'sign in' && pass "whole-page markdown" || fail "markdown: $R"
+
+[ "$(c "$U/v1/sessions/$S/screenshot?full_page=true" | wc -c)" -gt 5000 ] && pass "full-page screenshot" || fail "full-page screenshot"
+
 [ "$(code -X DELETE "$U/v1/sessions/$S")" = 204 ] && pass "close" || fail "close"
 [ "$(code "$U/v1/sessions/$S/look")" = 404 ] && pass "closed session is gone" || fail "closed session is gone"
 S=""
+
+# One-shot capture: open, capture, destroy, in one call.
+R=$(c -d '{"url":"https://example.com","markdown":true,"max_chars":2000}' "$U/v1/capture")
+echo "$R" | grep -q 'Example Domain' && echo "$R" | grep -q '"status":200' && pass "capture as markdown" || fail "capture markdown: $R"
+
+c -d '{"url":"https://example.com","screenshot":true,"full_page":true,"viewport":{"width":390,"height":844},"delay_ms":500}' "$U/v1/capture" > /tmp/smoke.json
+grep -q '"format":"png"' /tmp/smoke.json && [ "$(wc -c < /tmp/smoke.json)" -gt 5000 ] && pass "capture as a screenshot" || fail "capture screenshot"
+
+[ "$(code -d '{"url":"https://example.com"}' "$U/v1/capture")" = 400 ] && pass "capture with nothing asked is refused" || fail "capture with nothing asked"
+
+# Every configured browser can hold a session at once, and one more is turned away.
+SLOTS=$(echo "$TRASED_BROWSER_SLOTS" | tr ',' '\n' | grep -c .)
+OPEN=""
+for i in $(seq 1 "$SLOTS"); do
+    ID=$(c -d '{"url":"https://example.com"}' "$U/v1/sessions" | sed -n 's/.*"id":"\([^"]*\)".*/\1/p')
+    [ -n "$ID" ] && OPEN="$OPEN $ID"
+done
+FULL=$(code -d '{"url":"https://example.com"}' "$U/v1/sessions")
+for ID in $OPEN; do c -o /dev/null -X DELETE "$U/v1/sessions/$ID"; done
+COUNT=$(echo $OPEN | wc -w)
+[ "$COUNT" = "$SLOTS" ] && [ "$FULL" = 503 ] && pass "$SLOTS sessions at once, the next is turned away" || fail "concurrency: opened $COUNT of $SLOTS, next answered $FULL"
+
 echo "ALL PASS"
