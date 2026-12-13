@@ -3,17 +3,26 @@ import type { MetaFunction } from "react-router";
 import DemoVideo from "~/components/demo-video";
 import WaveField from "~/components/wave-field";
 import { joinWaitlist } from "~/lib/api";
-import { DESCRIPTION, SITE, TITLE } from "~/lib/site";
+import { capture } from "~/lib/posthog.client";
+import { DESCRIPTION, OG_IMAGE, SITE, TITLE } from "~/lib/site";
 
 export const meta: MetaFunction = () => [
 	{ title: TITLE },
 	{ name: "description", content: DESCRIPTION },
 	{ tagName: "link", rel: "canonical", href: `${SITE}/` },
+	{ property: "og:site_name", content: "Trased" },
+	{ property: "og:type", content: "website" },
+	{ property: "og:url", content: `${SITE}/` },
 	{ property: "og:title", content: TITLE },
 	{ property: "og:description", content: DESCRIPTION },
-	{ property: "og:url", content: `${SITE}/` },
-	{ property: "og:type", content: "website" },
-	{ name: "twitter:card", content: "summary" }
+	{ property: "og:image", content: OG_IMAGE },
+	{ property: "og:image:width", content: "1200" },
+	{ property: "og:image:height", content: "630" },
+	{ property: "og:image:alt", content: "Trased: cloud browsers for AI agents. Even behind a login." },
+	{ name: "twitter:card", content: "summary_large_image" },
+	{ name: "twitter:title", content: TITLE },
+	{ name: "twitter:description", content: DESCRIPTION },
+	{ name: "twitter:image", content: OG_IMAGE }
 ];
 
 const HINT = "No spam. One email when your access is ready.";
@@ -54,6 +63,7 @@ export default function Home() {
 		try {
 			await joinWaitlist(address, "landing");
 			setJoined(true);
+			capture("waitlist_joined");
 		} catch {
 			setProblem("That did not go through. Try again in a moment.");
 		} finally {
