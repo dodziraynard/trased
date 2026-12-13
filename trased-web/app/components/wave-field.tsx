@@ -38,9 +38,7 @@ export default function WaveField({ phase, horizonAt, style }: { phase: number; 
 				for (let c = 0; c < cols; c++) {
 					const x = (c / (cols - 1)) * 2 - 1;
 					const wave =
-						Math.sin(x * 3.1 + tt * 2 + z * 2.4) * 0.5 +
-						Math.sin(x * 7.3 - tt * 1.3 + z * 5) * 0.18 +
-						Math.cos(z * 6 - tt) * 0.25;
+						Math.sin(x * 3.1 + tt * 2 + z * 2.4) * 0.5 + Math.sin(x * 7.3 - tt * 1.3 + z * 5) * 0.18 + Math.cos(z * 6 - tt) * 0.25;
 					const sx = W / 2 + (x * W * 1.15) / zz;
 					const sy = horizon + (H * 0.78) / zz - (wave * (H * 0.22)) / zz;
 					if (sx < -4 || sx > W + 4) continue;

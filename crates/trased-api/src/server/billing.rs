@@ -93,10 +93,25 @@ pub async fn checkout(State(state): State<Arc<AppState>>, headers: HeaderMap, Js
         ("subscription_data[metadata][product]", "trased"),
         ("allow_promotion_codes", "true"),
     ];
-    match user.stripe_customer_id.as_deref() {
-        Some(customer) => form.push(("customer", customer)),
-        None => form.push(("customer_email", user.email.as_str())),
-    }
+    // The customer is created by us, tagged as ours, before the checkout. The Stripe
+    // account is shared with another product, and this tag is how each tells its
+    // customers from the other's.
+    let customer = match user.stripe_customer_id.clone() {
+        Some(id) => id,
+        None => {
+            let made = stripe_post(&stripe.secret_key, "/customers", &[("email", user.email.as_str()), ("metadata[product]", "trased"), ("metadata[user_id]", user.id.as_str())]).await;
+            let id = match made.as_ref().map(|c| c["id"].as_str()) {
+                Ok(Some(id)) => id.to_string(),
+                Ok(None) => return server_error(anyhow::anyhow!("Stripe returned a customer without an id")),
+                Err(_) => return server_error(made.unwrap_err()),
+            };
+            if let Err(e) = db::users::set_stripe(&state.db, &user.id, Some(&id), None).await {
+                return server_error(e);
+            }
+            id
+        }
+    };
+    form.push(("customer", customer.as_str()));
     match stripe_post(&stripe.secret_key, "/checkout/sessions", &form).await {
         Ok(session) => Json(json!({ "url": session["url"] })).into_response(),
         Err(e) => server_error(e),
@@ -164,6 +179,10 @@ async fn apply(state: &AppState, stripe: &StripeConfig, event: &Value) -> anyhow
     let object = &event["data"]["object"];
     match event["type"].as_str().unwrap_or("") {
         "checkout.session.completed" => {
+            // Checkouts for the other product on this Stripe account arrive here too.
+            if object["metadata"]["product"].as_str() != Some("trased") {
+                return Ok(());
+            }
             let (Some(user_id), Some(plan)) = (object["client_reference_id"].as_str(), object["metadata"]["plan"].as_str()) else { return Ok(()) };
             db::users::set_stripe(&state.db, user_id, object["customer"].as_str(), object["subscription"].as_str()).await?;
             db::users::set_plan(&state.db, user_id, plans::get(plan).id).await?;

@@ -22,7 +22,20 @@ export const meta: MetaFunction = () => [
 	{ name: "twitter:card", content: "summary_large_image" },
 	{ name: "twitter:title", content: TITLE },
 	{ name: "twitter:description", content: DESCRIPTION },
-	{ name: "twitter:image", content: OG_IMAGE }
+	{ name: "twitter:image", content: OG_IMAGE },
+	{
+		"script:ld+json": {
+			"@context": "https://schema.org",
+			"@type": "SoftwareApplication",
+			name: "Trased",
+			applicationCategory: "DeveloperApplication",
+			operatingSystem: "Any",
+			url: `${SITE}/`,
+			description: DESCRIPTION,
+			offers: { "@type": "AggregateOffer", lowPrice: "0", highPrice: "79", priceCurrency: "USD", offerCount: 3 },
+			publisher: { "@type": "Organization", name: "Trased", url: `${SITE}/`, email: "founders@trased.dev" }
+		}
+	}
 ];
 
 const HINT = "No card needed. 100 browser minutes free every month.";
@@ -100,7 +113,7 @@ export default function Home() {
 								</svg>
 								<span style={{ fontSize: "17px", fontWeight: "600", letterSpacing: "-0.3px" }}>{"trased"}</span>
 							</a>
-							<div style={{ display: "flex", gap: "28px", fontSize: "14px", flexWrap: "wrap" }}>
+							<div className="navlinks" style={{ display: "flex", gap: "28px", fontSize: "14px", flexWrap: "wrap" }}>
 								<a href="#demo" style={{ color: "#a3a3a3" }}>
 									{"Demo"}
 								</a>
@@ -119,6 +132,9 @@ export default function Home() {
 								<a href="#pricing" style={{ color: "#a3a3a3" }}>
 									{"Pricing"}
 								</a>
+								<a href="/docs" style={{ color: "#a3a3a3" }}>
+									{"Docs"}
+								</a>
 							</div>
 						</div>
 						<a
@@ -133,7 +149,8 @@ export default function Home() {
 								display: "inline-flex",
 								alignItems: "center",
 								gap: "6px",
-								borderRadius: "4px"
+								borderRadius: "4px",
+								whiteSpace: "nowrap"
 							}}
 						>
 							{"Start free "}
@@ -554,9 +571,126 @@ export default function Home() {
 						</div>
 						<p style={{ flex: "1 1 380px", margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#a3a3a3", maxWidth: "480px" }}>
 							{
-								"Add one line and Claude Code, Cursor or any MCP client can open your app already signed in, read it, click through it and bring back what it finds."
+								"Add one line and your agent can open your app already signed in, read it, click through it and bring back what it finds. One address works in every MCP client."
 							}
 						</p>
+					</div>
+					<div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px", marginBottom: "16px" }}>
+						<span
+							className="mono"
+							style={{ fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", color: "#8a8a8a", marginRight: "8px" }}
+						>
+							{"Works with"}
+						</span>
+						<span
+							style={{
+								border: "1px solid #2a2a2a",
+								background: "#0a0a0a",
+								padding: "7px 12px",
+								fontSize: "14px",
+								color: "#fff",
+								whiteSpace: "nowrap"
+							}}
+						>
+							{"Claude Code"}
+						</span>
+						<span
+							style={{
+								border: "1px solid #2a2a2a",
+								background: "#0a0a0a",
+								padding: "7px 12px",
+								fontSize: "14px",
+								color: "#fff",
+								whiteSpace: "nowrap"
+							}}
+						>
+							{"Claude Desktop"}
+						</span>
+						<span
+							style={{
+								border: "1px solid #2a2a2a",
+								background: "#0a0a0a",
+								padding: "7px 12px",
+								fontSize: "14px",
+								color: "#fff",
+								whiteSpace: "nowrap"
+							}}
+						>
+							{"Cursor"}
+						</span>
+						<span
+							style={{
+								border: "1px solid #2a2a2a",
+								background: "#0a0a0a",
+								padding: "7px 12px",
+								fontSize: "14px",
+								color: "#fff",
+								whiteSpace: "nowrap"
+							}}
+						>
+							{"Codex"}
+						</span>
+						<span
+							style={{
+								border: "1px solid #2a2a2a",
+								background: "#0a0a0a",
+								padding: "7px 12px",
+								fontSize: "14px",
+								color: "#fff",
+								whiteSpace: "nowrap"
+							}}
+						>
+							{"Windsurf"}
+						</span>
+						<span
+							style={{
+								border: "1px solid #2a2a2a",
+								background: "#0a0a0a",
+								padding: "7px 12px",
+								fontSize: "14px",
+								color: "#fff",
+								whiteSpace: "nowrap"
+							}}
+						>
+							{"VS Code"}
+						</span>
+						<span
+							style={{
+								border: "1px solid #2a2a2a",
+								background: "#0a0a0a",
+								padding: "7px 12px",
+								fontSize: "14px",
+								color: "#fff",
+								whiteSpace: "nowrap"
+							}}
+						>
+							{"Gemini CLI"}
+						</span>
+						<span
+							style={{
+								border: "1px solid #2a2a2a",
+								background: "#0a0a0a",
+								padding: "7px 12px",
+								fontSize: "14px",
+								color: "#fff",
+								whiteSpace: "nowrap"
+							}}
+						>
+							{"Zed"}
+						</span>
+						<span
+							style={{
+								border: "1px solid #2a2a2a",
+								background: "#0a0a0a",
+								padding: "7px 12px",
+								fontSize: "14px",
+								color: "#fff",
+								whiteSpace: "nowrap"
+							}}
+						>
+							{"Hermes"}
+						</span>
+						<span style={{ padding: "7px 4px", fontSize: "14px", color: "#a3a3a3", whiteSpace: "nowrap" }}>{"and any MCP client"}</span>
 					</div>
 					<div style={{ border: "1px solid #1f1f1f", background: "#0a0a0a" }}>
 						<div
@@ -916,7 +1050,7 @@ export default function Home() {
 							}
 						</p>
 					</div>
-					<div className="mono" style={{ border: "1px solid #1f1f1f", background: "#0a0a0a", fontSize: "12.5px" }}>
+					<div className="mono guard" style={{ border: "1px solid #1f1f1f", background: "#0a0a0a", fontSize: "12.5px" }}>
 						<div
 							style={{
 								display: "grid",
@@ -1308,7 +1442,9 @@ export default function Home() {
 							</div>
 							<div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
 								<span style={{ color: "#8a8a8a", fontSize: "13px" }}>{"Developers"}</span>
-								<a href="#pricing">{"Pricing"}</a>
+								<a href="/docs">{"Docs"}</a>
+								<a href="/browser-mcp">{"Browser MCP setup"}</a>
+								<a href="/pricing">{"Pricing"}</a>
 								<a href="/login">{"Sign in"}</a>
 							</div>
 						</div>

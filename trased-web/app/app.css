@@ -1,22 +1,130 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+	--font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* The landing page. Unlayered so it wins over the preflight reset. */
-html,body{overflow-x:clip}
-body{margin:0;background:#000}
-a{color:#fff;text-decoration:none}a:hover{color:#cfcfcf}
-.mono{font-family:'Geist Mono',ui-monospace,monospace}
-.ix{position:relative}
-.tag{display:none;position:absolute;top:-9px;left:-7px;background:#fff;color:#000;font:500 10px/1.3 'Geist Mono',monospace;padding:1px 4px;z-index:2;white-space:nowrap}
-.agent .ix{outline:1px dashed #fff;outline-offset:3px}
-.agent .tag{display:block}
-.agent .dim{opacity:.2}
-.fx{transition:opacity .25s}
-.hl{background:#1c1c1c;padding:3px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-input::placeholder{color:#8a8a8a}
-input:focus,button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
-pre{margin:0;white-space:pre-wrap;word-break:break-word}
+/* The landing page's base styles. In the base layer, after the preflight
+   reset, so they beat the reset but a utility class on an element (a white
+   button's black text, say) still beats them. */
+@layer base {
+	html,
+	body {
+		overflow-x: clip;
+	}
+	body {
+		margin: 0;
+		background: #000;
+	}
+	a {
+		color: #fff;
+		text-decoration: none;
+	}
+	a:hover {
+		color: #cfcfcf;
+	}
+	.mono {
+		font-family: "Geist Mono", ui-monospace, monospace;
+	}
+	.ix {
+		position: relative;
+	}
+	.tag {
+		display: none;
+		position: absolute;
+		top: -9px;
+		left: -7px;
+		background: #fff;
+		color: #000;
+		font:
+			500 10px/1.3 "Geist Mono",
+			monospace;
+		padding: 1px 4px;
+		z-index: 2;
+		white-space: nowrap;
+	}
+	.agent .ix {
+		outline: 1px dashed #fff;
+		outline-offset: 3px;
+	}
+	.agent .tag {
+		display: block;
+	}
+	.agent .dim {
+		opacity: 0.2;
+	}
+	.fx {
+		transition: opacity 0.25s;
+	}
+	.hl {
+		background: #1c1c1c;
+		padding: 3px 8px;
+		box-decoration-break: clone;
+		-webkit-box-decoration-break: clone;
+	}
+	input::placeholder {
+		color: #8a8a8a;
+	}
+	input:focus,
+	button:focus-visible,
+	a:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
+	}
+	pre {
+		margin: 0;
+		white-space: pre-wrap;
+		word-break: break-word;
+	}
+}
+
+/* Phones. The landing page is laid out with inline styles, so these need
+   !important to reach it. Wide mock-ups scroll sideways inside their own box
+   instead of being squeezed until their text stacks one word per line. */
+@media (max-width: 720px) {
+	.navlinks {
+		display: none !important;
+	}
+	h1 {
+		font-size: 40px !important;
+		line-height: 1.08 !important;
+		letter-spacing: -1.2px !important;
+	}
+	h2 {
+		font-size: 28px !important;
+		line-height: 1.15 !important;
+		letter-spacing: -0.6px !important;
+	}
+	section[id]:not(#top) {
+		padding-top: 72px !important;
+		padding-left: 20px !important;
+		padding-right: 20px !important;
+	}
+	section#top > div {
+		padding-left: 20px !important;
+		padding-right: 20px !important;
+		padding-top: 44px !important;
+	}
+	section#pricing {
+		padding-bottom: 72px !important;
+	}
+	header > div,
+	footer > div {
+		padding-left: 20px !important;
+		padding-right: 20px !important;
+	}
+	.agent,
+	.human,
+	.guard {
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+	.agent > *,
+	.human > * {
+		min-width: 680px;
+	}
+	.guard > div {
+		min-width: 600px;
+	}
+}

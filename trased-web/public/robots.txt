@@ -1,2 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /dashboard
+Disallow: /auth/
+
+Sitemap: https://trased.dev/sitemap.xml
