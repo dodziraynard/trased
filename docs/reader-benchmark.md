@@ -4,6 +4,21 @@ Written 13 December 2026 for whoever picks this up with a terminal on the server
 It covers the goal, the numbers to hit, how to measure them, what is wrong with the
 reader today, and where everything lives.
 
+## Repositories
+
+- **Trased** (this repo, private): https://github.com/dodziraynard/trased. Default branch `main`.
+- **Kario** (the first customer; its screenshot and page-reading tools call Trased): https://github.com/karioai/kario
+- Live: https://trased.dev (site), https://api.trased.dev (API), https://api.trased.dev/mcp (MCP), https://trased.dev/docs/api (reference)
+
+The readers to benchmark against:
+
+- Playwright MCP: https://github.com/microsoft/playwright-mcp
+- agent-browser: https://github.com/vercel-labs/agent-browser
+- Stagehand: https://github.com/browserbase/stagehand
+- browser-use: https://github.com/browser-use/browser-use
+- Chrome DevTools MCP: https://github.com/ChromeDevTools/chrome-devtools-mcp
+- WebClaw: https://github.com/kuroko1t/webclaw
+
 ## The goal
 
 Trased's reader is the part that turns a live page into short text an agent can act on
@@ -168,7 +183,6 @@ Sources:
 - https://itnext.io/why-does-playwright-mcp-use-so-many-tokens-da56b6dbd2db
 - https://dev.to/kuroko1t/how-accessibility-tree-formatting-affects-token-cost-in-browser-mcps-n2a
 - https://python.plainenglish.io/6-ways-to-translate-a-web-page-into-llm-context-using-python-545228458f9c
-- https://github.com/vercel-labs/agent-browser
 - https://arxiv.org/abs/2605.29397 (observation reduction; coverage as a proxy)
 - https://arxiv.org/abs/2510.03204 (FocusAgent)
 - https://arxiv.org/abs/2508.04412 (D2Snap)
