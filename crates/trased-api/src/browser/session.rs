@@ -35,6 +35,8 @@ pub struct Session {
     /// Things done on the caller's behalf since they last read the page.
     pub notes: Mutex<Vec<String>>,
     pub accept_cookie_banners: bool,
+    /// What the browser calls itself to sites, set once when the session opens (see `page::identity`).
+    pub identity: std::sync::OnceLock<Value>,
     /// The size of the window pages are laid out in.
     pub viewport: (u32, u32),
     /// Requests to ad and tracker hosts are refused.
@@ -226,6 +228,7 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
             elements: Mutex::default(),
             notes: Mutex::default(),
             accept_cookie_banners: browser.accept_cookie_banners,
+            identity: std::sync::OnceLock::new(),
             viewport: opts.viewport,
             block_ads: opts.block_ads,
         });
@@ -279,6 +282,10 @@ fn watch_frames(session: &Arc<Session>) {
                         title: info["title"].as_str().unwrap_or_default().to_string(),
                     });
                     let _ = session.cdp.call("DOM.enable", json!({}), Some(child)).await;
+                    // A frame from another site is its own process, and introduces itself separately.
+                    if let Some(identity) = session.identity.get() {
+                        let _ = session.cdp.call("Emulation.setUserAgentOverride", identity.clone(), Some(child)).await;
+                    }
                     if session.block_ads {
                         let _ = session.cdp.call("Network.enable", json!({}), Some(child)).await;
                         let _ = session.cdp.call("Network.setBlockedURLs", json!({ "urls": super::blocklist::patterns() }), Some(child)).await;

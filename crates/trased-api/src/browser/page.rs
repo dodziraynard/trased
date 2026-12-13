@@ -28,10 +28,44 @@ pub async fn prepare(s: &Session) -> anyhow::Result<()> {
     if s.block_ads {
         s.call("Network.setBlockedURLs", json!({ "urls": super::blocklist::patterns() })).await?;
     }
+    // Chrome without a window calls itself "HeadlessChrome". It is the same Chrome, so say Chrome:
+    // sites that sniff the name otherwise serve a different page than a person would get.
+    if let Ok(version) = s.cdp.call("Browser.getVersion", json!({}), None).await
+        && let Some(identity) = identity(&version)
+    {
+        s.call("Emulation.setUserAgentOverride", identity.clone()).await?;
+        let _ = s.identity.set(identity);
+    }
     // No scrollbars: they take width from the page and show up in pictures.
     s.call("Emulation.setScrollbarsHidden", json!({ "hidden": true })).await?;
     s.call("Emulation.setDeviceMetricsOverride", json!({ "width": s.viewport.0, "height": s.viewport.1, "deviceScaleFactor": 1, "mobile": false })).await?;
     Ok(())
+}
+
+/// The user agent and client hints of this Chrome with "Headless" taken out of its name, as
+/// parameters for `Emulation.setUserAgentOverride`. None when the browser already says Chrome.
+pub fn identity(version: &Value) -> Option<Value> {
+    let agent = version["userAgent"].as_str()?;
+    if !agent.contains("HeadlessChrome") {
+        return None;
+    }
+    // "HeadlessChrome/158.0.8127.107" or "Chrome/158.0.8127.107"
+    let full = version["product"].as_str().and_then(|p| p.split('/').nth(1)).unwrap_or_default().to_string();
+    let major = full.split('.').next().unwrap_or_default().to_string();
+    let brands = |v: &str| json!([{ "brand": "Chromium", "version": v }, { "brand": "Google Chrome", "version": v }, { "brand": "Not?A_Brand", "version": "99" }]);
+    Some(json!({
+        "userAgent": agent.replace("HeadlessChrome", "Chrome"),
+        "userAgentMetadata": {
+            "brands": brands(&major),
+            "fullVersionList": brands(&full),
+            "platform": "Linux",
+            "platformVersion": "",
+            "architecture": "x86",
+            "bitness": "64",
+            "model": "",
+            "mobile": false
+        }
+    }))
 }
 
 /// Waits for the page's load event, or gives up quietly: a slow page is still
@@ -751,5 +785,20 @@ mod tests {
         for part in ["# Guide", "**£12**", "[the report](https://x.test/a)", "- Seats", "  - CSV", "1. Sign up", "| Plan | Price |", "| Pro  | £12   |", "```\ncurl x.test\n```", "![Logo](https://x.test/l.png)"] {
             assert!(md.contains(part), "missing {part:?} in:\n{md}");
         }
+    }
+}
+
+#[cfg(test)]
+mod identity_tests {
+    use super::*;
+
+    #[test]
+    fn headless_is_taken_out_of_the_name() {
+        let v = json!({ "product": "HeadlessChrome/158.0.8127.107", "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" });
+        let id = identity(&v).unwrap();
+        assert_eq!(id["userAgent"], "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36");
+        assert_eq!(id["userAgentMetadata"]["brands"][1], json!({ "brand": "Google Chrome", "version": "158" }));
+        assert_eq!(id["userAgentMetadata"]["fullVersionList"][1]["version"], "158.0.8127.107");
+        assert!(identity(&json!({ "product": "Chrome/158.0.8127.107", "userAgent": "Mozilla/5.0 Chrome/158.0.0.0 Safari/537.36" })).is_none());
     }
 }
