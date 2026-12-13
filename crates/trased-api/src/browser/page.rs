@@ -54,9 +54,27 @@ async fn wait_for_load(s: &Session, mut events: tokio::sync::broadcast::Receiver
         }
     })
     .await;
-    // Give scripts that run on load a moment to paint.
-    tokio::time::sleep(Duration::from_millis(150)).await;
+    settle(s).await;
     status
+}
+
+/// Waits for the page to stop building itself. The load event fires before
+/// most sites have finished: scripts go on adding content, popups and sign-in
+/// buttons. Done when the element count holds still for a quarter second, or
+/// after a second and a half.
+async fn settle(s: &Session) {
+    let count = || async {
+        s.call("Runtime.evaluate", json!({ "expression": "document.getElementsByTagName('*').length", "returnByValue": true })).await.ok().and_then(|r| r["result"]["value"].as_i64())
+    };
+    let mut last = count().await;
+    for _ in 0..6 {
+        tokio::time::sleep(Duration::from_millis(250)).await;
+        let now = count().await;
+        if now.is_some() && now == last {
+            return;
+        }
+        last = now;
+    }
 }
 
 /// `{ url, title, viewport }` of the page as it is now.
@@ -152,6 +170,8 @@ struct Reading {
     said: std::collections::HashSet<String>,
     controls: usize,
     full: bool,
+    /// The last line, if it is loose text: its index and where the text sits on screen.
+    last_text: Option<(usize, (f64, f64))>,
 }
 
 /// Adds one accessibility tree to the reading: the page's own, a same-site
@@ -222,6 +242,22 @@ async fn read_tree(s: &Session, placed: Option<&Placed>, frame_id: Option<&str>,
         if matches!(role, "cell" | "columnheader") && holds_listed.contains(n["nodeId"].as_str().unwrap_or_default()) {
             continue;
         }
+        // A heading that is one link, word for word, is said by the link.
+        if role == "heading" && holds_listed.contains(n["nodeId"].as_str().unwrap_or_default()) {
+            let mut below = children(n);
+            let mut echoed = false;
+            while let Some(id) = below.pop() {
+                let Some(c) = by_id.get(id.as_str()) else { continue };
+                if listed(c) && c["name"]["value"].as_str().map(str::trim) == Some(name.trim()) {
+                    echoed = true;
+                    break;
+                }
+                below.extend(children(c));
+            }
+            if echoed {
+                continue;
+            }
+        }
         // A context line with nothing in it says nothing. (A nameless control stays: it can still be clicked.)
         if !interactive && name.trim().is_empty() {
             continue;
@@ -276,9 +312,26 @@ async fn read_tree(s: &Session, placed: Option<&Placed>, frame_id: Option<&str>,
             out.lines.push(line);
             out.controls += 1;
             spoken_for.extend(children(n));
+        } else if role == "StaticText" {
+            // A sentence with a link or a bold word in it arrives in pieces. Pieces that
+            // follow one another on the same or the next line of text are one sentence.
+            let here = rect.map(|(y, h)| (y, h.max(1.0)));
+            let joins = match (out.last_text, here) {
+                (Some((at, (y0, h0))), Some((y, h))) => at + 1 == out.lines.len() && (y - y0).abs() <= 1.6 * h.max(h0),
+                _ => false,
+            };
+            if joins && let Some(line) = out.lines.last_mut().filter(|l| l.chars().count() < 240) {
+                line.pop(); // the closing quote
+                line.push(' ');
+                line.push_str(&clip(name));
+                line.push('"');
+            } else {
+                out.lines.push(format!("  text \"{}\"", clip(name)));
+            }
+            out.last_text = here.map(|r| (out.lines.len() - 1, r));
         } else {
             out.lines.push(format!("  {role} \"{}\"", clip(name)));
-            if role != "StaticText" && role != "dialog" {
+            if role != "dialog" {
                 spoken_for.extend(children(n));
             }
         }
@@ -305,7 +358,7 @@ pub async fn look(s: &Session) -> anyhow::Result<Value> {
     let height = page["viewport"]["height"].as_f64().unwrap_or(800.0);
     let width = page["viewport"]["width"].as_f64().unwrap_or(1280.0);
     let Frames { same_site, elsewhere: placed } = frames(s, width, height).await;
-    let mut out = Reading { lines: Vec::new(), said: Default::default(), controls: 0, full: false };
+    let mut out = Reading { lines: Vec::new(), said: Default::default(), controls: 0, full: false, last_text: None };
 
     let header = |p: &Placed| {
         let title = if p.frame.title.trim().is_empty() { "embedded frame" } else { p.frame.title.trim() };
@@ -338,11 +391,13 @@ pub async fn look(s: &Session) -> anyhow::Result<Value> {
 /// it. Returns the button's label. A button only counts inside something that
 /// says it is about cookies or consent, so an ordinary "OK" is left alone.
 const ACCEPT_BANNER: &str = r#"(() => {
-  const WORD = /^(accept( all)?( cookies)?|accept (and|&) (continue|close)|allow all( cookies)?|i agree|agree( (and|&) (continue|close))?|i accept|accept everything|yes,? i(’|')m happy|got it|ok(ay)?)\.?$/i;
+  const WORD = /^(accept( all| additional| optional| the)?( cookies)?|accept (and|&) (continue|close)|allow( all)?( cookies)?|i agree|agree( (and|&) (continue|close))?|i accept|accept everything|yes,? i(’|')m happy|got it|ok(ay)?)\.?$/i;
   const CTX = /cookie|consent|gdpr|onetrust|didomi|sp_message|truste|\bcmp\b/i;
   let framed = false;
   try { framed = window.top !== window; } catch (e) { framed = true; }
-  const whole = framed && CTX.test((document.title || '') + ' ' + (document.body ? document.body.innerText.slice(0, 2000) : ''));
+  // A frame that talks about cookies is a banner. So is a whole page that sites send you to before the real one.
+  const gate = !framed && (/(^|\.)consent\./.test(location.hostname) || /consent|before you continue|cookie (policy|settings|preferences)/i.test(document.title || ''));
+  const whole = gate || (framed && CTX.test((document.title || '') + ' ' + (document.body ? document.body.innerText.slice(0, 2000) : '')));
   for (const b of document.querySelectorAll('button, [role=button], a, input[type=button], input[type=submit]')) {
     const name = (b.innerText || b.value || b.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ');
     if (!name || name.length > 40 || !WORD.test(name)) continue;
@@ -365,11 +420,26 @@ async fn accept_banners(s: &Session) {
     if !s.accept_cookie_banners {
         return;
     }
+    let mut events = s.cdp.subscribe();
     if let Some(label) = accept_banner(s).await {
         tracing::info!(session = s.id, label, "cookie banner accepted");
         s.notes.lock().await.push(format!("A cookie banner was accepted for you (\"{}\").", clip(&label)));
-        // Let the banner go before anything reads or clicks the page.
-        tokio::time::sleep(Duration::from_millis(350)).await;
+        // Some sites put consent on a page of its own and send you on once you accept. If
+        // that is happening, wait for where it lands; otherwise just let the banner go.
+        let leaving = tokio::time::timeout(Duration::from_millis(600), async {
+            loop {
+                match events.recv().await {
+                    Ok(e) if e.method == "Page.frameStartedLoading" && e.session_id.as_deref() == Some(s.target.as_str()) => break true,
+                    Ok(_) | Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
+                    Err(_) => break false,
+                }
+            }
+        })
+        .await
+        .unwrap_or(false);
+        if leaving {
+            wait_for_load(s, events, LOAD_TIMEOUT, None).await;
+        }
     }
 }
 
