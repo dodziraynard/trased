@@ -41,6 +41,10 @@ pub struct Session {
     pub viewport: (u32, u32),
     /// Requests to ad and tracker hosts are refused.
     pub block_ads: bool,
+    /// The saved profile this session started from and saves back to: whose it is, and its name.
+    pub profile: Option<(String, String)>,
+    /// Local storage of the sites visited, by origin, kept for the profile.
+    pub storage: Mutex<HashMap<String, serde_json::Map<String, Value>>>,
 }
 
 /// A frame rendered out of process, reached through its own CDP session.
@@ -115,6 +119,8 @@ impl Session {
 #[derive(Default)]
 pub struct Sessions {
     map: RwLock<HashMap<String, Arc<Session>>>,
+    /// Profiles a session is using or about to: two sessions on one profile would overwrite each other.
+    profiles: Mutex<std::collections::HashSet<(String, String)>>,
 }
 
 impl Sessions {
@@ -149,10 +155,12 @@ impl Sessions {
 }
 
 /// How a session is set up. The defaults suit an agent working in an app.
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 pub struct OpenOptions {
     pub viewport: (u32, u32),
     pub block_ads: bool,
+    /// The saved profile to start from and save back to.
+    pub profile: Option<String>,
 }
 
 /// What stops a session opening, as the caller should hear it.
@@ -174,7 +182,7 @@ pub async fn open_within_plan(browser: &Browser, db: &PgPool, key_id: &str, raw_
 
 impl Default for OpenOptions {
     fn default() -> Self {
-        Self { viewport: (1280, 800), block_ads: false }
+        Self { viewport: (1280, 800), block_ads: false, profile: None }
     }
 }
 
@@ -185,9 +193,15 @@ pub const MAX_VIEWPORT: u32 = 3840;
 
 impl OpenOptions {
     /// Sizes outside what a real screen has are pulled back into range.
+    /// The same options, starting from and saving to the named profile.
+    pub fn with_profile(mut self, profile: Option<String>) -> Self {
+        self.profile = profile.map(|p| p.trim().to_string()).filter(|p| !p.is_empty());
+        self
+    }
+
     pub fn sized(width: Option<u32>, height: Option<u32>, block_ads: bool) -> Self {
         let d = Self::default();
-        Self { viewport: (width.unwrap_or(d.viewport.0).clamp(MIN_VIEWPORT.0, MAX_VIEWPORT), height.unwrap_or(d.viewport.1).clamp(MIN_VIEWPORT.1, MAX_VIEWPORT)), block_ads }
+        Self { viewport: (width.unwrap_or(d.viewport.0).clamp(MIN_VIEWPORT.0, MAX_VIEWPORT), height.unwrap_or(d.viewport.1).clamp(MIN_VIEWPORT.1, MAX_VIEWPORT)), block_ads, profile: None }
     }
 }
 
@@ -202,10 +216,54 @@ pub enum OpenError {
 pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<String>, raw_url: &str, opts: OpenOptions) -> Result<(Arc<Session>, Value), OpenError> {
     let url = super::net::check_url(raw_url, browser.allow_private).await.map_err(OpenError::Rejected)?;
 
-    let (slot, ws) = browser.pool.lease("headless").await.map_err(|e| match e {
-        PoolError::NoneFree => OpenError::Busy,
-        PoolError::Failed(e) => OpenError::Failed(e),
-    })?;
+    // A profile is one browser's state: claim it before anything else, so two sessions never share one.
+    let profile = match &opts.profile {
+        Some(name) if !db::profiles::valid_name(name) => {
+            return Err(OpenError::Rejected("A profile name is 1 to 64 letters, digits, dashes or underscores".into()));
+        }
+        Some(name) => Some((db::profiles::owner_of(owner.as_deref(), key_id), name.clone())),
+        None => None,
+    };
+    let saved = match &profile {
+        Some((whose, name)) => {
+            if !browser.sessions.profiles.lock().await.insert((whose.clone(), name.clone())) {
+                return Err(OpenError::Rejected(format!("Profile \"{name}\" is in use by another session. Close that session first, or use a different profile.")));
+            }
+            let found = async {
+                let state = db::profiles::load(db, whose, name).await?;
+                let full = state.is_none() && db::profiles::count(db, whose).await? >= db::profiles::MAX;
+                anyhow::Ok((state, full))
+            };
+            match found.await {
+                Ok((_, true)) => {
+                    browser.sessions.profiles.lock().await.remove(&(whose.clone(), name.clone()));
+                    return Err(OpenError::Rejected(format!("You have {} profiles, the most an account keeps. Delete one you no longer use.", db::profiles::MAX)));
+                }
+                Ok((state, false)) => state,
+                Err(e) => {
+                    browser.sessions.profiles.lock().await.remove(&(whose.clone(), name.clone()));
+                    return Err(OpenError::Failed(e));
+                }
+            }
+        }
+        None => None,
+    };
+    let unclaim = || async {
+        if let Some(p) = &profile {
+            browser.sessions.profiles.lock().await.remove(p);
+        }
+    };
+
+    let (slot, ws) = match browser.pool.lease("headless").await {
+        Ok(leased) => leased,
+        Err(e) => {
+            unclaim().await;
+            return Err(match e {
+                PoolError::NoneFree => OpenError::Busy,
+                PoolError::Failed(e) => OpenError::Failed(e),
+            });
+        }
+    };
 
     let started = async {
         let cdp = Cdp::connect(&ws).await?;
@@ -231,9 +289,14 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
             identity: std::sync::OnceLock::new(),
             viewport: opts.viewport,
             block_ads: opts.block_ads,
+            profile: profile.clone(),
+            storage: Mutex::default(),
         });
         watch_frames(&session);
         page::prepare(&session).await?;
+        if let Some(state) = &saved {
+            super::profile::restore(&session, state).await?;
+        }
         let info = page::navigate(&session, url.as_str()).await?;
         anyhow::Ok((session, info))
     }
@@ -243,12 +306,14 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
         Ok(ok) => ok,
         Err(e) => {
             browser.pool.release(slot).await;
+            unclaim().await;
             return Err(OpenError::Failed(e));
         }
     };
 
     if let Err(e) = db::browser_sessions::started(db, &session.id, key_id, url.as_str()).await {
         browser.pool.release(slot).await;
+        unclaim().await;
         return Err(OpenError::Failed(e));
     }
     browser.sessions.map.write().await.insert(session.id.clone(), session.clone());
@@ -314,6 +379,18 @@ fn watch_frames(session: &Arc<Session>) {
 /// Ends a session: the browser is killed and its profile wiped. Safe to call twice.
 pub async fn close(browser: &Browser, db: &PgPool, id: &str, reason: &str) {
     let Some(session) = browser.sessions.map.write().await.remove(id) else { return };
+    // Before the browser is destroyed, keep what the next session with this profile starts from.
+    if let Some((whose, name)) = &session.profile {
+        let kept = async {
+            let _turn = session.turn.lock().await;
+            let state = tokio::time::timeout(Duration::from_secs(10), super::profile::capture(&session)).await??;
+            db::profiles::save(db, whose, name, &state).await
+        };
+        if let Err(e) = kept.await {
+            tracing::warn!(session = id, profile = name, error = format!("{e:#}"), "profile not saved");
+        }
+        browser.sessions.profiles.lock().await.remove(&(whose.clone(), name.clone()));
+    }
     browser.pool.release(session.slot).await;
     if let Err(e) = db::browser_sessions::ended(db, id, reason).await {
         tracing::warn!(session = id, error = format!("{e:#}"), "session end not recorded");

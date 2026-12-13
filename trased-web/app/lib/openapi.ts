@@ -73,6 +73,19 @@ Using an agent? The same browser is an MCP server: see [Browser MCP](${SITE}/doc
 
 Pass an id to \`act\` to click it or type into it. Ids change when the page changes, so use the ones from the latest look.
 
+## Staying signed in
+
+Give a session a \`profile\` name and it starts with the cookies and site storage the last session with that name ended with, then saves them again when it closes. Sign in once, and later sessions with the same profile are already signed in:
+
+\`\`\`bash
+curl ${API}/v1/sessions \\
+  -H "Authorization: Bearer $TRASED_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"url": "https://app.example.com/login", "profile": "acme-admin"}'
+\`\`\`
+
+One session uses a profile at a time. Close the session to save it; a session that times out is saved too. \`/v1/capture\` takes \`profile\` as well, so one call can read a signed-in page. See [Profiles](#tag/profiles).
+
 ## What Trased does for you
 
 - **Cookie banners** are accepted as a page loads, in the page and in its frames.
@@ -82,7 +95,7 @@ Pass an id to \`act\` to click it or type into it. Ids change when the page chan
 
 ## Limits
 
-A session closes after 5 minutes without a call, and at 20 minutes. Your plan sets how many browsers you can have open at once and how much browser time you have each month: see [pricing](${SITE}/pricing). A viewport is between 320×240 and 3840×3840, so 4K fits in either orientation. A size outside that is brought to the nearest one allowed, and the answer's \`viewport\` says what was used.
+A session closes after 5 minutes without a call, and at 20 minutes. An account keeps up to 50 profiles. Your plan sets how many browsers you can have open at once and how much browser time you have each month: see [pricing](${SITE}/pricing). A viewport is between 320×240 and 3840×3840, so 4K fits in either orientation. A size outside that is brought to the nearest one allowed, and the answer's \`viewport\` says what was used.
 
 ## Errors
 
@@ -141,7 +154,12 @@ export const openapi = {
 			description: "A browser that stays open while you work in it, so cookies and sign-ins carry from one step to the next."
 		},
 		{ name: "Look and act", description: "Read what is on screen, then click, type and press keys." },
-		{ name: "Outputs", description: "Take the page away: as markdown, as a picture, or whole." }
+		{ name: "Outputs", description: "Take the page away: as markdown, as a picture, or whole." },
+		{
+			name: "Profiles",
+			description:
+				"Saved sign-ins. A profile holds the cookies and site storage a session ended with, under a name you choose, and belongs to your account."
+		}
 	],
 	paths: {
 		"/v1/capture": {
@@ -215,6 +233,7 @@ export const openapi = {
 							url: "https://example.com/",
 							title: "Example Domain",
 							viewport: VIEWPORT,
+							profile: null,
 							idle_timeout_seconds: 300,
 							max_seconds: 1200
 						})
@@ -419,11 +438,62 @@ export const openapi = {
 					...refusals
 				}
 			}
+		},
+		"/v1/profiles": {
+			get: {
+				tags: ["Profiles"],
+				operationId: "listProfiles",
+				summary: "List profiles",
+				description: "Your saved profiles, the most recently used first. Their contents are never returned.",
+				responses: {
+					"200": {
+						description: "The profiles.",
+						content: {
+							"application/json": {
+								schema: { type: "object", properties: { profiles: { type: "array", items: { $ref: "#/components/schemas/Profile" } } } },
+								example: {
+									profiles: [{ name: "acme-admin", cookies: 14, created_at: "2026-12-13T13:25:14Z", updated_at: "2026-12-13T14:02:51Z" }]
+								}
+							}
+						}
+					},
+					"401": refusals["401"]
+				}
+			}
+		},
+		"/v1/profiles/{name}": {
+			delete: {
+				tags: ["Profiles"],
+				operationId: "deleteProfile",
+				summary: "Delete a profile",
+				description: "Erases the profile and the sign-ins it holds. The next session with that name starts empty.",
+				parameters: [{ name: "name", in: "path", required: true, schema: { $ref: "#/components/schemas/ProfileName" } }],
+				responses: {
+					"204": { description: "Deleted." },
+					"401": refusals["401"],
+					"404": error("No profile has that name.", "No such profile")
+				}
+			}
 		}
 	},
 	components: {
 		securitySchemes: { apiKey: { type: "http", scheme: "bearer", description: `An API key from your [dashboard](${SITE}/dashboard).` } },
 		schemas: {
+			ProfileName: {
+				type: "string",
+				pattern: "^[A-Za-z0-9_-]{1,64}$",
+				description: "A saved profile to start from and save back to. A name you have not used yet starts a new, empty profile.",
+				example: "acme-admin"
+			},
+			Profile: {
+				type: "object",
+				properties: {
+					name: { type: "string" },
+					cookies: { type: "integer", description: "How many cookies it holds." },
+					created_at: { type: "string", format: "date-time" },
+					updated_at: { type: "string", format: "date-time", description: "When a session last saved to it." }
+				}
+			},
 			Error: {
 				type: "object",
 				required: ["error"],
@@ -457,7 +527,8 @@ export const openapi = {
 						description: "Wait this long after the page loads, for pages that animate in."
 					},
 					block_ads: { type: "boolean", default: true, description: "Don't load ads and trackers." },
-					max_chars: { type: "integer", maximum: 400000, description: "Cut the markdown at this many characters." }
+					max_chars: { type: "integer", maximum: 400000, description: "Cut the markdown at this many characters." },
+					profile: { $ref: "#/components/schemas/ProfileName" }
 				}
 			},
 			Capture: {
@@ -478,7 +549,8 @@ export const openapi = {
 				properties: {
 					url: { type: "string", description: "An http or https address." },
 					viewport: { $ref: "#/components/schemas/Viewport" },
-					block_ads: { type: "boolean", default: false, description: "Don't load ads and trackers." }
+					block_ads: { type: "boolean", default: false, description: "Don't load ads and trackers." },
+					profile: { $ref: "#/components/schemas/ProfileName" }
 				}
 			},
 			Session: {
@@ -488,6 +560,7 @@ export const openapi = {
 					url: { type: "string" },
 					title: { type: "string" },
 					viewport: { $ref: "#/components/schemas/Viewport" },
+					profile: { type: ["string", "null"], description: "The saved profile the session is using, if any." },
 					idle_timeout_seconds: { type: "integer", description: "The session closes after this long without a call." },
 					max_seconds: { type: "integer", description: "The longest a session stays open." }
 				}

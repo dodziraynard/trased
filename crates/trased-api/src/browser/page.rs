@@ -121,6 +121,7 @@ pub async fn info(s: &Session) -> anyhow::Result<Value> {
 }
 
 pub async fn navigate(s: &Session, url: &str) -> anyhow::Result<Value> {
+    super::profile::remember_storage(s).await;
     let events = s.cdp.subscribe();
     let r = s.call("Page.navigate", json!({ "url": url })).await?;
     if let Some(err) = r["errorText"].as_str().filter(|e| !e.is_empty()) {

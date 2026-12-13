@@ -8,7 +8,10 @@ const DESCRIPTION =
 	"Give your agent a real cloud browser over MCP. One address works in Claude Code, Claude Desktop, Cursor, VS Code and other MCP clients: open pages, read them, click, type and take screenshots.";
 
 const TOOLS = [
-	["open", "Start a browser on a URL. Returns the page as text, with an id before each control."],
+	[
+		"open",
+		"Start a browser on a URL. Returns the page as text, with an id before each control. Give it a profile name to start signed in."
+	],
 	["look", "What is on screen now: headings, text and the controls you can act on."],
 	["read", "The whole page as markdown, below the fold included."],
 	["click", "A real mouse click on a control, by id. Refused with a reason if something covers it."],

@@ -11,6 +11,8 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 
 use super::super::auth::api_key;
+use super::super::server_error;
+use crate::db;
 use super::super::state::AppState;
 use base64::Engine;
 
@@ -45,6 +47,8 @@ pub struct OpenRequest {
     /// Refuse requests to ad and tracker hosts.
     #[serde(default)]
     pub block_ads: bool,
+    /// Start from this saved profile, and save back to it when the session closes.
+    pub profile: Option<String>,
 }
 
 #[derive(Debug, Default, Deserialize)]
@@ -69,7 +73,7 @@ pub async fn open(State(state): State<Arc<AppState>>, headers: HeaderMap, Json(b
         Ok(k) => k,
         Err(r) => return r,
     };
-    let opts = OpenOptions::sized(body.viewport.width, body.viewport.height, body.block_ads);
+    let opts = OpenOptions::sized(body.viewport.width, body.viewport.height, body.block_ads).with_profile(body.profile);
     match session::open_within_plan(&state.browser, &state.db, &key, &body.url, opts).await {
         Ok((s, page)) => {
             tracing::info!(session = s.id, "session opened");
@@ -78,6 +82,7 @@ pub async fn open(State(state): State<Arc<AppState>>, headers: HeaderMap, Json(b
                 "url": page["url"],
                 "title": page["title"],
                 "viewport": page["viewport"],
+                "profile": s.profile.as_ref().map(|(_, name)| name),
                 "idle_timeout_seconds": state.browser.idle.as_secs(),
                 "max_seconds": state.browser.max_age.as_secs()
             });
@@ -233,6 +238,8 @@ pub struct CaptureRequest {
     /// Ads and trackers are blocked unless this is false.
     pub block_ads: Option<bool>,
     pub max_chars: Option<usize>,
+    /// Start from this saved profile, and save back to it after the capture.
+    pub profile: Option<String>,
 }
 
 /// POST /v1/capture
@@ -247,7 +254,7 @@ pub async fn capture(State(state): State<Arc<AppState>>, headers: HeaderMap, Jso
     if !body.markdown && !body.screenshot {
         return error(StatusCode::BAD_REQUEST, "Ask for markdown, a screenshot, or both");
     }
-    let opts = OpenOptions::sized(body.viewport.width, body.viewport.height, body.block_ads.unwrap_or(true));
+    let opts = OpenOptions::sized(body.viewport.width, body.viewport.height, body.block_ads.unwrap_or(true)).with_profile(body.profile.clone());
     let (s, page) = match session::open_within_plan(&state.browser, &state.db, &key, &body.url, opts).await {
         Ok(ok) => ok,
         Err(e) => return open_error(e),
@@ -303,4 +310,36 @@ pub async fn close(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(
     }
     session::close(&state.browser, &state.db, &id, "closed").await;
     StatusCode::NO_CONTENT.into_response()
+}
+
+/// Whose profiles the key on the request reads and writes.
+async fn profile_owner(state: &AppState, headers: &HeaderMap) -> Result<String, Response> {
+    let key = api_key(state, headers).await?;
+    let user = db::api_keys::owner(&state.db, &key).await.map_err(server_error)?;
+    Ok(db::profiles::owner_of(user.as_deref(), &key))
+}
+
+/// GET /v1/profiles
+pub async fn profiles(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
+    let owner = match profile_owner(&state, &headers).await {
+        Ok(o) => o,
+        Err(r) => return r,
+    };
+    match db::profiles::list(&state.db, &owner).await {
+        Ok(list) => Json(json!({ "profiles": list })).into_response(),
+        Err(e) => server_error(e),
+    }
+}
+
+/// DELETE /v1/profiles/{name}
+pub async fn delete_profile(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(name): Path<String>) -> Response {
+    let owner = match profile_owner(&state, &headers).await {
+        Ok(o) => o,
+        Err(r) => return r,
+    };
+    match db::profiles::delete(&state.db, &owner, &name).await {
+        Ok(true) => StatusCode::NO_CONTENT.into_response(),
+        Ok(false) => error(StatusCode::NOT_FOUND, "No such profile"),
+        Err(e) => server_error(e),
+    }
 }

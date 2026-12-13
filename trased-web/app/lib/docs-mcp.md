@@ -76,7 +76,7 @@ Authorization: Bearer YOUR_API_KEY
 
 | Tool         | What it does                                                                                                                |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| `open`       | Start a browser on a URL. Returns the session id and the page as text, with an id in brackets before each control.          |
+| `open` | Start a browser on a URL. Returns the session id and the page as text, with an id in brackets before each control. Takes an optional `profile` name to start signed in. |
 | `look`       | What is on screen now: headings, text, and the controls with their ids.                                                     |
 | `read`       | The whole page as markdown, below the fold included.                                                                        |
 | `click`      | A real mouse click on a control, by id. Returns the page afterwards. Refused with a reason if something covers the control. |
@@ -85,6 +85,14 @@ Authorization: Bearer YOUR_API_KEY
 | `navigate`   | Go to another URL in the same session, keeping its cookies and sign-in.                                                     |
 | `screenshot` | A PNG of the screen. Set `full_page` for the whole page.                                                                    |
 | `close`      | End the session. The browser is destroyed with its cookies and everything typed into it.                                    |
+
+## Staying signed in
+
+Tell your agent to use a profile, and a sign-in lasts from one session to the next:
+
+> Open app.example.com with the profile "acme-admin" and sign in. Next time, use the same profile.
+
+`open` takes a `profile` name. The session starts with the cookies and site storage the last session with that name ended with, and saves them again when it closes. One session uses a profile at a time. Profiles belong to your account, and you can list and delete them through the [API](https://trased.dev/docs/api#tag/profiles).
 
 ## Examples
 
@@ -107,6 +115,7 @@ Ask in your own words. Here are three things to try.
 - **Cookie banners** are accepted as pages load, so your agent sees the page.
 - **Passwords and one-time codes** your agent types never come back in what it reads.
 - **Private addresses** such as localhost and cloud metadata are refused.
+- **Sign-ins** are saved when a session with a profile closes, including one that times out.
 - **Idle sessions** close after 5 minutes without a call, and every session closes at 20 minutes.
 
 ## Limits

@@ -37,6 +37,8 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/v1/sessions/{id}/screenshot", get(sessions::screenshot))
         .route("/v1/sessions/{id}/markdown", get(sessions::markdown))
         .route("/v1/capture", post(sessions::capture))
+        .route("/v1/profiles", get(sessions::profiles))
+        .route("/v1/profiles/{name}", delete(sessions::delete_profile))
         .route("/v1/sessions/{id}/snapshots", post(sessions::snapshot))
         // Signing in, and the dashboard's account API
         .route("/api/auth/providers", get(login::providers))

@@ -5,6 +5,7 @@ pub mod blocklist;
 pub mod net;
 pub mod page;
 pub mod pool;
+pub mod profile;
 pub mod session;
 pub mod snapshot;
 

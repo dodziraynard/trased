@@ -35,7 +35,7 @@ const MCP = `${API}/mcp`;
 // Questions people ask about cloud browsers, answered once.
 const LOGIN_FAQ = {
 	q: "Can it get through a sign-in?",
-	a: "Yes. Open a session, and your agent types into the sign-in form and clicks through it like a person. The session keeps its cookies until it closes, so every later step is signed in. What is typed into password and one-time-code fields never comes back in what the agent reads."
+	a: "Yes. Your agent types into the sign-in form and clicks through it like a person, and what is typed into password and one-time-code fields never comes back in what the agent reads. Open the session with a profile name and the sign-in is saved, so the next session with that profile starts signed in."
 };
 const CAPTCHA_FAQ = {
 	q: "Does it solve CAPTCHAs or get past bot detection?",
@@ -43,7 +43,7 @@ const CAPTCHA_FAQ = {
 };
 const PERSIST_FAQ = {
 	q: "Do logins carry over between sessions?",
-	a: "Within a session, yes: cookies and sign-ins last until it closes, for up to 20 minutes. Each new session starts with a clean browser, so an agent signs in again at the start of its next one."
+	a: "Yes, with a profile. Give a session a profile name and it starts with the cookies and site storage the last session with that name ended with, and saves them again when it closes. Sign in once and later sessions are already signed in. Without a profile, every session is a clean browser."
 };
 const IDLE_FAQ = {
 	q: "Am I charged while a browser sits idle?",
@@ -407,7 +407,7 @@ export const landingPages: LandingPage[] = [
 			},
 			{
 				q: "Can I screenshot a page that needs a sign-in?",
-				a: "Yes. Open a session, sign in through the page, and take the screenshot from that session. It keeps its cookies until it closes."
+				a: "Yes. Open a session with a profile name and sign in through the page once. After that, one capture call with the same profile pictures the signed-in page."
 			},
 			{
 				q: "Are screenshots cached?",

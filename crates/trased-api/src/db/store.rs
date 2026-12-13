@@ -109,6 +109,19 @@ async fn migrate(pool: &PgPool) -> anyhow::Result<()> {
 
     // A key made from the dashboard belongs to a user. One made with the CLI has no owner and no plan limits.
     sqlx::query("ALTER TABLE api_keys ADD COLUMN IF NOT EXISTS user_id TEXT").execute(pool).await?;
+    sqlx::query(
+        "CREATE TABLE IF NOT EXISTS profiles (
+            owner       TEXT NOT NULL,
+            name        TEXT NOT NULL,
+            state       TEXT NOT NULL,
+            cookies     INTEGER NOT NULL DEFAULT 0,
+            created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            PRIMARY KEY (owner, name)
+        )",
+    )
+    .execute(pool)
+    .await?;
     // A session token stands for an API key (a connected app) or for a signed-in user (the dashboard).
     sqlx::query("ALTER TABLE sessions ALTER COLUMN api_key_id DROP NOT NULL").execute(pool).await?;
     sqlx::query("ALTER TABLE sessions ADD COLUMN IF NOT EXISTS user_id TEXT").execute(pool).await?;
