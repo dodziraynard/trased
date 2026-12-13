@@ -366,13 +366,13 @@ export default function Home() {
 									color: "#777"
 								}}
 							>
-								{"heading "}
-								<span style={{ color: "#fff" }}>{'"Reports"'}</span>
+								{"# "}
+								<span style={{ color: "#fff" }}>{"Reports"}</span>
 								{"\n"}
-								<span style={{ color: "#fff" }}>{"[24]"}</span>
-								{' button "Export CSV"\nrow "Churn by plan"\n  '}
-								<span style={{ color: "#fff" }}>{"[96]"}</span>
-								{' button "Delete"'}
+								<span style={{ color: "#fff" }}>{"[24"}</span>
+								{" button Export CSV]\nChurn by plan | 4.2% | "}
+								<span style={{ color: "#fff" }}>{"[96"}</span>
+								{" button Delete]"}
 							</pre>
 						</div>
 						<div
@@ -962,30 +962,30 @@ export default function Home() {
 						>
 							<div className="mono" style={{ fontSize: "11px", color: "#8a8a8a", display: "flex", justifyContent: "space-between" }}>
 								<span>{"GET /look"}</span>
-								<span>{"1.0 KB"}</span>
+								<span>{"0.3 KB"}</span>
 							</div>
 							<pre className="mono" style={{ fontSize: "12px", lineHeight: "1.75", color: "#777" }}>
-								{"heading "}
-								<span style={{ color: "#fff" }}>{'"Reports"'}</span>
+								{"# "}
+								<span style={{ color: "#fff" }}>{"Reports"}</span>
 								{"\n"}
-								<span style={{ color: "#fff" }}>{"[39]"}</span>
-								{' link "Reports" current\n'}
-								<span style={{ color: "#fff" }}>{"[41]"}</span>
-								{' link "Settings"\n'}
-								<span style={{ color: "#fff" }}>{"[43]"}</span>
-								{' link "Partners"\n'}
-								<span style={{ color: "#fff" }}>{"[20]"}</span>
-								{' combobox "Range" = Q3\n'}
-								<span style={{ color: "#fff" }}>{"[24]"}</span>
-								{' button "Export CSV"\n'}
-								<span style={{ color: "#fff" }}>{"[25]"}</span>
-								{' button "New report"\ntable "Reports"\n  row "Churn by plan"\n    '}
-								<span style={{ color: "#fff" }}>{"[96]"}</span>
-								{' button "Delete"\n  row "Revenue by region"\n    '}
-								<span style={{ color: "#fff" }}>{"[107]"}</span>
-								{' button "Delete"\n  row "Trial conversion"\n    '}
-								<span style={{ color: "#fff" }}>{"[118]"}</span>
-								{' button "Delete"'}
+								<span style={{ color: "#fff" }}>{"[1"}</span>
+								{" Reports] "}
+								<span style={{ color: "#fff" }}>{"[2"}</span>
+								{" Settings] "}
+								<span style={{ color: "#fff" }}>{"[3"}</span>
+								{" Partners]\n"}
+								<span style={{ color: "#fff" }}>{"[4"}</span>
+								{' combobox Range = "Q3"] '}
+								<span style={{ color: "#fff" }}>{"[5"}</span>
+								{" button Export CSV] "}
+								<span style={{ color: "#fff" }}>{"[6"}</span>
+								{" button New report]\nReport | Rate\nChurn by plan | 4.2% | "}
+								<span style={{ color: "#fff" }}>{"[7"}</span>
+								{" button Delete]\nRevenue by region | 1.9% | "}
+								<span style={{ color: "#fff" }}>{"[8"}</span>
+								{" button Delete]\nTrial conversion | 12% | "}
+								<span style={{ color: "#fff" }}>{"[9"}</span>
+								{" button Delete]"}
 							</pre>
 						</div>
 					</div>

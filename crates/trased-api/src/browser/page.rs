@@ -8,16 +8,7 @@ use serde_json::{Value, json};
 
 use super::Session;
 
-/// Roles an agent can act on. Each gets an id in `look`.
-const INTERACTIVE: &[&str] = &[
-    "button", "link", "textbox", "combobox", "checkbox", "radio", "menuitem", "tab", "searchbox", "switch", "slider", "option",
-];
-/// Roles shown without an id, for the context around the controls.
-const CONTEXT: &[&str] = &["heading", "StaticText", "image", "cell", "columnheader", "dialog"];
-
 const LOAD_TIMEOUT: Duration = Duration::from_secs(15);
-const MAX_NAME: usize = 80;
-const MAX_LINES: usize = 600;
 
 pub async fn prepare(s: &Session) -> anyhow::Result<()> {
     s.call("Page.enable", json!({})).await?;
@@ -96,7 +87,7 @@ async fn wait_for_load(s: &Session, mut events: tokio::sync::broadcast::Receiver
 /// most sites have finished: scripts go on adding content, popups and sign-in
 /// buttons. Done when the element count holds still for a quarter second, or
 /// after a second and a half.
-async fn settle(s: &Session) {
+pub(super) async fn settle(s: &Session) {
     let count = || async {
         s.call("Runtime.evaluate", json!({ "expression": "document.getElementsByTagName('*').length", "returnByValue": true })).await.ok().and_then(|r| r["result"]["value"].as_i64())
     };
@@ -133,11 +124,6 @@ pub async fn navigate(s: &Session, url: &str) -> anyhow::Result<Value> {
     // The site's own answer for the page: a 404 or 500 still renders something.
     page["status"] = json!(status);
     Ok(page)
-}
-
-fn clip(text: &str) -> String {
-    let flat = text.split_whitespace().collect::<Vec<_>>().join(" ");
-    if flat.chars().count() > MAX_NAME { format!("{}…", flat.chars().take(MAX_NAME).collect::<String>()) } else { flat }
 }
 
 /// A frame from another site, placed on the page.
@@ -198,181 +184,6 @@ async fn placed_frames(s: &Session, width: f64, height: f64) -> Vec<Placed> {
     out
 }
 
-/// What `look` is building.
-struct Reading {
-    lines: Vec<String>,
-    /// Names already shown (a button's label is also a text node inside it) and secret values to keep out.
-    said: std::collections::HashSet<String>,
-    controls: usize,
-    full: bool,
-    /// The last line, if it is loose text: its index and where the text sits on screen.
-    last_text: Option<(usize, (f64, f64))>,
-}
-
-/// Adds one accessibility tree to the reading: the page's own, a same-site
-/// frame's (`frame_id`), or a frame's from another site (`placed`).
-async fn read_tree(s: &Session, placed: Option<&Placed>, frame_id: Option<&str>, height: f64, out: &mut Reading) {
-    let cdp = placed.map(|p| p.frame.session.as_str());
-    let dy = placed.map(|p| p.y).unwrap_or(0.0);
-    let params = frame_id.map(|id| json!({ "frameId": id })).unwrap_or_else(|| json!({}));
-    let Ok(ax) = s.call_in(cdp, "Accessibility.getFullAXTree", params).await else { return };
-    let nodes = ax["nodes"].as_array().cloned().unwrap_or_default();
-
-    // The tree arrives as a flat list; walk it from the root so lines come out in reading order.
-    let by_id: std::collections::HashMap<&str, &Value> = nodes.iter().filter_map(|n| Some((n["nodeId"].as_str()?, n))).collect();
-    let mut ordered: Vec<&Value> = Vec::with_capacity(nodes.len());
-    let mut stack: Vec<&Value> = nodes.first().into_iter().collect();
-    let mut visited = std::collections::HashSet::new();
-    while let Some(n) = stack.pop() {
-        if !visited.insert(n["nodeId"].as_str().unwrap_or_default()) {
-            continue;
-        }
-        ordered.push(n);
-        for child in n["childIds"].as_array().into_iter().flatten().rev() {
-            if let Some(c) = child.as_str().and_then(|id| by_id.get(id)) {
-                stack.push(c);
-            }
-        }
-    }
-
-    // What is worth a line of its own: a control, or a heading.
-    let listed = |n: &Value| {
-        let role = n["role"]["value"].as_str().unwrap_or("");
-        n["ignored"].as_bool() != Some(true) && (INTERACTIVE.contains(&role) || role == "heading")
-    };
-    let children = |n: &Value| -> Vec<String> { n["childIds"].as_array().into_iter().flatten().filter_map(Value::as_str).map(str::to_string).collect() };
-    // Nodes with a listed node somewhere beneath them. The list is parents-first, so read it backwards.
-    let mut holds_listed: std::collections::HashSet<String> = Default::default();
-    for n in ordered.iter().rev() {
-        if children(n).iter().any(|c| holds_listed.contains(c) || by_id.get(c.as_str()).is_some_and(|c| listed(c))) {
-            holds_listed.insert(n["nodeId"].as_str().unwrap_or_default().to_string());
-        }
-    }
-    // Nodes under something already printed: their text is in that line's name.
-    let mut spoken_for: std::collections::HashSet<String> = Default::default();
-
-    for n in ordered {
-        if out.full {
-            return;
-        }
-        let under_printed = spoken_for.contains(n["nodeId"].as_str().unwrap_or_default());
-        if under_printed {
-            spoken_for.extend(children(n));
-        }
-        if n["ignored"].as_bool() == Some(true) {
-            continue;
-        }
-        let role = n["role"]["value"].as_str().unwrap_or("");
-        let interactive = INTERACTIVE.contains(&role);
-        if !interactive && !CONTEXT.contains(&role) {
-            continue;
-        }
-        let name = n["name"]["value"].as_str().unwrap_or("");
-        // Loose text made only of punctuation (the brackets and bars between links) carries nothing.
-        if role == "StaticText" && (under_printed || !name.chars().any(char::is_alphanumeric) || out.said.contains(name)) {
-            continue;
-        }
-        // A table cell that holds links or buttons is only a wrapper: its
-        // name is their text run together. Let them speak for themselves.
-        if matches!(role, "cell" | "columnheader") && holds_listed.contains(n["nodeId"].as_str().unwrap_or_default()) {
-            continue;
-        }
-        // A heading that is one link, word for word, is said by the link.
-        if role == "heading" && holds_listed.contains(n["nodeId"].as_str().unwrap_or_default()) {
-            let mut below = children(n);
-            let mut echoed = false;
-            while let Some(id) = below.pop() {
-                let Some(c) = by_id.get(id.as_str()) else { continue };
-                if listed(c) && c["name"]["value"].as_str().map(str::trim) == Some(name.trim()) {
-                    echoed = true;
-                    break;
-                }
-                below.extend(children(c));
-            }
-            if echoed {
-                continue;
-            }
-        }
-        // A context line with nothing in it says nothing. (A nameless control stays: it can still be clicked.)
-        if !interactive && name.trim().is_empty() {
-            continue;
-        }
-        let node = n["backendDOMNodeId"].as_i64();
-        let mut rect = None;
-        if let Some(node) = node
-            && let Ok(m) = s.call_in(cdp, "DOM.getBoxModel", json!({ "backendNodeId": node })).await
-            && let Some(q) = m["model"]["border"].as_array()
-        {
-            let f = |i: usize| q.get(i).and_then(Value::as_f64).unwrap_or(0.0);
-            rect = Some((f(1) + dy, f(5) - f(1)));
-        }
-        if interactive && rect.is_none() {
-            continue; // not rendered: nothing to click
-        }
-        if let Some((y, h)) = rect
-            && (y > height || y + h < 0.0)
-        {
-            continue; // off screen
-        }
-        if out.lines.len() >= MAX_LINES {
-            out.lines.push("  … more on this page than fits; scroll or narrow down".into());
-            out.full = true;
-            return;
-        }
-        out.said.insert(name.to_string());
-        if interactive {
-            let node = node.unwrap_or_default();
-            let id = match cdp {
-                Some(frame) => s.elements.lock().await.id_for(frame, node),
-                None => node,
-            };
-            let mut line = format!("[{id}] {role} \"{}\"", clip(name));
-            if let Some(v) = n["value"]["value"].as_str().filter(|v| !v.is_empty()) {
-                // What was typed into a password or one-time-code field never leaves the browser.
-                if secret_field(s, cdp, node).await {
-                    out.said.insert(v.to_string());
-                    line.push_str(" value=\"••••\"");
-                } else {
-                    line.push_str(&format!(" value=\"{}\"", clip(v)));
-                }
-            }
-            for p in n["properties"].as_array().into_iter().flatten() {
-                let key = p["name"].as_str().unwrap_or("");
-                let on = p["value"]["value"].as_bool() == Some(true) || p["value"]["value"].as_str() == Some("true");
-                if on && ["focused", "disabled", "expanded", "checked", "selected"].contains(&key) {
-                    line.push(' ');
-                    line.push_str(key);
-                }
-            }
-            out.lines.push(line);
-            out.controls += 1;
-            spoken_for.extend(children(n));
-        } else if role == "StaticText" {
-            // A sentence with a link or a bold word in it arrives in pieces. Pieces that
-            // follow one another on the same or the next line of text are one sentence.
-            let here = rect.map(|(y, h)| (y, h.max(1.0)));
-            let joins = match (out.last_text, here) {
-                (Some((at, (y0, h0))), Some((y, h))) => at + 1 == out.lines.len() && (y - y0).abs() <= 1.6 * h.max(h0),
-                _ => false,
-            };
-            if joins && let Some(line) = out.lines.last_mut().filter(|l| l.chars().count() < 240) {
-                line.pop(); // the closing quote
-                line.push(' ');
-                line.push_str(&clip(name));
-                line.push('"');
-            } else {
-                out.lines.push(format!("  text \"{}\"", clip(name)));
-            }
-            out.last_text = here.map(|r| (out.lines.len() - 1, r));
-        } else {
-            out.lines.push(format!("  {role} \"{}\"", clip(name)));
-            if role != "dialog" {
-                spoken_for.extend(children(n));
-            }
-        }
-    }
-}
-
 /// Ids of the frames inside a frame tree, the root left out.
 fn child_frame_ids(tree: &Value, out: &mut Vec<String>) {
     for child in tree["childFrames"].as_array().into_iter().flatten() {
@@ -381,45 +192,6 @@ fn child_frame_ids(tree: &Value, out: &mut Vec<String>) {
         }
         child_frame_ids(child, out);
     }
-}
-
-/// The page as compact text in reading order. Controls an agent can act on
-/// carry an id in brackets; the id is what `act` takes. Only what is on screen
-/// is listed. Embedded frames are read too: one sitting over the middle of the
-/// screen (a consent dialog, usually) comes first, the rest after the page.
-pub async fn look(s: &Session) -> anyhow::Result<Value> {
-    accept_banners(s).await;
-    let page = info(s).await?;
-    let height = page["viewport"]["height"].as_f64().unwrap_or(800.0);
-    let width = page["viewport"]["width"].as_f64().unwrap_or(1280.0);
-    let Frames { same_site, elsewhere: placed } = frames(s, width, height).await;
-    let mut out = Reading { lines: Vec::new(), said: Default::default(), controls: 0, full: false, last_text: None };
-
-    let header = |p: &Placed| {
-        let title = if p.frame.title.trim().is_empty() { "embedded frame" } else { p.frame.title.trim() };
-        format!("  frame \"{}\"{}", clip(title), if p.central { " (on top of the page)" } else { "" })
-    };
-    for p in placed.iter().filter(|p| p.central) {
-        out.lines.push(header(p));
-        read_tree(s, Some(p), None, height, &mut out).await;
-    }
-    read_tree(s, None, None, height, &mut out).await;
-    // Frames from the page's own site share its process, and its node ids.
-    for id in &same_site {
-        read_tree(s, None, Some(id), height, &mut out).await;
-    }
-    for p in placed.iter().filter(|p| !p.central) {
-        let before = out.lines.len();
-        out.lines.push(header(p));
-        read_tree(s, Some(p), None, height, &mut out).await;
-        if out.lines.len() == before + 1 {
-            out.lines.pop(); // nothing readable in it (an ad, a tracker)
-        }
-    }
-
-    let notes: Vec<String> = std::mem::take(&mut *s.notes.lock().await);
-    let text = out.lines.join("\n");
-    Ok(json!({ "url": page["url"], "title": page["title"], "controls": out.controls, "bytes": text.len(), "text": text, "notes": notes }))
 }
 
 /// Finds a cookie or consent banner's accept button in one document and clicks
@@ -451,14 +223,14 @@ const ACCEPT_BANNER: &str = r#"(() => {
 
 /// Accepts a cookie or consent banner if one is showing, in the page or in a
 /// frame on it, and leaves a note saying so.
-async fn accept_banners(s: &Session) {
+pub(super) async fn accept_banners(s: &Session) {
     if !s.accept_cookie_banners {
         return;
     }
     let mut events = s.cdp.subscribe();
     if let Some(label) = accept_banner(s).await {
         tracing::info!(session = s.id, label, "cookie banner accepted");
-        s.notes.lock().await.push(format!("A cookie banner was accepted for you (\"{}\").", clip(&label)));
+        s.notes.lock().await.push(format!("A cookie banner was accepted for you (\"{}\").", super::view::clip(&label)));
         // Some sites put consent on a page of its own and send you on once you accept. If
         // that is happening, wait for where it lands; otherwise just let the banner go.
         let leaving = tokio::time::timeout(Duration::from_millis(600), async {
@@ -506,13 +278,6 @@ async fn accept_banner(s: &Session) -> Option<String> {
     None
 }
 
-/// Whether an element is a password or one-time-code field.
-async fn secret_field(s: &Session, frame: Option<&str>, node: i64) -> bool {
-    let Ok(d) = s.call_in(frame, "DOM.describeNode", json!({ "backendNodeId": node })).await else { return true };
-    let attrs: Vec<&str> = d["node"]["attributes"].as_array().map(|a| a.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
-    attrs.chunks(2).any(|p| super::snapshot::is_secret_attr(p[0], p.get(1).copied().unwrap_or("")))
-}
-
 /// Where an id from `look` points now.
 struct Target {
     /// The frame's CDP session; None for the page itself.
@@ -557,8 +322,11 @@ const ON_TOP_AT_CENTRE: &str = r#"function() {
   const r = el.getBoundingClientRect();
   let x = r.left + r.width / 2, y = r.top + r.height / 2;
   for (;;) {
+    // The shadow roots the element sits in, closed ones too: from inside, each is its root node.
+    const roots = new Map();
+    for (let root = el.getRootNode(); root instanceof ShadowRoot; root = root.host.getRootNode()) roots.set(root.host, root);
     let t = doc.elementFromPoint(x, y);
-    while (t && t.shadowRoot) { const d = t.shadowRoot.elementFromPoint(x, y); if (!d || d === t) break; t = d; }
+    for (;;) { const sr = t && (t.shadowRoot || roots.get(t)); const d = sr && sr.elementFromPoint(x, y); if (!d || d === t) break; t = d; }
     if (!t) return 'OFFSCREEN';
     if (!within(t, el)) return say(t);
     let holder = null;
@@ -637,9 +405,19 @@ pub async fn click(s: &Session, id: i64) -> anyhow::Result<Value> {
     if navigating {
         wait_for_load(s, events, LOAD_TIMEOUT, None).await;
         accept_banners(s).await;
+    } else {
+        settle(s).await;
     }
     done(s).await
 }
+
+/// Run on an element: whether text can be typed into it. If so, its contents are selected, to be replaced.
+const TAKES_TEXT: &str = r#"function() {
+  const kinds = ['button', 'submit', 'reset', 'checkbox', 'radio', 'image', 'file', 'color', 'range', 'hidden'];
+  const ok = this.isContentEditable || this.tagName === 'TEXTAREA' || (this.tagName === 'INPUT' && !kinds.includes(this.type));
+  if (ok && this.select) this.select();
+  return ok;
+}"#;
 
 /// Replaces the field's contents with `text`, as typing would.
 pub async fn type_text(s: &Session, id: i64, text: &str) -> anyhow::Result<Value> {
@@ -650,8 +428,10 @@ pub async fn type_text(s: &Session, id: i64, text: &str) -> anyhow::Result<Value
         return Ok(refused(NOT_A_FIELD));
     }
     let obj = s.call_in(frame, "DOM.resolveNode", json!({ "backendNodeId": t.node })).await?;
-    s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": obj["object"]["objectId"], "functionDeclaration": "function(){ if (this.select) this.select(); }" }))
-        .await?;
+    let field = s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": obj["object"]["objectId"], "functionDeclaration": TAKES_TEXT, "returnByValue": true })).await?;
+    if field["result"]["value"] != true {
+        return Ok(refused(NOT_A_FIELD));
+    }
     s.call_in(frame, "Input.insertText", json!({ "text": text })).await?;
     done(s).await
 }

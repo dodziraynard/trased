@@ -17,6 +17,7 @@ use super::super::state::AppState;
 use base64::Engine;
 
 use crate::browser::session::{self, OpenError, OpenOptions, Refused};
+use crate::browser::view::{self, Narrow};
 use crate::browser::{Session, net, page, snapshot};
 
 fn error(status: StatusCode, message: impl Into<String>) -> Response {
@@ -131,14 +132,32 @@ pub async fn navigate(State(state): State<Arc<AppState>>, headers: HeaderMap, Pa
     }
 }
 
+#[derive(Debug, Default, Deserialize)]
+pub struct LookQuery {
+    /// Say where each link goes.
+    #[serde(default)]
+    pub urls: bool,
+    /// Only the lines with a control on them.
+    #[serde(default)]
+    pub controls: bool,
+    /// Words from a heading: the part of the page under it, on screen or not.
+    pub section: Option<String>,
+    /// Words to find: the lines anywhere on the page that have all of them.
+    pub find: Option<String>,
+}
+
 /// GET /v1/sessions/{id}/look
-pub async fn look(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(id): Path<String>) -> Response {
+pub async fn look(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(id): Path<String>, Query(q): Query<LookQuery>) -> Response {
     let s = match owned(&state, &headers, &id).await {
         Ok(s) => s,
         Err(r) => return r,
     };
     let _turn = s.turn.lock().await;
-    match page::look(&s).await {
+    let result = match q.find.as_deref().filter(|f| !f.trim().is_empty()) {
+        Some(words) => view::find(&s, words).await,
+        None => view::look(&s, &Narrow { urls: q.urls, controls: q.controls, section: q.section }).await,
+    };
+    match result {
         Ok(v) => Json(v).into_response(),
         Err(e) => browser_error(e),
     }
@@ -146,7 +165,7 @@ pub async fn look(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(i
 
 #[derive(Debug, Deserialize)]
 pub struct ActRequest {
-    /// "click", "type" or "press".
+    /// "click", "type", "press" or "scroll".
     pub action: String,
     /// The element's id from `look`. Not needed for "press".
     pub id: Option<i64>,
@@ -154,6 +173,8 @@ pub struct ActRequest {
     pub text: Option<String>,
     /// Which key to press: Enter, Tab or Escape.
     pub key: Option<String>,
+    /// Which way to scroll: "down" (the default) or "up".
+    pub direction: Option<String>,
 }
 
 /// POST /v1/sessions/{id}/act
@@ -167,10 +188,11 @@ pub async fn act(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(id
         ("click", Some(el), _, _) => page::click(&s, el).await,
         ("type", Some(el), Some(text), _) => page::type_text(&s, el, text).await,
         ("press", _, _, Some(key)) => page::press(&s, key).await,
+        ("scroll", _, _, _) => view::scroll(&s, body.direction.as_deref() != Some("up")).await,
         ("click", None, _, _) => return error(StatusCode::BAD_REQUEST, "click needs an id from look"),
         ("type", _, _, _) => return error(StatusCode::BAD_REQUEST, "type needs an id from look and the text to type"),
         ("press", _, _, None) => return error(StatusCode::BAD_REQUEST, "press needs a key: Enter, Tab or Escape"),
-        _ => return error(StatusCode::BAD_REQUEST, "action must be click, type or press"),
+        _ => return error(StatusCode::BAD_REQUEST, "action must be click, type, press or scroll"),
     };
     match result {
         Ok(v) => Json(v).into_response(),

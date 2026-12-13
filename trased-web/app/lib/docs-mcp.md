@@ -76,12 +76,14 @@ Authorization: Bearer YOUR_API_KEY
 
 | Tool         | What it does                                                                                                                |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| `open` | Start a browser on a URL. Returns the session id and the page as text, with an id in brackets before each control. Takes an optional `profile` name to start signed in. |
-| `look`       | What is on screen now: headings, text, and the controls with their ids.                                                     |
+| `open`       | Start a browser on a URL. Returns the session id and the screen as text, with an id in brackets on each control, such as `[12 Sign in]`. Takes an optional `profile` name to start signed in. |
+| `look`       | What is on screen now: headings, text, rows on one line each, and the controls with their ids. Options: `urls` says where each link goes, `controls` keeps only lines with a control, `section` gives the part of the page under a heading. |
+| `scroll`     | Most of a screen down or up. Returns the lines that came into view.                                                         |
+| `find`       | The lines anywhere on the page with all of your words, each with the line after it, marked if they are above or below the screen. |
 | `read`       | The whole page as markdown, below the fold included.                                                                        |
-| `click`      | A real mouse click on a control, by id. Returns the page afterwards. Refused with a reason if something covers the control. |
-| `type`       | Replace a field's contents. Set `submit` to press Enter afterwards.                                                         |
-| `press`      | Enter, Tab or Escape.                                                                                                       |
+| `click`      | A real mouse click on a control, by id. Returns what changed on screen, or the new page. Refused with a reason if something covers the control. |
+| `type`       | Replace a field's contents. Set `submit` to press Enter afterwards. Returns what changed.                                   |
+| `press`      | Enter, Tab or Escape. Returns what changed.                                                                                 |
 | `navigate`   | Go to another URL in the same session, keeping its cookies and sign-in.                                                     |
 | `screenshot` | A PNG of the screen. Set `full_page` for the whole page.                                                                    |
 | `close`      | End the session. The browser is destroyed with its cookies and everything typed into it.                                    |

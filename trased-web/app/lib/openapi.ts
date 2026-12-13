@@ -62,16 +62,17 @@ Using an agent? The same browser is an MCP server: see [Browser MCP](${SITE}/doc
 
 ## How a session reads a page
 
-\`look\` answers with the screen as text, in reading order. Every control has an id in brackets:
+\`look\` answers with the screen as text, in reading order. Things on one row share a line, and every control has an id in brackets:
 
 \`\`\`
-  heading "Sign in"
-[3] textbox "Email"
-[4] textbox "Password"
-[6] button "Sign in"
+# Sign in
+[3 textbox Email]
+[4 textbox Password]
+[6 button Sign in] [7 Forgot your password?]
+↓ more below
 \`\`\`
 
-Pass an id to \`act\` to click it or type into it. Ids change when the page changes, so use the ones from the latest look.
+A link has no role word. Pass an id to \`act\` to click it or type into it. An id stays with its control until the page loads a new document. \`look\` can also find lines anywhere on the page, read one section under a heading, or say where each link goes; \`act\` scrolls.
 
 ## Staying signed in
 
@@ -301,18 +302,36 @@ export const openapi = {
 				operationId: "look",
 				summary: "Look at the page",
 				description:
-					"What is on screen now, as text in reading order: headings, text, table cells, and each control with its id in brackets.",
-				parameters: [sessionId],
+					"What is on screen now, as text in reading order: headings, text, rows on one line each, and each control with its id in brackets. A first line of `↑ more above` or a last line of `↓ more below` says there is more to scroll to.",
+				parameters: [
+					sessionId,
+					{ name: "urls", in: "query", description: "Say where each link goes: `[7 Pricing → /pricing]`.", schema: { type: "boolean" } },
+					{ name: "controls", in: "query", description: "Only the lines with a control on them.", schema: { type: "boolean" } },
+					{
+						name: "section",
+						in: "query",
+						description: "Words from a heading. Answers with the part of the page under that heading, on screen or not.",
+						schema: { type: "string" }
+					},
+					{
+						name: "find",
+						in: "query",
+						description: "Words to find. Answers with the lines anywhere on the page that have all of them, each marked `(above)` or `(below)` when it is off screen.",
+						schema: { type: "string" }
+					}
+				],
 				responses: {
 					"200": {
 						description: "The screen as text.",
 						content: json("Look", {
 							url: "https://app.example.com/login",
 							title: "Sign in",
-							controls: 3,
-							bytes: 86,
-							text: '  heading "Sign in"\n[3] textbox "Email"\n[4] textbox "Password"\n[6] button "Sign in"',
-							notes: ['A cookie banner was accepted for you ("Accept all").']
+							controls: 4,
+							bytes: 101,
+							text: "# Sign in\n[3 textbox Email]\n[4 textbox Password]\n[6 button Sign in] [7 Forgot your password?]\n↓ more below",
+							notes: ['A cookie banner was accepted for you ("Accept all").'],
+							more_above: false,
+							more_below: true
 						})
 					},
 					...refusals
@@ -323,9 +342,9 @@ export const openapi = {
 			post: {
 				tags: ["Look and act"],
 				operationId: "act",
-				summary: "Click, type or press a key",
+				summary: "Click, type, press a key or scroll",
 				description:
-					"`click` is a real mouse click on a control. `type` replaces a field's contents. `press` sends Enter, Tab or Escape to the page. An action the page refuses answers `200` with `ok: false` and the reason.",
+					"`click` is a real mouse click on a control. `type` replaces a field's contents. `press` sends Enter, Tab or Escape to the page. `scroll` moves most of a screen down or up and answers with the lines that came into view, in the same shape as a look. An action the page refuses answers `200` with `ok: false` and the reason.",
 				parameters: [sessionId],
 				requestBody: {
 					required: true,
@@ -335,7 +354,8 @@ export const openapi = {
 							examples: {
 								type: { summary: "Type into a field", value: { action: "type", id: 3, text: "dana@acme.com" } },
 								click: { summary: "Click a control", value: { action: "click", id: 6 } },
-								press: { summary: "Press a key", value: { action: "press", key: "Enter" } }
+								press: { summary: "Press a key", value: { action: "press", key: "Enter" } },
+								scroll: { summary: "Scroll down", value: { action: "scroll", direction: "down" } }
 							}
 						}
 					}
@@ -596,7 +616,9 @@ export const openapi = {
 					title: { type: "string" },
 					controls: { type: "integer", description: "How many controls have an id." },
 					bytes: { type: "integer", description: "The size of `text`." },
-					text: { type: "string", description: "The screen, one line per heading, text or control." },
+					text: { type: "string", description: "The screen, one line per heading, row or block of text." },
+					more_above: { type: "boolean", description: "There is more of the page above the screen." },
+					more_below: { type: "boolean", description: "There is more of the page below the screen." },
 					notes: {
 						type: "array",
 						items: { type: "string" },
@@ -608,10 +630,11 @@ export const openapi = {
 				type: "object",
 				required: ["action"],
 				properties: {
-					action: { type: "string", enum: ["click", "type", "press"] },
-					id: { type: "integer", description: "The control's id from the latest look. For `click` and `type`." },
+					action: { type: "string", enum: ["click", "type", "press", "scroll"] },
+					id: { type: "integer", description: "The control's id from a look. For `click` and `type`." },
 					text: { type: "string", description: "What to type. For `type`." },
-					key: { type: "string", enum: ["Enter", "Tab", "Escape"], description: "For `press`." }
+					key: { type: "string", enum: ["Enter", "Tab", "Escape"], description: "For `press`." },
+					direction: { type: "string", enum: ["down", "up"], description: "For `scroll`. Down when left out." }
 				}
 			},
 			ActResult: {

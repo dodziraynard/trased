@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -30,8 +30,10 @@ pub struct Session {
     /// Embedded frames that live in their own process (anything from another
     /// site: consent dialogs, sign-in widgets, payment forms).
     pub frames: Mutex<Vec<Frame>>,
-    /// The ids handed out for controls inside those frames.
+    /// The ids handed out for controls, in the page and in its frames.
     pub elements: Mutex<Elements>,
+    /// What the agent was last shown of the page.
+    pub shown: Mutex<Shown>,
     /// Things done on the caller's behalf since they last read the page.
     pub notes: Mutex<Vec<String>>,
     pub accept_cookie_banners: bool,
@@ -57,37 +59,55 @@ pub struct Frame {
     pub title: String,
 }
 
-/// Ids for controls in embedded frames. Inside one frame the browser's own
-/// node id is unique, but two frames can reuse a number, so each control in a
-/// frame is given an id of its own, stable for the life of the session.
+/// The ids `look` puts on controls: short numbers handed out in reading
+/// order, each standing for one element (in the page, or in a frame from
+/// another site, by that frame's CDP session). An id keeps pointing at its
+/// element while the page shows the same document; a new document starts the
+/// numbering again from 1.
 #[derive(Default)]
 pub struct Elements {
-    by_node: HashMap<(String, i64), i64>,
-    by_id: HashMap<i64, (String, i64)>,
+    /// The main frame's loader id when these ids were handed out.
+    document: String,
+    by_node: HashMap<(Option<String>, i64), i64>,
+    by_id: HashMap<i64, (Option<String>, i64)>,
 }
 
 impl Elements {
-    /// Ids below this are the main page's own node ids.
-    const FIRST: i64 = 10_000_000;
+    /// Starts the ids again if the page now shows another document.
+    pub fn begin(&mut self, document: &str) {
+        if self.document != document {
+            *self = Self { document: document.to_string(), ..Default::default() };
+        }
+    }
 
-    pub fn id_for(&mut self, frame_session: &str, node: i64) -> i64 {
-        let key = (frame_session.to_string(), node);
+    pub fn id_for(&mut self, frame: Option<&str>, node: i64) -> i64 {
+        let key = (frame.map(str::to_string), node);
         if let Some(id) = self.by_node.get(&key) {
             return *id;
         }
-        let id = Self::FIRST + self.by_id.len() as i64;
+        let id = self.by_id.len() as i64 + 1;
         self.by_node.insert(key.clone(), id);
         self.by_id.insert(id, key);
         id
     }
 
-    /// Where an id points: the frame's CDP session (None for the main page) and the node in it.
+    /// Where an id points: the frame's CDP session (None for the page itself) and the node in it.
     pub fn resolve(&self, id: i64) -> Option<(Option<String>, i64)> {
-        if id < Self::FIRST {
-            return Some((None, id));
-        }
-        self.by_id.get(&id).map(|(session, node)| (Some(session.clone()), *node))
+        self.by_id.get(&id).cloned()
     }
+}
+
+/// What the agent has been shown of the page, so the next answer can say only what changed.
+#[derive(Default)]
+pub struct Shown {
+    /// The document these lines are from, and its address when last shown.
+    pub document: String,
+    pub url: String,
+    /// Every line shown from this document, and the lines of the last screen.
+    pub seen: HashSet<String>,
+    pub screen: Vec<String>,
+    /// Each control as it was last shown, by id: `[12 checkbox Keep (checked)]`.
+    pub controls: HashMap<String, String>,
 }
 
 impl Session {
@@ -267,33 +287,7 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
 
     let started = async {
         let cdp = Cdp::connect(&ws).await?;
-        let target = cdp.call("Target.createTarget", json!({ "url": "about:blank" }), None).await?;
-        let target_id = target["targetId"].as_str().unwrap_or_default().to_string();
-        let attached = cdp.call("Target.attachToTarget", json!({ "targetId": target_id, "flatten": true }), None).await?;
-        let sid = attached["sessionId"].as_str().ok_or_else(|| anyhow::anyhow!("no session id from the browser"))?.to_string();
-        let now = Instant::now();
-        let session = Arc::new(Session {
-            id: db::generate_id(),
-            key_id: key_id.to_string(),
-            owner: owner.clone(),
-            slot,
-            cdp,
-            target: sid,
-            opened: now,
-            last_used: Mutex::new(now),
-            turn: Mutex::new(()),
-            frames: Mutex::default(),
-            elements: Mutex::default(),
-            notes: Mutex::default(),
-            accept_cookie_banners: browser.accept_cookie_banners,
-            identity: std::sync::OnceLock::new(),
-            viewport: opts.viewport,
-            block_ads: opts.block_ads,
-            profile: profile.clone(),
-            storage: Mutex::default(),
-        });
-        watch_frames(&session);
-        page::prepare(&session).await?;
+        let session = start(cdp, key_id, owner.clone(), slot, browser.accept_cookie_banners, &opts, profile.clone()).await?;
         if let Some(state) = &saved {
             super::profile::restore(&session, state).await?;
         }
@@ -318,6 +312,47 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
     }
     browser.sessions.map.write().await.insert(session.id.clone(), session.clone());
     Ok((session, info))
+}
+
+/// A new tab in the browser behind `cdp`, set up as a session and still blank.
+pub async fn start(
+    cdp: Arc<Cdp>,
+    key_id: &str,
+    owner: Option<String>,
+    slot: usize,
+    accept_cookie_banners: bool,
+    opts: &OpenOptions,
+    profile: Option<(String, String)>,
+) -> anyhow::Result<Arc<Session>> {
+    let target = cdp.call("Target.createTarget", json!({ "url": "about:blank" }), None).await?;
+    let target_id = target["targetId"].as_str().unwrap_or_default().to_string();
+    let attached = cdp.call("Target.attachToTarget", json!({ "targetId": target_id, "flatten": true }), None).await?;
+    let sid = attached["sessionId"].as_str().ok_or_else(|| anyhow::anyhow!("no session id from the browser"))?.to_string();
+    let now = Instant::now();
+    let session = Arc::new(Session {
+        id: db::generate_id(),
+        key_id: key_id.to_string(),
+        owner,
+        slot,
+        cdp,
+        target: sid,
+        opened: now,
+        last_used: Mutex::new(now),
+        turn: Mutex::new(()),
+        frames: Mutex::default(),
+        elements: Mutex::default(),
+        shown: Mutex::default(),
+        notes: Mutex::default(),
+        accept_cookie_banners,
+        identity: std::sync::OnceLock::new(),
+        viewport: opts.viewport,
+        block_ads: opts.block_ads,
+        profile,
+        storage: Mutex::default(),
+    });
+    watch_frames(&session);
+    page::prepare(&session).await?;
+    Ok(session)
 }
 
 /// Keeps `session.frames` in step with the frames the browser attaches and
