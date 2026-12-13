@@ -1,0 +1,65 @@
+//! The admin page's data. Admins are the accounts whose email is listed in
+//! TRASED_ADMIN_EMAILS; to everyone else these routes do not exist.
+
+use std::sync::Arc;
+
+use axum::Json;
+use axum::extract::State;
+use axum::http::{HeaderMap, StatusCode};
+use axum::response::{IntoResponse, Response};
+use serde_json::json;
+
+use super::state::AppState;
+use super::{account, plans, server_error};
+use crate::db;
+
+pub fn is_admin(state: &AppState, email: &str) -> bool {
+    let email = email.trim().to_lowercase();
+    state.config.admin_emails.iter().any(|a| *a == email)
+}
+
+/// The admin on the request, or the response to send instead.
+async fn admin(state: &AppState, headers: &HeaderMap) -> Result<(), Response> {
+    let user = account::user(state, headers).await?;
+    if is_admin(state, &user.email) { Ok(()) } else { Err((StatusCode::NOT_FOUND, Json(json!({ "error": "Not found" }))).into_response()) }
+}
+
+/// GET /api/admin/overview
+pub async fn overview(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
+    if let Err(r) = admin(&state, &headers).await {
+        return r;
+    }
+    let read = async {
+        let totals = db::admin::totals(&state.db).await?;
+        let days = db::admin::days(&state.db).await?;
+        let users = db::admin::users(&state.db).await?;
+        let sessions = db::admin::sessions(&state.db).await?;
+        anyhow::Ok((totals, days, users, sessions))
+    };
+    let (totals, days, users, sessions) = match read.await {
+        Ok(v) => v,
+        Err(e) => return server_error(e),
+    };
+    // What the paid plans bring in each month, from the plan each account is on.
+    let revenue: i64 = plans::ALL.iter().map(|p| p.price as i64 * totals["plans"][p.id].as_i64().unwrap_or(0)).sum();
+    Json(json!({
+        "totals": totals,
+        "monthly_revenue": revenue,
+        "browsers": { "total": state.browser.pool.len(), "free": state.browser.pool.free().await, "open_sessions": state.browser.sessions.count().await },
+        "plans": plans::ALL.iter().map(|p| json!({ "id": p.id, "name": p.name, "price": p.price, "minutes": p.minutes })).collect::<Vec<_>>(),
+        "days": days,
+        "users": users,
+        "sessions": sessions,
+    }))
+    .into_response()
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn admin_emails_are_matched_whole_and_without_case() {
+        let listed: Vec<String> = super::super::config::admin_emails(Some(" Founders@Trased.dev, dana@acme.test ,"));
+        assert_eq!(listed, vec!["founders@trased.dev", "dana@acme.test"]);
+        assert!(super::super::config::admin_emails(None).is_empty());
+    }
+}

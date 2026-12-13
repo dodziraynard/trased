@@ -65,6 +65,9 @@ pub struct Cli {
     pub stripe_price_starter: Option<String>,
     #[arg(long, env = "STRIPE_PRICE_PRO")]
     pub stripe_price_pro: Option<String>,
+    /// Emails of the accounts that can open the admin page, comma-separated
+    #[arg(long, env = "TRASED_ADMIN_EMAILS")]
+    pub admin_emails: Option<String>,
 }
 
 #[derive(Subcommand, Debug)]

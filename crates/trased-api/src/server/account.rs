@@ -56,6 +56,7 @@ pub async fn get(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Resp
     Json(json!({
         "email": user.email,
         "name": user.name,
+        "is_admin": super::admin::is_admin(&state, &user.email),
         "plan": plan_json(plan),
         "usage": { "minutes_used": (seconds as f64 / 60.0 * 10.0).round() / 10.0, "minutes_included": plan.minutes, "browsers_open": state.browser.sessions.open_for(&user.id).await },
         "billing": { "available": state.config.stripe.is_some(), "subscribed": user.stripe_subscription_id.is_some() && plan.price > 0 },

@@ -94,6 +94,7 @@ async fn main() -> anyhow::Result<()> {
         browser,
         google,
         stripe,
+        admin_emails: server::config::admin_emails(cli.admin_emails.as_deref()),
     })
     .await
 }

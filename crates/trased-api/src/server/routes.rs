@@ -11,7 +11,7 @@ use tower_http::trace::TraceLayer;
 use super::config::ServerConfig;
 use super::handlers::{sessions, waitlist};
 use super::mcp;
-use super::{account, billing, login};
+use super::{account, admin, billing, login};
 use super::state::AppState;
 
 pub fn router(state: Arc<AppState>) -> Router {
@@ -52,6 +52,7 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/api/billing/create-checkout-session", post(billing::checkout))
         .route("/api/billing/create-portal-session", post(billing::portal))
         .route("/api/webhooks/stripe", post(billing::webhook))
+        .route("/api/admin/overview", get(admin::overview))
         // MCP, and the sign-in that connects a client to an API key
         .route("/mcp", post(mcp::handle).get(mcp::not_a_stream))
         .route("/.well-known/oauth-protected-resource", get(mcp::oauth::protected_resource))

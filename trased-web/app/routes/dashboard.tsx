@@ -157,6 +157,11 @@ export default function Dashboard() {
 					</a>
 					<div className="flex items-center gap-4 text-sm text-neutral-400">
 						<span className="hidden sm:inline">{account.email}</span>
+						{account.is_admin && (
+							<a href="/admin" className="text-white hover:underline">
+								Admin
+							</a>
+						)}
 						<button type="button" onClick={signOut} className="text-white hover:underline">
 							Sign out
 						</button>

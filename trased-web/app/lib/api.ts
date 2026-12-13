@@ -76,6 +76,7 @@ export type Plan = { id: string; name: string; price: number; minutes: number; b
 export type Account = {
 	email: string;
 	name: string;
+	is_admin?: boolean;
 	plan: Plan;
 	usage: { minutes_used: number; minutes_included: number; browsers_open: number };
 	billing: { available: boolean; subscribed: boolean };
