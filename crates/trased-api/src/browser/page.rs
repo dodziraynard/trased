@@ -566,95 +566,79 @@ pub async fn screenshot(s: &Session, full_page: bool) -> anyhow::Result<Vec<u8>>
     Ok(base64::engine::general_purpose::STANDARD.decode(r["data"].as_str().unwrap_or_default())?)
 }
 
-/// Turns the document into markdown: headings, paragraphs, links, lists,
-/// tables, images, code. Hidden elements are left out; so are form fields.
-const TO_MARKDOWN: &str = r#"(() => {
+/// The page's visible content as plain HTML, ready for a markdown converter.
+/// This is the part only the browser can do: leave out what is hidden, read
+/// through shadow roots, and make every link and image address absolute.
+const VISIBLE_HTML: &str = r#"(() => {
   const SKIP = new Set(['SCRIPT','STYLE','NOSCRIPT','TEMPLATE','SVG','CANVAS','IFRAME','HEAD','LINK','META','INPUT','TEXTAREA','SELECT','BUTTON']);
-  const BLOCK = new Set(['P','DIV','SECTION','ARTICLE','MAIN','HEADER','FOOTER','NAV','ASIDE','UL','OL','LI','TABLE','BLOCKQUOTE','PRE','FIGURE','FIGCAPTION','H1','H2','H3','H4','H5','H6','FORM','DL','DT','DD','HR','DETAILS','SUMMARY','ADDRESS']);
-  const hidden = el => { if (el.hidden || el.getAttribute('aria-hidden') === 'true') return true; const cs = getComputedStyle(el); return cs.display === 'none' || cs.visibility === 'hidden'; };
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const attr = s => esc(s).replace(/"/g, '&quot;');
   const abs = u => { try { return new URL(u, location.href).href; } catch (e) { return u; } };
-  const kids = el => el.shadowRoot ? [...el.childNodes, ...el.shadowRoot.childNodes] : [...el.childNodes];
-  const out = [];
-  function inline(node) {
-    if (node.nodeType === 3) return node.nodeValue.replace(/\s+/g, ' ');
+  const hidden = el => { if (el.hidden || el.getAttribute('aria-hidden') === 'true') return true; const cs = getComputedStyle(el); return cs.display === 'none' || cs.visibility === 'hidden'; };
+  function walk(node) {
+    if (node.nodeType === 3) return esc(node.nodeValue);
     if (node.nodeType !== 1) return '';
     const tag = node.tagName.toUpperCase();
     if (SKIP.has(tag) || hidden(node)) return '';
-    if (tag === 'BR') return '\n';
     if (tag === 'IMG') {
-      const alt = (node.getAttribute('alt') || '').trim(), src = node.currentSrc || node.src || '';
-      return src && !src.startsWith('data:') ? '![' + alt + '](' + abs(src) + ')' : '';
+      const src = node.currentSrc || node.src || '';
+      return !src || src.startsWith('data:') ? '' : '<img src="' + attr(abs(src)) + '" alt="' + attr(node.getAttribute('alt') || '') + '">';
     }
+    if (tag === 'BR' || tag === 'HR') return '<' + tag.toLowerCase() + '>';
+    if (tag === 'PRE') return '<pre>' + esc(node.innerText) + '</pre>';
+    let attrs = '';
+    if (tag === 'A') { const h = node.getAttribute('href'); if (h && !h.startsWith('javascript:') && !h.startsWith('#')) attrs = ' href="' + attr(abs(h)) + '"'; }
+    if (tag === 'TD' || tag === 'TH') for (const k of ['colspan', 'rowspan']) if (node.hasAttribute(k)) attrs += ' ' + k + '="' + attr(node.getAttribute(k)) + '"';
+    if (tag === 'OL' && node.hasAttribute('start')) attrs += ' start="' + attr(node.getAttribute('start')) + '"';
     let inner = '';
-    for (const c of kids(node)) inner += c.nodeType === 1 && BLOCK.has(c.tagName.toUpperCase()) ? ' ' + inline(c) + ' ' : inline(c);
-    const t = inner.replace(/[ \t]+/g, ' ').trim();
-    if (!t) return /\s/.test(inner) ? ' ' : '';
-    const pad = s => (/^\s/.test(inner) ? ' ' : '') + s + (/\s$/.test(inner) ? ' ' : '');
-    if (tag === 'A') { const h = node.getAttribute('href'); return pad(h && !h.startsWith('javascript:') && !h.startsWith('#') ? '[' + t.replace(/\n/g, ' ') + '](' + abs(h) + ')' : t); }
-    if (tag === 'STRONG' || tag === 'B') return pad('**' + t + '**');
-    if (tag === 'EM' || tag === 'I') return pad('*' + t + '*');
-    if (tag === 'CODE') return pad('`' + t + '`');
-    return inner;
+    for (const c of node.childNodes) inner += walk(c);
+    if (node.shadowRoot) for (const c of node.shadowRoot.childNodes) inner += walk(c);
+    // A custom element has no meaning to a converter; pass it on as a plain box.
+    const name = tag.includes('-') ? (getComputedStyle(node).display === 'inline' ? 'span' : 'div') : tag.toLowerCase();
+    return '<' + name + attrs + '>' + inner + '</' + name + '>';
   }
-  const tidy = s => s.replace(/[ \t]*\n[ \t]*/g, '\n').replace(/[ \t]{2,}/g, ' ').trim();
-  function list(el, depth, ordered) {
-    const items = []; let i = 1;
-    for (const li of el.children) {
-      if (li.tagName !== 'LI' || hidden(li)) continue;
-      let t = ''; const nested = [];
-      for (const c of kids(li)) { if (c.nodeType === 1 && (c.tagName === 'UL' || c.tagName === 'OL')) nested.push(c); else t += inline(c); }
-      t = t.replace(/\s+/g, ' ').trim();
-      if (t) items.push('  '.repeat(depth) + (ordered ? (i++) + '. ' : '- ') + t);
-      for (const n of nested) { const at = out.length; list(n, depth + 1, n.tagName === 'OL'); items.push(...out.splice(at)); }
-    }
-    if (items.length) out.push(items.join('\n'));
-  }
-  function table(el) {
-    const rows = [...el.rows].filter(r => !hidden(r)).map(r => [...r.cells].map(c => inline(c).replace(/\s+/g, ' ').replace(/\|/g, '\\|').trim()));
-    if (!rows.length) return;
-    const w = Math.max(...rows.map(r => r.length));
-    const line = r => '| ' + Array.from({ length: w }, (_, i) => r[i] || '').join(' | ') + ' |';
-    out.push([line(rows[0]), '| ' + Array(w).fill('---').join(' | ') + ' |', ...rows.slice(1).map(line)].join('\n'));
-  }
-  function block(node, depth) {
-    let run = '';
-    const flush = () => { const t = tidy(run); if (t) out.push(t); run = ''; };
-    for (const c of kids(node)) {
-      if (c.nodeType === 3) { run += c.nodeValue.replace(/\s+/g, ' '); continue; }
-      if (c.nodeType !== 1) continue;
-      const tag = c.tagName.toUpperCase();
-      if (SKIP.has(tag) || hidden(c)) continue;
-      if (/^H[1-6]$/.test(tag)) { flush(); const t = tidy(inline(c)).replace(/\n/g, ' '); if (t) out.push('#'.repeat(+tag[1]) + ' ' + t); continue; }
-      if (tag === 'UL' || tag === 'OL') { flush(); list(c, depth, tag === 'OL'); continue; }
-      if (tag === 'PRE') { flush(); out.push('```\n' + c.innerText.replace(/\n+$/, '') + '\n```'); continue; }
-      if (tag === 'BLOCKQUOTE') { flush(); const t = c.innerText.trim(); if (t) out.push(t.split('\n').map(l => '> ' + l).join('\n')); continue; }
-      if (tag === 'TABLE') { flush(); table(c); continue; }
-      if (tag === 'HR') { flush(); out.push('---'); continue; }
-      const display = getComputedStyle(c).display;
-      if (BLOCK.has(tag) || /^(block|flex|grid|list-item|table|flow-root)/.test(display)) {
-        flush();
-        if (c.querySelector('p,div,ul,ol,table,h1,h2,h3,h4,h5,h6,pre,blockquote,section,article')) block(c, depth);
-        else { const t = tidy(inline(c)); if (t) out.push(t); }
-        continue;
-      }
-      run += inline(c);
-    }
-    flush();
-  }
-  block(document.body, 0);
-  return out.join('\n\n').replace(/\n{3,}/g, '\n\n');
+  return walk(document.body);
 })()"#;
+
+/// HTML to markdown, by the `htmd` library.
+fn to_markdown(html: &str) -> anyhow::Result<String> {
+    use htmd::options::{BulletListMarker, Options};
+    let options = Options { bullet_list_marker: BulletListMarker::Dash, ul_bullet_spacing: 1, ol_number_spacing: 1, bare_pre_as_code_block: true, ..Default::default() };
+    let converter = htmd::HtmlToMarkdown::builder().options(options).build();
+    converter.convert(html).map_err(|e| anyhow::anyhow!("the page could not be turned into markdown ({e})"))
+}
 
 /// The whole page as markdown, on screen or not, cut to `max_chars`.
 pub async fn markdown(s: &Session, max_chars: usize) -> anyhow::Result<Value> {
     accept_banners(s).await;
     let page = info(s).await?;
-    let r = s.call("Runtime.evaluate", json!({ "expression": TO_MARKDOWN, "returnByValue": true })).await?;
+    let r = s.call("Runtime.evaluate", json!({ "expression": VISIBLE_HTML, "returnByValue": true })).await?;
     if let Some(problem) = r["exceptionDetails"]["text"].as_str() {
         anyhow::bail!("the page could not be read ({problem})");
     }
-    let full = r["result"]["value"].as_str().unwrap_or_default();
+    let html = r["result"]["value"].as_str().unwrap_or_default().to_string();
+    // A large page takes real time to convert: keep it off the async workers.
+    let full = tokio::task::spawn_blocking(move || to_markdown(&html)).await??;
     let cut: String = full.chars().take(max_chars).collect();
     let truncated = cut.len() < full.len();
     Ok(json!({ "url": page["url"], "title": page["title"], "markdown": cut, "truncated": truncated }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::to_markdown;
+
+    #[test]
+    fn converts_the_usual_elements() {
+        let md = to_markdown(
+            "<div><h1>Guide</h1><p>From <strong>£12</strong>, see <a href=\"https://x.test/a\">the report</a>.</p>\
+             <ul><li>Seats</li><li>Exports<ul><li>CSV</li></ul></li></ul><ol><li>Sign up</li></ol>\
+             <table><tr><th>Plan</th><th>Price</th></tr><tr><td>Pro</td><td>£12</td></tr></table>\
+             <pre>curl x.test</pre><img src=\"https://x.test/l.png\" alt=\"Logo\"></div>",
+        )
+        .unwrap();
+        for part in ["# Guide", "**£12**", "[the report](https://x.test/a)", "- Seats", "  - CSV", "1. Sign up", "| Plan | Price |", "| Pro  | £12   |", "```\ncurl x.test\n```", "![Logo](https://x.test/l.png)"] {
+            assert!(md.contains(part), "missing {part:?} in:\n{md}");
+        }
+    }
 }

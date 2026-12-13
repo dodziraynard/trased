@@ -28,5 +28,6 @@ base64 = "0.22.1"
 sha2 = "0.10"
 hex = "0.4"
 url = "2"
+htmd = "0.7"
 rand = "0.8"
 trased-cdp = { path = "../trased-cdp" }
