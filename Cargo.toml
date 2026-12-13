@@ -1,0 +1,7 @@
+[workspace]
+resolver = "2"
+members = ["crates/trased-api"]
+
+[profile.release]
+lto = "thin"
+strip = true
