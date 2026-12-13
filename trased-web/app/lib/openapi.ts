@@ -82,7 +82,7 @@ Pass an id to \`act\` to click it or type into it. Ids change when the page chan
 
 ## Limits
 
-A session closes after 5 minutes without a call, and at 20 minutes. Your plan sets how many browsers you can have open at once and how much browser time you have each month: see [pricing](${SITE}/pricing). A viewport is between 320×240 and 2560×2000.
+A session closes after 5 minutes without a call, and at 20 minutes. Your plan sets how many browsers you can have open at once and how much browser time you have each month: see [pricing](${SITE}/pricing). A viewport is between 320×240 and 3840×3840, so 4K fits in either orientation. A size outside that is brought to the nearest one allowed, and the answer's \`viewport\` says what was used.
 
 ## Errors
 
@@ -433,8 +433,8 @@ export const openapi = {
 				type: "object",
 				description: "The browser window's size in pixels. 1280×800 unless you set it.",
 				properties: {
-					width: { type: "integer", minimum: 320, maximum: 2560, default: 1280 },
-					height: { type: "integer", minimum: 240, maximum: 2000, default: 800 }
+					width: { type: "integer", minimum: 320, maximum: 3840, default: 1280 },
+					height: { type: "integer", minimum: 240, maximum: 3840, default: 800 }
 				}
 			},
 			Image: {

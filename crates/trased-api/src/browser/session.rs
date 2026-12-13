@@ -176,11 +176,16 @@ impl Default for OpenOptions {
     }
 }
 
+/// The smallest window a page is opened in, and the longest side of the largest:
+/// 4K in either orientation, so a 3840×2160 or a 2160×3840 capture is taken as asked.
+pub const MIN_VIEWPORT: (u32, u32) = (320, 240);
+pub const MAX_VIEWPORT: u32 = 3840;
+
 impl OpenOptions {
     /// Sizes outside what a real screen has are pulled back into range.
     pub fn sized(width: Option<u32>, height: Option<u32>, block_ads: bool) -> Self {
         let d = Self::default();
-        Self { viewport: (width.unwrap_or(d.viewport.0).clamp(320, 2560), height.unwrap_or(d.viewport.1).clamp(240, 2000)), block_ads }
+        Self { viewport: (width.unwrap_or(d.viewport.0).clamp(MIN_VIEWPORT.0, MAX_VIEWPORT), height.unwrap_or(d.viewport.1).clamp(MIN_VIEWPORT.1, MAX_VIEWPORT)), block_ads }
     }
 }
 
@@ -305,5 +310,18 @@ pub async fn close(browser: &Browser, db: &PgPool, id: &str, reason: &str) {
     browser.pool.release(session.slot).await;
     if let Err(e) = db::browser_sessions::ended(db, id, reason).await {
         tracing::warn!(session = id, error = format!("{e:#}"), "session end not recorded");
+    }
+}
+
+#[cfg(test)]
+mod viewport_tests {
+    use super::*;
+
+    #[test]
+    fn viewports_up_to_4k_are_taken_as_asked() {
+        assert_eq!(OpenOptions::sized(Some(3840), Some(2160), false).viewport, (3840, 2160));
+        assert_eq!(OpenOptions::sized(Some(2160), Some(3840), false).viewport, (2160, 3840));
+        assert_eq!(OpenOptions::sized(Some(9000), Some(10), false).viewport, (3840, 240));
+        assert_eq!(OpenOptions::sized(None, None, false).viewport, (1280, 800));
     }
 }
