@@ -41,6 +41,8 @@ struct Daemon {
     extra_flags: Vec<String>,
     profiles: PathBuf,
     lease: Mutex<Option<Lease>>,
+    /// Why Chrome could not start when this container booted, if it could not.
+    fault: Option<String>,
 }
 
 impl Daemon {
@@ -115,9 +117,14 @@ impl Daemon {
     }
 }
 
-async fn health(State(d): State<Arc<Daemon>>) -> Json<Value> {
+/// Unhealthy when Chrome could not start at boot: a slot that can't run a
+/// browser should be seen as down, long before a customer's session lands on it.
+async fn health(State(d): State<Arc<Daemon>>) -> Response {
+    if let Some(fault) = &d.fault {
+        return (StatusCode::SERVICE_UNAVAILABLE, Json(json!({ "mode": d.mode, "error": fault }))).into_response();
+    }
     let lease = d.lease.lock().await;
-    Json(json!({ "mode": d.mode, "leased": lease.is_some(), "browser": lease.as_ref().map(|l| l.version.clone()) }))
+    Json(json!({ "mode": d.mode, "leased": lease.is_some(), "browser": lease.as_ref().map(|l| l.version.clone()) })).into_response()
 }
 
 async fn lease(State(d): State<Arc<Daemon>>) -> Response {
@@ -192,15 +199,28 @@ async fn main() -> anyhow::Result<()> {
 
     let mode = env("BROWSER_MODE", "headless");
     anyhow::ensure!(mode == "headless" || mode == "headful", "BROWSER_MODE must be headless or headful");
-    let daemon = Arc::new(Daemon {
+    let mut daemon = Daemon {
         mode,
         chrome_bin: env("CHROME_BIN", "/usr/bin/google-chrome"),
         extra_flags: env("BROWSERD_CHROME_FLAGS", "").split_whitespace().map(str::to_string).collect(),
         profiles: PathBuf::from(env("BROWSERD_PROFILE_DIR", "/tmp/trased-profiles")),
         lease: Mutex::new(None),
-    });
+        fault: None,
+    };
     // Anything left by a previous run is someone else's session data.
     let _ = tokio::fs::remove_dir_all(&daemon.profiles).await;
+
+    // Start Chrome once now. If its sandbox can't come up here (a missing
+    // seccomp profile, a host that forbids user namespaces), say so at boot.
+    match daemon.start().await {
+        Ok(v) => tracing::info!(browser = v["browser"].as_str().unwrap_or_default(), "self-check passed: Chrome starts sandboxed"),
+        Err(e) => {
+            tracing::error!(error = format!("{e:#}"), "self-check failed: this slot can't run a browser");
+            daemon.fault = Some(e.to_string());
+        }
+    }
+    daemon.release().await;
+    let daemon = Arc::new(daemon);
 
     let port: u16 = env("BROWSERD_PORT", "7400").parse()?;
     let app = Router::new()
