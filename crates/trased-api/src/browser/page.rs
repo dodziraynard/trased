@@ -310,23 +310,50 @@ const ACCEPT_BANNER: &str = r#"(() => {
 })()"#;
 
 /// Accepts a cookie or consent banner if one is showing, in the page or in a
-/// frame on top of it, and leaves a note saying so.
+/// frame on it, and leaves a note saying so.
 async fn accept_banners(s: &Session) {
     if !s.accept_cookie_banners {
         return;
     }
-    let mut targets: Vec<Option<String>> = vec![None];
-    targets.extend(s.frames.lock().await.iter().map(|f| Some(f.session.clone())));
-    for target in targets {
-        let Ok(r) = s.call_in(target.as_deref(), "Runtime.evaluate", json!({ "expression": ACCEPT_BANNER, "returnByValue": true })).await else { continue };
-        if let Some(label) = r["result"]["value"].as_str() {
-            tracing::info!(session = s.id, label, "cookie banner accepted");
-            s.notes.lock().await.push(format!("A cookie banner was accepted for you (\"{}\").", clip(label)));
-            // Let the banner go before anything reads or clicks the page.
-            tokio::time::sleep(Duration::from_millis(350)).await;
-            return;
+    if let Some(label) = accept_banner(s).await {
+        tracing::info!(session = s.id, label, "cookie banner accepted");
+        s.notes.lock().await.push(format!("A cookie banner was accepted for you (\"{}\").", clip(&label)));
+        // Let the banner go before anything reads or clicks the page.
+        tokio::time::sleep(Duration::from_millis(350)).await;
+    }
+}
+
+/// Tries the page, then its same-site frames, then visible frames from other sites.
+async fn accept_banner(s: &Session) -> Option<String> {
+    let clicked = |r: anyhow::Result<Value>| r.ok().and_then(|r| r["result"]["value"].as_str().map(str::to_string));
+    let run = json!({ "expression": ACCEPT_BANNER, "returnByValue": true });
+    if let Some(label) = clicked(s.call("Runtime.evaluate", run.clone()).await) {
+        return Some(label);
+    }
+
+    // Same-site frames run in the page's process; each needs its own script context.
+    let mut same_site = Vec::new();
+    if let Ok(tree) = s.call("Page.getFrameTree", json!({})).await {
+        child_frame_ids(&tree["frameTree"], &mut same_site);
+    }
+    let elsewhere: std::collections::HashSet<String> = s.frames.lock().await.iter().map(|f| f.frame_id.clone()).collect();
+    for frame_id in same_site.iter().filter(|id| !elsewhere.contains(*id)).take(30) {
+        let Ok(world) = s.call("Page.createIsolatedWorld", json!({ "frameId": frame_id, "worldName": "trased" })).await else { continue };
+        let mut run = run.clone();
+        run["contextId"] = world["executionContextId"].clone();
+        if let Some(label) = clicked(s.call("Runtime.evaluate", run).await) {
+            return Some(label);
         }
     }
+
+    let page = info(s).await.ok()?;
+    let (width, height) = (page["viewport"]["width"].as_f64().unwrap_or(1280.0), page["viewport"]["height"].as_f64().unwrap_or(800.0));
+    for placed in placed_frames(s, width, height).await {
+        if let Some(label) = clicked(s.call_in(Some(&placed.frame.session), "Runtime.evaluate", run.clone()).await) {
+            return Some(label);
+        }
+    }
+    None
 }
 
 /// Whether an element is a password or one-time-code field.
@@ -382,7 +409,7 @@ const ON_TOP_AT_CENTRE: &str = r#"function() {
   for (;;) {
     let t = doc.elementFromPoint(x, y);
     while (t && t.shadowRoot) { const d = t.shadowRoot.elementFromPoint(x, y); if (!d || d === t) break; t = d; }
-    if (!t) return 'nothing clickable (it is off screen)';
+    if (!t) return 'OFFSCREEN';
     if (!within(t, el)) return say(t);
     let holder = null;
     try { holder = doc.defaultView.frameElement; } catch (e) {}
@@ -435,8 +462,10 @@ pub async fn click(s: &Session, id: i64) -> anyhow::Result<Value> {
     const GONE: &str = "No element with that id is on the page. Look again.";
     let Some(t) = target(s, id).await else { return Ok(refused(GONE)) };
     let Ok((x, y, owner)) = centre(s, &t).await else { return Ok(refused(GONE)) };
-    if let Some(what) = covered_by(s, &t, x, y, owner).await? {
-        return Ok(refused(format!("covered: {what} is on top of this element")));
+    match covered_by(s, &t, x, y, owner).await?.as_deref() {
+        Some("OFFSCREEN") => return Ok(refused("This element is off screen and the page would not scroll to it. A dialog may have locked the page: deal with that first.")),
+        Some(what) => return Ok(refused(format!("covered: {what} is on top of this element"))),
+        None => {}
     }
     let mut events = s.cdp.subscribe();
     // Sent to the page, at a point on screen: the browser passes it down to whichever frame is there.

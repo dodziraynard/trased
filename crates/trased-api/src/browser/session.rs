@@ -10,6 +10,9 @@ use trased_cdp::Cdp;
 use super::{Browser, PoolError, page};
 use crate::db;
 
+/// How long an embedded frame gets to answer one call.
+const FRAME_PATIENCE: Duration = Duration::from_millis(1500);
+
 pub struct Session {
     pub id: String,
     /// The API key that opened it; nobody else can see or use it.
@@ -81,8 +84,19 @@ impl Session {
     }
 
     /// A call in an embedded frame's session, or the page's own when `frame` is None.
+    ///
+    /// A frame gets little patience: pages carry frames that are frozen, crashed
+    /// or mid-teardown and will never answer. One that doesn't is dropped, so it
+    /// costs the wait once.
     pub async fn call_in(&self, frame: Option<&str>, method: &str, params: Value) -> anyhow::Result<Value> {
-        self.cdp.call(method, params, Some(frame.unwrap_or(&self.target))).await
+        let Some(frame) = frame else { return self.call(method, params).await };
+        match tokio::time::timeout(FRAME_PATIENCE, self.cdp.call(method, params, Some(frame))).await {
+            Ok(result) => result,
+            Err(_) => {
+                self.frames.lock().await.retain(|f| f.session != frame);
+                anyhow::bail!("an embedded frame did not answer")
+            }
+        }
     }
 
     pub async fn touch(&self) {
@@ -208,6 +222,16 @@ fn watch_frames(session: &Arc<Session>) {
                         title: info["title"].as_str().unwrap_or_default().to_string(),
                     });
                     let _ = session.cdp.call("DOM.enable", json!({}), Some(child)).await;
+                }
+                // An alert or confirm box freezes the page until it is answered, and nobody is there to answer it.
+                "Page.javascriptDialogOpening" => {
+                    let message: String = event.params["message"].as_str().unwrap_or_default().chars().take(120).collect();
+                    let kind = event.params["type"].as_str().unwrap_or("dialog").to_string();
+                    session.notes.lock().await.push(format!("The page showed a {kind} box (\"{message}\"); it was accepted for you."));
+                    let (cdp, page) = (session.cdp.clone(), page.clone());
+                    tokio::spawn(async move {
+                        let _ = cdp.call("Page.handleJavaScriptDialog", json!({ "accept": true }), Some(&page)).await;
+                    });
                 }
                 "Target.detachedFromTarget" => {
                     let gone = event.params["sessionId"].as_str().unwrap_or_default().to_string();
