@@ -1,0 +1,5 @@
+packages:
+  - "trased-web"
+allowBuilds:
+  '@tailwindcss/oxide': true
+  esbuild: true

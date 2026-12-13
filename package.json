@@ -1,0 +1,13 @@
+{
+  "name": "trased",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloud browsers and a browser MCP for AI agents: Rust workspace (crates/*) + React site (trased-web).",
+  "scripts": {
+    "dev": "cd trased-web && pnpm run dev",
+    "build": "cd trased-web && pnpm run build",
+    "typecheck": "cd trased-web && pnpm run typecheck"
+  },
+  "author": "Raynard Dodzi Helegah",
+  "license": "UNLICENSED"
+}

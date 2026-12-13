@@ -2,32 +2,48 @@
 
 Cloud browsers and a browser MCP for AI agents. https://trased.dev
 
-This repo is a monorepo. Today it holds the first slice: the landing page and the waitlist.
+A monorepo: a Rust workspace (`crates/*`) and the site (`trased-web`).
 
 | Path | What it is |
 | --- | --- |
-| `web/` | The landing page, a single static `index.html` served by nginx. nginx also forwards `/v1/*` to the API, so the waitlist form posts to its own origin. |
-| `crates/trased-api/` | The API (Rust, axum). `POST /v1/waitlist` stores an email once in Postgres and, when `RESEND_API_KEY` is set, sends one confirmation. `GET /healthz` checks the database. |
-| `docker-compose.yml` | The whole stack: `trased-web`, `trased-api`, `postgres`. Coolify builds it from the Dockerfiles here. |
+| `crates/trased-api` | The API (Rust, axum, Postgres). Today: the waitlist. |
+| `trased-web` | The site (React Router, Vite, Tailwind), prerendered and served by nginx. |
+| `docs/adr` | Decisions worth remembering. |
 
-## Run it locally
+## Develop
 
 ```sh
-SERVICE_PASSWORD_POSTGRES=dev docker compose up --build
+pnpm install
+cp crates/trased-api/env.example crates/trased-api/.env  # set DATABASE_URL
+make dev            # API on :2030 and the site on :5173
+make test-api
 ```
 
-Then add a port to `trased-web` (for example `ports: ["8080:80"]`) or reach it through your own proxy.
+## API
 
-## Environment
+| Route | |
+| --- | --- |
+| `GET /health` | `OK` when the database answers. |
+| `POST /v1/waitlist` | `{ "email": "...", "source": "..." }`. Stores the address once and sends one confirmation email. |
 
-| Variable | Needed | Purpose |
+Environment, read by `crates/trased-api/src/args.rs`:
+
+| Variable | Default | |
 | --- | --- | --- |
-| `SERVICE_PASSWORD_POSTGRES` | yes | Postgres password. Coolify generates it. |
-| `RESEND_API_KEY` | no | Sends the waitlist confirmation. Without it, signups are stored and no email goes out. |
-| `WAITLIST_FROM` | no | Sender, default `Trased <hello@trased.dev>`. The domain must be verified in Resend. |
+| `DATABASE_URL` | required | Postgres. Tables are created on boot (`src/db/store.rs`). |
+| `TRASED_PORT` | `2030` | |
+| `TRASED_PUBLIC_URL` | `http://localhost:2030` | |
+| `TRASED_SITE_URL` | `https://trased.dev` | Linked from emails. |
+| `RESEND_API_KEY` | unset | Without it, signups are stored and no email goes out. |
+| `RESEND_FROM_EMAIL` | `Trased <hello@trased.dev>` | Must be a verified Resend sender. |
 
-## Reading the waitlist
+## Deploy
 
-```sh
-docker compose exec postgres psql -U trased -d trased -c 'select email, created_at from waitlist order by id desc'
-```
+Coolify builds each service from its Dockerfile, with the repo root as the build context. Nothing goes through a registry.
+
+| Service | Dockerfile | Port | Domain |
+| --- | --- | --- | --- |
+| `trased-api` | `crates/trased-api/Dockerfile` | 2030 | `api.trased.dev` |
+| `trased-web` | `trased-web/Dockerfile` | 3000 | `trased.dev` |
+
+Postgres is a Coolify-managed database in the same project.

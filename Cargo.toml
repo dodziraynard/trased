@@ -1,7 +1,11 @@
 [workspace]
+members = [
+	"crates/trased-api"
+]
+
 resolver = "2"
-members = ["crates/trased-api"]
 
 [profile.release]
-lto = "thin"
+lto = true
+codegen-units = 1
 strip = true
