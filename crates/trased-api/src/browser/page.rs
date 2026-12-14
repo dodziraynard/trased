@@ -415,8 +415,29 @@ async fn closer(s: &Session, t: &Target) -> Option<String> {
     let found = r["result"]["objectId"].as_str()?;
     let node = s.call_in(frame, "DOM.describeNode", json!({ "objectId": found })).await.ok()?["node"]["backendNodeId"].as_i64()?;
     let name = ask(s, frame, node, "function() { return (this.getAttribute('aria-label') || this.innerText || this.title || '').trim(); }", json!([])).await.ok()??;
-    let id = s.elements.lock().await.id_for(frame, node);
+    let id = s.elements.lock().await.id_for(frame, node, None);
     Some(format!("[{id} {}]", super::view::clip(&name)))
+}
+
+/// Run on an element: resolves once its box is the same two frames apart (it has stopped
+/// moving), or after a couple of seconds. A frame that never comes counts as still.
+const STEADY: &str = r#"async function() {
+  const box = () => { const r = this.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].join(); };
+  const frame = () => new Promise(done => { requestAnimationFrame(() => done()); setTimeout(done, 50); });
+  for (let i = 0; i < 20; i++) {
+    const before = box();
+    await frame();
+    await frame();
+    if (box() === before) return true;
+  }
+  return false;
+}"#;
+
+/// Waits for the target to stop moving, as an animation or a page still laying itself out moves it.
+async fn steady(s: &Session, t: &Target) {
+    let frame = t.frame.as_deref();
+    let Ok(obj) = s.call_in(frame, "DOM.resolveNode", json!({ "backendNodeId": t.node })).await else { return };
+    let _ = s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": obj["object"]["objectId"], "functionDeclaration": STEADY, "awaitPromise": true, "returnByValue": true })).await;
 }
 
 /// Result of an action: `{ ok: true, url, title }`, or `{ ok: false, error }` when the page refused it.
@@ -436,6 +457,10 @@ const GONE: &str = "No element with that id is on the page. Look again.";
 async fn aim(s: &Session, id: i64) -> anyhow::Result<Result<((f64, f64), Target), Value>> {
     accept_banners(s).await;
     let Some(t) = target(s, id).await else { return Ok(Err(refused(GONE))) };
+    if centre(s, &t, None).await.is_err() {
+        return Ok(Err(refused(GONE)));
+    }
+    steady(s, &t).await;
     let Ok((mut x, mut y, owner)) = centre(s, &t, None).await else { return Ok(Err(refused(GONE))) };
     let mut cover = covered_by(s, &t, x, y, owner).await?;
     // Something fixed to the screen, a header or a banner, may cover it where it landed: try it elsewhere on screen.

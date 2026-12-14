@@ -493,7 +493,7 @@ fn emit(
     if r.w < 1.0 || r.h < 1.0 {
         return false;
     }
-    let id = elements.id_for(cdp, backend);
+    let id = elements.id_for(cdp, backend, Some(&format!("{role} {name}")));
     // A clickable thing with text inside: the id, then its text as it reads.
     if clickable && name.is_empty() && dom.has_text(backend) {
         items.push(item(Kind::Control { id, name: String::new(), url: None }, format!("[{id}]"), Some(r)));
@@ -1030,13 +1030,15 @@ pub async fn changes(s: &Session) -> anyhow::Result<Value> {
             .collect();
         let whole = unfocus(&join(&r.whole(false)));
         let ids_now: HashSet<&str> = controls(&whole).into_iter().map(|(id, _)| id).collect();
-        // Gone: off the page, and not a control that is still there (its new line is news above).
+        let elements = s.elements.lock().await;
+        let renamed = |id: &str| id.parse().is_ok_and(|id| elements.renamed(id));
+        // Gone: off the page, and not a control that is still there, under its id or a new one (its new line is news above).
         let gone: Vec<String> = shown
             .screen
             .iter()
             .filter(|t| {
                 let t = unfocus(t);
-                !known(&t, &whole, None) && !whole.contains(&t) && !controls(&t).iter().any(|(id, _)| ids_now.contains(id))
+                !known(&t, &whole, None) && !whole.contains(&t) && !controls(&t).iter().any(|(id, _)| ids_now.contains(id) || renamed(id))
             })
             .cloned()
             .collect();

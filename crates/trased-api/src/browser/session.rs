@@ -80,14 +80,19 @@ pub struct Frame {
 /// The ids `look` puts on controls: short numbers handed out in reading
 /// order, each standing for one element (in the page, or in a frame from
 /// another site, by that frame's CDP session). An id keeps pointing at its
-/// element while the page shows the same document; a new document starts the
-/// numbering again from 1.
+/// element while the page shows the same document and the element says the
+/// same thing (its role and name): a list that reuses an element for another
+/// row gives it a new id, and the old one stops working. A new document starts
+/// the numbering again from 1.
 #[derive(Default)]
 pub struct Elements {
     /// The main frame's loader id when these ids were handed out.
     document: String,
-    by_node: HashMap<(Option<String>, i64), i64>,
+    by_node: HashMap<(Option<String>, i64), (i64, String)>,
     by_id: HashMap<i64, (Option<String>, i64)>,
+    last: i64,
+    /// Ids retired because their element now says something else: it is still on the page, under a new id.
+    renamed: HashSet<i64>,
 }
 
 impl Elements {
@@ -98,15 +103,26 @@ impl Elements {
         }
     }
 
-    pub fn id_for(&mut self, frame: Option<&str>, node: i64) -> i64 {
+    /// The id for an element that says `what` (its role and name); None keeps whatever id it has.
+    pub fn id_for(&mut self, frame: Option<&str>, node: i64, what: Option<&str>) -> i64 {
         let key = (frame.map(str::to_string), node);
-        if let Some(id) = self.by_node.get(&key) {
+        if let Some((id, said)) = self.by_node.get(&key)
+            && what.is_none_or(|w| w == said)
+        {
             return *id;
         }
-        let id = self.by_id.len() as i64 + 1;
-        self.by_node.insert(key.clone(), id);
-        self.by_id.insert(id, key);
-        id
+        if let Some((old, _)) = self.by_node.get(&key) {
+            self.by_id.remove(old);
+            self.renamed.insert(*old);
+        }
+        self.last += 1;
+        self.by_node.insert(key.clone(), (self.last, what.unwrap_or_default().to_string()));
+        self.by_id.insert(self.last, key);
+        self.last
+    }
+
+    pub fn renamed(&self, id: i64) -> bool {
+        self.renamed.contains(&id)
     }
 
     /// Where an id points: the frame's CDP session (None for the page itself) and the node in it.
@@ -613,5 +629,23 @@ mod viewport_tests {
         assert_eq!(OpenOptions::sized(Some(2160), Some(3840), false).viewport, (2160, 3840));
         assert_eq!(OpenOptions::sized(Some(9000), Some(10), false).viewport, (3840, 240));
         assert_eq!(OpenOptions::sized(None, None, false).viewport, (1280, 800));
+    }
+
+    #[test]
+    fn an_id_lasts_while_its_element_says_the_same_thing() {
+        let mut e = Elements::default();
+        e.begin("doc");
+        let row = e.id_for(None, 7, Some("link Invoice A"));
+        assert_eq!(e.id_for(None, 7, Some("link Invoice A")), row);
+        assert_eq!(e.id_for(None, 7, None), row);
+        // The list reuses the element for another row: a new id, and the old one points nowhere.
+        let reused = e.id_for(None, 7, Some("link Invoice Q"));
+        assert_ne!(reused, row);
+        assert_eq!(e.resolve(row), None);
+        assert_eq!(e.resolve(reused), Some((None, 7)));
+        // Numbers are never handed out twice, and a new document starts again.
+        assert!(e.id_for(None, 8, Some("button Pay")) > reused);
+        e.begin("next");
+        assert_eq!(e.id_for(None, 7, Some("link Invoice Q")), 1);
     }
 }
