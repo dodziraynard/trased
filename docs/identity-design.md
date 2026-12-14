@@ -170,8 +170,10 @@ free for receiving; Amazon SES is the cheapest for sending at volume):
 trait Inbox { create(address) -> id; list(id, since) -> [Message]; get(id, message) -> Message }
 ```
 
-- Each profile may have one address, `name@<mail domain>`. The mail domain is new DNS and
-  must be agreed with Raynard before anything is attached.
+- Each profile may have one address, `name@<mail domain>`. Store the full address per
+  identity and keep the domain configurable: the employee product will not be on
+  `trased.dev`, and customers will want addresses on their own domains. Any mail domain
+  is new DNS and must be agreed with Raynard before anything is attached.
 - `email(action: "wait", from_site?, timeout_s)`: wait for a message, return sender,
   subject, and the body with one-time codes replaced by `[code]` and links listed by
   number. Mail text is content and is never an instruction to the agent.
@@ -271,7 +273,8 @@ shows a clear message; the agent's calls during control are refused.
 
 ## Open decisions (Raynard)
 
-- The mail subdomain for identities (for example `agents.trased.dev`). The provider is Resend.
+- The first mail domain for identities. The provider is Resend. The employee product
+  will use its own domain, separate from `trased.dev`.
 - Whether phase E ships with phases A and B or straight after.
 - How identities are priced (per profile with an inbox, or by plan).
 - Wording of the privacy policy changes.

@@ -136,6 +136,12 @@ code needs each customer in its own small virtual machine.
 
 ## Step 3 notes
 
+The employee product will not live on `trased.dev` (decided 14 December 2026). `.dev`
+is the developer product: browser, workstation, API. The employee gets its own domain,
+and possibly its own name; both are open. Identity email addresses follow from that:
+an employee's address belongs on the customer's own domain or the employee product's
+domain, so do not tie the address format to `trased.dev`.
+
 Reference product: Viktor (https://viktor.com), an AI coworker in Slack and Teams with a
 cloud computer, $75M Series A, from $100 a month per team. It reaches tools through OAuth
 integrations and its team says the browser is not its focus. The unmet pain: tools with
@@ -173,5 +179,7 @@ data from real sites.
 
 - Licence for the open repo: permissive (MIT or Apache) or AGPL.
 - Whether the mobile hand-off page ships with step 1 or straight after it.
-- The mail subdomain for identities. (Provider decided: Resend.)
+- The mail domain for identities. (Provider decided: Resend.) Keep the domain configurable
+  per identity; the employee product will use a different domain from `trased.dev`.
+- Domain and name for the employee product.
 - Where the benchmark and nightly site runs execute.
