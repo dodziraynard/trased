@@ -13,9 +13,12 @@ Last updated 14 December 2026.
 | Glama | Imports the registry; claim the listing after it appears | Raynard, GitHub sign-in |
 | PulseMCP | Submissions paused; says it will pick up registry entries | wait |
 | Claude Connectors Directory | Not submitted | Raynard, paid Claude plan |
-| Smithery | Not submitted | Raynard, account |
-| mcp.so | Not submitted | Raynard, account |
-| cursor.directory, Cursor Marketplace, MCP Market, awesome-mcp-servers | Ready to submit: public repository is live at https://github.com/dodziraynard/trased-mcp | Raynard, sign-in on each |
+| awesome-remote-mcp-servers (jaw9c) | **Pull request open**: [#4131](https://github.com/jaw9c/awesome-remote-mcp-servers/pull/4131), 14 December 2026. The list has about 3,000 open pull requests, so expect a long wait | wait |
+| Smithery | Closed to submissions: accounts shut on 31 October 2026, now a curated directory run by Arcade | nothing to do |
+| mcp.so | Paid only: $69 one-time. Decided against on 14 December 2026 | none |
+| MCP Market | A hosted server can only be submitted as a paid "Official listing", $69 one-time. Not submitted | Raynard decides |
+| awesome-mcp-servers (punkpeye) | Does not take hosted-only servers; it points them to awesome-remote-mcp-servers. Also requires a Glama listing | none |
+| cursor.directory, Cursor Marketplace | Not submitted: the cursor.directory submit address redirected to another domain that failed to load on 14 December 2026; Cursor Marketplace not yet tried | check again |
 | ClawHub (OpenClaw's skill registry) | Not started: the skill is not written yet; goes in the public repository under `skills/trased/` | Raynard publishes, GitHub sign-in |
 
 ## The official registry
@@ -148,18 +151,33 @@ cookies and site storage until it is deleted.
 - Claiming a listing needs a `glama.json` naming maintainers' GitHub usernames in a
   public repository.
 
-**Smithery** (https://smithery.ai/new)
+**Smithery**
 
-- Now a plain directory run by Arcade. Paste the server URL in the form, signed in.
+- Closed. Its accounts and submit page went on 31 October 2026; what remains is a
+  curated directory run by Arcade.
 
-**mcp.so**
+**mcp.so** (https://mcp.so/submit)
 
-- Use the Submit button on the site, signed in.
+- Listing costs $69 one-time: published at once, verified badge, a followed link.
+  The submit page offers no free route.
 
-**The four that need a public repository**
+**MCP Market** (https://mcpmarket.com/submit)
 
-cursor.directory, the Cursor Marketplace, MCP Market and the awesome-mcp-servers list
-all take a GitHub repository as the submission. Trased's repo is private. The usual
+- Has a "Remote MCP" form (name, endpoint, descriptions, three features, two use
+  cases, two FAQs, categories including Browser Automation). For a hosted server the
+  only way to send it is the $69 "Official listing".
+
+**awesome-remote-mcp-servers** (https://github.com/jaw9c/awesome-remote-mcp-servers)
+
+- One table row per server: name, category, URL, authentication, maintainer.
+  Trased's row: Browser Automation, OAuth2.1 & API Key. Submitted as pull request
+  #4131 from the branch `add-trased-mcp-server` of `dodziraynard/awesome-remote-mcp-servers`.
+
+**The ones that take a public repository**
+
+cursor.directory and the Cursor Marketplace take a GitHub repository as the submission.
+The punkpeye awesome-mcp-servers list does too, but only for servers people install
+and run themselves, and only with a Glama listing to link back to. Trased's repo is private. The usual
 answer for a hosted server is a small public repository holding the README, `server.json`,
 `glama.json` and per-client config snippets, with no product code. That also gives
 assistants and search something public to read.
