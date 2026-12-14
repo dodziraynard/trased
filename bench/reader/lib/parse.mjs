@@ -14,6 +14,9 @@ export function norm(s) {
     .trim();
 }
 
+/** A line Playwright's diff of a snapshot marks as removed: `-   - button "Cart, empty" [ref=e32]`. */
+const REMOVED = /^-\s+- /;
+
 /**
  * Controls in one output, in reading order: `{ ref, role, name, context }`.
  * `context` is the control's line and, for the tree formats, the lines nested
@@ -46,13 +49,16 @@ export function controls(format, text) {
     }
     if (format === 'tree') {
       // Playwright and agent-browser: `- role "name" [ref=e12]` or `[level=1, ref=e12]`, children indented below.
-      m = line.match(/^(\s*)(?:[-+] ?)?- ([^\s:"]+)(?: "((?:[^"\\]|\\.)*)")?(.*)$/);
+      // In Playwright's diff of a snapshot an added line starts with `+`; a removed one is no longer on the page.
+      if (REMOVED.test(line)) continue;
+      m = line.match(/^\+?(\s*)- ([^\s:"]+)(?: "((?:[^"\\]|\\.)*)")?(.*)$/);
       const ref = m?.[4].match(/\[(?:[^\]]*[ ,])?ref=([\w-]+)/);
       if (m && ref) {
         const indent = m[1].length;
         const ctx = [line];
         for (let j = i + 1; j < lines.length && j < i + 8; j++) {
-          const ind = lines[j].match(/^\s*/)[0].length;
+          if (REMOVED.test(lines[j])) continue;
+          const ind = lines[j].match(/^\+?(\s*)/)[1].length;
           if (ind <= indent) break;
           ctx.push(lines[j]);
         }
@@ -132,9 +138,10 @@ function lineIndex(text, needle) {
 export function plain(text) {
   return text
     .split('\n')
+    .filter((l) => !REMOVED.test(l))
     .map((l) => {
       // A line that starts with a role word: a tree reader's, DevTools', or Trased's before December 2026.
-      const tree = /^\s*(?:[-+] ?)?- /.test(l) || /uid=\S+/.test(l) || /^\s*(?:\[\d+\] )?[a-zA-Z]+ "/.test(l);
+      const tree = /^[-+]?\s*- /.test(l) || /uid=\S+/.test(l) || /^\s*(?:\[\d+\] )?[a-zA-Z]+ "/.test(l);
       // Trased's `[12 role name = "value" (state)]`: the name and value are what the agent reads.
       let x = l
         .replace(/\[(\d+)(?: ([^\]]*))?\]/g, (_, id, inner = '') => {
@@ -142,7 +149,7 @@ export function plain(text) {
           return (TRASED_ROLES.has(word) ? inner.slice(word.length + 1) : inner).replace(/ = "(.*)"/, ' $1').replace(/ \((?:focused|disabled|expanded|checked|selected)(?:, \w+)*\)$/, '');
         })
         .replace(/uid=\S+\s*/, '');
-      if (tree) x = x.replace(/^\s*(?:[-+] ?)?-?\s*/, '').replace(/^(?:[\w/]+)(?=[\s:"]|$):?/, '');
+      if (tree) x = x.replace(/^[-+]?\s*-?\s*/, '').replace(/^(?:[\w/]+)(?=[\s:"]|$):?/, '');
       return x
         .replace(/\[[^\]]*\]/g, '')
         .replace(/"((?:[^"\\]|\\.)*)"/g, '$1')
@@ -154,6 +161,7 @@ export function plain(text) {
 
 /** Whether `fact` (a string or RegExp) can be read in `text`. */
 export function hasFact(text, fact) {
+  text = text.split('\n').filter((l) => !REMOVED.test(l)).join('\n');
   if (fact instanceof RegExp) return fact.test(text) || fact.test(plain(text));
   const f = tight(fact);
   return tight(text).includes(f) || tight(plain(text)).includes(f);

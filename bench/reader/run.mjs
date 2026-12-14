@@ -26,6 +26,8 @@ const arg = (name) => {
   return i > 0 ? process.argv[i + 1] : undefined;
 };
 const MAX_SCROLLS = 40;
+// Seeing the whole page scrolls to its end: far enough for the longest page here.
+const MAX_PAGE_SCROLLS = 200;
 const git = (args) => execSync(`git ${args}`, { cwd: here, encoding: 'utf8' }).trim();
 
 /** The words an agent would type into a find for a name or a fact: the text, or each alternative of a pattern that is only words. */
@@ -104,7 +106,7 @@ async function coverage(make, url, truth) {
     // What the browser was served, as Chrome reports it: a block page or an empty one shows here.
     const served = await pagesOpen(chrome);
     if (reader.canScroll) {
-      for (let i = 0; i < MAX_SCROLLS; i++) {
+      for (let i = 0; i < MAX_PAGE_SCROLLS; i++) {
         const s = await t.call(1, 'scroll', () => reader.scroll('down'));
         if (s.error || s.text === views[views.length - 1] || /\bend of the page\b|nothing more below/i.test(s.text)) break;
         views.push(s.text);
