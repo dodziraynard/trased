@@ -110,7 +110,6 @@ pub async fn list(pool: &PgPool, owner: &str) -> anyhow::Result<Value> {
 }
 
 pub async fn delete(pool: &PgPool, owner: &str, name: &str) -> anyhow::Result<bool> {
-    super::credentials::delete_all(pool, owner, name).await?;
     Ok(sqlx::query("DELETE FROM profiles WHERE owner = $1 AND name = $2").bind(owner).bind(name).execute(pool).await?.rows_affected() > 0)
 }
 

@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /dashboard
+Disallow: /vault
 Disallow: /admin
 Disallow: /auth/
 

@@ -129,6 +129,15 @@ Deferred until now, required for step 1:
 - Update the privacy policy, which currently says nothing is kept.
 - Give `browserd` authentication.
 
+### The vault belongs to the account (built 14 December 2026)
+
+Logins moved off profiles. The account holds them, every login has an access list of API
+keys that starts empty apart from the key that created it, and the owner manages it all on
+a Vault page of its own (`/vault`). An agent with nothing it may use on a site gets a link
+that opens the page on the add form or on the login, with the site and the agent already
+chosen. A profile is now only a browser that stays signed in. Details in
+[identity-design.md](identity-design.md), "The vault as built".
+
 ## Bring-your-own-library connection (candidate, not built)
 
 Browserless and others let customers point Playwright, Puppeteer, browser-use or Stagehand

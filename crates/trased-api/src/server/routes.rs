@@ -4,14 +4,14 @@ use std::time::Duration;
 use axum::Router;
 use axum::extract::{DefaultBodyLimit, State};
 use axum::http::StatusCode;
-use axum::routing::{delete, get, post};
+use axum::routing::{delete, get, post, put};
 use tower_http::cors::{Any, CorsLayer};
 use tower_http::trace::TraceLayer;
 
 use super::config::ServerConfig;
 use super::handlers::{sessions, waitlist};
 use super::mcp;
-use super::{account, admin, billing, login};
+use super::{account, admin, billing, login, vault};
 use super::state::AppState;
 
 pub fn router(state: Arc<AppState>) -> Router {
@@ -40,7 +40,7 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/v1/capture", post(sessions::capture))
         .route("/v1/profiles", get(sessions::profiles))
         .route("/v1/profiles/{name}", delete(sessions::delete_profile))
-        .route("/v1/profiles/{name}/credentials", get(sessions::credentials).delete(sessions::delete_credential))
+        .route("/v1/logins", get(sessions::logins))
         .route("/v1/sessions/{id}/snapshots", post(sessions::snapshot))
         // Signing in, and the dashboard's account API
         .route("/api/auth/providers", get(login::providers))
@@ -55,7 +55,9 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/api/keys/{id}", delete(account::revoke_key))
         .route("/api/profiles", get(account::profiles))
         .route("/api/profiles/{name}", delete(account::delete_profile))
-        .route("/api/profiles/{name}/credentials", post(account::add_login).delete(account::delete_login))
+        .route("/api/vault", get(vault::overview))
+        .route("/api/vault/logins", post(vault::add).delete(vault::delete))
+        .route("/api/vault/logins/access", put(vault::set_access))
         .route("/api/billing/create-checkout-session", post(billing::checkout))
         .route("/api/billing/create-portal-session", post(billing::portal))
         .route("/api/webhooks/stripe", post(billing::webhook))

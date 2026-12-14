@@ -158,7 +158,11 @@ export const openapi = {
 		{
 			name: "Profiles",
 			description:
-				"Saved sign-ins. A profile holds the cookies and site storage a session ended with, under a name you choose, and belongs to your account."
+				"A browser that stays signed in. A profile holds the cookies and site storage a session ended with, under a name you choose, and belongs to your account."
+		},
+		{
+			name: "Vault",
+			description: `The logins your account holds. Each one lists the API keys that may sign in with it, and starts with the key that created it or the ones you tick on the [Vault page](${SITE}/vault). Passwords go in and are typed into sites; they are never returned.`
 		}
 	],
 	paths: {
@@ -367,7 +371,7 @@ export const openapi = {
 				operationId: "login",
 				summary: "Sign in or sign up",
 				description:
-					"Fills the sign-in or sign-up form on screen without the password ever leaving Trased. `create` makes a strong password, saves it to the session's profile and types it into the password fields. `fill` types the login saved for this site. The session must have been opened with a `profile`. A login is only typed on the site it was saved for, only on an https page, and only into a password field. From then on the password is removed from everything the session returns. Click the form's own button afterwards.",
+					"Fills the sign-in or sign-up form on screen without the password ever leaving Trased. `create` makes a strong password, saves it to your account's vault and types it into the password fields; the key that created it can use it from then on. `fill` types the login the vault holds for this site, when this key is on that login's access list. It works in any session, with or without a profile. A login is only typed on the site it was saved for, only on an https page, and only into a password field. From then on the password is removed from everything the session returns. Click the form's own button afterwards. When nothing is saved for the site, or this key has not been given the login, `error` says which and ends with a link to the Vault page: pass it to the account's owner, who adds the login or allows the key there, then call again.",
 				parameters: [sessionId],
 				requestBody: {
 					required: true,
@@ -403,7 +407,8 @@ export const openapi = {
 										summary: "Refused",
 										value: {
 											ok: false,
-											error: "No login is saved for example.net in this profile. A login saved for one site is never used on another."
+											error:
+												"No login is saved for example.net. A login saved for one site is never used on another. Ask the person you work for to add it here, then try again: https://trased.dev/vault?add=example.net&agent=key_8f2c1d"
 										}
 									}
 								}
@@ -519,7 +524,8 @@ export const openapi = {
 				tags: ["Profiles"],
 				operationId: "deleteProfile",
 				summary: "Delete a profile",
-				description: "Erases the profile and the sign-ins it holds. The next session with that name starts empty.",
+				description:
+					"Erases the profile and the sign-ins it holds. The next session with that name starts empty. Logins in the vault stay.",
 				parameters: [{ name: "name", in: "path", required: true, schema: { $ref: "#/components/schemas/ProfileName" } }],
 				responses: {
 					"204": { description: "Deleted." },
@@ -528,13 +534,13 @@ export const openapi = {
 				}
 			}
 		},
-		"/v1/profiles/{name}/credentials": {
+		"/v1/logins": {
 			get: {
-				tags: ["Profiles"],
-				operationId: "listCredentials",
-				summary: "List a profile's logins",
-				description: "The logins a profile holds: where and for whom. Passwords are never returned.",
-				parameters: [{ name: "name", in: "path", required: true, schema: { $ref: "#/components/schemas/ProfileName" } }],
+				tags: ["Vault"],
+				operationId: "listLogins",
+				summary: "List the logins this key can use",
+				description:
+					"The logins in the account's vault that this API key is on the access list of: where and for whom. Passwords are never returned. The account's owner adds logins, chooses which keys may use each, and deletes them on the Vault page.",
 				responses: {
 					"200": {
 						description: "The logins.",
@@ -542,10 +548,10 @@ export const openapi = {
 							"application/json": {
 								schema: {
 									type: "object",
-									properties: { credentials: { type: "array", items: { $ref: "#/components/schemas/Credential" } } }
+									properties: { logins: { type: "array", items: { $ref: "#/components/schemas/Login" } } }
 								},
 								example: {
-									credentials: [
+									logins: [
 										{
 											site: "example.com",
 											username: "ada@acme.com",
@@ -559,22 +565,6 @@ export const openapi = {
 						}
 					},
 					"401": refusals["401"]
-				}
-			},
-			delete: {
-				tags: ["Profiles"],
-				operationId: "deleteCredential",
-				summary: "Delete a login",
-				description: "Erases one saved login. The account on the site itself is not touched.",
-				parameters: [
-					{ name: "name", in: "path", required: true, schema: { $ref: "#/components/schemas/ProfileName" } },
-					{ name: "site", in: "query", required: true, schema: { type: "string" }, example: "example.com" },
-					{ name: "username", in: "query", required: true, schema: { type: "string" }, example: "ada@acme.com" }
-				],
-				responses: {
-					"204": { description: "Deleted." },
-					"401": refusals["401"],
-					"404": error("The profile has no such login.", "No such login")
 				}
 			}
 		}
@@ -724,7 +714,7 @@ export const openapi = {
 					action: { type: "string", enum: ["fill", "create"] },
 					username: {
 						type: "string",
-						description: "The username or email. Needed for `create`; for `fill` only when the profile has several logins for the site."
+						description: "The username or email. Needed for `create`; for `fill` only when this key can use several logins for the site."
 					},
 					username_id: { type: "integer", description: "The id of the username field from the latest look, if it was not found." },
 					password_id: { type: "integer", description: "The id of the password field from the latest look, if it was not found." },
@@ -742,10 +732,13 @@ export const openapi = {
 					note: { type: "string" },
 					url: { type: "string" },
 					title: { type: "string" },
-					error: { type: "string", description: "Why nothing was filled, when `ok` is false." }
+					error: {
+						type: "string",
+						description: "Why nothing was filled, when `ok` is false. Ends with a Vault link when the owner can put it right."
+					}
 				}
 			},
-			Credential: {
+			Login: {
 				type: "object",
 				properties: {
 					site: { type: "string" },
@@ -753,7 +746,7 @@ export const openapi = {
 					source: {
 						type: "string",
 						enum: ["generated", "saved"],
-						description: "`generated` was made by Trased at sign-up; `saved` was added by the account's owner in the dashboard."
+						description: "`generated` was made by Trased at sign-up; `saved` was added by the account's owner on the Vault page."
 					},
 					created_at: { type: "string", format: "date-time" },
 					last_used_at: { type: "string", format: "date-time", nullable: true }

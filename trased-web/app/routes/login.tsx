@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import type { MetaFunction } from "react-router";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import { API, ApiError, sendSignInLink, session, setPendingPlan } from "~/lib/api";
+import { API, ApiError, sendSignInLink, session, setPendingPlan, takeReturn } from "~/lib/api";
 import { capture } from "~/lib/posthog.client";
 
 export const meta: MetaFunction = () => [{ title: "Sign in: Trased" }, { name: "robots", content: "noindex" }];
@@ -24,7 +24,7 @@ export default function Login() {
 	useEffect(() => {
 		setPendingPlan(params.get("plan"));
 		if (session()) {
-			navigate("/dashboard", { replace: true });
+			navigate(takeReturn(), { replace: true });
 			return;
 		}
 		fetch(`${API}/api/auth/providers`)

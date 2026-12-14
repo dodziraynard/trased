@@ -25,9 +25,6 @@ function Copy({ text, label = "Copy" }: { text: string; label?: string }) {
 	);
 }
 
-/** The choice in the profile menu that asks for a new name. No profile can be called this. */
-const NEW_PROFILE = "+ new";
-
 export default function Dashboard() {
 	const navigate = useNavigate();
 	const [params] = useSearchParams();
@@ -35,24 +32,12 @@ export default function Dashboard() {
 	const [plans, setPlans] = useState<Plan[]>([]);
 	const [keys, setKeys] = useState<Key[]>([]);
 	const [profiles, setProfiles] = useState<SavedProfile[]>([]);
-	// A login the owner already has, typed in for their agent to sign in with.
-	const [login, setLogin] = useState({ profile: "", site: "", username: "", password: "" });
-	const [savedLogin, setSavedLogin] = useState<{ profile: string; site: string; username: string } | null>(null);
-	// The add-a-login form stays out of the way until it is asked for.
-	const [adding, setAdding] = useState(false);
-	const [newProfile, setNewProfile] = useState(false);
-	const [loginProblem, setLoginProblem] = useState<string | null>(null);
 	const [name, setName] = useState("");
 	const [fresh, setFresh] = useState<{ name: string; key: string } | null>(null);
 	const [problem, setProblem] = useState<string | null>(null);
 	const [busy, setBusy] = useState<string | null>(null);
 	// The key whose Revoke was pressed and is waiting for a second, deliberate press.
 	const [confirming, setConfirming] = useState<string | null>(null);
-
-	// Every login in one list, whichever profile holds it.
-	const logins = profiles
-		.flatMap((p) => p.credentials.map((c) => ({ profile: p.name, c })))
-		.sort((a, b) => a.c.site.localeCompare(b.c.site));
 
 	const fail = (err: unknown) => {
 		if (err instanceof ApiError && err.status === 401) {
@@ -123,44 +108,7 @@ export default function Dashboard() {
 		}
 	};
 
-	const openLoginForm = () => {
-		setLogin({ profile: profiles[0]?.name ?? "", site: "", username: "", password: "" });
-		setNewProfile(false);
-		setLoginProblem(null);
-		setSavedLogin(null);
-		setAdding(true);
-	};
-
-	const closeLoginForm = () => {
-		// Nothing typed is kept once the form is put away.
-		setLogin({ profile: "", site: "", username: "", password: "" });
-		setLoginProblem(null);
-		setAdding(false);
-	};
-
-	const addLogin = async (e: FormEvent) => {
-		e.preventDefault();
-		setBusy("login");
-		setLoginProblem(null);
-		try {
-			const made = await call<{ profile: string; site: string; username: string }>(
-				"POST",
-				`/api/profiles/${encodeURIComponent(login.profile.trim())}/credentials`,
-				{ site: login.site, username: login.username, password: login.password }
-			);
-			closeLoginForm();
-			setSavedLogin(made);
-			await load();
-		} catch (err) {
-			// Said beside the form: the page's own notice is at the top, out of sight from here.
-			if (err instanceof ApiError && err.status !== 401) setLoginProblem(err.message);
-			else fail(err);
-		} finally {
-			setBusy(null);
-		}
-	};
-
-	// `what` names the row for the busy and confirming states: "profile:<name>" or "login:<name>:<site>:<username>".
+	// `what` names the row for the busy and confirming states: "profile:<name>".
 	const remove = async (what: string, path: string) => {
 		setBusy(what);
 		try {
@@ -229,6 +177,9 @@ export default function Dashboard() {
 					</a>
 					<div className="flex items-center gap-4 text-sm text-neutral-400">
 						<span className="hidden sm:inline">{account.email}</span>
+						<Link to="/vault" className="text-white hover:underline">
+							Vault
+						</Link>
 						{account.is_admin && (
 							<a href="/admin" className="text-white hover:underline">
 								Admin
@@ -424,181 +375,34 @@ export default function Dashboard() {
 					</div>
 				</section>
 
-				<section aria-labelledby="logins" className="mt-14">
-					<div className="flex items-center justify-between gap-4">
-						<h2 id="logins" className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-							Saved logins
-						</h2>
-						{!adding && (
-							<button
-								type="button"
-								onClick={openLoginForm}
-								className="h-8 shrink-0 rounded bg-white px-3 text-[13px] font-medium text-black hover:opacity-90"
-							>
-								Add a login
-							</button>
-						)}
-					</div>
+				<section aria-labelledby="profiles" className="mt-14">
+					<h2 id="profiles" className="font-mono text-xs uppercase tracking-widest text-neutral-500">
+						Profiles
+					</h2>
 					<p className="mt-3 max-w-2xl text-sm text-neutral-400">
-						Sites your agent can sign in to. Trased types the password into the site, so your agent never sees it, and it can't be read back
-						here either.
+						A profile is a browser that stays signed in. Your agent names one when it opens a session and picks up where it left off.
+						Passwords live in the{" "}
+						<Link to="/vault" className="text-white underline underline-offset-2">
+							vault
+						</Link>
+						.
 					</p>
-
-					{adding && (
-						<form onSubmit={addLogin} className="mt-4 rounded border border-neutral-700 p-4 sm:p-5" aria-label="Add a login">
-							<div className="grid gap-4 sm:grid-cols-2">
-								<label className="block text-[13px] text-neutral-300 sm:col-span-2">
-									Site
-									<input
-										value={login.site}
-										onChange={(e) => setLogin({ ...login, site: e.target.value })}
-										required
-										autoFocus
-										maxLength={300}
-										placeholder="github.com"
-										autoComplete="off"
-										autoCapitalize="none"
-										spellCheck={false}
-										className="mt-1.5 h-10 w-full rounded border border-neutral-700 bg-neutral-950 px-3 text-sm text-white placeholder:text-neutral-600 focus:border-white focus:outline-none"
-									/>
-								</label>
-								<label className="block text-[13px] text-neutral-300">
-									Username or email
-									<input
-										value={login.username}
-										onChange={(e) => setLogin({ ...login, username: e.target.value })}
-										required
-										maxLength={320}
-										autoComplete="off"
-										autoCapitalize="none"
-										spellCheck={false}
-										className="mt-1.5 h-10 w-full rounded border border-neutral-700 bg-neutral-950 px-3 text-sm text-white placeholder:text-neutral-600 focus:border-white focus:outline-none"
-									/>
-								</label>
-								<label className="block text-[13px] text-neutral-300">
-									Password
-									<input
-										type="password"
-										value={login.password}
-										onChange={(e) => setLogin({ ...login, password: e.target.value })}
-										required
-										maxLength={1024}
-										autoComplete="new-password"
-										className="mt-1.5 h-10 w-full rounded border border-neutral-700 bg-neutral-950 px-3 text-sm text-white placeholder:text-neutral-600 focus:border-white focus:outline-none"
-									/>
-								</label>
-								<div className="sm:col-span-2">
-									<label htmlFor="login-profile" className="block text-[13px] text-neutral-300">
-										Profile
-									</label>
-									<div className="mt-1.5 flex flex-wrap gap-3">
-										{profiles.length > 0 && (
-											<select
-												id="login-profile"
-												value={newProfile ? NEW_PROFILE : login.profile}
-												onChange={(e) => {
-													const picked = e.target.value;
-													setNewProfile(picked === NEW_PROFILE);
-													setLogin({ ...login, profile: picked === NEW_PROFILE ? "" : picked });
-												}}
-												className="h-10 min-w-40 rounded border border-neutral-700 bg-neutral-950 px-3 text-sm text-white focus:border-white focus:outline-none"
-											>
-												{profiles.map((p) => (
-													<option key={p.name} value={p.name}>
-														{p.name}
-													</option>
-												))}
-												<option value={NEW_PROFILE}>New profile…</option>
-											</select>
-										)}
-										{(newProfile || profiles.length === 0) && (
-											<input
-												id={profiles.length === 0 ? "login-profile" : undefined}
-												aria-label="New profile name"
-												value={login.profile}
-												onChange={(e) => setLogin({ ...login, profile: e.target.value })}
-												required
-												maxLength={64}
-												pattern="[A-Za-z0-9_\-]{1,64}"
-												title="Letters, digits, dashes and underscores"
-												placeholder="work"
-												autoComplete="off"
-												autoCapitalize="none"
-												spellCheck={false}
-												className="h-10 min-w-0 flex-1 basis-40 rounded border border-neutral-700 bg-neutral-950 px-3 font-mono text-[13px] text-white placeholder:text-neutral-600 focus:border-white focus:outline-none sm:max-w-60"
-											/>
-										)}
-									</div>
-									<p className="mt-1.5 text-xs text-neutral-500">
-										A profile is one signed-in browser. Your agent names it when it opens a session, and gets the logins saved in it.
-									</p>
-								</div>
-							</div>
-							<div className="mt-5 flex flex-wrap items-center gap-3">
-								<button
-									type="submit"
-									disabled={busy !== null}
-									className="h-10 rounded bg-white px-4 text-sm font-medium text-black hover:opacity-90 disabled:opacity-60"
-								>
-									{busy === "login" ? "Saving…" : "Save login"}
-								</button>
-								<button
-									type="button"
-									onClick={closeLoginForm}
-									className="h-10 rounded bg-neutral-900 px-4 text-sm text-white hover:bg-neutral-800"
-								>
-									Cancel
-								</button>
-								{loginProblem && (
-									<span className="text-sm text-red-300" role="alert">
-										{loginProblem}
-									</span>
-								)}
-							</div>
-						</form>
-					)}
-
-					{savedLogin && !adding && (
-						<div className="mt-4 rounded border border-neutral-700 p-4 text-sm" role="status">
-							<div>
-								Saved <span className="font-medium">{savedLogin.username}</span> for <span className="font-medium">{savedLogin.site}</span>.
-							</div>
-							<div className="mt-1 text-neutral-400">
-								To use it, your agent opens a session with the profile{" "}
-								<code className="font-mono text-[13px] text-neutral-200">{savedLogin.profile}</code>, goes to the sign-in page and calls{" "}
-								<code className="font-mono text-[13px] text-neutral-200">login</code>.
-							</div>
-						</div>
-					)}
-
 					<ul className="mt-4 divide-y divide-neutral-900 rounded border border-neutral-800">
-						{logins.length === 0 && (
+						{profiles.length === 0 && (
 							<li className="p-4 text-sm text-neutral-500">
-								No logins yet. Add one you already have, or let your agent create one when it signs up for a site.
+								No profiles yet. One appears here the first time your agent opens a session with a profile name.
 							</li>
 						)}
-						{logins.map(({ profile, c }) => {
-							const row = `login:${profile}:${c.site}:${c.username}`;
+						{profiles.map((p) => {
+							const row = `profile:${p.name}`;
 							return (
-								<li key={row} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 p-4">
+								<li key={p.name} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 p-4">
 									<div className="min-w-0">
-										<div className="flex flex-wrap items-baseline gap-x-2">
-											<span className="font-medium">{c.site}</span>
-											<span className="break-all text-neutral-400">{c.username}</span>
-										</div>
+										<div className="truncate font-mono text-[13px]">{p.name}</div>
 										<div className="mt-0.5 text-xs text-neutral-500">
-											{confirming === row ? (
-												"Your agent can no longer sign in with it. The account on the site is not touched."
-											) : (
-												<>
-													Profile <span className="font-mono text-neutral-400">{profile}</span> ·{" "}
-													{c.last_used_at
-														? `last used ${new Date(c.last_used_at).toLocaleDateString()}`
-														: c.source === "saved"
-															? "added by you, not used yet"
-															: "made by Trased, not used yet"}
-												</>
-											)}
+											{confirming === row
+												? "It is signed out of every site. The accounts on the sites and the logins in your vault stay as they are."
+												: `${p.cookies} ${p.cookies === 1 ? "cookie" : "cookies"} · last used ${new Date(p.updated_at).toLocaleDateString()}`}
 										</div>
 									</div>
 									{confirming === row ? (
@@ -606,15 +410,10 @@ export default function Dashboard() {
 											<button
 												type="button"
 												disabled={busy !== null}
-												onClick={() =>
-													remove(
-														row,
-														`/api/profiles/${encodeURIComponent(profile)}/credentials?site=${encodeURIComponent(c.site)}&username=${encodeURIComponent(c.username)}`
-													)
-												}
+												onClick={() => remove(row, `/api/profiles/${encodeURIComponent(p.name)}`)}
 												className="h-8 rounded bg-red-600 px-3 text-[13px] font-medium text-white hover:bg-red-500 disabled:opacity-60"
 											>
-												{busy === row ? "Deleting…" : "Delete login"}
+												{busy === row ? "Deleting…" : "Delete profile"}
 											</button>
 											<button
 												type="button"
@@ -637,59 +436,6 @@ export default function Dashboard() {
 							);
 						})}
 					</ul>
-
-					{profiles.length > 0 && (
-						<>
-							<h3 className="mt-8 text-sm font-medium">Profiles</h3>
-							<p className="mt-1 max-w-2xl text-sm text-neutral-400">
-								Each keeps one browser signed in between sessions. Deleting one signs it out everywhere and removes its logins.
-							</p>
-							<ul className="mt-3 divide-y divide-neutral-900 rounded border border-neutral-800">
-								{profiles.map((p) => {
-									const row = `profile:${p.name}`;
-									return (
-										<li key={p.name} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 p-4">
-											<div className="min-w-0">
-												<div className="truncate font-mono text-[13px]">{p.name}</div>
-												<div className="mt-0.5 text-xs text-neutral-500">
-													{confirming === row
-														? "Its sign-ins and saved logins are erased. The accounts on the sites themselves are not touched."
-														: `${p.credentials.length} ${p.credentials.length === 1 ? "login" : "logins"} · ${p.cookies} ${p.cookies === 1 ? "cookie" : "cookies"} · last used ${new Date(p.updated_at).toLocaleDateString()}`}
-												</div>
-											</div>
-											{confirming === row ? (
-												<div className="flex shrink-0 gap-2">
-													<button
-														type="button"
-														disabled={busy !== null}
-														onClick={() => remove(row, `/api/profiles/${encodeURIComponent(p.name)}`)}
-														className="h-8 rounded bg-red-600 px-3 text-[13px] font-medium text-white hover:bg-red-500 disabled:opacity-60"
-													>
-														{busy === row ? "Deleting…" : "Delete profile"}
-													</button>
-													<button
-														type="button"
-														onClick={() => setConfirming(null)}
-														className="h-8 rounded bg-neutral-900 px-3 text-[13px] text-white hover:bg-neutral-800"
-													>
-														Keep
-													</button>
-												</div>
-											) : (
-												<button
-													type="button"
-													onClick={() => setConfirming(row)}
-													className="h-8 shrink-0 rounded bg-neutral-900 px-3 text-[13px] text-white hover:bg-neutral-800"
-												>
-													Delete
-												</button>
-											)}
-										</li>
-									);
-								})}
-							</ul>
-						</>
-					)}
 				</section>
 			</div>
 		</main>

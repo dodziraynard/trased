@@ -95,11 +95,10 @@ the change still restores; an unauthenticated connection to `browserd` is refuse
 **Status: built on 14 December 2026**, except the owner's reveal.
 The code is the reference where it differs from the sketch below:
 
-- `browser/login.rs` (generation, site matching, hiding), `db/credentials.rs`, field
+- `browser/login.rs` (generation, site matching, hiding), `db/logins.rs`, field
   finding and masked screenshots in `browser/page.rs`.
 - One tool and endpoint: `login` with `action` `create` or `fill`
-  (`POST /v1/sessions/{id}/login`). Listing and deletion:
-  `GET` and `DELETE /v1/profiles/{name}/credentials`.
+  (`POST /v1/sessions/{id}/login`). Listing: `GET /v1/logins`.
 - Hiding matches a password however it is written: as typed, percent-encoded in an
   address, with HTML entities, or with markdown's backslashes. The first end-to-end run
   caught both an address and a markdown leak, which is why.
@@ -112,13 +111,56 @@ The code is the reference where it differs from the sketch below:
 - Known limit: a login matches on the registrable domain, so pages under the same domain
   that strangers can author (user content on the site's own domain) are treated as the
   site. Sites that isolate user content on another domain are unaffected.
-- The dashboard lists each profile's logins and deletes either (built 14 December 2026).
-- The owner can add a login they already have from the dashboard
-  (`POST /api/profiles/{name}/credentials`, dashboard sign-in only, never an API key). It is
-  sealed on arrival, marked `saved`, and used by `login fill` like any other.
+- **Rebuilt the same day: logins belong to the account, with an access list.** See
+  "The vault as built" below. The per-profile tables and endpoints are gone.
 - Not built: the owner's reveal, rotation.
 
-### Data
+### The vault as built
+
+Logins belong to the account (`owner`: the user id, or `key:<id>` for a key with no
+account). A profile is only a browser that stays signed in; it holds no logins, and
+deleting one leaves the vault alone.
+
+```
+logins(
+  owner, site, username,
+  secret_sealed BYTEA, previous_sealed BYTEA NULL, totp_sealed BYTEA NULL,
+  source TEXT,                    -- 'generated' | 'saved'
+  created_at, updated_at, last_used_at, last_used_by,   -- last_used_by is an API key id
+  PRIMARY KEY (owner, site, username)
+)
+login_access(owner, site, username, key_id, granted_at)  -- the access list; no row, no use
+credential_events(owner, profile '', site, action, session_id, key_id, at)
+   -- create, fill, refuse, save, access, delete
+```
+
+- **An agent is an API key.** The Vault page shows each live key with the names of the apps
+  connected through it (`sessions.client_id` → `oauth_clients.name`).
+- **Default no.** `login create` puts the creating key on the new login's list. A login the
+  owner adds starts with the keys they tick, none unless they tick one. `login fill` works
+  only for a key on the list, in any session, with or without a profile. A revoked key drops
+  off every list.
+- **Asking in the flow.** When a key has nothing it may use on a site, the refusal says
+  whether nothing is saved or access is missing, and ends with a link:
+  `/vault?add=<site>&agent=<key id>` opens the add form with the site filled in and the
+  agent ticked; `/vault?site=<site>&agent=<key id>` opens the saved login with one button to
+  allow that agent. Following a link changes nothing by itself: the owner presses Save or
+  Allow. A link names the site and the key id, never a secret. A signed-out owner signs in
+  and lands back on the link.
+- `create` never overwrites a login the owner typed in, and never replaces one the key has
+  no access to.
+- Dashboard endpoints (dashboard sign-in only, never an API key): `GET /api/vault`,
+  `POST /api/vault/logins`, `PUT /api/vault/logins/access`, `DELETE /api/vault/logins`.
+  For a key: `GET /v1/logins` lists what it may use. Keys cannot delete logins or change
+  access; that is the owner's, on the Vault page.
+- Seal context is `logins/<site>/<username>` under the owner's data key.
+- Moving from the first shape: at start, `db::logins::move_old` re-seals each row of the old
+  `credentials` table into `logins`, puts every live key of that account on its list (they
+  could all use it before), and deletes the old row. A row that does not open with the
+  current vault key stays where it is.
+- Code: `db/logins.rs`, `server/vault.rs`, `browser/login.rs`, `trased-web/app/routes/vault.tsx`.
+
+### Data (first sketch, superseded by the above)
 
 ```
 credentials(

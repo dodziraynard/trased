@@ -41,6 +41,30 @@ export function setPendingPlan(plan: string | null) {
 	}
 }
 
+const RETURN = "trased_return";
+
+/** Remembers the vault link someone followed while signed out, so signing in lands them back on it. */
+export function setReturn(path: string | null) {
+	try {
+		if (path && path.startsWith("/vault") && path.length < 600) localStorage.setItem(RETURN, path);
+		else localStorage.removeItem(RETURN);
+	} catch {
+		// Without it they land on the dashboard.
+	}
+}
+
+/** Where to go after signing in: the vault link that was waiting, or the dashboard. */
+export function takeReturn(): string {
+	try {
+		const path = localStorage.getItem(RETURN);
+		localStorage.removeItem(RETURN);
+		if (path && path.startsWith("/vault")) return path;
+	} catch {
+		// Storage is off.
+	}
+	return "/dashboard";
+}
+
 export class ApiError extends Error {
 	constructor(
 		public status: number,
@@ -82,5 +106,18 @@ export type Account = {
 	billing: { available: boolean; subscribed: boolean };
 };
 export type Key = { id: string; name: string; created_at: string };
-export type SavedLogin = { site: string; username: string; source: string; created_at: string; last_used_at: string | null };
-export type SavedProfile = { name: string; cookies: number; created_at: string; updated_at: string; credentials: SavedLogin[] };
+export type SavedProfile = { name: string; cookies: number; created_at: string; updated_at: string };
+/** An API key seen as the agent that holds it, with the apps connected through it. */
+export type Agent = { id: string; name: string; apps: string[] };
+/** A login in the vault. Its password is never sent to the page. */
+export type VaultLogin = {
+	site: string;
+	username: string;
+	source: string;
+	created_at: string;
+	last_used_at: string | null;
+	last_used_by: { id: string; name: string } | null;
+	/** The ids of the keys that may sign in with it. */
+	access: string[];
+};
+export type VaultView = { logins: VaultLogin[]; agents: Agent[]; enabled: boolean };

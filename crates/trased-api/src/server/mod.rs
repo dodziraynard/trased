@@ -10,6 +10,7 @@ pub mod plans;
 pub mod resend;
 pub mod routes;
 pub mod state;
+pub mod vault;
 
 pub use config::ServerConfig;
 pub use routes::serve;

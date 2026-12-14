@@ -4,7 +4,7 @@
 use std::sync::Arc;
 
 use axum::Json;
-use axum::extract::{Path, Query, State};
+use axum::extract::{Path, State};
 use axum::http::{HeaderMap, StatusCode, header::AUTHORIZATION};
 use axum::response::{IntoResponse, Response};
 use serde::Deserialize;
@@ -115,27 +115,19 @@ pub async fn revoke_key(State(state): State<Arc<AppState>>, headers: HeaderMap, 
     }
 }
 
-/// GET /api/profiles: the account's saved profiles and the logins each holds. Never a cookie or a password.
+/// GET /api/profiles: the account's saved profiles. Never a cookie.
 pub async fn profiles(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
     let user = match user(&state, &headers).await {
         Ok(u) => u,
         Err(r) => return r,
     };
-    let read = async {
-        let mut profiles = db::profiles::list(&state.db, &user.id).await?;
-        for profile in profiles.as_array_mut().into_iter().flatten() {
-            let name = profile["name"].as_str().unwrap_or_default().to_string();
-            profile["credentials"] = db::credentials::list(&state.db, &user.id, &name).await?;
-        }
-        anyhow::Ok(profiles)
-    };
-    match read.await {
+    match db::profiles::list(&state.db, &user.id).await {
         Ok(profiles) => Json(json!({ "profiles": profiles })).into_response(),
         Err(e) => server_error(e),
     }
 }
 
-/// DELETE /api/profiles/{name}: the profile, its sign-ins and its logins.
+/// DELETE /api/profiles/{name}: the profile and the sign-ins it kept.
 pub async fn delete_profile(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(name): Path<String>) -> Response {
     let user = match user(&state, &headers).await {
         Ok(u) => u,
@@ -144,80 +136,6 @@ pub async fn delete_profile(State(state): State<Arc<AppState>>, headers: HeaderM
     match db::profiles::delete(&state.db, &user.id, &name).await {
         Ok(true) => StatusCode::NO_CONTENT.into_response(),
         Ok(false) => error(StatusCode::NOT_FOUND, "No such profile"),
-        Err(e) => server_error(e),
-    }
-}
-
-/// The most logins one profile holds.
-const MAX_LOGINS: i64 = 200;
-
-#[derive(Deserialize)]
-pub struct NewLogin {
-    /// The site: a domain or any address on it.
-    pub site: String,
-    pub username: String,
-    pub password: String,
-}
-
-/// POST /api/profiles/{name}/credentials: a login the account's owner already has, for their agent to sign in with.
-/// The password is sealed on arrival and is never returned, to the owner or to anyone else.
-pub async fn add_login(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(name): Path<String>, Json(body): Json<NewLogin>) -> Response {
-    let user = match user(&state, &headers).await {
-        Ok(u) => u,
-        Err(r) => return r,
-    };
-    let Some(vault) = state.browser.vault.as_deref() else {
-        return error(StatusCode::SERVICE_UNAVAILABLE, "Saved logins are not switched on for this server.");
-    };
-    if !db::profiles::valid_name(&name) {
-        return error(StatusCode::BAD_REQUEST, "A profile name is 1 to 64 letters, digits, dashes or underscores.");
-    }
-    let Some(site) = crate::browser::login::site_from_input(&body.site) else {
-        return error(StatusCode::BAD_REQUEST, "Enter the site as a domain, such as github.com.");
-    };
-    let username = body.username.trim();
-    if username.is_empty() || username.len() > 320 {
-        return error(StatusCode::BAD_REQUEST, "Enter the username or email you sign in with.");
-    }
-    if body.password.is_empty() || body.password.len() > 1024 {
-        return error(StatusCode::BAD_REQUEST, "Enter the password.");
-    }
-    let saved = async {
-        if !db::profiles::ensure(&state.db, Some(vault), &user.id, &name).await? {
-            return anyhow::Ok(Err(format!("You have {} profiles, the most an account keeps. Delete one you no longer use.", db::profiles::MAX)));
-        }
-        if db::credentials::count(&state.db, &user.id, &name).await? >= MAX_LOGINS {
-            return Ok(Err(format!("A profile holds up to {MAX_LOGINS} logins.")));
-        }
-        db::credentials::save_given(&state.db, vault, &user.id, &name, &site, username, &body.password).await?;
-        db::credentials::record(&state.db, &user.id, &name, &site, "save", None).await;
-        Ok(Ok(()))
-    };
-    match saved.await {
-        Ok(Ok(())) => (StatusCode::CREATED, Json(json!({ "profile": name, "site": site, "username": username }))).into_response(),
-        Ok(Err(why)) => error(StatusCode::BAD_REQUEST, &why),
-        Err(e) => server_error(e),
-    }
-}
-
-#[derive(Debug, Deserialize)]
-pub struct LoginQuery {
-    pub site: String,
-    pub username: String,
-}
-
-/// DELETE /api/profiles/{name}/credentials?site=&username=
-pub async fn delete_login(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(name): Path<String>, Query(q): Query<LoginQuery>) -> Response {
-    let user = match user(&state, &headers).await {
-        Ok(u) => u,
-        Err(r) => return r,
-    };
-    match db::credentials::delete(&state.db, &user.id, &name, &q.site, &q.username).await {
-        Ok(true) => {
-            db::credentials::record(&state.db, &user.id, &name, &q.site, "delete", None).await;
-            StatusCode::NO_CONTENT.into_response()
-        }
-        Ok(false) => error(StatusCode::NOT_FOUND, "No such login"),
         Err(e) => server_error(e),
     }
 }

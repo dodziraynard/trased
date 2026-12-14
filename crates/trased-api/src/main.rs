@@ -67,6 +67,10 @@ async fn main() -> anyhow::Result<()> {
         Some(vault) => {
             let sealed = db::profiles::seal_all(&db, vault).await?;
             tracing::info!(sealed, "saved profiles are encrypted at rest");
+            let moved = db::logins::move_old(&db, vault).await?;
+            if moved > 0 {
+                tracing::info!(moved, "logins moved from profiles to their accounts");
+            }
         }
         None => tracing::warn!("TRASED_VAULT_KEY is not set: saved profiles are stored unencrypted"),
     }

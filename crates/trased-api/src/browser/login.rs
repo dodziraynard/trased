@@ -2,8 +2,8 @@
 //!
 //! The agent sends a trigger. The password is generated or opened here, typed
 //! into the page by the browser, and from then on removed from everything the
-//! session returns. It is only ever typed on the site it was stored for, and
-//! only into a password field.
+//! session returns. It is only ever typed on the site it was stored for, only
+//! into a password field, and only for an agent its owner has allowed.
 
 use rand::Rng;
 use rand::seq::SliceRandom;
@@ -12,7 +12,7 @@ use sqlx::PgPool;
 
 use super::session::Session;
 use super::{Browser, page};
-use crate::db::credentials::{self, Stored};
+use crate::db::logins::{self, Stored};
 
 /// What stands in for a secret in anything the session returns.
 pub const HIDDEN: &str = "[hidden]";
@@ -158,6 +158,22 @@ pub struct Request<'a> {
     pub password_id: Option<i64>,
     /// Letters and digits only, for a site that rejected the first password.
     pub simple: bool,
+    /// Where the vault page lives, for the link a refusal carries.
+    pub site_url: &'a str,
+}
+
+/// The vault page, opened where the person can fix what stopped the agent: the add form for a
+/// site with nothing saved, or the login that this agent has not been given. The link names the
+/// site and the agent, and never anything secret.
+pub fn vault_link(site_url: &str, site: &str, key_id: &str, adding: bool) -> String {
+    let base = format!("{}/vault", site_url.trim_end_matches('/'));
+    match url::Url::parse(&base) {
+        Ok(mut link) => {
+            link.query_pairs_mut().append_pair(if adding { "add" } else { "site" }, site).append_pair("agent", key_id);
+            link.to_string()
+        }
+        Err(_) => base,
+    }
 }
 
 /// Creates or fills a login on the page the session is on.
@@ -165,12 +181,12 @@ pub async fn login(browser: &Browser, db: &PgPool, s: &Session, req: Request<'_>
     let Some(vault) = browser.vault.as_deref() else {
         return Ok(refused("Saved logins are not switched on for this server."));
     };
-    let Some((owner, profile)) = &s.profile else {
-        return Ok(refused("Saved logins belong to a profile. Open the session with a profile name, then try again."));
-    };
     if !matches!(req.action, "create" | "fill") {
         return Ok(refused("action must be create or fill"));
     }
+    // Logins belong to the account behind the key; a key with no account has a vault of its own.
+    let owner = crate::db::profiles::owner_of(s.owner.as_deref(), &s.key_id);
+    let (owner, key) = (owner.as_str(), s.key_id.as_str());
 
     // Where the browser itself says the page is, not what the page says about itself.
     let tree = s.call("Page.getFrameTree", json!({})).await?;
@@ -184,14 +200,29 @@ pub async fn login(browser: &Browser, db: &PgPool, s: &Session, req: Request<'_>
         Err(why) => return Ok(refused(why)),
     };
 
-    let known = credentials::usernames(db, owner, profile, &site).await?;
+    // What to say when this agent has nothing it may use here: whether to add a login or to be given one that exists.
+    let nothing_usable = |exists: bool| {
+        if exists {
+            refused(format!(
+                "A login for {site} is in the vault, and this agent has not been given access to it. Ask the person you work for to allow it here: {}",
+                vault_link(req.site_url, &site, key, false)
+            ))
+        } else {
+            refused(format!(
+                "No login is saved for {site}. A login saved for one site is never used on another. Ask the person you work for to add it here, then try again: {}",
+                vault_link(req.site_url, &site, key, true)
+            ))
+        }
+    };
+
+    let usable = logins::usernames_for(db, owner, &site, key).await?;
     let username = match (req.action, req.username.map(str::trim).filter(|u| !u.is_empty())) {
         ("create", None) => return Ok(refused("create needs the username or email to sign up with.")),
         (_, Some(u)) => u.to_string(),
-        ("fill", None) => match known.as_slice() {
+        ("fill", None) => match usable.as_slice() {
             [] => {
-                credentials::record(db, owner, profile, &site, "refuse", Some(&s.id)).await;
-                return Ok(refused(format!("No login is saved for {site} in this profile. A login saved for one site is never used on another.")));
+                logins::record(db, owner, &site, "refuse", Some(&s.id), Some(key)).await;
+                return Ok(nothing_usable(logins::any_for_site(db, owner, &site).await?));
             }
             [only] => only.clone(),
             many => return Ok(refused(format!("Several logins are saved for {site}: {}. Say which with username.", many.join(", ")))),
@@ -200,11 +231,12 @@ pub async fn login(browser: &Browser, db: &PgPool, s: &Session, req: Request<'_>
     };
 
     if req.action == "fill" {
+        if !usable.contains(&username) {
+            logins::record(db, owner, &site, "refuse", Some(&s.id), Some(key)).await;
+            return Ok(nothing_usable(logins::exists(db, owner, &site, &username).await?));
+        }
         // A page with only the username step: type that and let the caller move on.
         if fields.passwords.is_empty() {
-            if !known.contains(&username) {
-                return Ok(refused(format!("No login is saved for {username} on {site}.")));
-            }
             let Some(user_field) = fields.username else {
                 return Ok(refused("There is no username or password field on screen to fill."));
             };
@@ -217,9 +249,9 @@ pub async fn login(browser: &Browser, db: &PgPool, s: &Session, req: Request<'_>
             done["next"] = json!("Only the username was asked for. Continue to the password step and call login again.");
             return Ok(done);
         }
-        let Some(login) = credentials::open(db, vault, owner, profile, &site, &username).await? else {
-            credentials::record(db, owner, profile, &site, "refuse", Some(&s.id)).await;
-            return Ok(refused(format!("No login is saved for {username} on {site}.")));
+        let Some(login) = logins::open(db, vault, owner, &site, &username, key).await? else {
+            logins::record(db, owner, &site, "refuse", Some(&s.id), Some(key)).await;
+            return Ok(nothing_usable(logins::exists(db, owner, &site, &username).await?));
         };
         s.hold_secret(&login.password).await;
         let mut filled = Vec::new();
@@ -229,7 +261,7 @@ pub async fn login(browser: &Browser, db: &PgPool, s: &Session, req: Request<'_>
         }
         page::put(s, fields.passwords[0], &login.password).await?;
         filled.push("password");
-        credentials::record(db, owner, profile, &site, "fill", Some(&s.id)).await;
+        logins::record(db, owner, &site, "fill", Some(&s.id), Some(key)).await;
         let mut done = page::info(s).await?;
         done["ok"] = json!(true);
         done["site"] = json!(site);
@@ -242,10 +274,15 @@ pub async fn login(browser: &Browser, db: &PgPool, s: &Session, req: Request<'_>
     if fields.passwords.is_empty() {
         return Ok(refused("There is no password field on screen to put a new password in."));
     }
+    // A login someone else holds for this username is theirs to share, not this agent's to replace.
+    if logins::exists(db, owner, &site, &username).await? && !logins::allowed(db, owner, &site, &username, key).await? {
+        logins::record(db, owner, &site, "refuse", Some(&s.id), Some(key)).await;
+        return Ok(nothing_usable(true));
+    }
     let password = generate(req.simple);
     // Held before it is stored or typed, so nothing the session returns from here on can carry it.
     s.hold_secret(&password).await;
-    let stored = credentials::store(db, vault, owner, profile, &site, &username, &password).await?;
+    let stored = logins::store(db, vault, owner, &site, &username, &password, key).await?;
     if matches!(stored, Stored::InUse) {
         return Ok(refused(format!("{username} already has a login for {site} that has been used. Use fill to sign in.")));
     }
@@ -258,7 +295,7 @@ pub async fn login(browser: &Browser, db: &PgPool, s: &Session, req: Request<'_>
         page::put(s, *field, &password).await?;
     }
     filled.push("password");
-    credentials::record(db, owner, profile, &site, "create", Some(&s.id)).await;
+    logins::record(db, owner, &site, "create", Some(&s.id), Some(key)).await;
     let mut done = page::info(s).await?;
     done["ok"] = json!(true);
     done["site"] = json!(site);
@@ -309,6 +346,14 @@ mod tests {
         for typed in ["", "   ", "github", "http://github.com", "not a site", "ftp://github.com", "javascript:alert(1)"] {
             assert_eq!(site_from_input(typed), None, "{typed:?}");
         }
+    }
+
+    #[test]
+    fn the_vault_link_names_the_site_and_the_agent() {
+        assert_eq!(vault_link("https://trased.dev/", "github.com", "k1", true), "https://trased.dev/vault?add=github.com&agent=k1");
+        assert_eq!(vault_link("https://trased.dev", "github.com", "k1", false), "https://trased.dev/vault?site=github.com&agent=k1");
+        // Whatever a site is called, it stays a value in the link and never becomes part of it.
+        assert_eq!(vault_link("https://trased.dev", "a.com&agent=evil#x", "k 1", true), "https://trased.dev/vault?add=a.com%26agent%3Devil%23x&agent=k+1");
     }
 
     #[test]

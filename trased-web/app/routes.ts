@@ -19,6 +19,7 @@ export default [
 	route("/login", "routes/login.tsx"),
 	route("/auth/done", "routes/auth-done.tsx"),
 	route("/dashboard", "routes/dashboard.tsx"),
+	route("/vault", "routes/vault.tsx"),
 	route("/admin", "routes/admin.tsx"),
 	route("*", "routes/not-found.tsx")
 ] satisfies RouteConfig;

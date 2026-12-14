@@ -84,18 +84,24 @@ Authorization: Bearer YOUR_API_KEY
 | `press`      | Enter, Tab or Escape.                                                                                                       |
 | `navigate`   | Go to another URL in the same session, keeping its cookies and sign-in.                                                     |
 | `screenshot` | A PNG of the screen. Set `full_page` for the whole page.                                                                    |
-| `login`      | Fill a sign-in or sign-up form without seeing the password: `fill` types the profile's saved login for this site, `create` makes and saves a new one. |
+| `login`      | Fill a sign-in or sign-up form without seeing the password: `fill` types the login your vault holds for this site, `create` makes and saves a new one. |
 | `close`      | End the session. The browser is destroyed with its cookies and everything typed into it.                                    |
 
 
 ## Signing in
 
-Open the session with a `profile`, go to the site's sign-in or sign-up page, and call `login`.
+Go to the site's sign-in or sign-up page and call `login`. Any session works, with or without a profile.
 
-- `create` with a `username` makes a strong password, saves it to the profile and types it into the form.
-- `fill` types the login the profile holds for that site.
+- `create` with a `username` makes a strong password, saves it to your vault and types it into the form.
+- `fill` types the login your vault holds for that site.
 
 Your agent never sees the password, and neither does the app it runs in. Trased types it into the page, then removes it from everything the session returns: page text, markdown, addresses and screenshots. A login is only typed on the site it was saved for, only on an https page, and only into a password field.
+
+### The vault
+
+Your logins live in the [vault](https://trased.dev/vault), and you choose which agents may use each one. An agent is an API key, shown with the apps connected through it. A login an agent creates is open to that agent. A login you add yourself is open to the agents you tick.
+
+When an agent reaches a sign-in page and has no login it may use, `login` answers with a link. Open it and the vault shows the form with the site filled in and that agent ticked, or the saved login with one button to allow the agent. Then tell the agent to try again.
 
 ## Staying signed in
 

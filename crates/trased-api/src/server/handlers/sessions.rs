@@ -199,7 +199,7 @@ pub async fn login(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(
         Err(r) => return r,
     };
     let _turn = s.turn.lock().await;
-    let request = crate::browser::login::Request { action: &body.action, username: body.username.as_deref(), username_id: body.username_id, password_id: body.password_id, simple: body.simple };
+    let request = crate::browser::login::Request { action: &body.action, username: body.username.as_deref(), username_id: body.username_id, password_id: body.password_id, simple: body.simple, site_url: &state.config.site_url };
     match crate::browser::login::login(&state.browser, &state.db, &s, request).await {
         Ok(v) => Json(v).into_response(),
         Err(e) => browser_error(e),
@@ -372,36 +372,18 @@ pub async fn delete_profile(State(state): State<Arc<AppState>>, headers: HeaderM
     }
 }
 
-/// GET /v1/profiles/{name}/credentials: the profile's saved logins, never their passwords.
-pub async fn credentials(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(name): Path<String>) -> Response {
-    let owner = match profile_owner(&state, &headers).await {
-        Ok(o) => o,
+/// GET /v1/logins: the logins this key may sign in with. Never their passwords.
+pub async fn logins(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
+    let key = match api_key(&state, &headers).await {
+        Ok(k) => k,
         Err(r) => return r,
     };
-    match db::credentials::list(&state.db, &owner, &name).await {
-        Ok(list) => Json(json!({ "credentials": list })).into_response(),
-        Err(e) => server_error(e),
-    }
-}
-
-#[derive(Debug, Deserialize)]
-pub struct CredentialQuery {
-    pub site: String,
-    pub username: String,
-}
-
-/// DELETE /v1/profiles/{name}/credentials?site=&username=
-pub async fn delete_credential(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(name): Path<String>, Query(q): Query<CredentialQuery>) -> Response {
-    let owner = match profile_owner(&state, &headers).await {
-        Ok(o) => o,
-        Err(r) => return r,
+    let owner = match db::api_keys::owner(&state.db, &key).await {
+        Ok(user) => db::profiles::owner_of(user.as_deref(), &key),
+        Err(e) => return server_error(e),
     };
-    match db::credentials::delete(&state.db, &owner, &name, &q.site, &q.username).await {
-        Ok(true) => {
-            db::credentials::record(&state.db, &owner, &name, &q.site, "delete", None).await;
-            StatusCode::NO_CONTENT.into_response()
-        }
-        Ok(false) => error(StatusCode::NOT_FOUND, "No such login"),
+    match db::logins::list_for_key(&state.db, &owner, &key).await {
+        Ok(list) => Json(json!({ "logins": list })).into_response(),
         Err(e) => server_error(e),
     }
 }
