@@ -7,7 +7,8 @@ Last updated 14 December 2026.
 
 | Directory | Status | Who |
 | --- | --- | --- |
-| Official MCP Registry | **Live** as `dev.trased/browser` 0.1.0 | done |
+| Official MCP Registry | **Live** as `dev.trased/browser` 0.1.1 (icon and repository link added) | done |
+| mcptry | **Claimed** on 14 December 2026 by a TXT record on `trased.dev`; status badge is in the public README | done |
 | API Tracker | Imports the registry; nothing to submit | wait, then check |
 | Glama | Imports the registry; claim the listing after it appears | Raynard, GitHub sign-in |
 | PulseMCP | Submissions paused; says it will pick up registry entries | wait |
@@ -41,7 +42,7 @@ rm key.pem
 ```
 
 `mcp-publisher` comes from https://github.com/modelcontextprotocol/registry/releases.
-The key used for 0.1.0 was deleted after publishing; never commit a private key.
+The key used for each release was deleted after publishing; never commit a private key.
 
 Check the entry: `https://registry.modelcontextprotocol.io/v0/servers?search=dev.trased`
 
