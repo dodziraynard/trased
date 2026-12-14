@@ -41,6 +41,31 @@ export function setPendingPlan(plan: string | null) {
 	}
 }
 
+const RETURN = "trased_return";
+
+/** Remembers a hand-off page to come back to once signed in. Nothing else is ever remembered, so a link can't send a visitor elsewhere. */
+export function setReturnPath(path: string | null) {
+	try {
+		if (path && /^\/handoff\/[0-9a-f]{64}$/.test(path)) localStorage.setItem(RETURN, JSON.stringify({ path, at: Date.now() }));
+		else localStorage.removeItem(RETURN);
+	} catch {
+		// Without it they land on the dashboard and open the link again.
+	}
+}
+
+/** The hand-off page a sign-in should return to, if one was remembered in the last fifteen minutes. */
+export function returnPath(take = false): string | null {
+	try {
+		const kept = JSON.parse(localStorage.getItem(RETURN) ?? "null");
+		if (take) localStorage.removeItem(RETURN);
+		if (kept && typeof kept.path === "string" && /^\/handoff\/[0-9a-f]{64}$/.test(kept.path) && Date.now() - kept.at < 15 * 60 * 1000)
+			return kept.path;
+	} catch {
+		// Fall through to the dashboard.
+	}
+	return null;
+}
+
 export class ApiError extends Error {
 	constructor(
 		public status: number,

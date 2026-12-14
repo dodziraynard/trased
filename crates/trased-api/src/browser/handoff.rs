@@ -90,6 +90,8 @@ const REPORTER: &str = r#"(() => {
   new MutationObserver(soon).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['type', 'hidden', 'style', 'class', 'disabled'] });
   const first = () => { fields(); focus(); };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', first); else first();
+  // The channel to the server can open a moment after a new page starts, so say it again once the page has loaded.
+  addEventListener('load', () => setTimeout(first, 50));
 })()"#;
 
 /// Selects everything in the focused field, so the text typed next replaces it.

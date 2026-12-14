@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import type { MetaFunction } from "react-router";
 import { useNavigate } from "react-router";
-import { setSession } from "~/lib/api";
+import { returnPath, setSession } from "~/lib/api";
 import { capture } from "~/lib/posthog.client";
 
 export const meta: MetaFunction = () => [{ title: "Signing in: Trased" }, { name: "robots", content: "noindex" }];
@@ -16,7 +16,8 @@ export default function AuthDone() {
 		if (token && token.startsWith("trss_")) {
 			setSession(token);
 			capture("signed_in");
-			navigate("/dashboard", { replace: true });
+			// Someone who came from a hand-off link goes back to it.
+			navigate(returnPath(true) ?? "/dashboard", { replace: true });
 		} else {
 			navigate("/login?error=link", { replace: true });
 		}

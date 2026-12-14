@@ -3,5 +3,6 @@ Allow: /
 Disallow: /dashboard
 Disallow: /admin
 Disallow: /auth/
+Disallow: /handoff/
 
 Sitemap: https://trased.dev/sitemap.xml

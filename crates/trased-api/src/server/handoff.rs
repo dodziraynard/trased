@@ -196,6 +196,11 @@ async fn serve(state: Arc<AppState>, token: String, mut socket: WebSocket) {
             if let Some(h) = s.handoff.lock().await.as_mut() {
                 h.live = false;
             }
+            // Ended from elsewhere (the agent closed the session, or the time ran out): the person is told which, so the page does not offer to reconnect.
+            let how = *ended.borrow();
+            if let Some(outcome) = how {
+                tell(&mut socket, json!({ "t": "ended", "outcome": outcome })).await;
+            }
         }
     }
     let _ = socket.send(Message::Close(None)).await;
