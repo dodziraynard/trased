@@ -21,58 +21,64 @@ pub fn list() -> Value {
             "name": "open",
             "title": "Open a page",
             "description": "Start a browser session on a URL. Returns the session id and the page as text, with an id in [brackets] before each control you can click or type into.",
-            "inputSchema": { "type": "object", "properties": { "url": { "type": "string", "description": "An http or https address." }, "profile": { "type": "string", "description": "Optional. A name for a saved profile (letters, digits, dashes). The session starts with the cookies and sign-ins the last session with this name ended with, and saves them again when it closes. Use the same name each time to stay signed in to a site." } }, "required": ["url"] }
+            "inputSchema": { "type": "object", "properties": { "url": { "type": "string", "description": "An http or https address." }, "profile": { "type": "string", "description": "Optional. A name for a saved profile (letters, digits, dashes). The session starts with the cookies and sign-ins the last session with this name ended with, and saves them again when it closes. Use the same name each time to stay signed in to a site." } }, "required": ["url"] },
+            "annotations": { "readOnlyHint": false, "destructiveHint": false, "openWorldHint": true }
         },
         {
             "name": "look",
             "title": "Read the page",
             "description": "The page as it is now, as text in reading order: headings, text, table cells, and the controls on screen with their ids.",
             "inputSchema": { "type": "object", "properties": { "session_id": session }, "required": ["session_id"] },
-            "annotations": { "readOnlyHint": true }
+            "annotations": { "readOnlyHint": true, "openWorldHint": true }
         },
         {
             "name": "read",
             "title": "Read the whole page",
             "description": "The whole page as markdown, including everything below the fold: headings, text, links, lists and tables. Use it to read an article or a document. It has no control ids; use `look` when you need to click or type.",
             "inputSchema": { "type": "object", "properties": { "session_id": session } , "required": ["session_id"] },
-            "annotations": { "readOnlyHint": true }
+            "annotations": { "readOnlyHint": true, "openWorldHint": true }
         },
         {
             "name": "click",
             "title": "Click",
             "description": "Click a control with a real mouse click. Returns the page afterwards. If something covers the control (a cookie banner, a dialog), the click is refused and you are told what is on top.",
-            "inputSchema": { "type": "object", "properties": { "session_id": session, "id": element }, "required": ["session_id", "id"] }
+            "inputSchema": { "type": "object", "properties": { "session_id": session, "id": element }, "required": ["session_id", "id"] },
+            "annotations": { "readOnlyHint": false, "destructiveHint": true, "openWorldHint": true }
         },
         {
             "name": "type",
             "title": "Type",
             "description": "Replace a field's contents with text. Set `submit` to press Enter afterwards.",
-            "inputSchema": { "type": "object", "properties": { "session_id": session, "id": element, "text": { "type": "string" }, "submit": { "type": "boolean", "description": "Press Enter after typing." } }, "required": ["session_id", "id", "text"] }
+            "inputSchema": { "type": "object", "properties": { "session_id": session, "id": element, "text": { "type": "string" }, "submit": { "type": "boolean", "description": "Press Enter after typing." } }, "required": ["session_id", "id", "text"] },
+            "annotations": { "readOnlyHint": false, "destructiveHint": true, "openWorldHint": true }
         },
         {
             "name": "press",
             "title": "Press a key",
             "description": "Press Enter, Tab or Escape in the page.",
-            "inputSchema": { "type": "object", "properties": { "session_id": session, "key": { "type": "string", "enum": ["Enter", "Tab", "Escape"] } }, "required": ["session_id", "key"] }
+            "inputSchema": { "type": "object", "properties": { "session_id": session, "key": { "type": "string", "enum": ["Enter", "Tab", "Escape"] } }, "required": ["session_id", "key"] },
+            "annotations": { "readOnlyHint": false, "destructiveHint": true, "openWorldHint": true }
         },
         {
             "name": "navigate",
             "title": "Go to a URL",
             "description": "Load another URL in the same session, keeping its cookies and sign-in. Returns the new page.",
-            "inputSchema": { "type": "object", "properties": { "session_id": session, "url": { "type": "string" } }, "required": ["session_id", "url"] }
+            "inputSchema": { "type": "object", "properties": { "session_id": session, "url": { "type": "string" } }, "required": ["session_id", "url"] },
+            "annotations": { "readOnlyHint": false, "destructiveHint": false, "openWorldHint": true }
         },
         {
             "name": "screenshot",
             "title": "Screenshot",
             "description": "A PNG of what is on screen. Set `full_page` for the whole page from top to bottom.",
             "inputSchema": { "type": "object", "properties": { "session_id": session, "full_page": { "type": "boolean" } }, "required": ["session_id"] },
-            "annotations": { "readOnlyHint": true }
+            "annotations": { "readOnlyHint": true, "openWorldHint": true }
         },
         {
             "name": "close",
             "title": "Close the session",
             "description": "End the session. The browser is destroyed along with its cookies and everything typed into it.",
-            "inputSchema": { "type": "object", "properties": { "session_id": session }, "required": ["session_id"] }
+            "inputSchema": { "type": "object", "properties": { "session_id": session }, "required": ["session_id"] },
+            "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false }
         }
     ])
 }
@@ -193,4 +199,25 @@ pub async fn call(state: &AppState, key_id: &str, name: &str, args: &Value) -> O
         },
         _ => unreachable!("tool names are checked above"),
     })
+}
+
+#[cfg(test)]
+mod listing_tests {
+    /// Directories and careful clients need every tool to carry a title and to say
+    /// whether it only reads or can change something.
+    #[test]
+    fn every_tool_says_what_it_does() {
+        let tools = super::list();
+        let tools = tools.as_array().unwrap();
+        assert_eq!(tools.len(), 9);
+        for t in tools {
+            let name = t["name"].as_str().unwrap();
+            assert!(t["title"].as_str().is_some_and(|x| !x.is_empty()), "{name} has no title");
+            let a = &t["annotations"];
+            assert!(a["readOnlyHint"].is_boolean(), "{name} does not say whether it only reads");
+            if a["readOnlyHint"] == false {
+                assert!(a["destructiveHint"].is_boolean(), "{name} does not say whether it can destroy");
+            }
+        }
+    }
 }
