@@ -1,12 +1,14 @@
 use sqlx::PgPool;
 
-/// Records that a browser session began. The row outlives the session: it is
-/// what usage is counted from.
-pub async fn started(pool: &PgPool, id: &str, api_key_id: &str, url: &str) -> anyhow::Result<()> {
-    sqlx::query("INSERT INTO browser_sessions (id, api_key_id, url, started_at) VALUES ($1, $2, $3, NOW())")
+/// Records that a browser session began `ago` before now, when its browser was taken: the row is
+/// written once the first page has loaded, and that load is part of the session. The row outlives
+/// the session: it is what usage is counted from.
+pub async fn started(pool: &PgPool, id: &str, api_key_id: &str, url: &str, ago: std::time::Duration) -> anyhow::Result<()> {
+    sqlx::query("INSERT INTO browser_sessions (id, api_key_id, url, started_at) VALUES ($1, $2, $3, NOW() - make_interval(secs => $4))")
         .bind(id)
         .bind(api_key_id)
         .bind(url)
+        .bind(ago.as_secs_f64())
         .execute(pool)
         .await?;
     Ok(())

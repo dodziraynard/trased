@@ -299,6 +299,8 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
         }
     };
 
+    // The browser is the account's from here: starting it and loading the page are part of the session's length.
+    let leased_at = std::time::Instant::now();
     let (slot, ws) = match browser.pool.lease("headless").await {
         Ok(leased) => leased,
         Err(e) => {
@@ -360,7 +362,7 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
         }
     };
 
-    if let Err(e) = db::browser_sessions::started(db, &session.id, key_id, url.as_str()).await {
+    if let Err(e) = db::browser_sessions::started(db, &session.id, key_id, url.as_str(), leased_at.elapsed()).await {
         browser.pool.release(slot).await;
         unclaim().await;
         return Err(OpenError::Failed(e));
