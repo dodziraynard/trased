@@ -133,7 +133,12 @@ function View() {
 
 	/** The way in for the screen: a pass, asked for at the moment of connecting, used once. */
 	const open = async (): Promise<Opening> => {
-		const s = await ask(true);
+		let s = await ask(true);
+		// The service restarting leaves a few seconds with nobody to ask: ask again before giving up.
+		for (let tries = 1; !s && tries <= 3; tries++) {
+			await new Promise((r) => window.setTimeout(r, 1500 * tries));
+			s = await ask(true);
+		}
 		if (s) setStanding(s);
 		if (s?.status === "waiting" && s.ticket && s.ws) return { url: s.ws, hello: { ticket: s.ticket } };
 		// No way in: back to the card, which says why and still offers the link.

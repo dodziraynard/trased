@@ -99,6 +99,8 @@ pub async fn open_for(pool: &PgPool, owner: &str) -> anyhow::Result<i64> {
 /// Says this process is alive.
 pub async fn beat(pool: &PgPool, me: &str) -> anyhow::Result<()> {
     sqlx::query("INSERT INTO api_instances (id, seen_at) VALUES ($1, NOW()) ON CONFLICT (id) DO UPDATE SET seen_at = NOW()").bind(me).execute(pool).await?;
+    // Processes that died without saying goodbye leave a row behind; nothing reads one this old.
+    sqlx::query("DELETE FROM api_instances WHERE seen_at < NOW() - INTERVAL '10 minutes'").execute(pool).await?;
     Ok(())
 }
 

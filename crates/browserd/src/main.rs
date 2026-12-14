@@ -11,6 +11,10 @@
 //! A Chrome nobody has been connected to for `BROWSERD_ORPHAN_SECONDS` (15 minutes unless set;
 //! 0 for never) is taken to be abandoned and is released.
 //!
+//! While nobody is connected, the daemon minds the pages itself: a page that puts up an alert or
+//! confirm box freezes until it is answered, and a page frozen when the server comes back can't
+//! be picked up. The daemon accepts such boxes and counts them, for `/health` to report.
+//!
 //! It must only be reachable from `trased-api`, on the internal `browser-ctl`
 //! network. With `BROWSERD_TOKEN` set, every call but `/health` must also carry
 //! that token as a bearer.
@@ -61,12 +65,17 @@ struct Daemon {
     alone_since: std::sync::Mutex<Instant>,
     /// How long a leased Chrome may sit with nobody connected. None for as long as it likes.
     orphan_after: Option<Duration>,
+    /// Minds the pages while nobody is connected. Dropped, which ends it, when someone connects.
+    sitter: std::sync::Mutex<Option<tokio::task::JoinHandle<()>>>,
+    /// Message boxes accepted since the last connection ended.
+    boxes: Arc<AtomicUsize>,
 }
 
 impl Daemon {
     async fn release(&self) {
         let Some(mut lease) = self.lease.lock().await.take() else { return };
         // Chrome runs in its own process group, so its renderers go with it.
+        self.unmind();
         if let Some(pid) = lease.child.id() {
             unsafe { libc::killpg(pid as i32, libc::SIGKILL) };
         }
@@ -138,6 +147,60 @@ impl Daemon {
     }
 }
 
+impl Daemon {
+    /// Starts minding the leased Chrome's pages: nobody else is connected to answer a message box.
+    async fn mind(&self) {
+        let Some(url) = self.lease.lock().await.as_ref().map(|l| l.ws_url.clone()) else { return };
+        self.boxes.store(0, Ordering::Relaxed);
+        let boxes = self.boxes.clone();
+        let minding = tokio::spawn(async move {
+            let Ok(chrome) = trased_cdp::Cdp::connect(&url).await else { return };
+            let mut events = chrome.subscribe();
+            // Every page there is, and every one that opens, is attached to.
+            if chrome.call("Target.setAutoAttach", json!({ "autoAttach": true, "waitForDebuggerOnStart": false, "flatten": true }), None).await.is_err() {
+                return;
+            }
+            loop {
+                let event = match events.recv().await {
+                    Ok(event) => event,
+                    Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
+                    Err(_) => return,
+                };
+                match event.method.as_str() {
+                    "Target.attachedToTarget" if event.params["targetInfo"]["type"] == "page" => {
+                        if let Some(page) = event.params["sessionId"].as_str() {
+                            let (chrome, page) = (chrome.clone(), page.to_string());
+                            tokio::spawn(async move {
+                                let _ = chrome.call("Page.enable", json!({}), Some(&page)).await;
+                            });
+                        }
+                    }
+                    "Page.javascriptDialogOpening" => {
+                        if let Some(page) = event.session_id.clone() {
+                            boxes.fetch_add(1, Ordering::Relaxed);
+                            let chrome = chrome.clone();
+                            tokio::spawn(async move {
+                                let _ = chrome.call("Page.handleJavaScriptDialog", json!({ "accept": true }), Some(&page)).await;
+                            });
+                        }
+                    }
+                    _ => {}
+                }
+            }
+        });
+        if let Some(old) = self.sitter.lock().unwrap().replace(minding) {
+            old.abort();
+        }
+    }
+
+    /// Stops minding: someone is connecting, and answers for the pages from here.
+    fn unmind(&self) {
+        if let Some(minding) = self.sitter.lock().unwrap().take() {
+            minding.abort();
+        }
+    }
+}
+
 /// Unhealthy when Chrome could not start at boot: a slot that can't run a
 /// browser should be seen as down, long before a customer's session lands on it.
 async fn health(State(d): State<Arc<Daemon>>) -> Response {
@@ -145,7 +208,7 @@ async fn health(State(d): State<Arc<Daemon>>) -> Response {
         return (StatusCode::SERVICE_UNAVAILABLE, Json(json!({ "mode": d.mode, "error": fault }))).into_response();
     }
     let lease = d.lease.lock().await;
-    Json(json!({ "mode": d.mode, "leased": lease.is_some(), "browser": lease.as_ref().map(|l| l.version.clone()), "connected": d.clients.load(Ordering::Relaxed) })).into_response()
+    Json(json!({ "mode": d.mode, "leased": lease.is_some(), "browser": lease.as_ref().map(|l| l.version.clone()), "connected": d.clients.load(Ordering::Relaxed), "boxes_accepted": d.boxes.load(Ordering::Relaxed) })).into_response()
 }
 
 /// Whether a request carries the token this daemon was started with. Always true when none is set.
@@ -185,10 +248,13 @@ async fn cdp(State(d): State<Arc<Daemon>>, ws: WebSocketUpgrade) -> Response {
     };
     ws.max_message_size(256 << 20).max_frame_size(256 << 20).on_upgrade(move |client| async move {
         d.clients.fetch_add(1, Ordering::Relaxed);
+        d.unmind();
         proxy(client, url).await;
         // Chrome stays: whoever was connected may be restarting, and will be back for its pages.
         *d.alone_since.lock().unwrap() = Instant::now();
-        d.clients.fetch_sub(1, Ordering::Relaxed);
+        if d.clients.fetch_sub(1, Ordering::Relaxed) == 1 {
+            d.mind().await;
+        }
     })
 }
 
@@ -273,6 +339,8 @@ async fn main() -> anyhow::Result<()> {
         clients: AtomicUsize::new(0),
         alone_since: std::sync::Mutex::new(Instant::now()),
         orphan_after: Some(env("BROWSERD_ORPHAN_SECONDS", "900").parse::<u64>()?).filter(|s| *s > 0).map(Duration::from_secs),
+        sitter: std::sync::Mutex::new(None),
+        boxes: Arc::new(AtomicUsize::new(0)),
     };
     if daemon.token.is_none() {
         tracing::warn!("BROWSERD_TOKEN is not set: anything that can reach this port can drive the browser");

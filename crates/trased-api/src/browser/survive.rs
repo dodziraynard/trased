@@ -78,6 +78,9 @@ impl Keeper {
                 }
                 if last_beat.elapsed() >= BEAT {
                     last_beat = Instant::now();
+                    if looping.is_stopping() {
+                        break;
+                    }
                     if let Err(e) = live_sessions::beat(&looping.db, &looping.me).await {
                         tracing::warn!(error = format!("{e:#}"), "could not say this process is alive");
                     }
@@ -337,14 +340,17 @@ impl Keeper {
             secrets: sensitive.secrets.iter().filter_map(|s| super::login::Secret::new(s)).collect(),
             storage: sensitive.storage,
         }));
+        // While nobody was connected the browser's own daemon answered any message box the page put up
+        // (a box left unanswered freezes the page). It says how many, so the agent can be told.
+        match browser.pool.boxes_accepted(slot).await {
+            0 => {}
+            1 => session.notes.lock().await.push("While Trased was restarting the page showed a message box; it was accepted for you.".into()),
+            n => session.notes.lock().await.push(format!("While Trased was restarting the page showed {n} message boxes; they were accepted for you.")),
+        }
         session::watch_frames(&session);
         // Everything a connection sets on a page goes with the connection: the window's size, what the browser calls itself, the blocked hosts.
         page::prepare(&session).await?;
         profile::rearm(&session).await;
-        // A box the page put up while nobody was connected would hold it frozen. There is no telling whether one is up, so this is asked blind.
-        if session.call("Page.handleJavaScriptDialog", json!({ "accept": true })).await.is_ok() {
-            session.notes.lock().await.push("The page was showing a message box; it was accepted for you.".into());
-        }
 
         if let Some((id, reason, made, opened)) = live_sessions::open_handoff(&self.db, &row.id).await? {
             let (ended, _) = watch::channel(None);

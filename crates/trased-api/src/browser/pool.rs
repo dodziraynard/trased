@@ -121,6 +121,16 @@ impl Pool {
         format!("{}/cdp", base.replacen("https://", "wss://", 1).replacen("http://", "ws://", 1))
     }
 
+    /// How many message boxes the slot's daemon accepted while nobody was connected to its browser.
+    /// 0 when it does not say (an older daemon, or one that can't be reached).
+    pub async fn boxes_accepted(&self, slot: usize) -> u64 {
+        let asked = self.http.get(format!("{}/health", self.slots[slot].url)).timeout(Duration::from_secs(3)).send().await;
+        match asked {
+            Ok(res) => res.json::<Value>().await.ok().and_then(|v| v["boxes_accepted"].as_u64()).unwrap_or(0),
+            Err(_) => 0,
+        }
+    }
+
     /// Kills the browser at `url`, whether or not this pool has it as busy. For a browser a previous run left behind.
     pub async fn release_at(&self, url: &str) {
         match self.slot_at(url) {
