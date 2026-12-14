@@ -163,7 +163,7 @@ async fn serve(state: Arc<AppState>, token: String, mut socket: WebSocket) {
     let screen = hello["screen"].as_object().map(|sc| Screen {
         width: (sc.get("w").and_then(Value::as_f64).unwrap_or(390.0) as u32).clamp(320, 1600),
         height: (sc.get("h").and_then(Value::as_f64).unwrap_or(700.0) as u32).clamp(320, 1600),
-        scale: sc.get("scale").and_then(Value::as_f64).unwrap_or(1.0).clamp(1.0, 2.0),
+        scale: sc.get("scale").and_then(Value::as_f64).unwrap_or(1.0).clamp(1.0, 3.0),
         touch: sc.get("touch").and_then(Value::as_bool).unwrap_or(false),
     });
     let mut events = s.cdp.subscribe();
@@ -215,9 +215,28 @@ async fn run(
     deadline: Instant,
 ) -> Option<&'static str> {
     let until = tokio::time::Instant::from_std(deadline);
+    // The stream comes at one pixel per point whatever the screen, so it is soft on a phone. It carries motion;
+    // anything that holds still is sent again as a still at the screen's own sharpness.
+    let mut still_at: Option<tokio::time::Instant> = Some(tokio::time::Instant::now());
+    let mut last_frame: Option<tokio::time::Instant> = None;
+    let mut echo_until = tokio::time::Instant::now();
+    let mut echoes_left = 1u8;
     loop {
         tokio::select! {
             _ = tokio::time::sleep_until(until) => return Some("expired"),
+            _ = async { match still_at { Some(at) => tokio::time::sleep_until(at).await, None => std::future::pending().await } } => {
+                still_at = None;
+                let shot = tokio::time::timeout(Duration::from_secs(3), s.call("Page.captureScreenshot", json!({ "format": "jpeg", "quality": 90, "optimizeForSpeed": true }))).await;
+                if let Ok(Ok(shot)) = shot
+                    && let Ok(still) = base64::engine::general_purpose::STANDARD.decode(shot["data"].as_str().unwrap_or_default())
+                    && !still.is_empty()
+                    && socket.send(Message::Binary(still.into())).await.is_err()
+                {
+                    return None;
+                }
+                // Taking a still can itself make the stream send a frame of the same picture.
+                echo_until = tokio::time::Instant::now() + Duration::from_millis(120);
+            }
             _ = ended.changed() => return None,
             event = events.recv() => {
                 let event = match event {
@@ -230,9 +249,27 @@ async fn run(
                 }
                 match event.method.as_str() {
                     "Page.screencastFrame" => {
-                        let frame = base64::engine::general_purpose::STANDARD.decode(event.params["data"].as_str().unwrap_or_default()).unwrap_or_default();
-                        if socket.send(Message::Binary(frame.into())).await.is_err() {
-                            return None;
+                        let now = tokio::time::Instant::now();
+                        if now < echo_until {
+                            // Probably the still's own echo; one more still covers the case that it was a real change.
+                            if echoes_left > 0 {
+                                echoes_left -= 1;
+                                still_at = Some(echo_until + Duration::from_millis(60));
+                            }
+                        } else {
+                            echoes_left = 1;
+                            let moving = last_frame.is_some_and(|at| now.duration_since(at) < Duration::from_millis(150));
+                            last_frame = Some(now);
+                            if moving {
+                                let frame = base64::engine::general_purpose::STANDARD.decode(event.params["data"].as_str().unwrap_or_default()).unwrap_or_default();
+                                if socket.send(Message::Binary(frame.into())).await.is_err() {
+                                    return None;
+                                }
+                                still_at = Some(now + Duration::from_millis(180));
+                            } else {
+                                // A lone change (a typed letter, the cursor blinking) goes out sharp straight away.
+                                still_at = Some(now + Duration::from_millis(45));
+                            }
                         }
                         // The browser sends the next frame only once this one is acknowledged, so a slow connection gets fewer frames, not a queue.
                         let _ = s.call("Page.screencastFrameAck", json!({ "sessionId": event.params["sessionId"] })).await;

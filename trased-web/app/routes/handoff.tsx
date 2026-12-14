@@ -155,7 +155,7 @@ export default function Handoff() {
 		const screen = {
 			w: Math.round(Math.min(Math.max(box?.width ?? window.innerWidth, 320), 1440)),
 			h: Math.round(Math.min(Math.max(box?.height ?? window.innerHeight - 2 * BAR, 320), 1200)),
-			scale: Math.min(Math.max(window.devicePixelRatio || 1, 1), 2),
+			scale: Math.min(Math.max(window.devicePixelRatio || 1, 1), 3),
 			touch: coarse
 		};
 		over.current = false;
