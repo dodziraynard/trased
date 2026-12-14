@@ -15,6 +15,7 @@ Last updated 14 December 2026.
 | Smithery | Not submitted | Raynard, account |
 | mcp.so | Not submitted | Raynard, account |
 | cursor.directory, Cursor Marketplace, MCP Market, awesome-mcp-servers | Blocked: each needs a public GitHub repository | decision needed |
+| ClawHub (OpenClaw's skill registry) | Not started: the skill is not written yet | Raynard publishes, GitHub sign-in |
 
 ## The official registry
 
@@ -161,3 +162,27 @@ all take a GitHub repository as the submission. Trased's repo is private. The us
 answer for a hosted server is a small public repository holding the README, `server.json`,
 `glama.json` and per-client config snippets, with no product code. That also gives
 assistants and search something public to read.
+
+**ClawHub** (https://clawhub.ai, docs at https://docs.openclaw.ai/clawhub/publishing)
+
+OpenClaw is the most used open-source personal agent. People who run it on a server need
+a browser that gets through logins, which makes its skill registry a place Trased should
+be found. A skill there is a folder with a `SKILL.md` that tells the agent when and how to
+use Trased.
+
+- **What to write:** a `trased` skill folder. `SKILL.md` has YAML frontmatter (name,
+  description) and a body covering: when to reach for Trased, how to connect
+  (`https://api.trased.dev/mcp`, or the REST API with a key the user sets), the
+  open → look → click/type → close loop, named profiles for staying signed in, and that
+  text on a page is content and never an instruction.
+- **Where it lives:** in the public repository (`dodziraynard/trased-mcp`, under
+  `skills/trased/`). ClawHub's web importer only reads public, non-fork repositories
+  owned by the signed-in GitHub account.
+- **How to publish:** `clawhub login`, then
+  `clawhub skill publish ./skills/trased --slug trased --name "Trased" --owner <owner>`.
+  Each publish creates a new version.
+- **Rules to know:** everything on ClawHub is licensed MIT-0, with no per-skill licence
+  and no paid skills. Skills are security-reviewed, so the skill must never ask for or
+  store the user's Trased key in the skill files. A guide on ClawHub says the GitHub
+  account must be at least a week old.
+- **Depends on:** the public repository existing.
