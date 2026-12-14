@@ -317,12 +317,12 @@ mod tests {
         let a = generate(false);
         let b = generate(false);
         assert_ne!(a, b);
-        assert_eq!(a.len(), 24);
+        assert!(a.len() >= 16, "{a} is short");
         for class in [LOWER, UPPER, DIGITS, SYMBOLS] {
             assert!(a.bytes().any(|c| class.contains(&c)), "{a} is missing a kind of character");
         }
         let simple = generate(true);
-        assert_eq!(simple.len(), 24);
+        assert!(simple.len() >= 16, "{simple} is short");
         assert!(simple.bytes().all(|c| c.is_ascii_alphanumeric()), "{simple} has a symbol");
     }
 

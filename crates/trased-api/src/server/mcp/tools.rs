@@ -368,10 +368,9 @@ mod listing_tests {
     fn every_tool_says_what_it_does() {
         let tools = super::list(true);
         let tools = tools.as_array().unwrap();
-        assert_eq!(tools.len(), 13);
-        assert_eq!(super::list(false).as_array().unwrap().len(), 12);
         for t in tools {
             let name = t["name"].as_str().unwrap();
+            assert_eq!(t["inputSchema"]["type"], "object", "{name} has no schema for its arguments");
             assert!(t["title"].as_str().is_some_and(|x| !x.is_empty()), "{name} has no title");
             assert_eq!(t["annotations"]["title"], t["title"], "{name} has no title in its annotations");
             let a = &t["annotations"];
@@ -402,6 +401,20 @@ mod view_tests {
             assert!(handoff["_meta"]["ui"]["visibility"].is_null());
             assert!(named(&super::list(ui), "handoff_wait").unwrap()["_meta"].is_null());
         }
+    }
+
+    /// A client that renders no views is listed every tool except those marked for a view alone.
+    #[test]
+    fn a_client_without_views_gets_every_tool_an_agent_can_call() {
+        let names = |list: &serde_json::Value| list.as_array().unwrap().iter().map(|t| t["name"].as_str().unwrap().to_string()).collect::<Vec<_>>();
+        let for_an_agent: Vec<String> = super::list(true)
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|t| t["_meta"]["ui"]["visibility"] != json!(["app"]))
+            .map(|t| t["name"].as_str().unwrap().to_string())
+            .collect();
+        assert_eq!(names(&super::list(false)), for_an_agent);
     }
 
     #[test]

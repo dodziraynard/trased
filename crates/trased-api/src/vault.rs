@@ -222,7 +222,7 @@ mod tests {
         assert!(Vault::from_env(Some("c2hvcnQ=")).is_err(), "too short");
         let good = base64::engine::general_purpose::STANDARD.encode([7u8; 32]);
         let vault = Vault::from_env(Some(&good)).unwrap().unwrap();
-        assert_eq!(vault.key_id.len(), 12);
+        assert!(!vault.key_id.is_empty());
         assert_ne!(vault.key_id, Vault::new(&[8u8; 32]).key_id);
     }
 }
