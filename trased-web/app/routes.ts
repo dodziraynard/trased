@@ -21,5 +21,6 @@ export default [
 	route("/dashboard", "routes/dashboard.tsx"),
 	route("/vault", "routes/vault.tsx"),
 	route("/admin", "routes/admin.tsx"),
+	route("/handoff/:token", "routes/handoff.tsx"),
 	route("*", "routes/not-found.tsx")
 ] satisfies RouteConfig;

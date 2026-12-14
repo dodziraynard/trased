@@ -273,6 +273,31 @@ emails a confirmation link, with no code in any response.
 
 ## Phase E: hand-off
 
+**Status: built on 14 December 2026** on branch `handoff`, waiting to be merged. Checked
+against the real browser image with a fixture site: 61 checks of the API and MCP side, 53
+of the page in a phone-sized touch browser and a desktop one. Still to do: a run on a real
+iPhone and a real Android phone, since their on-screen keyboards cannot be driven from a
+test; the keyboard bar is written for them (a real input focused inside the tap) but has
+only been exercised in Chromium with touch emulation.
+
+What was built:
+
+- `POST` and `GET /v1/sessions/{id}/handoff`, the MCP `handoff` tool, and the page's
+  WebSocket at `/api/handoff/{token}/ws`. The link's token is stored only as a hash.
+- While a hand-off is open, every agent call on that session except `handoff` and `close`
+  is refused (409 over REST, an error over MCP).
+- The page at `/handoff/:token` in `trased-web`: the live picture, a bar with the real
+  site's host and the agent's reason, and Back, Reload, Keyboard, Cancel and Done. On a
+  touch screen a tap on a field focuses a real input of the right kind above the keyboard.
+- Password-field values typed during a hand-off are held as secrets and hidden from the
+  agent afterwards, as rule 3 says. Done saves the profile at once.
+- The link and what is typed stay out of analytics: the address is scrubbed from every
+  event, and recording, click capture and heatmaps are off on the page.
+
+Known limits: the picture is sent at one pixel per CSS pixel, because Chrome's screencast
+ignores the emulated pixel density, so text is softer on a phone than on the site itself.
+Not yet tried: a sign-in that opens a pop-up window. The page shows one tab.
+
 For accounts nobody can be invited to.
 
 ### Flow

@@ -43,6 +43,31 @@ export function setPendingPlan(plan: string | null) {
 
 const RETURN = "trased_return";
 
+const RETURN_HANDOFF = "trased_return_handoff";
+
+/** Remembers a hand-off page to come back to once signed in. Nothing else is ever remembered, so a link can't send a visitor elsewhere. */
+export function setReturnPath(path: string | null) {
+	try {
+		if (path && /^\/handoff\/[0-9a-f]{64}$/.test(path)) localStorage.setItem(RETURN_HANDOFF, JSON.stringify({ path, at: Date.now() }));
+		else localStorage.removeItem(RETURN_HANDOFF);
+	} catch {
+		// Without it they land on the dashboard and open the link again.
+	}
+}
+
+/** The hand-off page a sign-in should return to, if one was remembered in the last fifteen minutes. */
+export function returnPath(take = false): string | null {
+	try {
+		const kept = JSON.parse(localStorage.getItem(RETURN_HANDOFF) ?? "null");
+		if (take) localStorage.removeItem(RETURN_HANDOFF);
+		if (kept && typeof kept.path === "string" && /^\/handoff\/[0-9a-f]{64}$/.test(kept.path) && Date.now() - kept.at < 15 * 60 * 1000)
+			return kept.path;
+	} catch {
+		// Fall through to the dashboard.
+	}
+	return null;
+}
+
 /** Remembers the vault link someone followed while signed out, so signing in lands them back on it. */
 export function setReturn(path: string | null) {
 	try {
@@ -55,6 +80,8 @@ export function setReturn(path: string | null) {
 
 /** Where to go after signing in: the vault link that was waiting, or the dashboard. */
 export function takeReturn(): string {
+	const handoff = returnPath(true);
+	if (handoff) return handoff;
 	try {
 		const path = localStorage.getItem(RETURN);
 		localStorage.removeItem(RETURN);

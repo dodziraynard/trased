@@ -4,6 +4,7 @@ pub mod auth;
 pub mod billing;
 pub mod config;
 pub mod handlers;
+pub mod handoff;
 pub mod login;
 pub mod mcp;
 pub mod plans;
