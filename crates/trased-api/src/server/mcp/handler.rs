@@ -15,6 +15,11 @@ use crate::server::state::AppState;
 
 /// `POST /mcp`
 pub async fn handle(State(state): State<Arc<AppState>>, headers: HeaderMap, Json(req): Json<JsonRpcRequest>) -> Response {
+    // The tool list is public (it is in the docs), so directories that check a server without
+    // signing in can read it. Everything else, connecting included, needs a key.
+    if is_public(&req.method) {
+        return protocol::ok(&req.id, json!({ "tools": tools::list() }));
+    }
     let key_id = match oauth::api_key(&state, &headers).await {
         Ok(id) => id,
         Err(res) => return res,
@@ -54,7 +59,25 @@ pub async fn handle(State(state): State<Arc<AppState>>, headers: HeaderMap, Json
     }
 }
 
+/// Whether a method is answered without credentials.
+fn is_public(method: &str) -> bool {
+    method == "tools/list"
+}
+
 /// `GET /mcp`: this server answers each request directly and has no stream to offer.
 pub async fn not_a_stream() -> Response {
     (StatusCode::METHOD_NOT_ALLOWED, [(ALLOW, "POST")]).into_response()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::is_public;
+
+    #[test]
+    fn only_the_tool_list_is_answered_without_a_key() {
+        assert!(is_public("tools/list"));
+        for method in ["initialize", "tools/call", "ping", "resources/list", "prompts/list", "notifications/initialized", "tools/list/x", ""] {
+            assert!(!is_public(method), "{method} needs a key");
+        }
+    }
 }
