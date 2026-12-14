@@ -34,4 +34,9 @@ USER 1001:1001
 ENV TRASED_PORT=2030
 EXPOSE 2030
 
+# The same check the deployment host was already making from outside, now carried by the image:
+# a new copy takes traffic only once it answers, and one that stops answering is replaced.
+HEALTHCHECK --interval=5s --timeout=5s --start-period=5s --retries=10 \
+    CMD curl -fsS "http://localhost:${TRASED_PORT}/health" > /dev/null || exit 1
+
 CMD ["trased-api"]
