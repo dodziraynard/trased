@@ -1,0 +1,163 @@
+# Directory listings
+
+Where Trased's MCP server is listed, what each listing needs, and the copy to paste.
+Last updated 14 December 2026.
+
+## Status
+
+| Directory | Status | Who |
+| --- | --- | --- |
+| Official MCP Registry | **Live** as `dev.trased/browser` 0.1.0 | done |
+| API Tracker | Imports the registry; nothing to submit | wait, then check |
+| Glama | Imports the registry; claim the listing after it appears | Raynard, GitHub sign-in |
+| PulseMCP | Submissions paused; says it will pick up registry entries | wait |
+| Claude Connectors Directory | Not submitted | Raynard, paid Claude plan |
+| Smithery | Not submitted | Raynard, account |
+| mcp.so | Not submitted | Raynard, account |
+| cursor.directory, Cursor Marketplace, MCP Market, awesome-mcp-servers | Blocked: each needs a public GitHub repository | decision needed |
+
+## The official registry
+
+Published from `server.json` at the repo root. The name `dev.trased/browser` is tied to
+the domain: the registry checks `https://trased.dev/.well-known/mcp-registry-auth`
+(served from `trased-web/public/.well-known/`).
+
+To publish a new version (versions are immutable, so bump `version` first, and bump it
+whenever the tool list changes, because the directories that import the registry only
+refresh from it):
+
+```bash
+# 1. a new key pair; the private key is only needed for this login
+openssl genpkey -algorithm Ed25519 -out key.pem
+PUBLIC_KEY="$(openssl pkey -in key.pem -pubout -outform DER | tail -c 32 | base64)"
+echo "v=MCPv1; k=ed25519; p=${PUBLIC_KEY}" > trased-web/public/.well-known/mcp-registry-auth
+# 2. commit, push, wait until https://trased.dev/.well-known/mcp-registry-auth shows it
+# 3. log in and publish
+PRIVATE_KEY="$(openssl pkey -in key.pem -noout -text | grep -A3 "priv:" | tail -n +2 | tr -d ' :\n')"
+mcp-publisher login http --domain trased.dev --private-key "$PRIVATE_KEY"
+mcp-publisher validate && mcp-publisher publish
+rm key.pem
+```
+
+`mcp-publisher` comes from https://github.com/modelcontextprotocol/registry/releases.
+The key used for 0.1.0 was deleted after publishing; never commit a private key.
+
+Check the entry: `https://registry.modelcontextprotocol.io/v0/servers?search=dev.trased`
+
+## Copy to paste
+
+**Name:** Trased
+
+**Server URL:** `https://api.trased.dev/mcp` (streamable HTTP, OAuth 2.1 with dynamic client registration)
+
+**Tagline (55 characters max):** A real cloud browser your AI agent can use
+
+**One line (200 max):** Give your agent a real Chrome in the cloud: open any page, read it as short text with numbered controls, click, type, stay signed in, and take screenshots or markdown.
+
+**Registry description (100 max):** A real cloud browser for AI agents: open pages, read them as short text, click, type, screenshot.
+
+**Description:**
+
+> Trased gives an AI agent its own Chrome in the cloud. The agent opens a URL and gets
+> the page back as short text in reading order, with a number on every control it can
+> use. It clicks and types by number, with real mouse clicks, and is told when
+> something is covering its target.
+>
+> There is nothing to install: add one address and the browser works from Claude on the
+> web, desktop or phone, Claude Code, Cursor, VS Code and any other MCP client.
+>
+> What it does for the agent:
+> - Reads a page as text with numbered controls, or the whole page as markdown.
+> - Clicks, types and presses keys, and moves between pages in one session.
+> - Stays signed in between sessions with a named profile.
+> - Takes screenshots of the screen or the full page.
+> - Accepts cookie banners, so the agent sees the page.
+> - Removes typed passwords and one-time codes from everything the agent reads.
+> - Refuses private network addresses.
+>
+> Free for 100 browser minutes a month. Paid plans start at $19.
+
+**Categories:** Browser automation, Developer tools, Web scraping and data, Productivity
+
+**Links**
+
+- Website: https://trased.dev
+- Documentation: https://trased.dev/docs/mcp
+- API reference: https://trased.dev/docs/api
+- Privacy policy: https://trased.dev/privacy-policy
+- Terms: https://trased.dev/terms
+- Pricing: https://trased.dev/pricing
+- Support: founders@trased.dev
+- Icon: `trased-web/public/apple-touch-icon.png` (180×180) or `favicon.svg`
+
+**What users need first:** a free Trased account and an API key from
+https://trased.dev/dashboard. The first connection opens a Trased page where the key is
+pasted once.
+
+**Reads or writes:** both. `look`, `read` and `screenshot` only read. `click`, `type`
+and `press` act on whatever website is open, so they can change things there. `open`,
+`navigate` and `close` manage the session.
+
+**Tools**
+
+| Tool | Title | Kind |
+| --- | --- | --- |
+| `open` | Open a page | starts a session |
+| `look` | Read the page | read-only |
+| `read` | Read the whole page | read-only |
+| `click` | Click | acts on the page |
+| `type` | Type | acts on the page |
+| `press` | Press a key | acts on the page |
+| `navigate` | Go to a URL | changes page |
+| `screenshot` | Screenshot | read-only |
+| `close` | Close the session | ends the session |
+
+Every tool carries a title and `readOnlyHint` / `destructiveHint` annotations, which the
+Claude directory requires. A unit test keeps it that way.
+
+**Example prompts**
+
+- Open news.ycombinator.com and tell me the top five stories.
+- Go to our staging site, sign in with the test account, and check that the export
+  button on Reports downloads a CSV.
+- Take a full-page screenshot of our pricing page and tell me if anything overlaps.
+- Open app.example.com with the profile "acme-admin", sign in, and next time use the
+  same profile.
+
+**Data handling:** the API is our own. No health data, no sponsored content. Page
+contents are returned to the user and not kept; a named profile keeps that browser's
+cookies and site storage until it is deleted.
+
+## What each remaining directory needs
+
+**Claude Connectors Directory** (https://claude.ai/directory/manage → Submit new → MCP connector)
+
+- A paid Claude plan on the submitting account.
+- The copy above, the icon, documentation and privacy URLs, support contact.
+- **A test account for reviewers:** a Trased account and an API key they can paste, with
+  steps. Create a dedicated account for this; do not reuse a personal one.
+- Seven policy acknowledgments, which only the account owner can give.
+- Answer "Required" for authentication; users sign in through OAuth.
+
+**Glama** (https://glama.ai/mcp/connectors)
+
+- It imports the registry, so the listing should appear without a submission. If it
+  has not within a few days, sign in with GitHub and use "Add Server" with the server URL.
+- Claiming a listing needs a `glama.json` naming maintainers' GitHub usernames in a
+  public repository.
+
+**Smithery** (https://smithery.ai/new)
+
+- Now a plain directory run by Arcade. Paste the server URL in the form, signed in.
+
+**mcp.so**
+
+- Use the Submit button on the site, signed in.
+
+**The four that need a public repository**
+
+cursor.directory, the Cursor Marketplace, MCP Market and the awesome-mcp-servers list
+all take a GitHub repository as the submission. Trased's repo is private. The usual
+answer for a hosted server is a small public repository holding the README, `server.json`,
+`glama.json` and per-client config snippets, with no product code. That also gives
+assistants and search something public to read.
