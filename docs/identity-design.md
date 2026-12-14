@@ -39,7 +39,7 @@ Each phase ships alone.
 | A | Encrypt profiles at rest; `browserd` authentication; privacy policy | nothing |
 | B | Vault: generate and fill passwords; scrub secrets; dashboard list | A |
 | C | Authenticator codes (TOTP) | B |
-| D | Inbox: receive mail, use codes and links | A, provider decision |
+| D | Inbox: receive mail, use codes and links | A, mail subdomain agreed |
 | E | Hand-off: tool, hosted page, phone input | A |
 | F | The human's own password manager; URL-mode elicitation; in-chat live view | B, E |
 
@@ -156,8 +156,15 @@ twice, with no code or secret in any response.
 
 ## Phase D: inbox
 
-**Provider decision is open** (Resend inboxes, AgentMail, or another). Build against one
-trait so the provider can change:
+**Provider: Resend, for receiving and sending** (decided 14 December 2026). Trased already
+sends its login emails through Resend (`server/resend.rs`). Receiving uses Resend's
+inbound mail: a mail subdomain points at Resend, and Resend posts each message to a
+Trased webhook, which verifies the signature, parses the message and stores it sealed.
+Check the current plan's inbox and inbound limits before building, and say so if they
+cap the number of identities.
+
+Keep the provider behind one trait so it can change later (Cloudflare Email Routing is
+free for receiving; Amazon SES is the cheapest for sending at volume):
 
 ```
 trait Inbox { create(address) -> id; list(id, since) -> [Message]; get(id, message) -> Message }
@@ -264,7 +271,7 @@ shows a clear message; the agent's calls during control are refused.
 
 ## Open decisions (Raynard)
 
-- Inbox provider and the mail domain.
+- The mail subdomain for identities (for example `agents.trased.dev`). The provider is Resend.
 - Whether phase E ships with phases A and B or straight after.
 - How identities are priced (per profile with an inbox, or by plan).
 - Wording of the privacy policy changes.

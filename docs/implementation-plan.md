@@ -92,8 +92,9 @@ human in the loop) is the part that is thin in the market.
 ### Inbox
 
 Each identity gets an email address that receives verification codes, confirmation links
-and workspace invitations. Use an inbox provider for this; Trased does not run mail
-servers. Resend (already used by Trased) offers inboxes; AgentMail is the specialist.
+and workspace invitations. Resend handles this, for receiving and sending, as it already
+does for Trased's login emails; Trased does not run mail servers. Alternatives noted for
+later: Cloudflare Email Routing (free receiving), Amazon SES (cheapest sending at volume).
 Phone numbers come later: sites often reject virtual numbers, and text-message codes are
 the weakest part of every product in this space.
 
@@ -172,5 +173,5 @@ data from real sites.
 
 - Licence for the open repo: permissive (MIT or Apache) or AGPL.
 - Whether the mobile hand-off page ships with step 1 or straight after it.
-- Which inbox provider.
+- The mail subdomain for identities. (Provider decided: Resend.)
 - Where the benchmark and nightly site runs execute.
