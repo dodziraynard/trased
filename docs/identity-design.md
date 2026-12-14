@@ -97,7 +97,7 @@ public-suffix crate, never by splitting on dots.
 Three MCP tools cover phases B to E, to keep tool definitions small (the reader
 benchmark's budget for all definitions is 1,500 tokens).
 
-- `login(session, action, username?, username_id?, password_id?)` with `action` one of:
+- `login(session, action, username?, username_id?, password_id?, secret_id?)` with `action` one of:
   - `create`: generate a password, store it, type it into the password field and any
     confirm field. `username` is required and is typed into `username_id` when given.
   - `fill`: type the stored username and password. With several stored usernames for the
@@ -145,10 +145,10 @@ Then the same by hand on one real site.
 
 ## Phase C: authenticator codes
 
-- `login(action: "enroll_totp")` is not needed: sites show the secret as a QR code and
-  as text. Add `login(action: "save_totp", secret_id?)`: read the setup key from the
-  element the agent points at, or decode the QR image server-side, store it sealed, and
-  return only "saved". Then `login(action: "code")` types the current code.
+- Sites show the authenticator setup key as a QR code and as text. Add
+  `login(action: "save_totp", secret_id?)`: read the setup key from the element the agent
+  points at, or decode the QR image server-side, store it sealed, and return only
+  "saved". Then `login(action: "code")` types the current code.
 - Use a maintained TOTP crate. Scrub the secret and every generated code like passwords.
 
 **Done when:** a fixture site with authenticator sign-in can be enrolled and signed into
