@@ -3,7 +3,10 @@ import posthog from "posthog-js";
 // Project tokens are public; baked in since the Docker build has no .env.
 // Trased reports to the same PostHog project as Kario, told apart by `site`.
 const PROJECT_TOKEN = "phc_ukXRddkAszWKovgR2wYKorkK8tBw4gGza4WRCCf7pcvf";
-export const isPostHogEnabled = typeof window !== "undefined";
+// Only the live site reports. A local build, a preview or a test run in a browser sends nothing,
+// so tests can't put made-up visits and events into the project.
+const LIVE_HOSTS = ["trased.dev", "www.trased.dev"];
+export const isPostHogEnabled = typeof window !== "undefined" && LIVE_HOSTS.includes(window.location.hostname);
 
 /** A hand-off link is a key to someone's browser, so it never leaves the page: every captured address has it taken out. */
 const HANDOFF = /\/handoff\/[^\s/?#"']+/g;
