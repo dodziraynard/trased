@@ -10,26 +10,31 @@ use super::Session;
 
 const LOAD_TIMEOUT: Duration = Duration::from_secs(15);
 
-pub async fn prepare(s: &Session) -> anyhow::Result<()> {
-    s.call("Page.enable", json!({})).await?;
-    s.call("DOM.enable", json!({})).await?;
-    s.call("Network.enable", json!({})).await?;
+/// Sets up a tab of the session, by its CDP session.
+pub async fn prepare(s: &Session, tab: &str) -> anyhow::Result<()> {
+    let call = |method: &'static str, params: Value| s.cdp.call(method, params, Some(tab));
+    call("Page.enable", json!({})).await?;
+    call("DOM.enable", json!({})).await?;
+    call("Network.enable", json!({})).await?;
     // Frames from other sites run in their own process; attach to each as it appears.
-    s.call("Target.setAutoAttach", json!({ "autoAttach": true, "waitForDebuggerOnStart": false, "flatten": true })).await?;
+    call("Target.setAutoAttach", json!({ "autoAttach": true, "waitForDebuggerOnStart": false, "flatten": true })).await?;
     if s.block_ads {
-        s.call("Network.setBlockedURLs", json!({ "urls": super::blocklist::patterns() })).await?;
+        call("Network.setBlockedURLs", json!({ "urls": super::blocklist::patterns() })).await?;
     }
     // Chrome without a window calls itself "HeadlessChrome". It is the same Chrome, so say Chrome:
     // sites that sniff the name otherwise serve a different page than a person would get.
-    if let Ok(version) = s.cdp.call("Browser.getVersion", json!({}), None).await
+    if s.identity.get().is_none()
+        && let Ok(version) = s.cdp.call("Browser.getVersion", json!({}), None).await
         && let Some(identity) = identity(&version)
     {
-        s.call("Emulation.setUserAgentOverride", identity.clone()).await?;
         let _ = s.identity.set(identity);
     }
+    if let Some(identity) = s.identity.get() {
+        call("Emulation.setUserAgentOverride", identity.clone()).await?;
+    }
     // No scrollbars: they take width from the page and show up in pictures.
-    s.call("Emulation.setScrollbarsHidden", json!({ "hidden": true })).await?;
-    s.call("Emulation.setDeviceMetricsOverride", json!({ "width": s.viewport.0, "height": s.viewport.1, "deviceScaleFactor": 1, "mobile": false })).await?;
+    call("Emulation.setScrollbarsHidden", json!({ "hidden": true })).await?;
+    call("Emulation.setDeviceMetricsOverride", json!({ "width": s.viewport.0, "height": s.viewport.1, "deviceScaleFactor": 1, "mobile": false })).await?;
     Ok(())
 }
 
@@ -63,10 +68,11 @@ pub fn identity(version: &Value) -> Option<Value> {
 /// a page. Returns the HTTP status of the document `loader` fetched, if it was seen.
 async fn wait_for_load(s: &Session, mut events: tokio::sync::broadcast::Receiver<trased_cdp::Event>, limit: Duration, loader: Option<&str>) -> Option<i64> {
     let mut status = None;
+    let tab = s.target();
     let _ = tokio::time::timeout(limit, async {
         loop {
             match events.recv().await {
-                Ok(e) if e.session_id.as_deref() != Some(s.target.as_str()) => continue,
+                Ok(e) if e.session_id.as_deref() != Some(tab.as_str()) => continue,
                 Ok(e) if e.method == "Page.loadEventFired" => break,
                 Ok(e) if e.method == "Network.responseReceived" => {
                     if e.params["type"] == "Document" && loader.is_some() && e.params["loaderId"].as_str() == loader {
@@ -158,7 +164,8 @@ pub(super) async fn frames(s: &Session, width: f64, height: f64) -> Frames {
 /// The out-of-process frames that are on screen and big enough to matter.
 /// (A news page carries dozens of 1-pixel tracking frames.)
 async fn placed_frames(s: &Session, width: f64, height: f64) -> Vec<Placed> {
-    let frames = s.frames.lock().await.clone();
+    let tab = s.target();
+    let frames: Vec<_> = s.frames.lock().await.iter().filter(|f| f.tab == tab).cloned().collect();
     let mut out = Vec::new();
     for frame in frames {
         let Ok(owner) = s.call("DOM.getFrameOwner", json!({ "frameId": frame.frame_id })).await else { continue };
@@ -233,10 +240,11 @@ pub(super) async fn accept_banners(s: &Session) {
         s.notes.lock().await.push(format!("A cookie banner was accepted for you (\"{}\").", super::view::clip(&label)));
         // Some sites put consent on a page of its own and send you on once you accept. If
         // that is happening, wait for where it lands; otherwise just let the banner go.
+        let tab = s.target();
         let leaving = tokio::time::timeout(Duration::from_millis(600), async {
             loop {
                 match events.recv().await {
-                    Ok(e) if e.method == "Page.frameStartedLoading" && e.session_id.as_deref() == Some(s.target.as_str()) => break true,
+                    Ok(e) if e.method == "Page.frameStartedLoading" && e.session_id.as_deref() == Some(tab.as_str()) => break true,
                     Ok(_) | Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
                     Err(_) => break false,
                 }
@@ -408,40 +416,55 @@ async fn done(s: &Session) -> anyhow::Result<Value> {
     Ok(json!({ "ok": true, "url": page["url"], "title": page["title"] }))
 }
 
-/// A real mouse click at the element's centre. Refused when something else is on top of it.
-pub async fn click(s: &Session, id: i64) -> anyhow::Result<Value> {
+const GONE: &str = "No element with that id is on the page. Look again.";
+
+/// Where to put the mouse for the control `id`: its centre on screen, scrolled into view.
+/// Err is the refusal to give back when it is gone, off screen or covered.
+async fn aim(s: &Session, id: i64) -> anyhow::Result<Result<((f64, f64), Target), Value>> {
     accept_banners(s).await;
-    const GONE: &str = "No element with that id is on the page. Look again.";
-    let Some(t) = target(s, id).await else { return Ok(refused(GONE)) };
-    let Ok((mut x, mut y, owner)) = centre(s, &t, None).await else { return Ok(refused(GONE)) };
+    let Some(t) = target(s, id).await else { return Ok(Err(refused(GONE))) };
+    let Ok((mut x, mut y, owner)) = centre(s, &t, None).await else { return Ok(Err(refused(GONE))) };
     let mut cover = covered_by(s, &t, x, y, owner).await?;
     // Something fixed to the screen, a header or a banner, may cover it where it landed: try it elsewhere on screen.
     for at in ["start", "center", "end"] {
         if cover.is_none() || cover.as_deref() == Some("OFFSCREEN") {
             break;
         }
-        let Ok(moved) = centre(s, &t, Some(at)).await else { return Ok(refused(GONE)) };
+        let Ok(moved) = centre(s, &t, Some(at)).await else { return Ok(Err(refused(GONE))) };
         (x, y) = (moved.0, moved.1);
         cover = covered_by(s, &t, x, y, owner).await?;
     }
-    match cover.as_deref() {
-        Some("OFFSCREEN") => return Ok(refused("This element is off screen and the page would not scroll to it. A dialog may have locked the page: deal with that first.")),
+    Ok(match cover.as_deref() {
+        Some("OFFSCREEN") => Err(refused("This element is off screen and the page would not scroll to it. A dialog may have locked the page: deal with that first.")),
         Some(what) => {
             let close = closer(s, &t).await.map(|c| format!(" Close it with {c} first.")).unwrap_or_default();
-            return Ok(refused(format!("covered: {what} is on top of this element.{close}")));
+            Err(refused(format!("covered: {what} is on top of this element.{close}")))
         }
-        None => {}
+        None => Ok(((x, y), t)),
+    })
+}
+
+/// Moves the mouse onto the target. Moving it can change the page (a menu the mouse
+/// leaves closes, and what was below it moves up): if the target moved, follow it.
+async fn reach(s: &Session, (at, t): ((f64, f64), Target)) -> anyhow::Result<(f64, f64)> {
+    let mut at = at;
+    for _ in 0..3 {
+        mouse(s, "mouseMoved", at, false).await?;
+        match centre(s, &t, None).await {
+            Ok((x, y, _)) if (x - at.0).abs() > 1.0 || (y - at.1).abs() > 1.0 => at = (x, y),
+            _ => break,
+        }
     }
-    let mut events = s.cdp.subscribe();
-    // Sent to the page, at a point on screen: the browser passes it down to whichever frame is there.
-    for kind in ["mouseMoved", "mousePressed", "mouseReleased"] {
-        s.call("Input.dispatchMouseEvent", json!({ "type": kind, "x": x, "y": y, "button": "left", "buttons": if kind == "mousePressed" { 1 } else { 0 }, "clickCount": 1 })).await?;
-    }
-    // If the click started a navigation, wait for the new page before answering.
+    Ok(at)
+}
+
+/// Waits for what an action set off: a new page if one started loading, else the page settling.
+async fn after_action(s: &Session, mut events: tokio::sync::broadcast::Receiver<trased_cdp::Event>) {
+    let tab = s.target();
     let navigating = tokio::time::timeout(Duration::from_millis(400), async {
         loop {
             match events.recv().await {
-                Ok(e) if e.method == "Page.frameStartedLoading" && e.session_id.as_deref() == Some(s.target.as_str()) => break true,
+                Ok(e) if e.method == "Page.frameStartedLoading" && e.session_id.as_deref() == Some(tab.as_str()) => break true,
                 Ok(_) | Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
                 Err(_) => break false,
             }
@@ -455,7 +478,257 @@ pub async fn click(s: &Session, id: i64) -> anyhow::Result<Value> {
     } else {
         settle(s).await;
     }
+}
+
+async fn mouse(s: &Session, kind: &str, (x, y): (f64, f64), held: bool) -> anyhow::Result<()> {
+    // Sent to the page, at a point on screen: the browser passes it down to whichever frame is there.
+    let button = if held || kind != "mouseMoved" { "left" } else { "none" };
+    s.call("Input.dispatchMouseEvent", json!({ "type": kind, "x": x, "y": y, "button": button, "buttons": if held { 1 } else { 0 }, "clickCount": 1 })).await?;
+    Ok(())
+}
+
+/// A real mouse click at the element's centre. Refused when something else is on top of it.
+pub async fn click(s: &Session, id: i64) -> anyhow::Result<Value> {
+    let aimed = match aim(s, id).await? {
+        Ok(aimed) => aimed,
+        Err(refusal) => return Ok(refusal),
+    };
+    let events = s.cdp.subscribe();
+    let at = reach(s, aimed).await?;
+    mouse(s, "mousePressed", at, true).await?;
+    mouse(s, "mouseReleased", at, false).await?;
+    after_action(s, events).await;
     done(s).await
+}
+
+/// The mouse moved over the element's centre, and left there.
+pub async fn hover(s: &Session, id: i64) -> anyhow::Result<Value> {
+    let aimed = match aim(s, id).await? {
+        Ok(aimed) => aimed,
+        Err(refusal) => return Ok(refusal),
+    };
+    reach(s, aimed).await?;
+    settle(s).await;
+    done(s).await
+}
+
+/// Drags the element `id` onto the element `to` with the mouse. A page that uses the
+/// browser's own drag and drop gets its drag events; one that follows the mouse gets the moves.
+pub async fn drag(s: &Session, id: i64, to: i64) -> anyhow::Result<Value> {
+    let (_, dragged) = match aim(s, id).await? {
+        Ok(aimed) => aimed,
+        Err(refusal) => return Ok(refusal),
+    };
+    let Some(drop) = target(s, to).await else { return Ok(refused("No element with the `to` id is on the page. Look again.")) };
+    // Bringing the drop target into view may move the dragged one: both must be on screen at once.
+    let Ok((dx, dy, _)) = centre(s, &drop, None).await else { return Ok(refused("No element with the `to` id is on the page. Look again.")) };
+    let Ok((x, y, _)) = centre(s, &dragged, None).await else { return Ok(refused(GONE)) };
+    match centre(s, &drop, None).await {
+        Ok((x, y, _)) if (x, y) == (dx, dy) => {}
+        _ => return Ok(refused("These two don't fit on screen together, so one can't be dragged onto the other.")),
+    }
+    let to_at = (dx, dy);
+    s.call("Input.setInterceptDrags", json!({ "enabled": true })).await?;
+    let dragged = drag_between(s, ((x, y), dragged), to_at).await;
+    // Whatever happened, the button is let go and drags go back to the page.
+    let events = s.cdp.subscribe();
+    let released = mouse(s, "mouseReleased", to_at, false).await;
+    s.call("Input.setInterceptDrags", json!({ "enabled": false })).await?;
+    dragged?;
+    released?;
+    after_action(s, events).await;
+    done(s).await
+}
+
+/// Presses on `from`, moves to `to_at` and drops there, the mouse button still held.
+async fn drag_between(s: &Session, from: ((f64, f64), Target), to_at: (f64, f64)) -> anyhow::Result<()> {
+    let mut events = s.cdp.subscribe();
+    let from = reach(s, from).await?;
+    mouse(s, "mousePressed", from, true).await?;
+    // In steps, as a hand would: pages start a drag only once the mouse has moved a little way.
+    const STEPS: u32 = 10;
+    for i in 1..=STEPS {
+        let f = f64::from(i) / f64::from(STEPS);
+        mouse(s, "mouseMoved", (from.0 + (to_at.0 - from.0) * f, from.1 + (to_at.1 - from.1) * f), true).await?;
+    }
+    // The browser's own drag and drop, if the page started one: it is handed to us to finish.
+    let tab = s.target();
+    let data = tokio::time::timeout(Duration::from_millis(300), async {
+        loop {
+            match events.recv().await {
+                Ok(e) if e.method == "Input.dragIntercepted" && e.session_id.as_deref() == Some(tab.as_str()) => break Some(e.params["data"].clone()),
+                Ok(_) | Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
+                Err(_) => break None,
+            }
+        }
+    })
+    .await
+    .ok()
+    .flatten();
+    if let Some(data) = data {
+        for kind in ["dragEnter", "dragOver", "drop"] {
+            s.call("Input.dispatchDragEvent", json!({ "type": kind, "x": to_at.0, "y": to_at.1, "data": data })).await?;
+        }
+    }
+    Ok(())
+}
+
+/// Run on a <select>: chooses the option that shows `want`, as a person picking it would.
+const CHOOSE: &str = r#"function(want) {
+  if (this.tagName !== 'SELECT') return { error: 'not a dropdown' };
+  if (this.disabled) return { error: 'disabled' };
+  const norm = s => (s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const w = norm(want), all = [...this.options], some = all.filter(o => norm(o.text).includes(w));
+  const o = all.find(o => norm(o.text) === w) || all.find(o => norm(o.value) === w) || (some.length === 1 && some[0]);
+  if (!o) return { error: some.length ? 'several' : 'no option', options: (some.length ? some : all).slice(0, 30).map(o => o.text.trim()) };
+  if (o.disabled || o.parentElement.disabled) return { error: 'disabled' };
+  this.focus();
+  for (const x of all) x.selected = x === o;
+  this.dispatchEvent(new Event('input', { bubbles: true }));
+  this.dispatchEvent(new Event('change', { bubbles: true }));
+  return { chosen: o.text.trim() };
+}"#;
+
+/// Chooses an option in a dropdown by the words it shows.
+pub async fn select(s: &Session, id: i64, option: &str) -> anyhow::Result<Value> {
+    let Some(t) = target(s, id).await else { return Ok(refused(GONE)) };
+    let frame = t.frame.as_deref();
+    let Ok(obj) = s.call_in(frame, "DOM.resolveNode", json!({ "backendNodeId": t.node })).await else { return Ok(refused(GONE)) };
+    let r = s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": obj["object"]["objectId"], "functionDeclaration": CHOOSE, "arguments": [{ "value": option }], "returnByValue": true })).await?;
+    let r = &r["result"]["value"];
+    match r["error"].as_str() {
+        Some("not a dropdown") => return Ok(refused("That isn't a dropdown list. If it opens a menu when clicked, click it, then click the option.")),
+        Some(error @ ("no option" | "several")) => {
+            let options: Vec<&str> = r["options"].as_array().into_iter().flatten().filter_map(Value::as_str).collect();
+            let which = if error == "several" { "Several options say" } else { "No option says" };
+            return Ok(refused(format!("{which} \"{option}\": {}. Give the whole option.", options.join(" | "))));
+        }
+        Some("disabled") => return Ok(refused("That can't be chosen: the page has it turned off.")),
+        _ => {}
+    }
+    settle(s).await;
+    done(s).await
+}
+
+/// Run on a file field: gives it one file, as choosing it from disk would.
+const GIVE_FILE: &str = r#"function(b64, name, type) {
+  const bin = atob(b64), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const dt = new DataTransfer();
+  dt.items.add(new File([bytes], name, { type }));
+  this.files = dt.files;
+  this.dispatchEvent(new Event('input', { bubbles: true }));
+  this.dispatchEvent(new Event('change', { bubbles: true }));
+}"#;
+
+/// The largest file `upload` takes.
+pub const MAX_UPLOAD: usize = 50 * 1024 * 1024;
+
+/// Fetches `url` through the browser, so the browser's network rules apply to it as to
+/// any page. Returns the bytes, a file name and a media type.
+async fn fetch_file(s: &Session, url: &str) -> anyhow::Result<Result<(Vec<u8>, String, String), String>> {
+    let tree = s.call("Page.getFrameTree", json!({})).await?;
+    let r = s.call("Network.loadNetworkResource", json!({ "frameId": tree["frameTree"]["frame"]["id"], "url": url, "options": { "disableCache": false, "includeCredentials": false } })).await?;
+    let res = &r["resource"];
+    if res["success"] != true {
+        let why = res["httpStatusCode"].as_i64().map(|c| format!("the site answered {c}")).or(res["netErrorName"].as_str().map(str::to_string)).unwrap_or_else(|| "it could not be fetched".into());
+        return Ok(Err(format!("The file could not be fetched: {why}.")));
+    }
+    let header = |name: &str| res["headers"].as_object().and_then(|h| h.iter().find(|(k, _)| k.eq_ignore_ascii_case(name))).and_then(|(_, v)| v.as_str()).unwrap_or_default().to_string();
+    let Some(stream) = res["stream"].as_str() else { return Ok(Err("The file could not be fetched.".into())) };
+    let mut bytes = Vec::new();
+    let read = async {
+        loop {
+            let chunk = s.call("IO.read", json!({ "handle": stream, "size": 1 << 20 })).await?;
+            let data = chunk["data"].as_str().unwrap_or_default();
+            if chunk["base64Encoded"] == true {
+                bytes.extend(base64::engine::general_purpose::STANDARD.decode(data)?);
+            } else {
+                bytes.extend(data.as_bytes());
+            }
+            if bytes.len() > MAX_UPLOAD || chunk["eof"] == true {
+                break;
+            }
+        }
+        anyhow::Ok(())
+    }
+    .await;
+    let _ = s.call("IO.close", json!({ "handle": stream })).await;
+    read?;
+    if bytes.len() > MAX_UPLOAD {
+        return Ok(Err(format!("The file is larger than {} MB, the most `upload` takes.", MAX_UPLOAD >> 20)));
+    }
+    let named = header("content-disposition");
+    let name = named
+        .split(';')
+        .filter_map(|p| p.trim().strip_prefix("filename=").map(|v| v.trim_matches('"').to_string()))
+        .next()
+        .or_else(|| reqwest::Url::parse(url).ok()?.path_segments()?.next_back().filter(|n| !n.is_empty()).map(str::to_string))
+        .unwrap_or_else(|| "file".into());
+    let kind = header("content-type").split(';').next().unwrap_or_default().trim().to_string();
+    Ok(Ok((bytes, name, kind)))
+}
+
+/// Run on an element: whether it is a file field.
+const IS_FILE_FIELD: &str = "function() { return this.tagName === 'INPUT' && this.type === 'file'; }";
+
+/// Gives a file field the file at `url`. `id` may be the field, or the button that opens it:
+/// that is clicked and the field it opens takes the file.
+pub async fn upload(s: &Session, id: i64, url: &str) -> anyhow::Result<Value> {
+    let Some(t) = target(s, id).await else { return Ok(refused(GONE)) };
+    let (bytes, name, kind) = match fetch_file(s, url).await? {
+        Ok(file) => file,
+        Err(why) => return Ok(refused(why)),
+    };
+    let field = if ask_bool(s, t.frame.as_deref(), t.node, IS_FILE_FIELD).await {
+        (t.frame.clone(), t.node)
+    } else {
+        // Most pages hide the field behind a button: click it and catch the file chooser it opens.
+        let mut events = s.cdp.subscribe();
+        // The chooser opens in the document the button is in: a frame from another site is a document of its own.
+        let frames: Vec<Option<&str>> = if t.frame.is_some() { vec![None, t.frame.as_deref()] } else { vec![None] };
+        for &f in &frames {
+            s.call_in(f, "Page.setInterceptFileChooserDialog", json!({ "enabled": true })).await?;
+        }
+        let clicked = click(s, id).await;
+        let opened = tokio::time::timeout(Duration::from_secs(2), async {
+            loop {
+                match events.recv().await {
+                    Ok(e) if e.method == "Page.fileChooserOpened" => break e.params["backendNodeId"].as_i64().map(|n| (e.session_id.clone(), n)),
+                    Ok(_) | Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
+                    Err(_) => break None,
+                }
+            }
+        })
+        .await
+        .ok()
+        .flatten();
+        for &f in &frames {
+            let _ = s.call_in(f, "Page.setInterceptFileChooserDialog", json!({ "enabled": false })).await;
+        }
+        let clicked = clicked?;
+        if clicked["ok"] == false {
+            return Ok(clicked);
+        }
+        let Some((session, node)) = opened else { return Ok(refused("That control didn't open a file chooser. Give `upload` the file field, or the button that opens one.")) };
+        // The chooser's field is in the page, or in a frame from another site with its own session.
+        let frame = session.filter(|f| *f != s.target());
+        (frame, node)
+    };
+    let (frame, node) = field;
+    let obj = s.call_in(frame.as_deref(), "DOM.resolveNode", json!({ "backendNodeId": node })).await?;
+    let b64 = base64::engine::general_purpose::STANDARD.encode(&bytes);
+    s.call_in(frame.as_deref(), "Runtime.callFunctionOn", json!({ "objectId": obj["object"]["objectId"], "functionDeclaration": GIVE_FILE, "arguments": [{ "value": b64 }, { "value": name }, { "value": kind }] }))
+        .await?;
+    settle(s).await;
+    done(s).await
+}
+
+async fn ask_bool(s: &Session, frame: Option<&str>, node: i64, function: &str) -> bool {
+    let Ok(obj) = s.call_in(frame, "DOM.resolveNode", json!({ "backendNodeId": node })).await else { return false };
+    s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": obj["object"]["objectId"], "functionDeclaration": function, "returnByValue": true }))
+        .await
+        .is_ok_and(|r| r["result"]["value"] == true)
 }
 
 /// Run on an element: whether text can be typed into it. If so, its contents are selected, to be replaced.

@@ -21,8 +21,10 @@ pub struct Session {
     pub owner: Option<String>,
     pub slot: usize,
     pub cdp: Arc<Cdp>,
-    /// The flat-mode session id of the page's target.
-    pub target: String,
+    /// The flat-mode session id of the tab being worked in.
+    target: std::sync::Mutex<String>,
+    /// The tabs: the one the session opened, and any a page in it opened since.
+    pub tabs: Mutex<Vec<Tab>>,
     pub opened: Instant,
     last_used: Mutex<Instant>,
     /// One action at a time per page: a `look` in the middle of a click would read a half-changed page.
@@ -49,11 +51,27 @@ pub struct Session {
     pub storage: Mutex<HashMap<String, serde_json::Map<String, Value>>>,
 }
 
+/// A tab of the session. Each keeps its own ids and what was last shown of it, so
+/// moving between tabs changes neither.
+pub struct Tab {
+    /// What the agent calls it: 1 for the first, and numbers are never reused.
+    pub number: usize,
+    pub target_id: String,
+    /// The tab that opened it.
+    pub opener: Option<String>,
+    /// The flat-mode CDP session attached to it; None for a moment while it attaches.
+    pub session: Option<String>,
+    /// Its ids and what was last shown of it, while another tab is in use.
+    kept: Option<(Elements, Shown)>,
+}
+
 /// A frame rendered out of process, reached through its own CDP session.
 #[derive(Clone)]
 pub struct Frame {
     /// The CDP session attached to it.
     pub session: String,
+    /// The CDP session of the tab it is in.
+    pub tab: String,
     /// Its frame id in the page that embeds it.
     pub frame_id: String,
     pub title: String,
@@ -111,8 +129,13 @@ pub struct Shown {
 }
 
 impl Session {
+    /// The flat-mode session id of the tab being worked in.
+    pub fn target(&self) -> String {
+        self.target.lock().unwrap_or_else(|e| e.into_inner()).clone()
+    }
+
     pub async fn call(&self, method: &str, params: Value) -> anyhow::Result<Value> {
-        self.cdp.call(method, params, Some(&self.target)).await
+        self.cdp.call(method, params, Some(&self.target())).await
     }
 
     /// A call in an embedded frame's session, or the page's own when `frame` is None.
@@ -324,6 +347,8 @@ pub async fn start(
     opts: &OpenOptions,
     profile: Option<(String, String)>,
 ) -> anyhow::Result<Arc<Session>> {
+    // Tabs a page opens are announced here; `watch` keeps the ones this session's pages open.
+    cdp.call("Target.setDiscoverTargets", json!({ "discover": true }), None).await?;
     let target = cdp.call("Target.createTarget", json!({ "url": "about:blank" }), None).await?;
     let target_id = target["targetId"].as_str().unwrap_or_default().to_string();
     let attached = cdp.call("Target.attachToTarget", json!({ "targetId": target_id, "flatten": true }), None).await?;
@@ -335,7 +360,8 @@ pub async fn start(
         owner,
         slot,
         cdp,
-        target: sid,
+        target: std::sync::Mutex::new(sid.clone()),
+        tabs: Mutex::new(vec![Tab { number: 1, target_id, opener: None, session: Some(sid.clone()), kept: None }]),
         opened: now,
         last_used: Mutex::new(now),
         turn: Mutex::new(()),
@@ -350,17 +376,17 @@ pub async fn start(
         profile,
         storage: Mutex::default(),
     });
-    watch_frames(&session);
-    page::prepare(&session).await?;
+    watch(&session);
+    page::prepare(&session, &sid).await?;
     Ok(session)
 }
 
-/// Keeps `session.frames` in step with the frames the browser attaches and
-/// detaches as the page changes. Ends when the session or the browser goes.
-fn watch_frames(session: &Arc<Session>) {
+/// Keeps `session.frames` and `session.tabs` in step with the frames and tabs
+/// the browser attaches, opens and closes, and answers alert boxes. Ends when
+/// the session or the browser goes.
+fn watch(session: &Arc<Session>) {
     let mut events = session.cdp.subscribe();
     let weak = Arc::downgrade(session);
-    let page = session.target.clone();
     tokio::spawn(async move {
         loop {
             let event = match events.recv().await {
@@ -368,16 +394,26 @@ fn watch_frames(session: &Arc<Session>) {
                 Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
                 Err(_) => break,
             };
-            if event.session_id.as_deref() != Some(page.as_str()) {
+            let Some(session) = weak.upgrade() else { break };
+            // From the browser itself: tabs opening and closing.
+            let Some(tab) = event.session_id.clone() else {
+                match event.method.as_str() {
+                    "Target.targetCreated" => tab_opened(&session, &event.params["targetInfo"]).await,
+                    "Target.targetDestroyed" => tab_closed(&session, event.params["targetId"].as_str().unwrap_or_default()).await,
+                    _ => {}
+                }
+                continue;
+            };
+            if !session.tabs.lock().await.iter().any(|t| t.session.as_deref() == Some(tab.as_str())) {
                 continue;
             }
-            let Some(session) = weak.upgrade() else { break };
             match event.method.as_str() {
                 "Target.attachedToTarget" if event.params["targetInfo"]["type"] == "iframe" => {
                     let Some(child) = event.params["sessionId"].as_str() else { continue };
                     let info = &event.params["targetInfo"];
                     session.frames.lock().await.push(Frame {
                         session: child.to_string(),
+                        tab: tab.clone(),
                         frame_id: info["targetId"].as_str().unwrap_or_default().to_string(),
                         title: info["title"].as_str().unwrap_or_default().to_string(),
                     });
@@ -396,9 +432,9 @@ fn watch_frames(session: &Arc<Session>) {
                     let message: String = event.params["message"].as_str().unwrap_or_default().chars().take(120).collect();
                     let kind = event.params["type"].as_str().unwrap_or("dialog").to_string();
                     session.notes.lock().await.push(format!("The page showed a {kind} box (\"{message}\"); it was accepted for you."));
-                    let (cdp, page) = (session.cdp.clone(), page.clone());
+                    let cdp = session.cdp.clone();
                     tokio::spawn(async move {
-                        let _ = cdp.call("Page.handleJavaScriptDialog", json!({ "accept": true }), Some(&page)).await;
+                        let _ = cdp.call("Page.handleJavaScriptDialog", json!({ "accept": true }), Some(&tab)).await;
                     });
                 }
                 "Target.detachedFromTarget" => {
@@ -409,6 +445,107 @@ fn watch_frames(session: &Arc<Session>) {
             }
         }
     });
+}
+
+/// A tab opened by one of the session's: it joins the session, set up like the first.
+async fn tab_opened(s: &Session, info: &Value) {
+    let (Some(target_id), Some(opener)) = (info["targetId"].as_str(), info["openerId"].as_str()) else { return };
+    if info["type"] != "page" {
+        return;
+    }
+    let number = {
+        let mut tabs = s.tabs.lock().await;
+        if !tabs.iter().any(|t| t.target_id == opener) || tabs.iter().any(|t| t.target_id == target_id) {
+            return;
+        }
+        let number = tabs.iter().map(|t| t.number).max().unwrap_or(0) + 1;
+        tabs.push(Tab { number, target_id: target_id.to_string(), opener: Some(opener.to_string()), session: None, kept: None });
+        number
+    };
+    s.notes.lock().await.push(format!("A new tab opened (tab {number}). `tab` switches to it."));
+    let Ok(attached) = s.cdp.call("Target.attachToTarget", json!({ "targetId": target_id, "flatten": true }), None).await else { return };
+    let Some(sid) = attached["sessionId"].as_str() else { return };
+    if let Some(t) = s.tabs.lock().await.iter_mut().find(|t| t.target_id == target_id) {
+        t.session = Some(sid.to_string());
+    }
+    if let Err(e) = page::prepare(s, sid).await {
+        tracing::warn!(session = s.id, error = format!("{e:#}"), "new tab not set up");
+    }
+    // The browser brings a new tab to the front; work stays in the tab in use until `tab` moves it.
+    let here = s.target();
+    let in_use = s.tabs.lock().await.iter().find(|t| t.session.as_deref() == Some(here.as_str())).map(|t| t.target_id.clone());
+    if let Some(in_use) = in_use {
+        let _ = s.cdp.call("Target.activateTarget", json!({ "targetId": in_use }), None).await;
+    }
+}
+
+/// A tab closed. If it was the one in use, work moves to the tab that opened it.
+async fn tab_closed(s: &Session, target_id: &str) {
+    let (gone, back) = {
+        let mut tabs = s.tabs.lock().await;
+        let Some(i) = tabs.iter().position(|t| t.target_id == target_id) else { return };
+        let gone = tabs.remove(i);
+        let in_use = gone.session.as_deref().is_some_and(|g| g == s.target());
+        let back = tabs.iter().find(|t| gone.opener.as_ref() == Some(&t.target_id)).or(tabs.last()).map(|t| t.number).filter(|_| in_use);
+        (gone, back)
+    };
+    if let Some(tab) = &gone.session {
+        s.frames.lock().await.retain(|f| &f.tab != tab);
+    }
+    if let Some(back) = back
+        && switch_tab(s, back).await.is_ok()
+    {
+        s.notes.lock().await.push(format!("Tab {} closed; you are on tab {back}.", gone.number));
+    }
+}
+
+/// Moves work to the tab numbered `number`, keeping the ids of the one left.
+pub async fn switch_tab(s: &Session, number: usize) -> Result<(), String> {
+    // A tab is attached as it opens: give one that has just opened a moment.
+    for _ in 0..20 {
+        match s.tabs.lock().await.iter().find(|t| t.number == number) {
+            None => return Err(format!("There is no tab {number}. `tab` lists them.")),
+            Some(t) if t.session.is_some() => break,
+            Some(_) => {}
+        }
+        tokio::time::sleep(Duration::from_millis(100)).await;
+    }
+    // A profile keeps each site's local storage: note the tab's before leaving it.
+    super::profile::remember_storage(s).await;
+    let target_id = {
+        let mut tabs = s.tabs.lock().await;
+        let here = s.target();
+        let Some(to) = tabs.iter().position(|t| t.number == number) else { return Err(format!("There is no tab {number}. `tab` lists them.")) };
+        let Some(sid) = tabs[to].session.clone() else { return Err(format!("Tab {number} is still opening. Try again.")) };
+        if sid != here {
+            let mut elements = s.elements.lock().await;
+            let mut shown = s.shown.lock().await;
+            let left = (std::mem::take(&mut *elements), std::mem::take(&mut *shown));
+            if let Some(from) = tabs.iter_mut().find(|t| t.session.as_deref() == Some(here.as_str())) {
+                from.kept = Some(left);
+            }
+            (*elements, *shown) = tabs[to].kept.take().unwrap_or_default();
+            *s.target.lock().unwrap_or_else(|e| e.into_inner()) = sid;
+        }
+        tabs[to].target_id.clone()
+    };
+    let _ = s.cdp.call("Target.activateTarget", json!({ "targetId": target_id }), None).await;
+    Ok(())
+}
+
+/// The tabs as lines for the agent: number, title and address, and which is in use.
+pub async fn tab_list(s: &Session) -> String {
+    let tabs: Vec<(usize, String, bool)> = {
+        let here = s.target();
+        s.tabs.lock().await.iter().map(|t| (t.number, t.target_id.clone(), t.session.as_deref() == Some(here.as_str()))).collect()
+    };
+    let mut out = Vec::new();
+    for (number, target_id, here) in tabs {
+        let info = s.cdp.call("Target.getTargetInfo", json!({ "targetId": target_id }), None).await.unwrap_or_default();
+        let (title, url) = (info["targetInfo"]["title"].as_str().unwrap_or_default(), info["targetInfo"]["url"].as_str().unwrap_or_default());
+        out.push(format!("tab {number}: {title} — {url}{}", if here { " (in use)" } else { "" }));
+    }
+    out.join("\n")
 }
 
 /// Ends a session: the browser is killed and its profile wiped. Safe to call twice.

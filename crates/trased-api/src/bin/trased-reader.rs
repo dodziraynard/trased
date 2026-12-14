@@ -77,7 +77,10 @@ async fn call(cdp: &Arc<Cdp>, sessions: &mut HashMap<String, Arc<Session>>, name
     };
     if name == "close" {
         sessions.remove(&s.id);
-        let _ = s.call("Page.close", json!({})).await;
+        let tabs: Vec<String> = s.tabs.lock().await.iter().map(|t| t.target_id.clone()).collect();
+        for target_id in tabs {
+            let _ = s.cdp.call("Target.closeTarget", json!({ "targetId": target_id }), None).await;
+        }
         return tools::text("Closed.");
     }
     let _turn = s.turn.lock().await;

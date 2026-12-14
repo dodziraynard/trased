@@ -89,8 +89,8 @@ struct Dom {
     scroll: Option<(f64, f64)>,
     /// A large element scrolled inside the page (an app's main pane): `(scroll_top, client_height, scroll_height)`.
     pane: Option<(f64, f64, f64)>,
-    /// Elements with a click handler, or a pointer cursor their parent doesn't have:
-    /// things a person would click even when the page doesn't call them buttons.
+    /// Elements with a click handler, or a pointer or grab cursor their parent doesn't have, or
+    /// that can be dragged: things a person would click or drag even when the page doesn't call them buttons.
     clickable: HashSet<i64>,
 }
 
@@ -123,7 +123,11 @@ impl Dom {
             let values = nodes["nodeValue"].as_array().cloned().unwrap_or_default();
             let attributes = nodes["attributes"].as_array().cloned().unwrap_or_default();
             for (i, id) in backend.iter().enumerate() {
-                let attrs = attributes.get(i).and_then(Value::as_array).map(|a| a.chunks(2).map(|p| (st(&p[0]).to_string(), p.get(1).map(st).unwrap_or("").to_string())).collect()).unwrap_or_default();
+                let attrs: Vec<(String, String)> = attributes.get(i).and_then(Value::as_array).map(|a| a.chunks(2).map(|p| (st(&p[0]).to_string(), p.get(1).map(st).unwrap_or("").to_string())).collect()).unwrap_or_default();
+                // Something a person can pick up and drag is something they would aim at.
+                if attrs.iter().any(|(k, v)| k == "draggable" && v == "true") {
+                    out.clickable.insert(*id);
+                }
                 out.nodes.insert(*id, DomNode { tag: names.get(i).map(st).unwrap_or("").to_ascii_lowercase(), text: values.get(i).map(st).unwrap_or("").to_string(), attrs, ..Default::default() });
             }
             let parent: Vec<Option<usize>> = parents.iter().map(|p| p.as_i64().and_then(|p| usize::try_from(p).ok())).collect();
@@ -148,7 +152,7 @@ impl Dom {
             let mut pointer = vec![false; backend.len()];
             for (j, n) in layout["nodeIndex"].as_array().into_iter().flatten().enumerate() {
                 if let Some(n) = n.as_u64().map(|n| n as usize).filter(|n| *n < pointer.len()) {
-                    pointer[n] = styles.get(j).and_then(|v| v.get(0)).map(st) == Some("pointer");
+                    pointer[n] = matches!(styles.get(j).and_then(|v| v.get(0)).map(st), Some("pointer" | "grab" | "move"));
                     if let Some(node) = out.nodes.get_mut(&backend[n]) {
                         node.display = styles.get(j).and_then(|v| v.get(1)).map(st).unwrap_or("").to_string();
                     }
