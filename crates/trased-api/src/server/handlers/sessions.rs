@@ -220,7 +220,7 @@ pub async fn act(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(id
         ("upload", Some(el), _, _) => {
             let Some(raw) = body.url.as_deref() else { return error(StatusCode::BAD_REQUEST, "upload needs the id of a file field and the file's url") };
             match net::check_url(raw, state.browser.allow_private).await {
-                Ok(url) => page::upload(&s, el, url.as_str()).await,
+                Ok(url) => page::upload(&s, el, url.as_str(), state.browser.allow_private).await,
                 Err(why) => return error(StatusCode::BAD_REQUEST, why),
             }
         }

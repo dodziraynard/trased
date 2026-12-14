@@ -717,11 +717,10 @@ pub async fn select(s: &Session, id: i64, option: &str) -> anyhow::Result<Value>
     done(s).await
 }
 
-/// Run on an object only `upload` can reach: adds the next piece of the file to it.
-const ADD_PIECE: &str = r#"function(data, base64) {
+/// Run on an object only `upload` can reach: adds the next piece of the file to it, in base64.
+const ADD_PIECE: &str = r#"function(data) {
   let bytes;
-  if (!base64) bytes = new TextEncoder().encode(data);
-  else if (Uint8Array.fromBase64) bytes = Uint8Array.fromBase64(data);
+  if (Uint8Array.fromBase64) bytes = Uint8Array.fromBase64(data);
   else { const bin = atob(data); bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); }
   this.blob = new Blob([this.blob, bytes]);
 }"#;
@@ -735,47 +734,82 @@ const GIVE_FILE: &str = r#"function(held, name, type) {
   this.dispatchEvent(new Event('change', { bubbles: true }));
 }"#;
 
-/// A file the browser is fetching: the stream to read it from, its name and media type.
+/// A file being fetched: the response to read it from, its name and media type.
 struct Fetching {
-    stream: String,
+    response: reqwest::Response,
     name: String,
     kind: String,
 }
 
-/// Starts fetching `url` through the browser, so the browser's network rules apply to it as
-/// to any page. Err is why it can't be had, for the agent.
-async fn fetch_file(s: &Session, url: &str) -> anyhow::Result<Result<Fetching, String>> {
-    let tree = s.call("Page.getFrameTree", json!({})).await?;
-    let r = s.call("Network.loadNetworkResource", json!({ "frameId": tree["frameTree"]["frame"]["id"], "url": url, "options": { "disableCache": false, "includeCredentials": false } })).await?;
-    let res = &r["resource"];
-    let Some(stream) = res["stream"].as_str().filter(|_| res["success"] == true) else {
-        let why = res["httpStatusCode"].as_i64().map(|c| format!("the site answered {c}")).or(res["netErrorName"].as_str().map(str::to_string)).unwrap_or_else(|| "it could not be fetched".into());
-        return Ok(Err(format!("The file could not be fetched: {why}.")));
-    };
-    let header = |name: &str| res["headers"].as_object().and_then(|h| h.iter().find(|(k, _)| k.eq_ignore_ascii_case(name))).and_then(|(_, v)| v.as_str()).unwrap_or_default().to_string();
-    let name = header("content-disposition")
-        .split(';')
-        .filter_map(|p| p.trim().strip_prefix("filename=").map(|v| v.trim_matches('"').to_string()))
-        .next()
-        .or_else(|| reqwest::Url::parse(url).ok()?.path_segments()?.next_back().filter(|n| !n.is_empty()).map(str::to_string))
-        .unwrap_or_else(|| "file".into());
-    let kind = header("content-type").split(';').next().unwrap_or_default().trim().to_string();
-    Ok(Ok(Fetching { stream: stream.to_string(), name, kind }))
+/// How many times a file's address may send `upload` on to another.
+const MAX_REDIRECTS: usize = 10;
+
+/// Starts fetching `url`. Redirects are followed here one at a time: every address on the way
+/// is checked as `open` checks one, and connected to only at the address that was checked.
+/// Err is why the file can't be had, for the agent.
+async fn fetch_file(s: &Session, url: &str, allow_private: bool) -> anyhow::Result<Result<Fetching, String>> {
+    // The site sees the browser's own name, as it would from the page.
+    let version = s.cdp.call("Browser.getVersion", json!({}), None).await?;
+    let agent = identity(&version).as_ref().unwrap_or(&version)["userAgent"].as_str().unwrap_or_default().to_string();
+    let mut at = url.to_string();
+    for _ in 0..=MAX_REDIRECTS {
+        let (url, addr) = match super::net::check(&at, allow_private).await {
+            Ok(checked) => checked,
+            Err(why) => return Ok(Err(format!("The file could not be fetched from {at}: {why}."))),
+        };
+        let mut client = reqwest::Client::builder().redirect(reqwest::redirect::Policy::none()).connect_timeout(Duration::from_secs(15)).read_timeout(Duration::from_secs(60)).user_agent(agent.as_str());
+        if let (Some(addr), Some(host)) = (addr, url.host_str()) {
+            client = client.resolve(host, addr);
+        }
+        let response = match client.build()?.get(url.clone()).send().await {
+            Ok(r) => r,
+            Err(e) => return Ok(Err(format!("The file could not be fetched: {e}."))),
+        };
+        let status = response.status();
+        if status.is_redirection()
+            && let Some(next) = response.headers().get(reqwest::header::LOCATION).and_then(|l| l.to_str().ok()).and_then(|l| url.join(l).ok())
+        {
+            at = next.to_string();
+            continue;
+        }
+        if !status.is_success() {
+            return Ok(Err(format!("The file could not be fetched: the site answered {}.", status.as_u16())));
+        }
+        let header = |name: reqwest::header::HeaderName| response.headers().get(name).and_then(|v| v.to_str().ok()).unwrap_or_default().to_string();
+        let name = header(reqwest::header::CONTENT_DISPOSITION)
+            .split(';')
+            .filter_map(|p| p.trim().strip_prefix("filename=").map(|v| v.trim_matches('"').to_string()))
+            .next()
+            .or_else(|| url.path_segments()?.next_back().filter(|n| !n.is_empty()).map(str::to_string))
+            .unwrap_or_else(|| "file".into());
+        let kind = header(reqwest::header::CONTENT_TYPE).split(';').next().unwrap_or_default().trim().to_string();
+        return Ok(Ok(Fetching { response, name, kind }));
+    }
+    Ok(Err(format!("The file could not be fetched: its address sent it on more than {MAX_REDIRECTS} times.")))
 }
+
+/// How much of the file goes to the page in one piece.
+const PIECE: usize = 8 << 20;
 
 /// Reads the fetched file into the field's document a piece at a time and gives it to the
 /// field. Only one piece is held here at once, so a file of any size passes through.
-async fn give_file(s: &Session, frame: Option<&str>, node: i64, file: &Fetching) -> anyhow::Result<()> {
+async fn give_file(s: &Session, frame: Option<&str>, node: i64, mut file: Fetching) -> anyhow::Result<()> {
     let field = s.call_in(frame, "DOM.resolveNode", json!({ "backendNodeId": node })).await?["object"]["objectId"].clone();
     // An object nothing on the page holds a reference to: the pieces gather in it out of the page's reach.
     let held = s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": field, "functionDeclaration": "function() { return { blob: new Blob() }; }" })).await?["result"]["objectId"].clone();
     let given = async {
+        let mut piece = Vec::with_capacity(PIECE);
         loop {
-            let piece = s.call("IO.read", json!({ "handle": file.stream, "size": 8 << 20 })).await?;
-            if let Some(data) = piece["data"].as_str().filter(|d| !d.is_empty()) {
-                s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": held, "functionDeclaration": ADD_PIECE, "arguments": [{ "value": data }, { "value": piece["base64Encoded"] == true }] })).await?;
+            let chunk = file.response.chunk().await?;
+            if let Some(c) = &chunk {
+                piece.extend_from_slice(c);
             }
-            if piece["eof"] == true {
+            if piece.len() >= PIECE || (chunk.is_none() && !piece.is_empty()) {
+                let data = base64::engine::general_purpose::STANDARD.encode(&piece);
+                piece.clear();
+                s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": held, "functionDeclaration": ADD_PIECE, "arguments": [{ "value": data }] })).await?;
+            }
+            if chunk.is_none() {
                 break;
             }
         }
@@ -792,19 +826,17 @@ const IS_FILE_FIELD: &str = "function() { return this.tagName === 'INPUT' && thi
 
 /// Gives a file field the file at `url`. `id` may be the field, or the button that opens it:
 /// that is clicked and the field it opens takes the file.
-pub async fn upload(s: &Session, id: i64, url: &str) -> anyhow::Result<Value> {
+pub async fn upload(s: &Session, id: i64, url: &str, allow_private: bool) -> anyhow::Result<Value> {
     let Some(t) = target(s, id).await else { return Ok(refused(GONE)) };
-    let file = match fetch_file(s, url).await? {
+    let file = match fetch_file(s, url, allow_private).await? {
         Ok(file) => file,
         Err(why) => return Ok(refused(why)),
     };
-    let given = give_to(s, id, &t, &file).await;
-    let _ = s.call("IO.close", json!({ "handle": file.stream })).await;
-    given
+    give_to(s, id, &t, file).await
 }
 
 /// Finds the field `id` stands for, and gives it the file.
-async fn give_to(s: &Session, id: i64, t: &Target, file: &Fetching) -> anyhow::Result<Value> {
+async fn give_to(s: &Session, id: i64, t: &Target, file: Fetching) -> anyhow::Result<Value> {
     let field = if ask_bool(s, t.frame.as_deref(), t.node, IS_FILE_FIELD).await {
         (t.frame.clone(), t.node)
     } else {

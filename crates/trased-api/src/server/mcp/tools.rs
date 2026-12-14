@@ -448,7 +448,7 @@ pub async fn act(s: &session::Session, name: &str, args: &Value, allow_private: 
                 Ok(url) => url,
                 Err(why) => return failed(why),
             };
-            match acted(page::upload(s, el, url.as_str()).await) {
+            match acted(page::upload(s, el, url.as_str(), allow_private).await) {
                 Ok(()) => changed(s).await,
                 Err(e) => e,
             }

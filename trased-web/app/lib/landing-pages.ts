@@ -244,7 +244,7 @@ export const landingPages: LandingPage[] = [
 				],
 				code: {
 					label: "GET /v1/sessions/{id}/look",
-					text: `# Reports\n[24 button Export CSV]\nChurn by plan | 4.2% | [96 button Delete]`
+					text: `# Reports\n[5 button Export CSV]\nChurn by plan | 4.2% | [7 button Delete]`
 				}
 			},
 			{

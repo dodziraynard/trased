@@ -369,9 +369,9 @@ export default function Home() {
 								{"# "}
 								<span style={{ color: "#fff" }}>{"Reports"}</span>
 								{"\n"}
-								<span style={{ color: "#fff" }}>{"[24"}</span>
+								<span style={{ color: "#fff" }}>{"[5"}</span>
 								{" button Export CSV]\nChurn by plan | 4.2% | "}
-								<span style={{ color: "#fff" }}>{"[96"}</span>
+								<span style={{ color: "#fff" }}>{"[7"}</span>
 								{" button Delete]"}
 							</pre>
 						</div>
@@ -425,7 +425,7 @@ export default function Home() {
 									</svg>
 								</span>
 								<span className="mono" style={{ position: "absolute", left: "14px", bottom: "10px", fontSize: "11px", color: "#777" }}>
-									{"click [24] → changed"}
+									{"click [5] → changed"}
 								</span>
 							</div>
 						</div>
@@ -824,15 +824,15 @@ export default function Home() {
 										{"Acme"}
 									</div>
 									<span className="ix fx" style={{ padding: "6px 10px", background: "#1a1a1a" }}>
-										<span className="tag">{"39"}</span>
+										<span className="tag">{"1"}</span>
 										{"Reports"}
 									</span>
 									<span className="ix fx" style={{ padding: "6px 10px", color: "#8a8a8a" }}>
-										<span className="tag">{"41"}</span>
+										<span className="tag">{"2"}</span>
 										{"Settings"}
 									</span>
 									<span className="ix fx" style={{ padding: "6px 10px", color: "#8a8a8a" }}>
-										<span className="tag">{"43"}</span>
+										<span className="tag">{"3"}</span>
 										{"Partners"}
 									</span>
 								</div>
@@ -845,15 +845,15 @@ export default function Home() {
 										</div>
 										<div style={{ display: "flex", gap: "10px", fontSize: "12px" }}>
 											<span className="ix fx" style={{ border: "1px solid #333", padding: "6px 12px", color: "#bdbdbd" }}>
-												<span className="tag">{"20"}</span>
+												<span className="tag">{"4"}</span>
 												{"Q3 ▾"}
 											</span>
 											<span className="ix fx" style={{ background: "#fff", color: "#000", padding: "6px 12px", fontWeight: "600" }}>
-												<span className="tag">{"24"}</span>
+												<span className="tag">{"5"}</span>
 												{"Export CSV"}
 											</span>
 											<span className="ix fx" style={{ border: "1px solid #333", padding: "6px 12px" }}>
-												<span className="tag">{"25"}</span>
+												<span className="tag">{"6"}</span>
 												{"New report"}
 											</span>
 										</div>
@@ -909,7 +909,7 @@ export default function Home() {
 												{"2 days ago"}
 											</span>
 											<span className="ix fx" style={{ justifySelf: "start", border: "1px solid #333", padding: "4px 9px" }}>
-												<span className="tag">{"96"}</span>
+												<span className="tag">{"7"}</span>
 												{"Delete"}
 											</span>
 										</div>
@@ -928,7 +928,7 @@ export default function Home() {
 												{"5 days ago"}
 											</span>
 											<span className="ix fx" style={{ justifySelf: "start", border: "1px solid #333", padding: "4px 9px" }}>
-												<span className="tag">{"107"}</span>
+												<span className="tag">{"8"}</span>
 												{"Delete"}
 											</span>
 										</div>
@@ -941,7 +941,7 @@ export default function Home() {
 												{"1 week ago"}
 											</span>
 											<span className="ix fx" style={{ justifySelf: "start", border: "1px solid #333", padding: "4px 9px" }}>
-												<span className="tag">{"118"}</span>
+												<span className="tag">{"9"}</span>
 												{"Delete"}
 											</span>
 										</div>

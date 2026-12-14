@@ -805,6 +805,9 @@ async fn answer(s: &Session, r: &Reading, text: String, controls: usize) -> Valu
     s.hide(json!({ "url": r.url, "title": r.title, "controls": controls, "bytes": text.len(), "text": text, "notes": notes, "more_above": r.more_above, "more_below": r.more_below })).await
 }
 
+/// The most lines, and controls, remembered as shown from one document.
+const MAX_SEEN: usize = 3_000;
+
 /// Records what the agent has now been shown. `screen`: these lines are the whole screen.
 async fn remember(s: &Session, r: &Reading, lines: &[Line], screen: bool) {
     let mut shown = s.shown.lock().await;
@@ -812,6 +815,12 @@ async fn remember(s: &Session, r: &Reading, lines: &[Line], screen: bool) {
         *shown = Shown { document: r.document.clone(), ..Default::default() };
     }
     shown.url.clone_from(&r.url);
+    // An app that never loads a new document would otherwise keep every line it ever showed: past
+    // the limit, start again from these lines. Something shown long ago may then be told again.
+    if shown.seen.len() + lines.len() > MAX_SEEN || shown.controls.len() > MAX_SEEN {
+        shown.seen.clear();
+        shown.controls.clear();
+    }
     for l in lines {
         let text = unfocus(&l.text);
         for (id, control) in controls(&text) {

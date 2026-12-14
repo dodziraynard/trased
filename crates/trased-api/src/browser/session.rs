@@ -112,12 +112,19 @@ pub struct Frame {
 pub struct Elements {
     /// The main frame's loader id when these ids were handed out.
     document: String,
-    by_node: HashMap<(Option<String>, i64), (i64, String)>,
+    /// Each element's id, what it said, and the reading it was last in.
+    by_node: HashMap<(Option<String>, i64), (i64, String, u64)>,
     by_id: HashMap<i64, (Option<String>, i64)>,
     last: i64,
     /// Ids retired because their element now says something else: it is still on the page, under a new id.
     renamed: HashSet<i64>,
+    /// How many readings of this document there have been.
+    readings: u64,
 }
+
+/// The most ids kept for one document. Past it, the ids of elements the last reading didn't
+/// find are let go: an app that never loads a new document would otherwise keep every id it ever had.
+const MAX_IDS: usize = 20_000;
 
 impl Elements {
     /// Starts the ids again if the page now shows another document.
@@ -125,22 +132,32 @@ impl Elements {
         if self.document != document {
             *self = Self { document: document.to_string(), ..Default::default() };
         }
+        if self.by_id.len() > MAX_IDS {
+            let latest = self.readings;
+            self.by_node.retain(|_, (_, _, reading)| *reading == latest);
+            self.by_id = self.by_node.iter().map(|(key, (id, _, _))| (*id, key.clone())).collect();
+            let oldest = self.by_id.keys().min().copied().unwrap_or(self.last);
+            self.renamed.retain(|id| *id >= oldest);
+        }
+        self.readings += 1;
     }
 
     /// The id for an element that says `what` (its role and name); None keeps whatever id it has.
     pub fn id_for(&mut self, frame: Option<&str>, node: i64, what: Option<&str>) -> i64 {
         let key = (frame.map(str::to_string), node);
-        if let Some((id, said)) = self.by_node.get(&key)
+        let reading = self.readings;
+        if let Some((id, said, seen)) = self.by_node.get_mut(&key)
             && what.is_none_or(|w| w == said)
         {
+            *seen = reading;
             return *id;
         }
-        if let Some((old, _)) = self.by_node.get(&key) {
+        if let Some((old, _, _)) = self.by_node.get(&key) {
             self.by_id.remove(old);
             self.renamed.insert(*old);
         }
         self.last += 1;
-        self.by_node.insert(key.clone(), (self.last, what.unwrap_or_default().to_string()));
+        self.by_node.insert(key.clone(), (self.last, what.unwrap_or_default().to_string(), reading));
         self.by_id.insert(self.last, key);
         self.last
     }
@@ -702,5 +719,24 @@ mod viewport_tests {
         assert!(e.id_for(None, 8, Some("button Pay")) > reused);
         e.begin("next");
         assert_eq!(e.id_for(None, 7, Some("link Invoice Q")), 1);
+    }
+
+    #[test]
+    fn ids_stay_bounded_on_a_page_that_never_reloads() {
+        let mut e = Elements::default();
+        e.begin("app");
+        // Rows that come and go, as in an app's endless feed: every reading finds new ones.
+        for reading in 0..60 {
+            e.begin("app");
+            for row in 0..1_000 {
+                e.id_for(None, reading * 1_000 + row, Some("link Row"));
+            }
+        }
+        assert!(e.resolve(e.last).is_some());
+        e.begin("app");
+        assert!(e.by_id.len() <= MAX_IDS && e.by_node.len() == e.by_id.len());
+        // What the last reading found still has its id; the rows long gone don't.
+        assert_eq!(e.resolve(e.last), Some((None, 59_999)));
+        assert_eq!(e.resolve(1), None);
     }
 }
