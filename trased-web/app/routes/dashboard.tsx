@@ -32,6 +32,10 @@ export default function Dashboard() {
 	const [plans, setPlans] = useState<Plan[]>([]);
 	const [keys, setKeys] = useState<Key[]>([]);
 	const [profiles, setProfiles] = useState<SavedProfile[]>([]);
+	// A login the owner already has, typed in for their agent to sign in with.
+	const [login, setLogin] = useState({ profile: "", site: "", username: "", password: "" });
+	const [savedLogin, setSavedLogin] = useState<string | null>(null);
+	const [loginProblem, setLoginProblem] = useState<string | null>(null);
 	const [name, setName] = useState("");
 	const [fresh, setFresh] = useState<{ name: string; key: string } | null>(null);
 	const [problem, setProblem] = useState<string | null>(null);
@@ -103,6 +107,30 @@ export default function Dashboard() {
 			await load();
 		} catch (err) {
 			fail(err);
+		} finally {
+			setBusy(null);
+		}
+	};
+
+	const addLogin = async (e: FormEvent) => {
+		e.preventDefault();
+		setBusy("login");
+		setLoginProblem(null);
+		setSavedLogin(null);
+		try {
+			const made = await call<{ profile: string; site: string; username: string }>(
+				"POST",
+				`/api/profiles/${encodeURIComponent(login.profile.trim())}/credentials`,
+				{ site: login.site, username: login.username, password: login.password }
+			);
+			// The password leaves the page as soon as it is saved.
+			setLogin({ profile: made.profile, site: "", username: "", password: "" });
+			setSavedLogin(`Saved the login for ${made.username} on ${made.site} in ${made.profile}.`);
+			await load();
+		} catch (err) {
+			// Said beside the form: the page's own notice is at the top, out of sight from here.
+			if (err instanceof ApiError && err.status !== 401) setLoginProblem(err.message);
+			else fail(err);
 		} finally {
 			setBusy(null);
 		}
@@ -416,7 +444,9 @@ export default function Dashboard() {
 																	? "Your agent can no longer sign in with it. The account on the site is not touched."
 																	: c.last_used_at
 																		? `Last used ${new Date(c.last_used_at).toLocaleDateString()}`
-																		: "Saved, not used to sign in yet"}
+																		: c.source === "saved"
+																			? "Added by you, not used yet"
+																			: "Made by Trased, not used to sign in yet"}
 															</div>
 														</div>
 														{confirming === login ? (
@@ -460,6 +490,96 @@ export default function Dashboard() {
 							);
 						})}
 					</ul>
+
+					<form onSubmit={addLogin} className="mt-6 rounded border border-neutral-800 p-4" aria-labelledby="add-login">
+						<h3 id="add-login" className="text-sm font-medium">
+							Add a login you already have
+						</h3>
+						<p className="mt-1 max-w-2xl text-sm text-neutral-400">
+							Your agent can then sign in to that site with <code className="font-mono text-[13px] text-neutral-300">login</code>, without
+							the password ever being shown to it. It is encrypted when it arrives and can't be read back here.
+						</p>
+						<div className="mt-4 grid gap-3 sm:grid-cols-2">
+							<label className="block text-xs text-neutral-400">
+								Profile
+								<input
+									value={login.profile}
+									onChange={(e) => setLogin({ ...login, profile: e.target.value })}
+									list="profile-names"
+									required
+									maxLength={64}
+									pattern="[A-Za-z0-9_\-]{1,64}"
+									title="Letters, digits, dashes and underscores"
+									placeholder="e.g. work"
+									autoComplete="off"
+									className="mt-1 h-10 w-full rounded border border-neutral-700 bg-neutral-950 px-3 text-sm text-white placeholder:text-neutral-600 focus:border-white focus:outline-none"
+								/>
+								<datalist id="profile-names">
+									{profiles.map((p) => (
+										<option key={p.name} value={p.name} />
+									))}
+								</datalist>
+							</label>
+							<label className="block text-xs text-neutral-400">
+								Site
+								<input
+									value={login.site}
+									onChange={(e) => setLogin({ ...login, site: e.target.value })}
+									required
+									maxLength={300}
+									placeholder="e.g. github.com"
+									autoComplete="off"
+									autoCapitalize="none"
+									spellCheck={false}
+									className="mt-1 h-10 w-full rounded border border-neutral-700 bg-neutral-950 px-3 text-sm text-white placeholder:text-neutral-600 focus:border-white focus:outline-none"
+								/>
+							</label>
+							<label className="block text-xs text-neutral-400">
+								Username or email
+								<input
+									value={login.username}
+									onChange={(e) => setLogin({ ...login, username: e.target.value })}
+									required
+									maxLength={320}
+									autoComplete="off"
+									autoCapitalize="none"
+									spellCheck={false}
+									className="mt-1 h-10 w-full rounded border border-neutral-700 bg-neutral-950 px-3 text-sm text-white placeholder:text-neutral-600 focus:border-white focus:outline-none"
+								/>
+							</label>
+							<label className="block text-xs text-neutral-400">
+								Password
+								<input
+									type="password"
+									value={login.password}
+									onChange={(e) => setLogin({ ...login, password: e.target.value })}
+									required
+									maxLength={1024}
+									autoComplete="new-password"
+									className="mt-1 h-10 w-full rounded border border-neutral-700 bg-neutral-950 px-3 text-sm text-white placeholder:text-neutral-600 focus:border-white focus:outline-none"
+								/>
+							</label>
+						</div>
+						<div className="mt-4 flex flex-wrap items-center gap-3">
+							<button
+								type="submit"
+								disabled={busy !== null}
+								className="h-10 rounded bg-white px-4 text-sm font-medium text-black hover:opacity-90 disabled:opacity-60"
+							>
+								{busy === "login" ? "Saving…" : "Save login"}
+							</button>
+							{loginProblem && (
+								<span className="text-sm text-red-300" role="alert">
+									{loginProblem}
+								</span>
+							)}
+							{savedLogin && (
+								<span className="text-sm text-neutral-300" role="status">
+									{savedLogin}
+								</span>
+							)}
+						</div>
+					</form>
 				</section>
 
 				<section aria-labelledby="start" className="mt-14">

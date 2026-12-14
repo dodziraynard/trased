@@ -113,6 +113,9 @@ The code is the reference where it differs from the sketch below:
   that strangers can author (user content on the site's own domain) are treated as the
   site. Sites that isolate user content on another domain are unaffected.
 - The dashboard lists each profile's logins and deletes either (built 14 December 2026).
+- The owner can add a login they already have from the dashboard
+  (`POST /api/profiles/{name}/credentials`, dashboard sign-in only, never an API key). It is
+  sealed on arrival, marked `saved`, and used by `login fill` like any other.
 - Not built: the owner's reveal, rotation.
 
 ### Data

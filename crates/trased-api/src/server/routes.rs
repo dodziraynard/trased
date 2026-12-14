@@ -55,7 +55,7 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/api/keys/{id}", delete(account::revoke_key))
         .route("/api/profiles", get(account::profiles))
         .route("/api/profiles/{name}", delete(account::delete_profile))
-        .route("/api/profiles/{name}/credentials", delete(account::delete_login))
+        .route("/api/profiles/{name}/credentials", post(account::add_login).delete(account::delete_login))
         .route("/api/billing/create-checkout-session", post(billing::checkout))
         .route("/api/billing/create-portal-session", post(billing::portal))
         .route("/api/webhooks/stripe", post(billing::webhook))

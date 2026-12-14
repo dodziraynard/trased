@@ -65,6 +65,19 @@ pub async fn save(pool: &PgPool, vault: Option<&Vault>, owner: &str, name: &str,
     Ok(())
 }
 
+/// Makes an empty profile if there is none by that name. Returns false when the owner already has as many as an account keeps.
+pub async fn ensure(pool: &PgPool, vault: Option<&Vault>, owner: &str, name: &str) -> anyhow::Result<bool> {
+    let (exists,): (bool,) = sqlx::query_as("SELECT EXISTS (SELECT 1 FROM profiles WHERE owner = $1 AND name = $2)").bind(owner).bind(name).fetch_one(pool).await?;
+    if exists {
+        return Ok(true);
+    }
+    if count(pool, owner).await? >= MAX {
+        return Ok(false);
+    }
+    save(pool, vault, owner, name, &serde_json::json!({ "cookies": [], "storage": {} })).await?;
+    Ok(true)
+}
+
 /// Seals every profile still stored as plain JSON. Returns how many it sealed.
 pub async fn seal_all(pool: &PgPool, vault: &Vault) -> anyhow::Result<usize> {
     let rows: Vec<(String, String, String)> = sqlx::query_as("SELECT owner, name, state FROM profiles WHERE state IS NOT NULL AND state_sealed IS NULL").fetch_all(pool).await?;

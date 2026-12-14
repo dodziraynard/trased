@@ -750,7 +750,11 @@ export const openapi = {
 				properties: {
 					site: { type: "string" },
 					username: { type: "string" },
-					source: { type: "string", enum: ["generated"] },
+					source: {
+						type: "string",
+						enum: ["generated", "saved"],
+						description: "`generated` was made by Trased at sign-up; `saved` was added by the account's owner in the dashboard."
+					},
 					created_at: { type: "string", format: "date-time" },
 					last_used_at: { type: "string", format: "date-time", nullable: true }
 				}

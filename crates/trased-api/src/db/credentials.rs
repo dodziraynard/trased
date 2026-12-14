@@ -66,6 +66,29 @@ pub async fn store(pool: &PgPool, vault: &Vault, owner: &str, profile: &str, sit
     Ok(if existing.is_some() { Stored::Replaced } else { Stored::New })
 }
 
+/// Stores a login its owner typed in. One already there for the same site and username is replaced, and kept as the previous one.
+pub async fn save_given(pool: &PgPool, vault: &Vault, owner: &str, profile: &str, site: &str, username: &str, password: &str) -> anyhow::Result<()> {
+    let sealed = vault.seal(pool, owner, &place(profile, site, username), password.as_bytes()).await?;
+    sqlx::query(
+        "INSERT INTO credentials (owner, profile, site, username, secret_sealed, source) VALUES ($1, $2, $3, $4, $5, 'saved')
+         ON CONFLICT (owner, profile, site, username) DO UPDATE SET previous_sealed = credentials.secret_sealed, secret_sealed = EXCLUDED.secret_sealed, source = 'saved', updated_at = NOW()",
+    )
+    .bind(owner)
+    .bind(profile)
+    .bind(site)
+    .bind(username)
+    .bind(sealed)
+    .execute(pool)
+    .await?;
+    Ok(())
+}
+
+/// How many logins a profile holds.
+pub async fn count(pool: &PgPool, owner: &str, profile: &str) -> anyhow::Result<i64> {
+    let (n,): (i64,) = sqlx::query_as("SELECT COUNT(*) FROM credentials WHERE owner = $1 AND profile = $2").bind(owner).bind(profile).fetch_one(pool).await?;
+    Ok(n)
+}
+
 /// A profile's logins, without their passwords.
 pub async fn list(pool: &PgPool, owner: &str, profile: &str) -> anyhow::Result<Value> {
     let (text,): (String,) = sqlx::query_as(

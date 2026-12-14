@@ -148,6 +148,58 @@ pub async fn delete_profile(State(state): State<Arc<AppState>>, headers: HeaderM
     }
 }
 
+/// The most logins one profile holds.
+const MAX_LOGINS: i64 = 200;
+
+#[derive(Deserialize)]
+pub struct NewLogin {
+    /// The site: a domain or any address on it.
+    pub site: String,
+    pub username: String,
+    pub password: String,
+}
+
+/// POST /api/profiles/{name}/credentials: a login the account's owner already has, for their agent to sign in with.
+/// The password is sealed on arrival and is never returned, to the owner or to anyone else.
+pub async fn add_login(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(name): Path<String>, Json(body): Json<NewLogin>) -> Response {
+    let user = match user(&state, &headers).await {
+        Ok(u) => u,
+        Err(r) => return r,
+    };
+    let Some(vault) = state.browser.vault.as_deref() else {
+        return error(StatusCode::SERVICE_UNAVAILABLE, "Saved logins are not switched on for this server.");
+    };
+    if !db::profiles::valid_name(&name) {
+        return error(StatusCode::BAD_REQUEST, "A profile name is 1 to 64 letters, digits, dashes or underscores.");
+    }
+    let Some(site) = crate::browser::login::site_from_input(&body.site) else {
+        return error(StatusCode::BAD_REQUEST, "Enter the site as a domain, such as github.com.");
+    };
+    let username = body.username.trim();
+    if username.is_empty() || username.len() > 320 {
+        return error(StatusCode::BAD_REQUEST, "Enter the username or email you sign in with.");
+    }
+    if body.password.is_empty() || body.password.len() > 1024 {
+        return error(StatusCode::BAD_REQUEST, "Enter the password.");
+    }
+    let saved = async {
+        if !db::profiles::ensure(&state.db, Some(vault), &user.id, &name).await? {
+            return anyhow::Ok(Err(format!("You have {} profiles, the most an account keeps. Delete one you no longer use.", db::profiles::MAX)));
+        }
+        if db::credentials::count(&state.db, &user.id, &name).await? >= MAX_LOGINS {
+            return Ok(Err(format!("A profile holds up to {MAX_LOGINS} logins.")));
+        }
+        db::credentials::save_given(&state.db, vault, &user.id, &name, &site, username, &body.password).await?;
+        db::credentials::record(&state.db, &user.id, &name, &site, "save", None).await;
+        Ok(Ok(()))
+    };
+    match saved.await {
+        Ok(Ok(())) => (StatusCode::CREATED, Json(json!({ "profile": name, "site": site, "username": username }))).into_response(),
+        Ok(Err(why)) => error(StatusCode::BAD_REQUEST, &why),
+        Err(e) => server_error(e),
+    }
+}
+
 #[derive(Debug, Deserialize)]
 pub struct LoginQuery {
     pub site: String,

@@ -63,6 +63,19 @@ pub fn site_of(page_url: &str, allow_http: bool) -> Option<String> {
     }
 }
 
+/// The site a person means when they type one in: `github.com`, `www.github.com` or a
+/// whole address such as `https://github.com/login` all name `github.com`.
+pub fn site_from_input(typed: &str) -> Option<String> {
+    let typed = typed.trim();
+    if typed.is_empty() || typed.chars().any(char::is_whitespace) {
+        return None;
+    }
+    let address = if typed.contains("://") { typed.to_string() } else { format!("https://{typed}") };
+    let site = site_of(&address, false)?;
+    // A real site has a dot in it or is an address; "localhost" and stray words are not somewhere a login is used.
+    site.contains(['.', ':']).then_some(site)
+}
+
 /// A held secret, with a pattern that finds it however a page or the browser has written it:
 /// as it is, percent-encoded in an address, with HTML entities, or with markdown's backslashes.
 #[derive(Clone)]
@@ -285,6 +298,17 @@ mod tests {
         // A site hosted on a shared suffix is its own site, not the host's.
         assert_eq!(site_of("https://alice.github.io/", false).as_deref(), Some("alice.github.io"));
         assert_ne!(site_of("https://alice.github.io/", false), site_of("https://bob.github.io/", false));
+    }
+
+    #[test]
+    fn a_typed_site_is_understood() {
+        for typed in ["github.com", " GitHub.com ", "www.github.com", "https://github.com/login?next=/", "gist.github.com/x"] {
+            assert_eq!(site_from_input(typed).as_deref(), Some("github.com"), "{typed}");
+        }
+        assert_eq!(site_from_input("accounts.example.co.uk").as_deref(), Some("example.co.uk"));
+        for typed in ["", "   ", "github", "http://github.com", "not a site", "ftp://github.com", "javascript:alert(1)"] {
+            assert_eq!(site_from_input(typed), None, "{typed:?}");
+        }
     }
 
     #[test]
