@@ -1,14 +1,15 @@
 # Reader benchmark
 
-How much an agent has to read to see and work a web page, and whether it can, for the browser tools agents use today. Every reader runs on the same live pages, at the same moment, in the same Chrome, and is scored on what the page held while it ran.
+How much an agent has to read to see and work a web page, and whether it can, for the browser tools agents use today. Every reader runs on the same live pages in the same Chrome, one after another, three times over, and is scored on what the page held while it ran.
 
 ## What is measured
 
-For each page, each reader is scored three ways.
+For each page, each reader is scored four ways.
 
 - **First look.** Tokens from opening the page to seeing it: the reply to the open call, plus a look if that reply does not show the page.
+- **Whole page.** Tokens to see all of the page: the first look, then every scroll until the reader says the page has ended. For a reader that returns the whole page at once, this is its first look.
 - **Coverage.** Of the facts and controls on the page, how many the reader showed without clicking anything. A reader that can scroll keeps scrolling until it says the page has ended.
-- **A ten-step task.** Read something on screen, read something below the fold, click through, search, check a state, go back. A small driver works it the way an agent would: it acts on what it has seen, and when the thing it needs isn't there it looks again, uses the reader's own find (with the words it is looking for) or read tool if it has one, then scrolls. When a reader refuses a click and names the control that clears the way, the driver clicks that and tries once more. A task succeeds when every step worked and the browser ends on the expected URL. Tokens are counted over every call the task made.
+- **A ten-step task.** Read something on screen, read something below the fold, click through, search, check a state, go back. A small driver works it the way an agent would: it acts on what it has seen, and when the thing it needs isn't there it uses the reader's own find (with the words it is looking for) if it has one, looks again, reads the page for a reading step, then scrolls down and back up. It clicks the control named exactly as the step says, wherever that shows; only when no view names it exactly does it take the latest control whose name holds the words. Every reader gets the same driver. A task succeeds when every step worked and the browser ends on the expected URL. Tokens are counted over every call the task made.
 
 Tokens are counted with `o200k_base` (js-tiktoken) on the text each tool returns. The tool definitions an agent is sent once per conversation are counted separately (`run.json`, and the per-reader table).
 
@@ -23,6 +24,8 @@ Tokens are counted with `o200k_base` (js-tiktoken) on the text each tool returns
 | `agent-browser-i` | agent-browser's CLI, `snapshot -i` (what its skill guide tells agents to use), `read` for text | agent-browser 0.45.0 |
 | `agent-browser` | agent-browser's CLI, full `snapshot` | agent-browser 0.45.0 |
 | `devtools` | Chrome DevTools MCP, `take_snapshot` | chrome-devtools-mcp 1.16.0 |
+
+Each page is run three times. A run is a reference capture, then each reader in turn, one at a time, then a second reference capture. The readers' order turns by one each run, so the first reader to reach a site changes. Figures are the median of the three runs, with the lowest and highest beside them; a reader finishes a task when it finishes in at least two of the three runs.
 
 Each reader gets its own fresh Chrome per page and per measure (system Google Chrome, the flags Trased's browser containers use, a new profile), and connects to it over CDP. Chrome runs headed, each on a virtual display of its own (Xvfb): headless Chrome says "HeadlessChrome" in its user agent and client hints, and some sites serve it a different page. Chrome's password manager is off, as in Trased's browser containers: after a sign-in it opens a dialog over the tab that takes every click.
 
@@ -57,7 +60,7 @@ Each page lists the facts and controls a reference reading finds on it (`extract
 
 ### What the page held
 
-Before the readers start, and again after they finish, a reference capture loads the page with Playwright and reads the facts and controls straight from the DOM, recording the network traffic to a HAR file. Coverage is scored only against facts and controls both captures agree on, so a story that dropped off a front page mid-run counts against no one. Task values (the section to open, the fact to find below the fold) come from the first capture.
+In each run, before the readers start and again after they finish, a reference capture loads the page with Playwright and reads the facts and controls straight from the DOM, recording the network traffic to a HAR file. Coverage is scored only against facts and controls both captures agree on, so a story that dropped off a front page mid-run counts against no one. Task values (the section to open, the fact to find below the fold) come from the first capture. Each reader's file records the page Chrome was served (its URL and title), so a block page or an empty one shows.
 
 ## Running it
 
@@ -67,19 +70,19 @@ Needs Linux, Node 22+, Google Chrome, Xvfb and a Rust toolchain.
 cargo build --release -p trased-api --bin trased-reader
 cd bench/reader
 npm ci
-node run.mjs                                    # every page, every reader
-node run.mjs --pages hacker-news,gov-uk --readers trased,playwright
+node run.mjs                                    # every page, every reader, three runs
+node run.mjs --pages hacker-news,gov-uk --readers trased,playwright --runs 1
 node report.mjs                                 # tables for the latest run
 ```
 
-Results go to `results/runs/<time>/`: per page, `truth.json` (both captures and what they agree on) and one file per reader with every call it made and the text it returned. `report.md` is written next to them. HAR recordings go to `results/recordings/<time>/`, which is not committed: they hold whole pages and run to hundreds of megabytes. They are published with each release of results.
+Results go to `results/runs/<time>/`: per page and run, `<page>/run-<n>/truth.json` (both captures, what they agree on, and the readers' order) and one file per reader with every call it made and the text it returned. `run.json` records the commit the readers were built from. `report.md` is written next to them. HAR recordings go to `results/recordings/<time>/`, which is not committed: they hold whole pages and run to hundreds of megabytes. They are published with each release of results.
 
 `TRASED_READER` points the benchmark at another build of the reader, `TRASED_BEFORE` at the build `trased-before` runs (default `target/baseline/trased-reader`), and `BENCH_CHROME` at another Chrome.
 
-## Limits
+## Reading the numbers
 
-- Live pages change. Two runs a few minutes apart see different stories, and a site can serve a different page from one load to the next. The two reference captures bound this; the HAR files show what each load received.
-- The task driver is a script, not a model. It tells how many tokens a task costs with each reader and whether the reader gives an agent what it needs, but an agent may read more or less than the driver does. Full agent runs are a separate measure.
+- Live pages change between loads. The two reference captures in each run bound what changed, the HAR files show what each load received, and three runs in turning order show how much a figure moves.
+- The task driver is a script that works every task the same way for each reader. It measures what a task costs with each reader and whether the reader gives an agent what it needs. Full agent runs with a model are a separate measure.
 - Text is matched loosely: case, quotes, dashes and spacing are ignored, and text a page splits across elements is joined. A fact counts as shown if its words appear in order.
 - Token counts are `o200k_base`. Other tokenizers count differently, by about the same factor for every reader.
-- Readers are run with their own defaults or documented settings. Each could be tuned further.
+- Each reader runs with its own defaults or documented settings.

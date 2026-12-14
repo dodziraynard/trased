@@ -41,7 +41,9 @@ const taskTokens = (xs) => median(xs.filter((x) => x.task?.success).map((x) => x
 const runCount = Math.max(...pages.map((p) => runsOf(p).length));
 const out = [];
 out.push(`# Reader benchmark: ${run.started}`, '');
-out.push(`Chrome ${run.chrome.replace('Chrome/', '')}, tokens counted with ${run.tokenizer}. Trased built from ${run.commit?.slice(0, 7) ?? 'an unrecorded commit'}${run.uncommitted?.length ? ' with uncommitted changes' : ''}.`);
+const changed = (run.uncommitted ?? []).filter((l) => !l.startsWith('??'));
+const untracked = (run.uncommitted ?? []).filter((l) => l.startsWith('??')).map((l) => l.slice(3));
+out.push(`Chrome ${run.chrome.replace('Chrome/', '')}, tokens counted with ${run.tokenizer}. Trased built from ${run.commit?.slice(0, 7) ?? 'an unrecorded commit'}${changed.length ? ' with uncommitted changes' : ''}.${untracked.length ? ` Files present but not in the repository: ${untracked.join(', ')}.` : ''}`);
 out.push(`${pages.length} pages, ${runCount} runs of each. In each run the readers go one at a time, and the first of them changes from run to run. A figure is the median of the runs, with the lowest and highest in brackets when they differ.`, '');
 
 out.push('## First look and the whole page', '', 'First look: tokens to open the page and see it. Whole page: tokens to see all of it, scrolling where the reader can (for a reader that returns the whole page at once, the two are the same).', '');
