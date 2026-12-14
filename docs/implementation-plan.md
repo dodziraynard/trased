@@ -154,7 +154,9 @@ Before building it, on the server:
 
 Done on 14 December 2026: Chrome no longer inherits `BROWSERD_TOKEN` in its environment.
 
-## Plan limits (decision open)
+## Plan limits (decided: unchanged)
+
+Raynard decided on 14 December 2026 to leave the limits as they are. The comparison below is kept for when it comes up again.
 
 Browserless includes 2, 10, 40 and 100 concurrent browsers at $0, $25, $140 and $350.
 Trased includes 1, 2 and 5 at $0, $19 and $79. Raising the numbers is a one-line change in
