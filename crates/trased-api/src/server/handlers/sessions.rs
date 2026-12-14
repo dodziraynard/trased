@@ -29,6 +29,9 @@ fn browser_error(e: anyhow::Error) -> Response {
     error(StatusCode::BAD_GATEWAY, format!("The browser could not do that: {e}"))
 }
 
+/// What an agent is told when it calls a session its person has taken over.
+pub const HANDED_OVER: &str = "A person has this browser for now, to do what only they can. Call handoff with its id to wait for them to finish.";
+
 /// The caller's session, with its turn taken and its idle clock reset.
 async fn owned(state: &AppState, headers: &HeaderMap, id: &str) -> Result<Arc<Session>, Response> {
     let key = api_key(state, headers).await?;
@@ -36,6 +39,10 @@ async fn owned(state: &AppState, headers: &HeaderMap, id: &str) -> Result<Arc<Se
         return Err(error(StatusCode::NOT_FOUND, "No such session. It may have closed after sitting idle."));
     };
     session.touch().await;
+    // While its person has the browser, the agent stays out: it would be reading what they type.
+    if crate::browser::handoff::active(&state.browser, &state.db, &session).await.is_some() {
+        return Err(error(StatusCode::CONFLICT, HANDED_OVER));
+    }
     Ok(session)
 }
 

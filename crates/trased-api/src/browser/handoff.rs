@@ -21,6 +21,20 @@ pub const OPEN_WITHIN: Duration = Duration::from_secs(10 * 60);
 /// Once opened, the person has this long.
 pub const CONTROL_FOR: Duration = Duration::from_secs(15 * 60);
 
+/// The two limits in force. Tests shorten them through the environment; nothing else should.
+fn limits() -> (Duration, Duration) {
+    static LIMITS: std::sync::OnceLock<(Duration, Duration)> = std::sync::OnceLock::new();
+    *LIMITS.get_or_init(|| {
+        let seconds = |name: &str, default: Duration| std::env::var(name).ok().and_then(|v| v.parse().ok()).map(Duration::from_secs).unwrap_or(default);
+        (seconds("TRASED_HANDOFF_OPEN_SECONDS", OPEN_WITHIN), seconds("TRASED_HANDOFF_CONTROL_SECONDS", CONTROL_FOR))
+    })
+}
+
+/// How long the person has once they have opened the link.
+pub fn control_for() -> Duration {
+    limits().1
+}
+
 const WORLD: &str = "trased-handoff";
 const BINDING: &str = "__trasedReport";
 
@@ -104,8 +118,8 @@ pub async fn active(browser: &Browser, db: &PgPool, s: &Session) -> Option<Strin
     let state = s.handoff.lock().await.as_ref().map(|h| (h.id.clone(), h.created, h.opened));
     let (id, created, opened) = state?;
     let out_of_time = match opened {
-        None => created.elapsed() > OPEN_WITHIN,
-        Some(at) => at.elapsed() > CONTROL_FOR,
+        None => created.elapsed() > limits().0,
+        Some(at) => at.elapsed() > limits().1,
     };
     if out_of_time {
         finish(browser, db, s, "expired").await;
@@ -137,18 +151,22 @@ pub async fn start(browser: &Browser, db: &PgPool, s: &Session, owner: &str, rea
     Ok(Started::New { id, url: format!("{}/handoff/{token}", site_url.trim_end_matches('/')) })
 }
 
+/// How the hand-off `id` ended, if it was this session's last one.
+async fn outcome_of(s: &Session, id: &str) -> Option<&'static str> {
+    s.handoff_last.lock().await.as_ref().filter(|(last, _)| last == id).map(|(_, outcome)| *outcome)
+}
+
 /// How a hand-off stands: "waiting", or how it ended. Waits up to `up_to` for it to end.
 pub async fn wait(browser: &Browser, db: &PgPool, s: &Session, id: &str, up_to: Duration) -> &'static str {
-    let ended = |s: &Session| async move { s.handoff_last.lock().await.as_ref().filter(|(last, _)| last == id).map(|(_, outcome)| *outcome) };
     if active(browser, db, s).await.as_deref() != Some(id) {
-        return ended(s).await.unwrap_or("unknown");
+        return outcome_of(s, id).await.unwrap_or("unknown");
     }
     let mut changes = match s.handoff.lock().await.as_ref() {
         Some(h) if h.id == id => h.ended.subscribe(),
-        _ => return ended(s).await.unwrap_or("unknown"),
+        _ => return outcome_of(s, id).await.unwrap_or("unknown"),
     };
     let _ = tokio::time::timeout(up_to, changes.changed()).await;
-    if active(browser, db, s).await.as_deref() == Some(id) { "waiting" } else { ended(s).await.unwrap_or("unknown") }
+    if active(browser, db, s).await.as_deref() == Some(id) { "waiting" } else { outcome_of(s, id).await.unwrap_or("unknown") }
 }
 
 /// The page's own document, in the script world the page can't reach.

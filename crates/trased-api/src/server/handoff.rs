@@ -156,7 +156,7 @@ async fn serve(state: Arc<AppState>, token: String, mut socket: WebSocket) {
         }
         h.live = true;
         let opened = *h.opened.get_or_insert_with(Instant::now);
-        (h.ended.subscribe(), opened + handoff::CONTROL_FOR)
+        (h.ended.subscribe(), opened + handoff::control_for())
     };
     db::handoffs::opened(&state.db, &record.id).await;
 

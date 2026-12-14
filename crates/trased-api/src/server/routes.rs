@@ -35,6 +35,8 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/v1/sessions/{id}/look", get(sessions::look))
         .route("/v1/sessions/{id}/act", post(sessions::act))
         .route("/v1/sessions/{id}/login", post(sessions::login))
+        .route("/v1/sessions/{id}/handoff", post(super::handoff::start).get(super::handoff::status))
+        .route("/api/handoff/{token}/ws", get(super::handoff::live))
         .route("/v1/sessions/{id}/screenshot", get(sessions::screenshot))
         .route("/v1/sessions/{id}/markdown", get(sessions::markdown))
         .route("/v1/capture", post(sessions::capture))
@@ -90,6 +92,7 @@ pub async fn serve(config: ServerConfig) -> anyhow::Result<()> {
     if orphans > 0 {
         tracing::info!(orphans, "closed session records left open by a previous run");
     }
+    crate::db::handoffs::close_orphans(&db).await?;
     browser.spawn_reaper(db.clone());
     tracing::info!(slots = browser.pool.len(), "browser pool ready");
     let state = Arc::new(AppState { db, browser, config: Arc::new(config), codes: Default::default(), oauth_states: Default::default() });
