@@ -48,8 +48,3 @@ pub async fn finish(pool: &PgPool, id: &str, outcome: &str) {
         tracing::warn!(error = %e, "hand-off ending not recorded");
     }
 }
-
-/// Ends the records of hand-offs whose sessions are gone, after a restart.
-pub async fn close_orphans(pool: &PgPool) -> anyhow::Result<u64> {
-    Ok(sqlx::query("UPDATE handoffs SET ended_at = NOW(), outcome = 'session closed' WHERE ended_at IS NULL").execute(pool).await?.rows_affected())
-}

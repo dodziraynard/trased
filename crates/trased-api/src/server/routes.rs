@@ -92,18 +92,32 @@ pub async fn serve(config: ServerConfig) -> anyhow::Result<()> {
     let port = config.port;
     let db = config.db.clone();
     let browser = config.browser.clone();
-    let orphans = crate::db::browser_sessions::close_orphans(&db).await?;
-    if orphans > 0 {
-        tracing::info!(orphans, "closed session records left open by a previous run");
-    }
-    crate::db::handoffs::close_orphans(&db).await?;
+    // Sessions a previous run left open are picked up here, before the first call is answered.
+    let keeper = crate::browser::survive::Keeper::start(&browser, db.clone()).await?;
     browser.spawn_reaper(db.clone());
     tracing::info!(slots = browser.pool.len(), "browser pool ready");
     let state = Arc::new(AppState { db, browser, config: Arc::new(config), codes: Default::default(), view_tickets: Default::default(), oauth_states: Default::default() });
 
     let listener = tokio::net::TcpListener::bind(("0.0.0.0", port)).await?;
     tracing::info!(port, "trased-api listening");
-    axum::serve(listener, router(state)).with_graceful_shutdown(shutdown()).await?;
+    let stopping = keeper.clone();
+    let served = async {
+        axum::serve(listener, router(state))
+            .with_graceful_shutdown(async move {
+                shutdown().await;
+                tracing::info!("stopping: no new calls are taken, and open sessions are handed on to the next run");
+                stopping.begin_stop();
+            })
+            .await
+    };
+    let drain = crate::browser::survive::DRAIN;
+    tokio::select! {
+        done = served => done?,
+        _ = async { keeper.stopping().await; tokio::time::sleep(drain).await } => {
+            tracing::warn!(seconds = drain.as_secs(), "calls were still running; handing sessions on as they stand");
+        }
+    }
+    keeper.hand_over().await;
     Ok(())
 }
 

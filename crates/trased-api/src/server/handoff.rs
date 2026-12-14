@@ -268,7 +268,11 @@ async fn serve(state: Arc<AppState>, door: Door, mut socket: WebSocket) {
                 json!({ "t": "ready", "reason": reason, "url": page_url, "viewport": { "w": w, "h": h }, "seconds_left": deadline.saturating_duration_since(Instant::now()).as_secs() }),
             )
             .await;
-            run(&s, &mut socket, &mut events, &mut ended, deadline).await
+            // A server that is stopping drops the view; the hand-off stays open and the person's page connects again to the next run.
+            tokio::select! {
+                outcome = run(&s, &mut socket, &mut events, &mut ended, deadline) => outcome,
+                _ = state.browser.sessions.stopping() => None,
+            }
         }
     };
 

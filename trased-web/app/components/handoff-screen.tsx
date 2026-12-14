@@ -144,6 +144,8 @@ export function HandoffScreen({ open, fill = "window", where = "tab", onSignIn, 
 	const secretTyped = useRef(false);
 	const askedUnsent = useRef(false);
 	const again = useRef(0);
+	// How many times in a row the connection has dropped and been tried again without being asked.
+	const drops = useRef(0);
 
 	const send = (m: Record<string, unknown>) => {
 		if (ws.current?.readyState === WebSocket.OPEN) ws.current.send(JSON.stringify(m));
@@ -209,6 +211,7 @@ export function HandoffScreen({ open, fill = "window", where = "tab", onSignIn, 
 				setLeft(m.seconds_left ?? null);
 				setPhase("live");
 				again.current = 0;
+				drops.current = 0;
 				layout();
 			} else if (m.t === "page") {
 				setUrl(m.url ?? "");
@@ -259,7 +262,15 @@ export function HandoffScreen({ open, fill = "window", where = "tab", onSignIn, 
 		};
 		sock.onclose = () => {
 			if (ws.current === sock) ws.current = null;
-			if (!over.current) setPhase("lost");
+			if (over.current) return;
+			// The service restarting drops the view for a few seconds while the browser carries on: come back to it unasked, a few times.
+			if (drops.current < 4) {
+				drops.current += 1;
+				setPhase("connecting");
+				window.setTimeout(() => {
+					if (!gone) setAttempt((n) => n + 1);
+				}, 1200 * drops.current);
+			} else setPhase("lost");
 		};
 		};
 		Promise.resolve()
@@ -640,7 +651,10 @@ export function HandoffScreen({ open, fill = "window", where = "tab", onSignIn, 
 								</p>
 								<p className="mt-2 text-neutral-400">The browser is still waiting for you, just as you left it.</p>
 								<button
-									onClick={() => setAttempt((n) => n + 1)}
+									onClick={() => {
+										drops.current = 0;
+										setAttempt((n) => n + 1);
+									}}
 									className="mt-6 h-11 rounded-full bg-white px-6 text-[15px] font-medium text-black"
 								>
 									Reconnect

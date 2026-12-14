@@ -1,0 +1,61 @@
+"""The practice site the suite signs up and signs in to.
+
+It keeps accounts in memory and tells the suite what it received at /debug.
+Run it with the port as the only argument.
+"""
+import http.server, urllib.parse, json, sys
+PORT = int(sys.argv[1])
+USERS = {}      # username -> password
+LAST = {"password": None, "attempts": [], "probe": []}
+# The same pages on a second address, to check that a login saved for one site is refused on another.
+OTHER = f"http://192.0.2.2:{PORT}"
+def page(title, body): return f"<!doctype html><meta name=viewport content='width=device-width,initial-scale=1'><style>body{{font:16px system-ui;margin:24px}}label{{display:block;margin:14px 0}}input{{display:block;font:16px system-ui;padding:10px;width:100%;box-sizing:border-box;margin-top:6px}}button{{font:16px system-ui;padding:10px 18px;margin:8px 8px 0 0}}</style><title>{title}</title><h1>{title}</h1>{body}".encode()
+SHOW = "<button type=button id=show onclick=\"var p=document.getElementById('pw'); p.type = p.type=='password' ? 'text' : 'password'\">Show</button>"
+class H(http.server.BaseHTTPRequestHandler):
+    def send(s, body, code=200, headers=()):
+        s.send_response(code); s.send_header("Content-Type", "text/html")
+        for k, v in headers: s.send_header(k, v)
+        s.end_headers(); s.wfile.write(body)
+    def do_GET(s):
+        u = urllib.parse.urlparse(s.path); q = urllib.parse.parse_qs(u.query); c = s.headers.get("Cookie", "")
+        if u.path == "/debug": s.send_response(200); s.send_header("Content-Type","application/json"); s.end_headers(); s.wfile.write(json.dumps({"users": USERS, "last": LAST}).encode()); return
+        if u.path == "/seen": LAST["probe"].append(q.get("v", [""])[0]); s.send_response(204); s.end_headers(); return
+        if u.path == "/probe": return s.send(page("Probe", "<p>Watching.</p><input name=note><script>setInterval(()=>fetch('/seen?v='+[typeof __trasedReport, typeof __trasedHandoff, Object.keys(window).filter(k=>/trased/i.test(k)).length].join(',')),250)</script>"))
+        if u.path == "/long": return s.send(page("Long", "<p id=top>Top</p>" + "<p>filler</p>"*80 + "<form method=post action=/login><label>Email <input type=email name=email></label><label>Password <input type=password name=password></label><button>Sign in</button></form>"))
+        if u.path == "/spa": return s.send(page("One page", "<form onsubmit=\"event.preventDefault();this.remove();document.body.insertAdjacentHTML('beforeend','<p id=in>You are in</p>')\"><label>Email <input type=email name=email autocomplete=username></label><label>Password <input id=pw type=password name=password autocomplete=current-password></label><button id=go>Sign in</button></form>"))
+        if u.path == "/signup": return s.send(page("Sign up", "<form method=post action=/signup><label>Email <input type=email name=email autocomplete=username></label><label>Password <input type=password name=password autocomplete=new-password></label><label>Confirm <input type=password name=confirm autocomplete=new-password></label><button>Create account</button></form>"))
+        if u.path == "/login": return s.send(page("Sign in", f"<form method=post action=/login><label>Email <input type=email name=email autocomplete=username></label><label>Password <input id=pw type=password name=password autocomplete=current-password></label>{SHOW}<button id=go>Sign in</button></form>"))
+        if u.path == "/login-get": return s.send(page("Sign in by GET", "<form method=get action=/got><label>Email <input type=email name=email></label><label>Password <input type=password name=password></label><button>Sign in</button></form>"))
+        if u.path == "/got":
+            LAST["attempts"].append(q.get("password", [""])[0]); return s.send(page("Got it", "<p>Thanks.</p>"))
+        if u.path == "/step1": return s.send(page("Your email", "<form method=get action=/step2><label>Email <input type=email name=email autocomplete=username></label><button>Next</button></form>"))
+        if u.path == "/step2": return s.send(page("Your password", f"<p>Signing in as {q.get('email',[''])[0]}</p><form method=post action=/login><input type=hidden name=email value=\"{q.get('email',[''])[0]}\"><label>Password <input type=password name=password autocomplete=current-password></label><button>Sign in</button></form>"))
+        if u.path == "/reveal":
+            who = [k for k in USERS if f"sid={k}" in c]
+            return s.send(page("Your details", f"<p>Your password is {USERS[who[0]]}</p>" if who else "<p>Signed out</p>"))
+        if u.path == "/trap": return s.send(page("Confirm", "<form><label>Email <input type=email name=email></label><label>Type your password here <input type=text name=password id=notpw></label><button>OK</button></form>"))
+        if u.path == "/framed": return s.send(page("Partner sign in", f"<p>Sign in with our partner:</p><iframe src=\"{OTHER}/login\" width=600 height=300 title=\"Partner\"></iframe>"))
+        if u.path == "/store": return s.send(page("Stored", f"<p id=o>storing</p><script>localStorage.setItem('kept', {json.dumps(q.get('v',['x'])[0])}); document.getElementById('o').textContent='stored '+localStorage.getItem('kept')</script>"))
+        # Stores a value that appears in no address, so a test can look for it in what Trased keeps.
+        if u.path == "/store-quiet": return s.send(page("Stored", "<p id=o>storing</p><script>localStorage.setItem('kept', 'storage-'+(4000+482)); document.getElementById('o').textContent='stored'</script>"))
+        if u.path == "/show": return s.send(page("Show", "<p id=o>?</p><script>document.getElementById('o').textContent='kept is '+localStorage.getItem('kept')</script>"))
+        if u.path == "/slow":
+            import time; time.sleep(float(q.get('s',['3'])[0])); return s.send(page("Slow", "<p>Slow page done</p>"))
+        if u.path == "/box": return s.send(page("Box", "<p id=o>before</p><button onclick=\"setTimeout(()=>{alert('hello there'); document.getElementById('o').textContent='after the box'}, 2500)\">Later box</button>"))
+        if u.path == "/logout": return s.send(page("Signed out", "<p>Bye.</p>"), headers=[("Set-Cookie", "sid=; Path=/; Max-Age=0")])
+        who = [k for k in USERS if f"sid={k}" in c]
+        return s.send(page("App", f"<p>{'Signed in as ' + who[0] if who else 'Signed out'}</p>"))
+    def do_POST(s):
+        f = urllib.parse.parse_qs(s.rfile.read(int(s.headers.get("Content-Length", 0))).decode())
+        g = lambda k: f.get(k, [""])[0]
+        if s.path == "/signup":
+            LAST["password"] = g("password")
+            if not g("email") or len(g("password")) < 12 or g("password") != g("confirm"): return s.send(page("Sign up failed", "<p>Passwords must match and be 12 or more characters.</p>"), 400)
+            USERS[g("email")] = g("password")
+            return s.send(page("Welcome", f"<p>Account created for {g('email')}</p>"), headers=[("Set-Cookie", f"sid={g('email')}; Path=/")])
+        if s.path == "/login":
+            LAST["attempts"].append(g("password"))
+            if USERS.get(g("email")) and USERS[g("email")] == g("password"): return s.send(page("App", f"<p>Signed in as {g('email')}</p>"), headers=[("Set-Cookie", f"sid={g('email')}; Path=/")])
+            return s.send(page("Sign in failed", "<p>Wrong email or password.</p>"), 401)
+    def log_message(s, *a): pass
+http.server.ThreadingHTTPServer(("0.0.0.0", PORT), H).serve_forever()

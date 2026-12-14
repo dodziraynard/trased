@@ -10,6 +10,7 @@ pub mod pool;
 pub mod profile;
 pub mod session;
 pub mod snapshot;
+pub mod survive;
 pub mod view;
 
 use std::sync::Arc;
@@ -41,6 +42,10 @@ impl Browser {
             let mut tick = tokio::time::interval(Duration::from_secs(5));
             loop {
                 tick.tick().await;
+                // A server that is stopping hands its sessions on; it closes none.
+                if browser.sessions.is_stopping() {
+                    continue;
+                }
                 for (id, reason) in browser.sessions.expired(browser.idle, browser.max_age).await {
                     tracing::info!(session = id, reason, "closing session");
                     session::close(&browser, &db, &id, reason).await;

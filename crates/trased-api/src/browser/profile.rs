@@ -62,7 +62,8 @@ pub async fn restore(s: &Session, state: &Value) -> anyhow::Result<()> {
     Ok(())
 }
 
-/// The script that gives a tab a page opened the local storage the profile has, as the first tab got it.
+/// The script that gives a tab the local storage the profile has, as the first tab got it: a tab a
+/// page opened, or the session's tab when it is picked up after a restart.
 pub async fn tab_script(s: &Session) -> Option<String> {
     s.profile.as_ref()?;
     let storage: serde_json::Map<String, Value> = s.storage.lock().await.iter().map(|(origin, items)| (origin.clone(), Value::Object(items.clone()))).collect();
@@ -81,7 +82,11 @@ pub async fn remember_storage(s: &Session) {
     let Ok(r) = s.call("Runtime.evaluate", json!({ "expression": read, "returnByValue": true })).await else { return };
     let Some(parsed) = r["result"]["value"].as_str().and_then(|t| serde_json::from_str::<Value>(t).ok()) else { return };
     let (Some(origin), Some(items)) = (parsed[0].as_str(), parsed[1].as_object()) else { return };
-    s.storage.lock().await.insert(origin.to_string(), items.clone());
+    let changed = s.storage.lock().await.insert(origin.to_string(), items.clone()).as_ref() != Some(items);
+    // Kept as it changes, so a restart of the server never leaves the profile with less than the session had.
+    if changed {
+        s.kept().await;
+    }
 }
 
 /// What the session leaves behind for the next one with its profile.

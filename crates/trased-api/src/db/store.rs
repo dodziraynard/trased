@@ -199,6 +199,33 @@ async fn migrate(pool: &PgPool) -> anyhow::Result<()> {
     )
     .execute(pool)
     .await?;
+    // The open browser sessions, so the next run of the server can pick them up (see db/live_sessions.rs).
+    sqlx::query(
+        "CREATE TABLE IF NOT EXISTS live_sessions (
+            id                     TEXT PRIMARY KEY,
+            key_id                 TEXT NOT NULL,
+            owner                  TEXT,
+            slot_url               TEXT NOT NULL UNIQUE,
+            target_id              TEXT,
+            viewport_w             INTEGER NOT NULL,
+            viewport_h             INTEGER NOT NULL,
+            block_ads              BOOLEAN NOT NULL DEFAULT FALSE,
+            accept_cookie_banners  BOOLEAN NOT NULL DEFAULT TRUE,
+            profile_owner          TEXT,
+            profile_name           TEXT,
+            sealed                 BYTEA,
+            restorable             BOOLEAN NOT NULL DEFAULT TRUE,
+            driver                 TEXT,
+            created_at             TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            last_used_at           TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )",
+    )
+    .execute(pool)
+    .await?;
+    sqlx::query("CREATE UNIQUE INDEX IF NOT EXISTS idx_live_sessions_profile ON live_sessions (profile_owner, profile_name) WHERE profile_name IS NOT NULL").execute(pool).await?;
+    sqlx::query("CREATE INDEX IF NOT EXISTS idx_live_sessions_owner ON live_sessions (owner)").execute(pool).await?;
+    // The server processes that are running, each saying so every couple of seconds.
+    sqlx::query("CREATE TABLE IF NOT EXISTS api_instances (id TEXT PRIMARY KEY, seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW())").execute(pool).await?;
     // A session token stands for an API key (a connected app) or for a signed-in user (the dashboard).
     sqlx::query("ALTER TABLE sessions ALTER COLUMN api_key_id DROP NOT NULL").execute(pool).await?;
     sqlx::query("ALTER TABLE sessions ADD COLUMN IF NOT EXISTS user_id TEXT").execute(pool).await?;

@@ -1,7 +1,11 @@
 # Privacy policy: draft changes for saved profiles
 
-Status: **draft, not published.** Raynard approves the wording before any of it goes on
-the site. The page is `trased-web/app/routes/privacy-policy.tsx`.
+Status: **published on 14 December 2026**, extended to cover the vault's saved logins and
+hand-offs, which shipped after this draft was written. The page is
+`trased-web/app/routes/privacy-policy.tsx`; this file is kept as the record of why.
+
+Still true of the published text: account deletion is done by writing to
+founders@trased.dev. There is no delete-account button in the product yet.
 
 ## Why
 

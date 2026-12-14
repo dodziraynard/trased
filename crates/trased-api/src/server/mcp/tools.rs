@@ -201,6 +201,11 @@ pub fn list(ui: bool) -> Value {
             "_meta": super::apps::tool_meta(true)
         }));
     }
+    // Directories read a tool's display name from its annotations, clients from the tool itself: both get it.
+    for tool in tools.as_array_mut().unwrap() {
+        let title = tool["title"].clone();
+        tool["annotations"]["title"] = title;
+    }
     tools
 }
 
@@ -523,6 +528,7 @@ mod listing_tests {
         for t in tools {
             let name = t["name"].as_str().unwrap();
             assert!(t["title"].as_str().is_some_and(|x| !x.is_empty()), "{name} has no title");
+            assert_eq!(t["annotations"]["title"], t["title"], "{name} has no title in its annotations");
             let a = &t["annotations"];
             assert!(a["readOnlyHint"].is_boolean(), "{name} does not say whether it only reads");
             if a["readOnlyHint"] == false {

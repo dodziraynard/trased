@@ -1,0 +1,13 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test host</title>
+<style>
+ html,body{margin:0;font:14px system-ui;background:#f5f4ed;color:#141413}
+ #chat{max-width:760px;margin:0 auto;padding:16px}
+ .bubble{background:#fff;border-radius:12px;padding:12px 14px;margin:0 0 12px}
+ #frame{display:block;width:100%;border:0;height:0;background:transparent;border-radius:12px;box-shadow:0 0 0 .5px rgba(31,30,29,.3)}
+ #frame.full{position:fixed;inset:0;width:100vw;height:100vh;border-radius:0;z-index:10;box-shadow:none}
+ #composer{position:fixed;left:0;right:0;bottom:0;height:0}
+</style></head>
+<body><div id="chat"><div class="bubble" id="user">Sign me in to Acme.</div><div class="bubble" id="model"></div><iframe id="frame"></iframe><div class="bubble" id="after"></div></div>
+<script type="module" src="/src/host.ts"></script></body></html>

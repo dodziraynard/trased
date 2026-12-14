@@ -9,7 +9,7 @@ use std::sync::Arc;
 
 use serde_json::{Value, json};
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
-use trased_api::browser::session::{self, OpenOptions, Session};
+use trased_api::browser::session::{self, OpenOptions, Parts, Session};
 use trased_api::browser::{net, page};
 use trased_api::server::mcp::tools;
 use trased_cdp::Cdp;
@@ -60,7 +60,27 @@ async fn call(cdp: &Arc<Cdp>, sessions: &mut HashMap<String, Arc<Session>>, name
             Err(why) => return tools::failed(why),
         };
         let opened = async {
-            let s = session::start(cdp.clone(), "local", None, 0, true, &OpenOptions::default(), None).await?;
+            let opts = OpenOptions::default();
+            let now = std::time::Instant::now();
+            let s = session::start(Parts {
+                id: trased_api::db::generate_id(),
+                key_id: "local".into(),
+                owner: None,
+                slot: 0,
+                cdp: cdp.clone(),
+                target: String::new(),
+                target_id: String::new(),
+                opened: now,
+                last_used: now,
+                accept_cookie_banners: true,
+                viewport: opts.viewport,
+                block_ads: opts.block_ads,
+                profile: None,
+                keeper: None,
+                secrets: Vec::new(),
+                storage: HashMap::new(),
+            })
+            .await?;
             let info = page::navigate(&s, url.as_str()).await?;
             anyhow::Ok((s, info))
         };

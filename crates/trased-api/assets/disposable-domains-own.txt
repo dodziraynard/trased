@@ -1,0 +1,6 @@
+# Domains Trased refuses at sign-up, on top of the community list in disposable-domains.txt.
+# One domain per line. A domain here also covers every subdomain of it.
+# Add a domain when throwaway sign-ups from it show up in the admin pages.
+
+# Free subdomain service: anyone gets a new mail domain in a minute. Seen 14 December 2026.
+dpdns.org

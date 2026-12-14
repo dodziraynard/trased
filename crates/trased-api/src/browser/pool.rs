@@ -73,18 +73,70 @@ impl Pool {
     /// Claims a free slot of `mode` and starts its browser. Returns the slot and
     /// the WebSocket URL of the browser's DevTools endpoint.
     pub async fn lease(&self, mode: &str) -> Result<(usize, String), PoolError> {
-        let slot = {
-            let mut busy = self.busy.lock().await;
-            let found = (0..self.slots.len()).find(|&i| !busy[i] && self.slots[i].mode == mode);
-            let Some(i) = found else { return Err(PoolError::NoneFree) };
-            busy[i] = true;
-            i
-        };
+        let Some(slot) = self.reserve(mode, &[]).await else { return Err(PoolError::NoneFree) };
+        self.start_reserved(slot).await.map(|ws| (slot, ws))
+    }
+
+    /// Marks a free slot of `mode` as taken, without starting its browser. `skip` are slots already tried.
+    pub async fn reserve(&self, mode: &str, skip: &[usize]) -> Option<usize> {
+        let mut busy = self.busy.lock().await;
+        let i = (0..self.slots.len()).find(|&i| !busy[i] && self.slots[i].mode == mode && !skip.contains(&i))?;
+        busy[i] = true;
+        Some(i)
+    }
+
+    /// Starts the browser of a reserved slot. A slot whose browser will not start is freed.
+    pub async fn start_reserved(&self, slot: usize) -> Result<String, PoolError> {
         match self.start(slot).await {
-            Ok(ws) => Ok((slot, ws)),
+            Ok(ws) => Ok(ws),
             Err(e) => {
                 self.busy.lock().await[slot] = false;
                 Err(PoolError::Failed(e))
+            }
+        }
+    }
+
+    /// Frees a reserved slot whose browser was never started.
+    pub async fn unreserve(&self, slot: usize) {
+        self.busy.lock().await[slot] = false;
+    }
+
+    /// Marks a slot as in use by a session picked up from a previous run. Its browser is left as it is.
+    pub async fn hold(&self, slot: usize) {
+        self.busy.lock().await[slot] = true;
+    }
+
+    /// The address a slot is known by, which outlives a restart.
+    pub fn url_of(&self, slot: usize) -> &str {
+        &self.slots[slot].url
+    }
+
+    pub fn slot_at(&self, url: &str) -> Option<usize> {
+        self.slots.iter().position(|s| s.url == url.trim_end_matches('/'))
+    }
+
+    /// The DevTools endpoint of a slot's browser, as `lease` returns it.
+    pub fn cdp_url(&self, slot: usize) -> String {
+        let base = &self.slots[slot].url;
+        format!("{}/cdp", base.replacen("https://", "wss://", 1).replacen("http://", "ws://", 1))
+    }
+
+    /// How many message boxes the slot's daemon accepted while nobody was connected to its browser.
+    /// 0 when it does not say (an older daemon, or one that can't be reached).
+    pub async fn boxes_accepted(&self, slot: usize) -> u64 {
+        let asked = self.http.get(format!("{}/health", self.slots[slot].url)).timeout(Duration::from_secs(3)).send().await;
+        match asked {
+            Ok(res) => res.json::<Value>().await.ok().and_then(|v| v["boxes_accepted"].as_u64()).unwrap_or(0),
+            Err(_) => 0,
+        }
+    }
+
+    /// Kills the browser at `url`, whether or not this pool has it as busy. For a browser a previous run left behind.
+    pub async fn release_at(&self, url: &str) {
+        match self.slot_at(url) {
+            Some(slot) => self.release(slot).await,
+            None => {
+                let _ = self.post(format!("{}/release", url.trim_end_matches('/'))).send().await;
             }
         }
     }
