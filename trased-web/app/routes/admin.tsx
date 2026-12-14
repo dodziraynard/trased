@@ -43,6 +43,7 @@ type Overview = {
 	};
 	monthly_revenue: number;
 	browsers: { total: number; free: number; open_sessions: number };
+	security?: { vault_key: boolean; profiles_sealed: number; profiles_plain: number; browser_token: boolean };
 	plans: { id: string; name: string; price: number; minutes: number }[];
 	days: Day[];
 	users: User[];
@@ -168,6 +169,19 @@ export default function Admin() {
 						note={data.plans.map((p) => p.name).join(" · ")}
 					/>
 				</div>
+
+				{data.security && (
+					<p
+						className={`mt-4 text-sm ${data.security.vault_key && data.security.browser_token && data.security.profiles_plain === 0 ? "text-neutral-500" : "text-amber-300"}`}
+					>
+						Saved profiles:{" "}
+						{data.security.vault_key
+							? `${data.security.profiles_sealed} encrypted, ${data.security.profiles_plain} unencrypted.`
+							: `stored unencrypted (${data.security.profiles_plain}). Set TRASED_VAULT_KEY on trased-api.`}{" "}
+						Browser containers:{" "}
+						{data.security.browser_token ? "called with a token." : "called without a token. Set TRASED_BROWSERD_TOKEN."}
+					</p>
+				)}
 
 				<section aria-labelledby="days" className="mt-12">
 					<h2 id="days" className="font-mono text-xs uppercase tracking-widest text-neutral-500">

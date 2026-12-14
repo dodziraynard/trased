@@ -32,3 +32,5 @@ htmd = "0.7"
 hmac = "0.12"
 rand = "0.8"
 trased-cdp = { path = "../trased-cdp" }
+chacha20poly1305 = "0.10"
+subtle = "2"

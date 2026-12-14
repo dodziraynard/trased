@@ -45,6 +45,23 @@ Each phase ships alone.
 
 ## Phase A: encryption at rest
 
+**Status: built on 14 December 2026**, except publishing the privacy policy (draft in
+[privacy-policy-draft.md](privacy-policy-draft.md)). What shipped differs from the sketch
+below in small ways; the code is the reference:
+
+- `crates/trased-api/src/vault.rs`: XChaCha20-Poly1305, `owner_keys` table, `seal` / `open`.
+- Profiles: `state_sealed` column. With a key set, every plain profile is sealed when the
+  API starts, and saves write only the sealed column. Without a key, profiles are stored
+  plain as before, and an already sealed profile is refused, never treated as empty.
+- `TRASED_VAULT_KEY` on `trased-api` (`openssl rand -base64 32`). A malformed key stops
+  the server. Losing the key loses every saved profile, so keep a copy.
+- `BROWSERD_TOKEN` on each browser container and `TRASED_BROWSERD_TOKEN` on `trased-api`,
+  the same value. Set it on the API first: a container with a token refuses an API
+  without one. `/health` stays open.
+- The admin page shows whether the key and token are set and how many profiles are
+  still unencrypted.
+- Not built: master-key rotation (the `key_id` column is there for it).
+
 **Scheme.** Envelope encryption with an authenticated cipher.
 
 - A master key from the environment, `TRASED_VAULT_KEY` (32 random bytes, base64).

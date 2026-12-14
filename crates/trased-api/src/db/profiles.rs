@@ -4,6 +4,8 @@
 use serde_json::Value;
 use sqlx::PgPool;
 
+use crate::vault::Vault;
+
 /// The most profiles one owner keeps.
 pub const MAX: i64 = 50;
 
@@ -17,27 +19,66 @@ pub fn valid_name(name: &str) -> bool {
     !name.is_empty() && name.len() <= 64 && name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
 }
 
-pub async fn load(pool: &PgPool, owner: &str, name: &str) -> anyhow::Result<Option<Value>> {
-    let row: Option<(String,)> = sqlx::query_as("SELECT state FROM profiles WHERE owner = $1 AND name = $2").bind(owner).bind(name).fetch_optional(pool).await?;
+fn place(name: &str) -> String {
+    format!("profiles/{name}")
+}
+
+/// A saved profile. One stored before the vault key was set is sealed as it is read.
+pub async fn load(pool: &PgPool, vault: Option<&Vault>, owner: &str, name: &str) -> anyhow::Result<Option<Value>> {
+    let row: Option<(Option<String>, Option<Vec<u8>>)> =
+        sqlx::query_as("SELECT state, state_sealed FROM profiles WHERE owner = $1 AND name = $2").bind(owner).bind(name).fetch_optional(pool).await?;
     Ok(match row {
-        Some((state,)) => Some(serde_json::from_str(&state)?),
         None => None,
+        Some((_, Some(sealed))) => {
+            let vault = vault.ok_or_else(|| anyhow::anyhow!("this profile is encrypted and TRASED_VAULT_KEY is not set"))?;
+            Some(serde_json::from_slice(&vault.open(pool, owner, &place(name), &sealed).await?)?)
+        }
+        Some((Some(plain), None)) => {
+            let state: Value = serde_json::from_str(&plain)?;
+            if vault.is_some() {
+                save(pool, vault, owner, name, &state).await?;
+            }
+            Some(state)
+        }
+        Some((None, None)) => None,
     })
 }
 
-pub async fn save(pool: &PgPool, owner: &str, name: &str, state: &Value) -> anyhow::Result<()> {
+/// Stores a profile: sealed when there is a vault, as plain JSON when there is not.
+pub async fn save(pool: &PgPool, vault: Option<&Vault>, owner: &str, name: &str, state: &Value) -> anyhow::Result<()> {
     let cookies = state["cookies"].as_array().map(Vec::len).unwrap_or(0) as i32;
+    let (plain, sealed) = match vault {
+        Some(vault) => (None, Some(vault.seal(pool, owner, &place(name), state.to_string().as_bytes()).await?)),
+        None => (Some(state.to_string()), None),
+    };
     sqlx::query(
-        "INSERT INTO profiles (owner, name, state, cookies, updated_at) VALUES ($1, $2, $3, $4, NOW())
-         ON CONFLICT (owner, name) DO UPDATE SET state = EXCLUDED.state, cookies = EXCLUDED.cookies, updated_at = NOW()",
+        "INSERT INTO profiles (owner, name, state, state_sealed, cookies, updated_at) VALUES ($1, $2, $3, $4, $5, NOW())
+         ON CONFLICT (owner, name) DO UPDATE SET state = EXCLUDED.state, state_sealed = EXCLUDED.state_sealed, cookies = EXCLUDED.cookies, updated_at = NOW()",
     )
     .bind(owner)
     .bind(name)
-    .bind(state.to_string())
+    .bind(plain)
+    .bind(sealed)
     .bind(cookies)
     .execute(pool)
     .await?;
     Ok(())
+}
+
+/// Seals every profile still stored as plain JSON. Returns how many it sealed.
+pub async fn seal_all(pool: &PgPool, vault: &Vault) -> anyhow::Result<usize> {
+    let rows: Vec<(String, String, String)> = sqlx::query_as("SELECT owner, name, state FROM profiles WHERE state IS NOT NULL AND state_sealed IS NULL").fetch_all(pool).await?;
+    for (owner, name, plain) in &rows {
+        let sealed = vault.seal(pool, owner, &place(name), plain.as_bytes()).await?;
+        // Only if a session has not saved it again in the meantime.
+        sqlx::query("UPDATE profiles SET state = NULL, state_sealed = $3 WHERE owner = $1 AND name = $2 AND state = $4").bind(owner).bind(name).bind(sealed).bind(plain).execute(pool).await?;
+    }
+    Ok(rows.len())
+}
+
+/// How many profiles are stored sealed, and how many as plain JSON.
+pub async fn sealed_counts(pool: &PgPool) -> anyhow::Result<(i64, i64)> {
+    Ok(sqlx::query_as("SELECT COUNT(*) FILTER (WHERE state_sealed IS NOT NULL), COUNT(*) FILTER (WHERE state_sealed IS NULL) FROM profiles").fetch_one(pool).await?)
 }
 
 /// The owner's profiles, newest first, without their contents.

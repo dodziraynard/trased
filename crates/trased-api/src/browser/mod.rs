@@ -26,6 +26,8 @@ pub struct Browser {
     pub idle: Duration,
     /// A session is closed at this age whatever it is doing.
     pub max_age: Duration,
+    /// Seals saved profiles at rest, when a vault key is set.
+    pub vault: Option<Arc<crate::vault::Vault>>,
 }
 
 impl Browser {

@@ -122,6 +122,20 @@ async fn migrate(pool: &PgPool) -> anyhow::Result<()> {
     )
     .execute(pool)
     .await?;
+    // Profiles are stored sealed once a vault key is set; `state` then stays empty.
+    sqlx::query("ALTER TABLE profiles ADD COLUMN IF NOT EXISTS state_sealed BYTEA").execute(pool).await?;
+    sqlx::query("ALTER TABLE profiles ALTER COLUMN state DROP NOT NULL").execute(pool).await?;
+    // Each owner's data key, wrapped by the vault's master key.
+    sqlx::query(
+        "CREATE TABLE IF NOT EXISTS owner_keys (
+            owner       TEXT PRIMARY KEY,
+            key_id      TEXT NOT NULL,
+            wrapped     BYTEA NOT NULL,
+            created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )",
+    )
+    .execute(pool)
+    .await?;
     // A session token stands for an API key (a connected app) or for a signed-in user (the dashboard).
     sqlx::query("ALTER TABLE sessions ALTER COLUMN api_key_id DROP NOT NULL").execute(pool).await?;
     sqlx::query("ALTER TABLE sessions ADD COLUMN IF NOT EXISTS user_id TEXT").execute(pool).await?;

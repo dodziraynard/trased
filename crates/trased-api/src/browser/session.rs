@@ -230,7 +230,7 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
                 return Err(OpenError::Rejected(format!("Profile \"{name}\" is in use by another session. Close that session first, or use a different profile.")));
             }
             let found = async {
-                let state = db::profiles::load(db, whose, name).await?;
+                let state = db::profiles::load(db, browser.vault.as_deref(), whose, name).await?;
                 let full = state.is_none() && db::profiles::count(db, whose).await? >= db::profiles::MAX;
                 anyhow::Ok((state, full))
             };
@@ -266,7 +266,7 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
     };
 
     let started = async {
-        let cdp = Cdp::connect(&ws).await?;
+        let cdp = Cdp::connect_with(&ws, browser.pool.token()).await?;
         let target = cdp.call("Target.createTarget", json!({ "url": "about:blank" }), None).await?;
         let target_id = target["targetId"].as_str().unwrap_or_default().to_string();
         let attached = cdp.call("Target.attachToTarget", json!({ "targetId": target_id, "flatten": true }), None).await?;
@@ -384,7 +384,7 @@ pub async fn close(browser: &Browser, db: &PgPool, id: &str, reason: &str) {
         let kept = async {
             let _turn = session.turn.lock().await;
             let state = tokio::time::timeout(Duration::from_secs(10), super::profile::capture(&session)).await??;
-            db::profiles::save(db, whose, name, &state).await
+            db::profiles::save(db, browser.vault.as_deref(), whose, name, &state).await
         };
         if let Err(e) = kept.await {
             tracing::warn!(session = id, profile = name, error = format!("{e:#}"), "profile not saved");

@@ -34,9 +34,10 @@ pub async fn overview(State(state): State<Arc<AppState>>, headers: HeaderMap) ->
         let days = db::admin::days(&state.db).await?;
         let users = db::admin::users(&state.db).await?;
         let sessions = db::admin::sessions(&state.db).await?;
-        anyhow::Ok((totals, days, users, sessions))
+        let sealed = db::profiles::sealed_counts(&state.db).await?;
+        anyhow::Ok((totals, days, users, sessions, sealed))
     };
-    let (totals, days, users, sessions) = match read.await {
+    let (totals, days, users, sessions, (sealed, plain)) = match read.await {
         Ok(v) => v,
         Err(e) => return server_error(e),
     };
@@ -46,6 +47,13 @@ pub async fn overview(State(state): State<Arc<AppState>>, headers: HeaderMap) ->
         "totals": totals,
         "monthly_revenue": revenue,
         "browsers": { "total": state.browser.pool.len(), "free": state.browser.pool.free().await, "open_sessions": state.browser.sessions.count().await },
+        // Whether what customers leave with us is protected, so a missing key shows up here and not in a breach.
+        "security": {
+            "vault_key": state.browser.vault.is_some(),
+            "profiles_sealed": sealed,
+            "profiles_plain": plain,
+            "browser_token": state.browser.pool.token().is_some(),
+        },
         "plans": plans::ALL.iter().map(|p| json!({ "id": p.id, "name": p.name, "price": p.price, "minutes": p.minutes })).collect::<Vec<_>>(),
         "days": days,
         "users": users,

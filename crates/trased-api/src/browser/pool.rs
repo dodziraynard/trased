@@ -25,12 +25,14 @@ pub struct Pool {
     slots: Vec<Slot>,
     busy: Mutex<Vec<bool>>,
     http: reqwest::Client,
+    /// Sent to every browserd as a bearer token, when one is set.
+    token: Option<String>,
 }
 
 impl Pool {
     /// Parses `TRASED_BROWSER_SLOTS`: comma-separated `mode:url` entries, e.g.
     /// `headless:http://browser-1:7400,headful:http://browser-h1:7400`.
-    pub fn parse(spec: &str) -> anyhow::Result<Pool> {
+    pub fn parse(spec: &str, token: Option<String>) -> anyhow::Result<Pool> {
         let mut slots = Vec::new();
         for entry in spec.split(',').map(str::trim).filter(|e| !e.is_empty()) {
             let (mode, url) = entry
@@ -40,7 +42,20 @@ impl Pool {
             slots.push(Slot { mode: mode.to_string(), url: url.trim_end_matches('/').to_string() });
         }
         let http = reqwest::Client::builder().timeout(Duration::from_secs(30)).build()?;
-        Ok(Pool { busy: Mutex::new(vec![false; slots.len()]), slots, http })
+        Ok(Pool { busy: Mutex::new(vec![false; slots.len()]), slots, http, token: token.map(|t| t.trim().to_string()).filter(|t| !t.is_empty()) })
+    }
+
+    /// The token browserd expects, for the DevTools socket.
+    pub fn token(&self) -> Option<&str> {
+        self.token.as_deref()
+    }
+
+    fn post(&self, url: String) -> reqwest::RequestBuilder {
+        let req = self.http.post(url);
+        match &self.token {
+            Some(token) => req.bearer_auth(token),
+            None => req,
+        }
     }
 
     pub fn len(&self) -> usize {
@@ -76,7 +91,7 @@ impl Pool {
 
     async fn start(&self, slot: usize) -> anyhow::Result<String> {
         let base = &self.slots[slot].url;
-        let res = self.http.post(format!("{base}/lease")).send().await?;
+        let res = self.post(format!("{base}/lease")).send().await?;
         let status = res.status();
         let body: Value = res.json().await.unwrap_or(Value::Null);
         if !status.is_success() {
@@ -90,7 +105,7 @@ impl Pool {
     /// Kills the slot's browser, wipes its profile and frees the slot.
     pub async fn release(&self, slot: usize) {
         let base = &self.slots[slot].url;
-        if let Err(e) = self.http.post(format!("{base}/release")).send().await {
+        if let Err(e) = self.post(format!("{base}/release")).send().await {
             tracing::warn!(slot, error = %e, "browser slot did not confirm release");
         }
         self.busy.lock().await[slot] = false;
@@ -103,11 +118,13 @@ mod tests {
 
     #[test]
     fn parses_slots() {
-        let pool = Pool::parse("headless:http://browser-1:7400, headful:http://browser-h1:7400/").unwrap();
+        let pool = Pool::parse("headless:http://browser-1:7400, headful:http://browser-h1:7400/", Some(" secret ".into())).unwrap();
         assert_eq!(pool.len(), 2);
         assert_eq!(pool.slots[1].mode, "headful");
         assert_eq!(pool.slots[1].url, "http://browser-h1:7400");
-        assert!(Pool::parse("").unwrap().is_empty());
-        assert!(Pool::parse("http://browser-1:7400").is_err());
+        assert_eq!(pool.token(), Some("secret"));
+        assert!(Pool::parse("", None).unwrap().is_empty());
+        assert_eq!(Pool::parse("", Some("  ".into())).unwrap().token(), None);
+        assert!(Pool::parse("http://browser-1:7400", None).is_err());
     }
 }
