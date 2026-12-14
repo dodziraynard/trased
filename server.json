@@ -3,8 +3,29 @@
   "name": "dev.trased/browser",
   "title": "Trased",
   "description": "A real cloud browser for AI agents: open pages, read them as short text, click, type, screenshot.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "websiteUrl": "https://trased.dev/browser-mcp",
+  "repository": {
+    "url": "https://github.com/dodziraynard/trased-mcp",
+    "source": "github",
+    "id": "1496548046"
+  },
+  "icons": [
+    {
+      "src": "https://trased.dev/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    },
+    {
+      "src": "https://trased.dev/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
