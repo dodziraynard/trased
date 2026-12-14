@@ -178,6 +178,34 @@ pub async fn act(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(id
     }
 }
 
+#[derive(Debug, Deserialize)]
+pub struct LoginRequest {
+    /// "fill" or "create".
+    pub action: String,
+    /// The username or email. Needed for create; for fill only when the profile has several logins for the site.
+    pub username: Option<String>,
+    /// Ids from `look`, to say which fields when they are not found.
+    pub username_id: Option<i64>,
+    pub password_id: Option<i64>,
+    /// create only: letters and digits, for a site that rejected the first password.
+    #[serde(default)]
+    pub simple: bool,
+}
+
+/// POST /v1/sessions/{id}/login
+pub async fn login(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(id): Path<String>, Json(body): Json<LoginRequest>) -> Response {
+    let s = match owned(&state, &headers, &id).await {
+        Ok(s) => s,
+        Err(r) => return r,
+    };
+    let _turn = s.turn.lock().await;
+    let request = crate::browser::login::Request { action: &body.action, username: body.username.as_deref(), username_id: body.username_id, password_id: body.password_id, simple: body.simple };
+    match crate::browser::login::login(&state.browser, &state.db, &s, request).await {
+        Ok(v) => Json(v).into_response(),
+        Err(e) => browser_error(e),
+    }
+}
+
 #[derive(Debug, Default, Deserialize)]
 pub struct ScreenshotQuery {
     /// The whole page from top to bottom, where the default is what is on screen.
@@ -340,6 +368,40 @@ pub async fn delete_profile(State(state): State<Arc<AppState>>, headers: HeaderM
     match db::profiles::delete(&state.db, &owner, &name).await {
         Ok(true) => StatusCode::NO_CONTENT.into_response(),
         Ok(false) => error(StatusCode::NOT_FOUND, "No such profile"),
+        Err(e) => server_error(e),
+    }
+}
+
+/// GET /v1/profiles/{name}/credentials: the profile's saved logins, never their passwords.
+pub async fn credentials(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(name): Path<String>) -> Response {
+    let owner = match profile_owner(&state, &headers).await {
+        Ok(o) => o,
+        Err(r) => return r,
+    };
+    match db::credentials::list(&state.db, &owner, &name).await {
+        Ok(list) => Json(json!({ "credentials": list })).into_response(),
+        Err(e) => server_error(e),
+    }
+}
+
+#[derive(Debug, Deserialize)]
+pub struct CredentialQuery {
+    pub site: String,
+    pub username: String,
+}
+
+/// DELETE /v1/profiles/{name}/credentials?site=&username=
+pub async fn delete_credential(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(name): Path<String>, Query(q): Query<CredentialQuery>) -> Response {
+    let owner = match profile_owner(&state, &headers).await {
+        Ok(o) => o,
+        Err(r) => return r,
+    };
+    match db::credentials::delete(&state.db, &owner, &name, &q.site, &q.username).await {
+        Ok(true) => {
+            db::credentials::record(&state.db, &owner, &name, &q.site, "delete", None).await;
+            StatusCode::NO_CONTENT.into_response()
+        }
+        Ok(false) => error(StatusCode::NOT_FOUND, "No such login"),
         Err(e) => server_error(e),
     }
 }

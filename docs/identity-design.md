@@ -92,6 +92,28 @@ the change still restores; an unauthenticated connection to `browserd` is refuse
 
 ## Phase B: the vault
 
+**Status: built on 14 December 2026**, except the dashboard list and the owner's reveal.
+The code is the reference where it differs from the sketch below:
+
+- `browser/login.rs` (generation, site matching, hiding), `db/credentials.rs`, field
+  finding and masked screenshots in `browser/page.rs`.
+- One tool and endpoint: `login` with `action` `create` or `fill`
+  (`POST /v1/sessions/{id}/login`). Listing and deletion:
+  `GET` and `DELETE /v1/profiles/{name}/credentials`.
+- Hiding matches a password however it is written: as typed, percent-encoded in an
+  address, with HTML entities, or with markdown's backslashes. The first end-to-end run
+  caught both an address and a markdown leak, which is why.
+- Screenshots draw a held password as dots, including after a "show password" toggle. A
+  page that writes the password out as text gets its screenshot and snapshot refused.
+- Fields are found in the page's own document, in a script world the page cannot reach.
+  A field in a frame from another site is refused.
+- A generated password replaced before it was ever used is kept in `previous_sealed`.
+- Needs `TRASED_VAULT_KEY`; without it `login` answers that saved logins are off.
+- Known limit: a login matches on the registrable domain, so pages under the same domain
+  that strangers can author (user content on the site's own domain) are treated as the
+  site. Sites that isolate user content on another domain are unaffected.
+- Not built: the dashboard's list of logins, the owner's reveal, rotation.
+
 ### Data
 
 ```

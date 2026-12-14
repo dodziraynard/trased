@@ -45,6 +45,8 @@ pub struct Session {
     pub profile: Option<(String, String)>,
     /// Local storage of the sites visited, by origin, kept for the profile.
     pub storage: Mutex<HashMap<String, serde_json::Map<String, Value>>>,
+    /// Passwords typed into this session's pages on the caller's behalf. They are taken out of everything the session returns.
+    secrets: Mutex<Vec<super::login::Secret>>,
 }
 
 /// A frame rendered out of process, reached through its own CDP session.
@@ -109,6 +111,27 @@ impl Session {
                 anyhow::bail!("an embedded frame did not answer")
             }
         }
+    }
+
+    /// Keeps a secret out of everything this session returns from now on.
+    pub async fn hold_secret(&self, secret: &str) {
+        let mut held = self.secrets.lock().await;
+        if !held.iter().any(|s| s.is(secret))
+            && let Some(secret) = super::login::Secret::new(secret)
+        {
+            held.push(secret);
+        }
+    }
+
+    /// The secrets held, to hide them from what is about to be returned.
+    pub async fn held_secrets(&self) -> Vec<super::login::Secret> {
+        self.secrets.lock().await.clone()
+    }
+
+    /// Removes held secrets from a value on its way out.
+    pub async fn hide(&self, mut value: Value) -> Value {
+        super::login::hide(&mut value, &self.held_secrets().await);
+        value
     }
 
     pub async fn touch(&self) {
@@ -291,6 +314,7 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
             block_ads: opts.block_ads,
             profile: profile.clone(),
             storage: Mutex::default(),
+            secrets: Mutex::default(),
         });
         watch_frames(&session);
         page::prepare(&session).await?;

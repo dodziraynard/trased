@@ -136,6 +136,38 @@ async fn migrate(pool: &PgPool) -> anyhow::Result<()> {
     )
     .execute(pool)
     .await?;
+    // Logins a profile holds. `previous_sealed` keeps a generated password that was replaced before it was ever used.
+    sqlx::query(
+        "CREATE TABLE IF NOT EXISTS credentials (
+            owner           TEXT NOT NULL,
+            profile         TEXT NOT NULL,
+            site            TEXT NOT NULL,
+            username        TEXT NOT NULL,
+            secret_sealed   BYTEA NOT NULL,
+            previous_sealed BYTEA,
+            totp_sealed     BYTEA,
+            source          TEXT NOT NULL DEFAULT 'generated',
+            created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            last_used_at    TIMESTAMPTZ,
+            PRIMARY KEY (owner, profile, site, username)
+        )",
+    )
+    .execute(pool)
+    .await?;
+    sqlx::query(
+        "CREATE TABLE IF NOT EXISTS credential_events (
+            id          BIGSERIAL PRIMARY KEY,
+            owner       TEXT NOT NULL,
+            profile     TEXT NOT NULL,
+            site        TEXT NOT NULL,
+            action      TEXT NOT NULL,
+            session_id  TEXT,
+            at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )",
+    )
+    .execute(pool)
+    .await?;
     // A session token stands for an API key (a connected app) or for a signed-in user (the dashboard).
     sqlx::query("ALTER TABLE sessions ALTER COLUMN api_key_id DROP NOT NULL").execute(pool).await?;
     sqlx::query("ALTER TABLE sessions ADD COLUMN IF NOT EXISTS user_id TEXT").execute(pool).await?;

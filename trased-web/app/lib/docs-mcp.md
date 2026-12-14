@@ -84,7 +84,18 @@ Authorization: Bearer YOUR_API_KEY
 | `press`      | Enter, Tab or Escape.                                                                                                       |
 | `navigate`   | Go to another URL in the same session, keeping its cookies and sign-in.                                                     |
 | `screenshot` | A PNG of the screen. Set `full_page` for the whole page.                                                                    |
+| `login`      | Fill a sign-in or sign-up form without seeing the password: `fill` types the profile's saved login for this site, `create` makes and saves a new one. |
 | `close`      | End the session. The browser is destroyed with its cookies and everything typed into it.                                    |
+
+
+## Signing in
+
+Open the session with a `profile`, go to the site's sign-in or sign-up page, and call `login`.
+
+- `create` with a `username` makes a strong password, saves it to the profile and types it into the form.
+- `fill` types the login the profile holds for that site.
+
+Your agent never sees the password, and neither does the app it runs in. Trased types it into the page, then removes it from everything the session returns: page text, markdown, addresses and screenshots. A login is only typed on the site it was saved for, only on an https page, and only into a password field.
 
 ## Staying signed in
 

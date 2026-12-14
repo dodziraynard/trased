@@ -361,6 +361,59 @@ export const openapi = {
 				}
 			}
 		},
+		"/v1/sessions/{id}/login": {
+			post: {
+				tags: ["Look and act"],
+				operationId: "login",
+				summary: "Sign in or sign up",
+				description:
+					"Fills the sign-in or sign-up form on screen without the password ever leaving Trased. `create` makes a strong password, saves it to the session's profile and types it into the password fields. `fill` types the login saved for this site. The session must have been opened with a `profile`. A login is only typed on the site it was saved for, only on an https page, and only into a password field. From then on the password is removed from everything the session returns. Click the form's own button afterwards.",
+				parameters: [sessionId],
+				requestBody: {
+					required: true,
+					content: {
+						"application/json": {
+							schema: { $ref: "#/components/schemas/LoginRequest" },
+							examples: {
+								create: { summary: "Sign up", value: { action: "create", username: "ada@acme.com" } },
+								fill: { summary: "Sign in", value: { action: "fill" } }
+							}
+						}
+					}
+				},
+				responses: {
+					"200": {
+						description: "What was filled, or why nothing was.",
+						content: {
+							"application/json": {
+								schema: { $ref: "#/components/schemas/LoginResult" },
+								examples: {
+									filled: {
+										summary: "Filled",
+										value: {
+											ok: true,
+											site: "example.com",
+											username: "ada@acme.com",
+											filled: ["username", "password"],
+											url: "https://app.example.com/login",
+											title: "Sign in"
+										}
+									},
+									refused: {
+										summary: "Refused",
+										value: {
+											ok: false,
+											error: "No login is saved for example.net in this profile. A login saved for one site is never used on another."
+										}
+									}
+								}
+							}
+						}
+					},
+					...refusals
+				}
+			}
+		},
 		"/v1/sessions/{id}/markdown": {
 			get: {
 				tags: ["Outputs"],
@@ -472,6 +525,56 @@ export const openapi = {
 					"204": { description: "Deleted." },
 					"401": refusals["401"],
 					"404": error("No profile has that name.", "No such profile")
+				}
+			}
+		},
+		"/v1/profiles/{name}/credentials": {
+			get: {
+				tags: ["Profiles"],
+				operationId: "listCredentials",
+				summary: "List a profile's logins",
+				description: "The logins a profile holds: where and for whom. Passwords are never returned.",
+				parameters: [{ name: "name", in: "path", required: true, schema: { $ref: "#/components/schemas/ProfileName" } }],
+				responses: {
+					"200": {
+						description: "The logins.",
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									properties: { credentials: { type: "array", items: { $ref: "#/components/schemas/Credential" } } }
+								},
+								example: {
+									credentials: [
+										{
+											site: "example.com",
+											username: "ada@acme.com",
+											source: "generated",
+											created_at: "2026-12-14T18:02:11Z",
+											last_used_at: "2026-12-14T18:30:40Z"
+										}
+									]
+								}
+							}
+						}
+					},
+					"401": refusals["401"]
+				}
+			},
+			delete: {
+				tags: ["Profiles"],
+				operationId: "deleteCredential",
+				summary: "Delete a login",
+				description: "Erases one saved login. The account on the site itself is not touched.",
+				parameters: [
+					{ name: "name", in: "path", required: true, schema: { $ref: "#/components/schemas/ProfileName" } },
+					{ name: "site", in: "query", required: true, schema: { type: "string" }, example: "example.com" },
+					{ name: "username", in: "query", required: true, schema: { type: "string" }, example: "ada@acme.com" }
+				],
+				responses: {
+					"204": { description: "Deleted." },
+					"401": refusals["401"],
+					"404": error("The profile has no such login.", "No such login")
 				}
 			}
 		}
@@ -612,6 +715,44 @@ export const openapi = {
 					id: { type: "integer", description: "The control's id from the latest look. For `click` and `type`." },
 					text: { type: "string", description: "What to type. For `type`." },
 					key: { type: "string", enum: ["Enter", "Tab", "Escape"], description: "For `press`." }
+				}
+			},
+			LoginRequest: {
+				type: "object",
+				required: ["action"],
+				properties: {
+					action: { type: "string", enum: ["fill", "create"] },
+					username: {
+						type: "string",
+						description: "The username or email. Needed for `create`; for `fill` only when the profile has several logins for the site."
+					},
+					username_id: { type: "integer", description: "The id of the username field from the latest look, if it was not found." },
+					password_id: { type: "integer", description: "The id of the password field from the latest look, if it was not found." },
+					simple: { type: "boolean", description: "`create` only: letters and digits, for a site that rejected the first password." }
+				}
+			},
+			LoginResult: {
+				type: "object",
+				properties: {
+					ok: { type: "boolean" },
+					site: { type: "string", description: "The site the login belongs to: the page's registrable domain." },
+					username: { type: "string" },
+					filled: { type: "array", items: { type: "string", enum: ["username", "password"] } },
+					next: { type: "string", description: "What to do when only part of the sign-in was on this page." },
+					note: { type: "string" },
+					url: { type: "string" },
+					title: { type: "string" },
+					error: { type: "string", description: "Why nothing was filled, when `ok` is false." }
+				}
+			},
+			Credential: {
+				type: "object",
+				properties: {
+					site: { type: "string" },
+					username: { type: "string" },
+					source: { type: "string", enum: ["generated"] },
+					created_at: { type: "string", format: "date-time" },
+					last_used_at: { type: "string", format: "date-time", nullable: true }
 				}
 			},
 			ActResult: {

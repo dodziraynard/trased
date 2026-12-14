@@ -2,6 +2,7 @@
 //! leased from it, and what a session can do with its page.
 
 pub mod blocklist;
+pub mod login;
 pub mod net;
 pub mod page;
 pub mod pool;
