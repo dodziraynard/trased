@@ -1,11 +1,13 @@
-// Runs the benchmark: for each page, a reference capture (what the page
-// holds, with its network traffic recorded), then every reader on the same
-// URL at the same time, each in its own fresh Chrome, then a second reference
-// capture. Writes everything to results/runs/<time>/.
+// Runs the benchmark: for each page, several runs of a reference capture (what
+// the page holds, with its network traffic recorded), then every reader in turn
+// on the same URL, each in its own fresh Chrome, then a second reference
+// capture. The readers' order turns by one each run. Writes everything to
+// results/runs/<time>/<page>/run-<n>/.
 //
-//   node run.mjs                       all pages, all readers
-//   node run.mjs --pages hacker-news --readers trased,playwright
+//   node run.mjs                       all pages, all readers, three runs
+//   node run.mjs --pages hacker-news --readers trased,playwright --runs 1
 
+import { execSync } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,6 +26,7 @@ const arg = (name) => {
   return i > 0 ? process.argv[i + 1] : undefined;
 };
 const MAX_SCROLLS = 40;
+const git = (args) => execSync(`git ${args}`, { cwd: here, encoding: 'utf8' }).trim();
 
 /** The words an agent would type into a find for a name or a fact: the text, or each alternative of a pattern that is only words. */
 const words = (x) => (typeof x === 'string' ? [x] : x instanceof RegExp && /^[\w ]+(\|[\w ]+)*$/.test(x.source) ? x.source.split('|') : []);
@@ -75,10 +78,15 @@ function transcript(reader) {
   };
 }
 
-/** The URLs the browser's tabs are on now, asked of Chrome itself. */
-async function tabs(chrome) {
+/** The browser's tabs now, asked of Chrome itself: `{ url, title }` each. */
+async function pagesOpen(chrome) {
   const list = await fetch(chrome.http + '/json/list').then((r) => r.json(), () => []);
-  return list.filter((t) => t.type === 'page').map((t) => t.url);
+  return list.filter((t) => t.type === 'page').map((t) => ({ url: t.url, title: t.title }));
+}
+
+/** The URLs the browser's tabs are on now. */
+async function tabs(chrome) {
+  return (await pagesOpen(chrome)).map((t) => t.url);
 }
 
 /** First look and coverage: open the page, then everything the reader shows of it without clicking. */
@@ -93,6 +101,8 @@ async function coverage(make, url, truth) {
     if (opened.view && opened.full !== false) views.push(opened.text);
     else views.push((await t.call(0, 'observe', () => reader.observe())).text);
     const firstLook = t.calls.reduce((n, c) => n + c.tokens, 0);
+    // What the browser was served, as Chrome reports it: a block page or an empty one shows here.
+    const served = await pagesOpen(chrome);
     if (reader.canScroll) {
       for (let i = 0; i < MAX_SCROLLS; i++) {
         const s = await t.call(1, 'scroll', () => reader.scroll('down'));
@@ -102,8 +112,10 @@ async function coverage(make, url, truth) {
     }
     const all = views.join('\n');
     const facts = (truth.facts || []).map((f) => ({ fact: f, found: hasFact(all, f) }));
-    const ctls = (truth.controls || []).map((c) => ({ control: c, found: views.some((v) => findControl(reader.format, v, c)) }));
-    return { firstLook, facts, controls: ctls, tokens: t.calls.reduce((n, c) => n + c.tokens, 0), calls: t.calls };
+    // Shown, by its words: a control named with the start of a headline counts if the headline is there.
+    const ctls = (truth.controls || []).map((c) => ({ control: c, found: views.some((v) => findControl(reader.format, v, c, { loose: true })) }));
+    // `tokens`: everything the reader returned to show the whole page, scrolling where it can.
+    return { firstLook, served, facts, controls: ctls, tokens: t.calls.reduce((n, c) => n + c.tokens, 0), calls: t.calls };
   } catch (e) {
     return { error: String(e.stack || e), calls: t.calls };
   } finally {
@@ -165,9 +177,20 @@ async function task(make, page, url, steps) {
     }
     return null;
   };
+  // A control named exactly as wanted, wherever the agent can get it to show: what it has seen, a
+  // find, a look, a scroll. Only when none says it exactly, one whose name holds the words.
   const locate = async (i, target) => {
     let found = null;
-    await search(i, (text) => (found = findControl(reader.format, text, target)), target.after ? [target.after] : words(target.name));
+    const viewed = [];
+    await search(
+      i,
+      (text) => {
+        viewed.push(text);
+        return (found = findControl(reader.format, text, target));
+      },
+      target.after ? [target.after] : words(target.name),
+    );
+    for (const text of viewed.reverse()) found ??= findControl(reader.format, text, target, { loose: true });
     return found;
   };
   try {
@@ -194,13 +217,7 @@ async function task(make, page, url, steps) {
       } else if (step.click) {
         const c = await locate(i, step.click);
         if (c) {
-          let r = await t.call(i, 'click', () => reader.click(c.ref, c.name));
-          // A reader that says what is in the way and which control closes it: do that, once, as an agent would.
-          const close = r.error && /Close it with \[(\d+) ([^\]]*)\]/.exec(r.text);
-          if (close) {
-            saw(await t.call(i, 'click', () => reader.click(close[1], close[2])));
-            r = await t.call(i, 'click', () => reader.click(c.ref, c.name));
-          }
+          const r = await t.call(i, 'click', () => reader.click(c.ref, c.name));
           saw(r);
           ok = !r.error;
         } else note = 'not found';
@@ -255,6 +272,7 @@ function agreed(before, after) {
 async function main() {
   const pageIds = arg('pages')?.split(',');
   const readerIds = arg('readers')?.split(',') || Object.keys(READERS);
+  const runs = Number(arg('runs') || 3);
   const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
   const out = join(here, 'results/runs', stamp);
   const recordings = join(here, 'results/recordings', stamp);
@@ -277,41 +295,46 @@ async function main() {
     await c.close();
     return c.browser;
   });
-  await writeFile(join(out, 'run.json'), JSON.stringify({ started: new Date().toISOString(), chrome: chromeVersion, tokenizer: TOKENIZER, readers: readerIds, definitions: defs }, null, 2));
+  await writeFile(join(out, 'run.json'), JSON.stringify({ started: new Date().toISOString(), chrome: chromeVersion, tokenizer: TOKENIZER, readers: readerIds, runs, definitions: defs, commit: git('rev-parse HEAD'), uncommitted: git('status --porcelain -- ../../crates ../reader').split('\n').filter((l) => l && !/ \S*_\S*\.mjs$| \S*results\//.test(l)) }, null, 2));
 
   for (const page of PAGES.filter((p) => !pageIds || pageIds.includes(p.id))) {
     const url = page.url.replace('{port}', fixtures.port);
-    const started = Date.now();
-    const before = await reference(url, page.extract, join(recordings, `${page.id}-before.har.zip`));
-    const truth0 = before;
-    const steps = page.task(truth0.values || {});
-    const results = await Promise.all(
-      readerIds.map(async (id) => {
+    for (let n = 1; n <= runs; n++) {
+      const started = Date.now();
+      const before = await reference(url, page.extract, join(recordings, `${page.id}-${n}-before.har.zip`));
+      const truth0 = before;
+      const steps = page.task(truth0.values || {});
+      // One reader at a time, so none shares the site's attention with another; who goes first turns each run.
+      const order = readerIds.map((_, i) => readerIds[(i + n - 1) % readerIds.length]);
+      const results = [];
+      for (const id of order) {
         const make = READERS[id];
         const cov = await coverage(make, url, truth0);
         const run = await task(make, page, url, steps);
-        return [id, { coverage: cov, task: run }];
-      }),
-    );
-    const after = await reference(url, page.extract, join(recordings, `${page.id}-after.har.zip`));
-    const truth = agreed(truth0, after);
-    // Score coverage against what both captures agree on.
-    for (const [, r] of results) {
-      if (!r.coverage.facts) continue;
-      const keep = new Set(truth.facts.map((f) => JSON.stringify(f)));
-      const keepC = new Set(truth.controls.map((c) => JSON.stringify(c)));
-      r.coverage.facts = r.coverage.facts.filter((f) => keep.has(JSON.stringify(f.fact)));
-      r.coverage.controls = r.coverage.controls.filter((c) => keepC.has(JSON.stringify(c.control)));
+        results.push([id, { coverage: cov, task: run }]);
+      }
+      const after = await reference(url, page.extract, join(recordings, `${page.id}-${n}-after.har.zip`));
+      const truth = agreed(truth0, after);
+      // Score coverage against what both captures agree on.
+      for (const [, r] of results) {
+        if (!r.coverage.facts) continue;
+        const keep = new Set(truth.facts.map((f) => JSON.stringify(f)));
+        const keepC = new Set(truth.controls.map((c) => JSON.stringify(c)));
+        r.coverage.facts = r.coverage.facts.filter((f) => keep.has(JSON.stringify(f.fact)));
+        r.coverage.controls = r.coverage.controls.filter((c) => keepC.has(JSON.stringify(c.control)));
+      }
+      const dir = join(out, page.id, `run-${n}`);
+      await mkdir(dir, { recursive: true });
+      await writeFile(join(dir, 'truth.json'), JSON.stringify({ url, order, before, after, agreed: truth, steps: steps.map((s) => JSON.parse(JSON.stringify(s, (k, v) => (v instanceof RegExp ? String(v) : v)))) }, null, 2));
+      for (const [id, r] of results) await writeFile(join(dir, `${id}.json`), JSON.stringify(r, null, 2));
+      const line = readerIds.map((id) => {
+        const r = Object.fromEntries(results)[id];
+        const c = r.coverage;
+        const f = c.facts ? `${c.facts.filter((x) => x.found).length}/${c.facts.length}f ${c.controls.filter((x) => x.found).length}/${c.controls.length}c first=${c.firstLook} whole=${c.tokens}` : 'ERR';
+        return `${id}: ${f} task=${r.task.success ? 'ok' : 'FAIL@' + (r.task.steps.length - 1)} ${r.task.tokens}t`;
+      });
+      console.log(`${page.id} run ${n} (${Math.round((Date.now() - started) / 1000)}s, values ${truth.stable ? 'stable' : 'CHANGED'})\n  ${line.join('\n  ')}`);
     }
-    await mkdir(join(out, page.id), { recursive: true });
-    await writeFile(join(out, page.id, 'truth.json'), JSON.stringify({ url, before, after, agreed: truth, steps: steps.map((s) => JSON.parse(JSON.stringify(s, (k, v) => (v instanceof RegExp ? String(v) : v)))) }, null, 2));
-    for (const [id, r] of results) await writeFile(join(out, page.id, `${id}.json`), JSON.stringify(r, null, 2));
-    const line = results.map(([id, r]) => {
-      const c = r.coverage;
-      const f = c.facts ? `${c.facts.filter((x) => x.found).length}/${c.facts.length}f ${c.controls.filter((x) => x.found).length}/${c.controls.length}c first=${c.firstLook}` : 'ERR';
-      return `${id}: ${f} task=${r.task.success ? 'ok' : 'FAIL@' + (r.task.steps.length - 1)} ${r.task.tokens}t`;
-    });
-    console.log(`${page.id} (${Math.round((Date.now() - started) / 1000)}s, values ${truth.stable ? 'stable' : 'CHANGED'})\n  ${line.join('\n  ')}`);
   }
   await fixtures.close();
   console.log('results in', out);

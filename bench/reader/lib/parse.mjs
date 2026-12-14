@@ -86,13 +86,13 @@ function contains(want, got) {
 
 /**
  * The control a target describes in an output. A target is `{ name, role?,
- * after?, hint? }`: `name` matched exactly first, then as a substring; `hint`
- * against what the agent sees around a control (its URL, a title), for
- * controls without a usable name; `after` takes the first match below the
- * line where `after` appears, the way an agent reads "the comments link of
- * that story".
+ * after?, hint? }`: `name` matched exactly, or with `loose` as a substring
+ * too; `hint` against what the agent sees around a control (its URL, a
+ * title), for controls without a usable name; `after` takes the first match
+ * below the line where `after` appears, the way an agent reads "the comments
+ * link of that story".
  */
-export function findControl(format, text, target) {
+export function findControl(format, text, target, { loose = false } = {}) {
   if (target.after) {
     const i = lineIndex(text, target.after);
     if (i < 0) return null;
@@ -108,10 +108,10 @@ export function findControl(format, text, target) {
   const hinted = (c) => hints.some((h) => contains(h, c.context));
   let found = [];
   if (target.name !== undefined) {
-    found = pool.filter((c) => matches(target.name, c.name));
-    if (!found.length) found = pool.filter((c) => c.name && contains(target.name, c.name));
     // Playwright leaves a link's name out when the text inside it says it: read what is nested under it.
-    if (!found.length) found = pool.filter((c) => !c.name && contains(target.name, plain(c.context)));
+    const nested = (c) => plain(c.context.split('\n').filter((l) => !/^\s*- \/url:/.test(l)).join('\n'));
+    found = pool.filter((c) => matches(target.name, c.name) || (!c.name && matches(target.name, nested(c))));
+    if (!found.length && loose) found = pool.filter((c) => (c.name ? contains(target.name, c.name) : contains(target.name, plain(c.context))));
   }
   if (!found.length && hints.length) found = pool.filter(hinted);
   if (target.name === undefined && !hints.length) found = pool;

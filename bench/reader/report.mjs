@@ -6,15 +6,18 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const runs = join(here, 'results/runs');
-const dir = process.argv[2] || join(runs, readdirSync(runs).sort().at(-1));
+const runsDir = join(here, 'results/runs');
+const dir = process.argv[2] || join(runsDir, readdirSync(runsDir).sort().at(-1));
 const run = JSON.parse(readFileSync(join(dir, 'run.json'), 'utf8'));
 const pages = readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
 const readers = run.readers;
-const result = (page, reader) => {
-  const f = join(dir, page, reader + '.json');
-  return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null;
-};
+const runsOf = (page) => readdirSync(join(dir, page)).filter((d) => /^run-\d+$/.test(d)).sort((a, b) => a.slice(4) - b.slice(4));
+/** Every run's result for one reader on one page. */
+const results = (page, reader) =>
+  runsOf(page)
+    .map((r) => join(dir, page, r, reader + '.json'))
+    .filter(existsSync)
+    .map((f) => JSON.parse(readFileSync(f, 'utf8')));
 
 const median = (xs) => {
   const s = [...xs].sort((a, b) => a - b);
@@ -22,53 +25,94 @@ const median = (xs) => {
 };
 const n = (x) => (Number.isFinite(x) ? Math.round(x).toLocaleString('en-GB') : '–');
 const pct = (a, b) => (b ? Math.round((100 * a) / b) + '%' : '–');
-const share = (xs) => xs.filter((x) => x.found).length;
+const found = (xs) => xs.filter((x) => x.found).length;
+/** A median with the lowest and highest beside it, when they differ. */
+const spread = (xs) => {
+  if (!xs.length) return '–';
+  const lo = Math.min(...xs);
+  const hi = Math.max(...xs);
+  return lo === hi ? n(lo) : `${n(median(xs))} (${n(lo)}–${n(hi)})`;
+};
+/** A task counts as finished on a page when it finished in more than half of the runs. */
+const finished = (xs) => xs.length > 0 && xs.filter((x) => x.task?.success).length * 2 > xs.length;
+/** The median tokens of the runs that finished. */
+const taskTokens = (xs) => median(xs.filter((x) => x.task?.success).map((x) => x.task.tokens));
 
+const runCount = Math.max(...pages.map((p) => runsOf(p).length));
 const out = [];
-out.push(`# Reader benchmark: ${run.started}`, '', `Chrome ${run.chrome.replace('Chrome/', '')}, tokens counted with ${run.tokenizer}.`, '');
+out.push(`# Reader benchmark: ${run.started}`, '');
+out.push(`Chrome ${run.chrome.replace('Chrome/', '')}, tokens counted with ${run.tokenizer}. Trased built from ${run.commit?.slice(0, 7) ?? 'an unrecorded commit'}${run.uncommitted?.length ? ' with uncommitted changes' : ''}.`);
+out.push(`${pages.length} pages, ${runCount} runs of each. In each run the readers go one at a time, and the first of them changes from run to run. A figure is the median of the runs, with the lowest and highest in brackets when they differ.`, '');
 
-// Per page.
-out.push('## Per page', '', 'First look: tokens to open the page and see it. Coverage: facts and controls the reader showed without clicking (scrolling where it can). Task: the ten steps (open, then nine), and the tokens they took.', '');
+out.push('## First look and the whole page', '', 'First look: tokens to open the page and see it. Whole page: tokens to see all of it, scrolling where the reader can (for a reader that returns the whole page at once, the two are the same).', '');
 out.push(`| Page | ${readers.join(' | ')} |`, `| --- | ${readers.map(() => '---').join(' | ')} |`);
 for (const page of pages) {
   const cells = readers.map((r) => {
-    const x = result(page, r);
-    if (!x) return '–';
-    const c = x.coverage || {};
-    const t = x.task || {};
-    const failed = (t.steps || []).findIndex((s) => !s.ok);
-    const task = t.success ? `✓ ${n(t.tokens)}` : `✗ at ${failed < 0 ? 'end' : failed} (${n(t.tokens)})`;
-    return c.error ? 'error' : `${n(c.firstLook)} · ${share(c.facts || [])}/${(c.facts || []).length}f ${share(c.controls || [])}/${(c.controls || []).length}c · ${task}`;
+    const xs = results(page, r).map((x) => x.coverage).filter((c) => c && !c.error);
+    return xs.length ? `${spread(xs.map((c) => c.firstLook))} / ${spread(xs.map((c) => c.tokens))}` : 'error';
+  });
+  out.push(`| ${page} | ${cells.join(' | ')} |`);
+}
+out.push('');
+
+out.push('## Coverage', '', 'Facts and controls on the page that the reader showed without clicking, scrolling where it can, over all runs together.', '');
+out.push(`| Page | ${readers.join(' | ')} |`, `| --- | ${readers.map(() => '---').join(' | ')} |`);
+for (const page of pages) {
+  const cells = readers.map((r) => {
+    const xs = results(page, r).map((x) => x.coverage).filter((c) => c && !c.error);
+    const facts = xs.flatMap((c) => c.facts || []);
+    const ctls = xs.flatMap((c) => c.controls || []);
+    return xs.length ? `${found(facts)}/${facts.length}f ${found(ctls)}/${ctls.length}c` : 'error';
+  });
+  out.push(`| ${page} | ${cells.join(' | ')} |`);
+}
+out.push('');
+
+out.push('## Tasks', '', 'Runs finished, and the tokens of the runs that finished. A run that stopped shows the step it stopped at.', '');
+out.push(`| Page | ${readers.join(' | ')} |`, `| --- | ${readers.map(() => '---').join(' | ')} |`);
+for (const page of pages) {
+  const cells = readers.map((r) => {
+    const xs = results(page, r);
+    if (!xs.length) return '–';
+    const ok = xs.filter((x) => x.task?.success);
+    const stops = xs.filter((x) => !x.task?.success).map((x) => {
+      const at = (x.task?.steps || []).findIndex((s) => !s.ok);
+      return at < 0 ? 'end' : String(at);
+    });
+    const tokens = ok.length ? ` · ${spread(ok.map((x) => x.task.tokens))}` : '';
+    return `${ok.length}/${xs.length}${tokens}${stops.length ? ` · stopped at ${stops.join(', ')}` : ''}`;
   });
   out.push(`| ${page} | ${cells.join(' | ')} |`);
 }
 out.push('');
 
 // Per reader.
-const all = Object.fromEntries(readers.map((r) => [r, pages.map((p) => result(p, r)).filter(Boolean)]));
 out.push('## Per reader', '');
-out.push('Later step: the tokens of each step after the first that needed a call.', '');
-out.push('| Reader | Tools (tokens) | Median first look | Median later step | Facts | Controls | Tasks finished |', '| --- | --- | --- | --- | --- | --- | --- |');
+out.push('Medians over pages of each page\'s median. Later step: the tokens of each step after the first, over all runs.', '');
+out.push('| Reader | Tools (tokens) | First look | Whole page | Later step | Facts | Controls | Tasks finished | Runs finished |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- |');
 for (const r of readers) {
-  const xs = all[r];
-  const firsts = xs.map((x) => x.coverage?.firstLook).filter(Number.isFinite);
-  const later = xs.flatMap((x) => {
-    const per = {};
-    for (const c of x.task?.calls || []) if (c.step > 0) per[c.step] = (per[c.step] || 0) + c.tokens;
-    return Object.values(per);
+  const per = pages.map((p) => results(p, r));
+  const covs = per.map((xs) => xs.map((x) => x.coverage).filter((c) => c && !c.error));
+  const firsts = covs.map((cs) => median(cs.map((c) => c.firstLook))).filter(Number.isFinite);
+  const wholes = covs.map((cs) => median(cs.map((c) => c.tokens))).filter(Number.isFinite);
+  const later = per.flat().flatMap((x) => {
+    const steps = {};
+    for (const c of x.task?.calls || []) if (c.step > 0) steps[c.step] = (steps[c.step] || 0) + c.tokens;
+    return Object.values(steps);
   });
-  const facts = xs.flatMap((x) => x.coverage?.facts || []);
-  const ctls = xs.flatMap((x) => x.coverage?.controls || []);
-  const done = xs.filter((x) => x.task?.success).length;
+  const facts = covs.flat().flatMap((c) => c.facts || []);
+  const ctls = covs.flat().flatMap((c) => c.controls || []);
+  const all = per.flat();
   const def = run.definitions?.[r];
   out.push(
-    `| ${r} | ${def ? `${def.tools} (${n(def.tokens)})` : '–'} | ${n(median(firsts))} | ${n(median(later))} | ${pct(share(facts), facts.length)} | ${pct(share(ctls), ctls.length)} | ${done}/${pages.length} |`,
+    `| ${r} | ${def ? `${def.tools} (${n(def.tokens)})` : '–'} | ${n(median(firsts))} | ${n(median(wholes))} | ${n(median(later))} | ${pct(found(facts), facts.length)} | ${pct(found(ctls), ctls.length)} | ${per.filter(finished).length}/${pages.length} | ${all.filter((x) => x.task?.success).length}/${all.length} |`,
   );
 }
 out.push('');
+
 if (readers.includes('trased')) {
   // Trased answers an action on the same page with what changed, and a new page with its first screen.
-  const steps = all.trased.flatMap((x) => {
+  const steps = pages.flatMap((p) => results(p, 'trased')).flatMap((x) => {
     const per = {};
     for (const c of x.task?.calls || []) if (c.step > 0) (per[c.step] ??= []).push(c);
     return Object.values(per).map((cs) => ({ tokens: cs.reduce((s, c) => s + c.tokens, 0), fresh: cs.some((c) => /^url: /m.test(c.text || '')) }));
@@ -76,22 +120,22 @@ if (readers.includes('trased')) {
   const same = steps.filter((x) => !x.fresh).map((x) => x.tokens);
   const fresh = steps.filter((x) => x.fresh).map((x) => x.tokens);
   out.push(`Trased's later steps: ${n(median(same))} tokens (median of ${same.length}) on the same page, ${n(median(fresh))} (median of ${fresh.length}) when the step opens a new page.`, '');
-}
 
-// Against the targets: each reader on the tasks both it and Trased finished.
-const tokens = (p, r) => result(p, r)?.task?.tokens || 0;
-if (readers.includes('trased')) {
-  out.push('## Trased against each reader, on the tasks both finished', '', '| Reader | Tasks | Its tokens | Trased | Fewer | Median per task |', '| --- | --- | --- | --- | --- | --- |');
+  out.push('## Trased against each reader, on the tasks both finished', '');
+  out.push("Pages where both finished the task in most runs. Tokens: the sum over those pages of each page's median. Per page: the median of the pages' savings, with the lowest and highest.", '');
+  out.push('| Reader | Pages | Its tokens | Trased | Fewer | Per page |', '| --- | --- | --- | --- | --- | --- |');
   for (const r of readers.filter((x) => x !== 'trased')) {
-    const both = pages.filter((p) => result(p, r)?.task?.success && result(p, 'trased')?.task?.success);
-    const a = both.reduce((s, p) => s + tokens(p, r), 0);
-    const t = both.reduce((s, p) => s + tokens(p, 'trased'), 0);
-    const fewer = (x, y) => Math.round(100 * (1 - x / y)) + '%';
-    const per = median(both.map((p) => 1 - tokens(p, 'trased') / tokens(p, r)));
-    out.push(`| ${r} | ${both.length} | ${n(a)} | ${n(t)} | ${a ? fewer(t, a) : '–'} | ${both.length ? Math.round(100 * per) + '%' : '–'} |`);
+    const both = pages.filter((p) => finished(results(p, r)) && finished(results(p, 'trased')));
+    const theirs = both.map((p) => taskTokens(results(p, r)));
+    const ours = both.map((p) => taskTokens(results(p, 'trased')));
+    const a = theirs.reduce((s, x) => s + x, 0);
+    const t = ours.reduce((s, x) => s + x, 0);
+    const saved = both.map((_, i) => Math.round(100 * (1 - ours[i] / theirs[i])));
+    const per = saved.length ? `${median(saved)}% (${Math.min(...saved)}% to ${Math.max(...saved)}%)` : '–';
+    out.push(`| ${r} | ${both.length} | ${n(a)} | ${n(t)} | ${a ? Math.round(100 * (1 - t / a)) + '%' : '–'} | ${per} |`);
   }
   out.push('');
-  const behind = pages.filter((p) => !result(p, 'trased')?.task?.success && readers.some((r) => result(p, r)?.task?.success));
+  const behind = pages.filter((p) => !finished(results(p, 'trased')) && readers.some((r) => finished(results(p, r))));
   out.push(`Tasks another reader finished and Trased did not: ${behind.join(', ') || 'none'}.`, '');
 }
 
