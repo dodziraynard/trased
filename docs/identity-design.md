@@ -254,7 +254,7 @@ What was built:
 
 Known limits: the picture is sent at one pixel per CSS pixel, because Chrome's screencast
 ignores the emulated pixel density, so text is softer on a phone than on the site itself.
-One browser tab only: a sign-in that opens a pop-up window is not followed.
+Not yet tried: a sign-in that opens a pop-up window. The page shows one tab.
 
 For accounts nobody can be invited to.
 
