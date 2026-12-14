@@ -1,0 +1,175 @@
+# Implementation plan: from cloud browser to agent workstation
+
+Notes from 14 December 2026. This records the direction agreed in conversation and what
+was learned about the market, so that design and build work can start from it. Nothing
+here is built yet. Decisions still open are listed at the end.
+
+## Repositories
+
+- **Trased** (this repo, private): https://github.com/dodziraynard/trased. Default branch `main`.
+- Related handoff: [reader-benchmark.md](reader-benchmark.md) (the page reader and its benchmark).
+
+## Direction
+
+Trased grows from a cloud browser into the workstation an AI employee works from: its own
+browser, its own identity, its own files and shell. The employee product sits on top of
+that. The test for every step is whether there is pain and budget for it.
+
+Build order (agreed):
+
+1. **Identity on profiles.** A saved profile gains an inbox and a credential vault, and
+   stored profiles are encrypted at rest. The sign-in hand-off is the fallback for
+   accounts that belong to the human alone.
+2. **Disk and shell beside the browser.** A persistent disk and a shell per workstation,
+   so an agent can download a file, work on it and upload the result.
+3. **The employee.** Lives in Slack (and later Teams), takes tasks, remembers, reports
+   back, working under its own name with its own access.
+
+Each step is sellable alone. The reader benchmark continues in parallel and is not
+displaced by this plan.
+
+## Step 1 in detail
+
+### Credentials
+
+Filling credentials without the model seeing them is standard across browser products as
+of late 2026. It is a requirement for Trased, and the established practice below should
+be followed.
+
+Trased drives the browser directly, so the server generates and types credentials itself
+over CDP. No browser extension is needed, in the hosted product or the open-source one.
+
+Two modes, because they solve different cases:
+
+| | The human's own accounts | The agent's own accounts |
+|---|---|---|
+| Where the secret lives | The human's existing password manager (1Password first) | Trased's vault |
+| Who created it | The human | Trased generated it at sign-up |
+| Approval | Per use, by the human | None: the credential belongs to the agent |
+| When it applies | "Act as me" on a team tool or personal account | The agent was invited as its own member |
+
+Tools the agent calls (names provisional):
+
+- `credential.create`: on a sign-up page. Trased generates a strong password, stores it
+  against the site, types it into the password and confirm fields. Returns "filled".
+- `credential.fill`: on a sign-in page. Types username, password and, where the vault
+  holds the secret for it, the current authenticator code. Returns "filled".
+- Email codes and confirmation links are read from the identity's inbox and used the same way.
+
+Rules:
+
+1. **Fill only on the matching site.** A credential stored for `github.com` is typed only
+   when the page's real origin is `github.com`. Page text asking for a password gets nothing.
+2. **Scrub secrets from everything the model reads.** Trased knows the exact value, so it
+   removes that string from `look` and `read` output and masks the field in screenshots,
+   including after a "show password" toggle.
+3. **No read-back.** No tool returns a stored secret to the model. The human owner can
+   view or rotate it in the dashboard.
+4. **The site always sees the password.** The protection is against the model, the chat
+   client and other sites.
+
+What others ship (checked 14 December 2026):
+
+- 1Password Secure Agentic Autofill with Browserbase (October 2025): the 1Password
+  extension fills on the agent's behalf, a person approves each request, covers
+  one-time codes, matches the credential to the site.
+  https://1password.com/blog/closing-the-credential-risk-gap-for-browser-use-ai-agents
+- 1Password for Claude: biometric approval, credential injected into the page.
+  https://www.1password.com/blog/1password-for-claude
+- Steel Credentials API (beta): own vault, injection into sessions, authenticator codes.
+  https://docs.steel.dev/overview/credentials-api/overview
+- Browser Use Cloud and Anchor Browser: connect a 1Password vault, fill by domain.
+  https://docs.browser-use.com/cloud/guides/1password
+  https://docs.anchorbrowser.io/integrations/1password
+- BetterWright (open source): encrypted vault that also generates passwords at sign-up
+  and shows the agent only account metadata.
+
+Most of these are built around a person lending access and approving each fill. The whole
+kit in one identity (own inbox, own generated credentials, own two-factor secrets, no
+human in the loop) is the part that is thin in the market.
+
+### Inbox
+
+Each identity gets an email address that receives verification codes, confirmation links
+and workspace invitations. Use an inbox provider for this; Trased does not run mail
+servers. Resend (already used by Trased) offers inboxes; AgentMail is the specialist.
+Phone numbers come later: sites often reject virtual numbers, and text-message codes are
+the weakest part of every product in this space.
+
+### Sign-in hand-off (fallback)
+
+For accounts nobody can be invited to (a bank, a tax account, a personal shop account).
+
+- A `handoff` tool: the agent calls it at a login, two-factor prompt or CAPTCHA and
+  waits. While the human is in control the agent cannot read the page.
+- A hosted page on trased.dev that works well on a phone: the cloud browser resizes to
+  the phone's screen; tapping a field raises a native input of the right kind above the
+  phone's keyboard; a fixed bar shows the real site's domain; one button hands back and
+  saves the session to the profile.
+- Links are single use, short lived and tied to the Trased account.
+- Delivery: MCP URL-mode elicitation where the client supports it, a plain link otherwise.
+  The spec forbids form-mode elicitation for passwords.
+  https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation
+- Later: the live view inside the chat as an MCP App, for watching and tapping, with a
+  button that opens the full page for typing credentials.
+  https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/
+- Known limits: password-manager autofill will not trigger by itself on a trased.dev
+  page, and passkeys cannot be used through a remote browser.
+
+Competitors' live views are desktop tools; Browserbase states that mobile keyboards are
+not officially supported. A hand-off that feels native on a phone is open ground.
+
+### Security work this forces
+
+Deferred until now, required for step 1:
+
+- Encrypt stored profiles and the vault at rest.
+- Update the privacy policy, which currently says nothing is kept.
+- Give `browserd` authentication.
+
+## Step 2 notes
+
+A shell means running customers' code. The current sandbox is tuned for Chrome; arbitrary
+code needs each customer in its own small virtual machine.
+
+## Step 3 notes
+
+Reference product: Viktor (https://viktor.com), an AI coworker in Slack and Teams with a
+cloud computer, $75M Series A, from $100 a month per team. It reaches tools through OAuth
+integrations and its team says the browser is not its focus. The unmet pain: tools with
+no integration, sites behind logins, and work done under the agent's own name.
+
+Site terms differ on agent-owned accounts. GitHub permits one free machine account per
+person, set up by a human who accepts the terms and is responsible for it.
+https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+
+## Open source and distribution
+
+**The line:** what runs for one person on one machine is open. What has to be operated
+for a team is paid.
+
+| Open (self-host) | Paid (hosted Trased) |
+|---|---|
+| The page reader | Fleet of browsers, always on |
+| Browser control and the MCP server | Identity: inbox, phone number |
+| Local profiles, files, shell | Credential vault, encrypted and managed |
+| Later: the employee harness for Slack | Team access control, audit log, live view and hand-off |
+
+**Recurring activity** (the model is yt-dlp and ad-block filter lists: many small
+per-site fixes that accumulate):
+
+- **Daily, one site.** Pick a real site where agents fail, fix it, add it as a test,
+  commit it to the open repo. "Works on N sites" grows by one a day.
+- **Weekly, the index.** Run the benchmark across every covered site against the other
+  readers and publish the results: a page per site with measured numbers, and one
+  finding worth posting.
+
+Both come from the reader benchmark harness. Every published page must carry measured
+data from real sites.
+
+## Open decisions (Raynard)
+
+- Licence for the open repo: permissive (MIT or Apache) or AGPL.
+- Whether the mobile hand-off page ships with step 1 or straight after it.
+- Which inbox provider.
+- Where the benchmark and nightly site runs execute.
