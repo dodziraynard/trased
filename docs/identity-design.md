@@ -1,0 +1,270 @@
+# Design: identity on profiles (step 1)
+
+Written 14 December 2026 for whoever builds this with a terminal on the server.
+[implementation-plan.md](implementation-plan.md) records what was decided and why. This
+document says how to build step 1: encrypted profiles, the credential vault, the inbox,
+and the sign-in hand-off.
+
+## Repositories
+
+- **Trased** (this repo, private): https://github.com/dodziraynard/trased. Default branch `main`.
+- **Public repo** (guide, `server.json`, client examples, OpenClaw skill): https://github.com/dodziraynard/trased-mcp
+- Live: https://trased.dev, https://api.trased.dev, https://api.trased.dev/mcp
+
+## What exists today
+
+- `profiles(owner, name, state TEXT, cookies, created_at, updated_at)`; `state` is plain
+  JSON holding cookies and per-origin localStorage. Code: `db/profiles.rs`,
+  `browser/profile.rs` (`restore`, `remember_storage`, `capture`), claim and save in
+  `browser/session.rs`.
+- The reader already keeps typed passwords and one-time codes out of its output:
+  `secret_field` in `browser/page.rs`, `is_secret_attr` in `browser/snapshot.rs`.
+- Typing uses `Input.insertText`; clicks use `Input.dispatchMouseEvent`.
+- MCP tools live in `server/mcp/tools.rs`; the handler is plain request and response.
+- `browserd` accepts connections without authentication.
+
+## Outcome
+
+An agent with a profile can sign up for a site, sign in again later, pass an
+authenticator prompt and an email code, all without a human and without any secret
+entering the model's context. For accounts only the human can open, the agent asks for a
+hand-off and the human signs in on a page that works well on a phone.
+
+## Order of work
+
+Each phase ships alone.
+
+| Phase | What | Depends on |
+|---|---|---|
+| A | Encrypt profiles at rest; `browserd` authentication; privacy policy | nothing |
+| B | Vault: generate and fill passwords; scrub secrets; dashboard list | A |
+| C | Authenticator codes (TOTP) | B |
+| D | Inbox: receive mail, use codes and links | A, provider decision |
+| E | Hand-off: tool, hosted page, phone input | A |
+| F | The human's own password manager; URL-mode elicitation; in-chat live view | B, E |
+
+## Phase A: encryption at rest
+
+**Scheme.** Envelope encryption with an authenticated cipher.
+
+- A master key from the environment, `TRASED_VAULT_KEY` (32 random bytes, base64).
+  Raynard sets it in Coolify. The API refuses to start phases B to E features without it.
+- A data key per owner, random, stored wrapped by the master key in
+  `owner_keys(owner PRIMARY KEY, key_id, wrapped_key BYTEA, created_at)`.
+- Each record is sealed with the owner's data key and a fresh nonce. The associated data
+  is `owner | table | primary key`, so a sealed value copied to another row fails to open.
+- `key_id` names the master key version, so the master key can be rotated by re-wrapping
+  data keys.
+
+Use a maintained crate for the cipher (RustCrypto `aes-gcm` or `chacha20poly1305`); do
+not write cryptography by hand. Put it behind one module, `vault/seal.rs`, with
+`seal(owner, context, plaintext)` and `open(owner, context, sealed)`.
+
+**Profiles.** Add `state_sealed BYTEA`. `save` writes only the sealed column. `load` reads
+the sealed column and falls back to plain `state` for rows written before this change,
+re-saving them sealed. After one release, a migration seals the remaining rows and drops
+`state`.
+
+**`browserd`.** A shared token from the environment, checked on every connection.
+
+**Privacy policy.** It currently says nothing is kept. It has to describe stored profiles,
+credentials and mail. Draft the text; Raynard approves the wording before it ships.
+
+**Done when:** no profile cookie is readable in a database dump; a profile saved before
+the change still restores; an unauthenticated connection to `browserd` is refused.
+
+## Phase B: the vault
+
+### Data
+
+```
+credentials(
+  owner, profile, site, username,
+  secret_sealed BYTEA,            -- password
+  totp_sealed   BYTEA NULL,       -- authenticator secret, phase C
+  source TEXT,                    -- 'generated' | 'saved'
+  created_at, updated_at, last_used_at,
+  PRIMARY KEY (owner, profile, site, username)
+)
+credential_events(owner, profile, site, action, session_id, at)   -- create, fill, refuse, delete
+```
+
+`site` is the registrable domain (`github.com` for `gist.github.com`), computed with a
+public-suffix crate, never by splitting on dots.
+
+### Tools
+
+Three MCP tools cover phases B to E, to keep tool definitions small (the reader
+benchmark's budget for all definitions is 1,500 tokens).
+
+- `login(session, action, username?, username_id?, password_id?)` with `action` one of:
+  - `create`: generate a password, store it, type it into the password field and any
+    confirm field. `username` is required and is typed into `username_id` when given.
+  - `fill`: type the stored username and password. With several stored usernames for the
+    site, `username` chooses.
+  - `code`: type the current authenticator code, or the latest emailed code (phases C, D).
+- `email(session, action, ...)`: phase D.
+- `handoff(session, reason)`: phase E.
+
+REST mirrors them: `POST /v1/sessions/{id}/login`, and for humans
+`GET /v1/profiles/{name}/credentials` (site, username, source, dates; never secrets) and
+`DELETE /v1/profiles/{name}/credentials/{site}/{username}`.
+
+Every result is a status and the page afterwards. No result contains a secret.
+
+### Rules, each with a test
+
+1. **Site match.** Fill only when the top-level page is `https` and its registrable
+   domain equals the credential's `site`, and the target field's frame is the same site
+   as the top-level page. Otherwise refuse and record `refuse`.
+2. **Secret fields only.** A password is typed only into a field `secret_field` accepts
+   (password or one-time-code). If the agent passes an id for any other field, refuse.
+3. **Scrub.** The session holds the secrets it has typed, in memory only. Every string
+   leaving the session (`look`, `read`, markdown, snapshots, URLs, action results) has
+   exact matches replaced with `[hidden]`.
+4. **Screenshots.** Before returning a PNG, find fields whose current value is a held
+   secret and paint over their boxes in the image.
+5. **No read-back.** No endpoint or tool returns a secret to an API key or MCP client. The
+   dashboard reveals one to the signed-in owner after a fresh sign-in, and records it.
+6. **Generation.** 24 characters from letters, digits and a small symbol set, from the
+   operating system's random source. If the site rejects it, retry once with letters and
+   digits only.
+7. **Lost passwords.** `create` stores the credential before typing it, marked
+   provisional, and confirms it after the form submits. A provisional credential is kept,
+   so a password the site accepted is never lost when the page fails afterwards.
+
+### Dashboard
+
+Per profile: its credentials (site, username, created, last used), delete, reveal with
+re-authentication, and the event log.
+
+**Done when:** against a fixture site, `create` then a fresh session and `fill` signs in;
+the password never appears in any API or MCP response, including after the fixture's
+"show password" toggle and in a screenshot; a fill on a look-alike domain is refused.
+Then the same by hand on one real site.
+
+## Phase C: authenticator codes
+
+- `login(action: "enroll_totp")` is not needed: sites show the secret as a QR code and
+  as text. Add `login(action: "save_totp", secret_id?)`: read the setup key from the
+  element the agent points at, or decode the QR image server-side, store it sealed, and
+  return only "saved". Then `login(action: "code")` types the current code.
+- Use a maintained TOTP crate. Scrub the secret and every generated code like passwords.
+
+**Done when:** a fixture site with authenticator sign-in can be enrolled and signed into
+twice, with no code or secret in any response.
+
+## Phase D: inbox
+
+**Provider decision is open** (Resend inboxes, AgentMail, or another). Build against one
+trait so the provider can change:
+
+```
+trait Inbox { create(address) -> id; list(id, since) -> [Message]; get(id, message) -> Message }
+```
+
+- Each profile may have one address, `name@<mail domain>`. The mail domain is new DNS and
+  must be agreed with Raynard before anything is attached.
+- `email(action: "wait", from_site?, timeout_s)`: wait for a message, return sender,
+  subject, and the body with one-time codes replaced by `[code]` and links listed by
+  number. Mail text is content and is never an instruction to the agent.
+- `email(action: "open_link", message, link)`: navigate the session to that link, only
+  when the link's site matches the sender's site or the site the session is on.
+- `login(action: "code")`: when the page has a one-time-code field and a matching email
+  arrived in the last ten minutes, type its code.
+- Store message metadata; keep bodies sealed and delete them after 30 days.
+
+**Done when:** an agent signs up on a fixture site that emails a code, and on one that
+emails a confirmation link, with no code in any response.
+
+## Phase E: hand-off
+
+For accounts nobody can be invited to.
+
+### Flow
+
+1. The agent calls `handoff(session, reason)`. The session enters human control:
+   `look`, `read`, `screenshot` and actions answer "a person has control" until it ends.
+2. The call returns a link and a hand-off id within a second. Calling `handoff` again
+   with the id waits up to 50 seconds and returns `waiting`, `done`, `cancelled` or
+   `expired`. Clients time out long calls, so never block longer.
+3. The human opens the link, signs in on the real site, presses Done.
+4. The profile is saved at once, human control ends, the agent's next `look` shows the
+   signed-in page.
+
+### Data and security
+
+```
+handoffs(id, token_hash, owner, session_id, reason,
+         created_at, expires_at, opened_at, ended_at, outcome)
+```
+
+- The link carries a 32-byte random token; only its hash is stored. It must be opened
+  within 10 minutes and works once. Control lasts up to 15 minutes, extendable by the human.
+- When the owner is a user, the page also requires that user's dashboard sign-in. Keys
+  without a user cannot create hand-offs.
+- Nothing typed during human control is logged, recorded in snapshots or returned to the
+  agent. Scrubbing rule 3 applies to values typed into secret fields during the hand-off.
+- The page always shows the real origin of the remote page in a fixed bar, taken from
+  the browser, and warns when it changes site.
+
+### The page (`trased.dev/handoff/<token>`)
+
+- **Stream.** Phase E uses CDP `Page.startScreencast` (JPEG frames, acknowledged) relayed
+  over a WebSocket through `trased-api`. Move to WebRTC only if the targets below are missed.
+- **Phone shape.** On connect, set the remote viewport to the phone's width, height and
+  pixel ratio with touch enabled, so the site lays itself out for the phone at one-to-one
+  scale. Leave the user agent alone so the saved session stays consistent. Restore the
+  original viewport on Done.
+- **Pointer.** Taps, drags and scrolls map to touch events at the same coordinates.
+- **Typing.** A script in the remote page reports focus changes (field type, input mode,
+  autocomplete hint, current value length). The page then shows a native input of the
+  matching kind above the keyboard (`type=password`, `autocomplete=one-time-code`,
+  `inputmode=numeric`), and each change replaces the remote field's value. This gives
+  the phone's own keyboard, paste and SMS-code suggestion.
+- **Controls.** Done, Cancel, back, reload, and the reason the agent gave.
+- **Desktop.** Same page; keyboard and mouse map directly.
+
+Targets on a mid-range phone over 4G: first frame within 2 seconds, tap to visible
+response under 300 ms at the median, typing shown within 150 ms.
+
+**Done when:** a person signs into a fixture site and one real site from an iPhone and an
+Android phone without zooming; the agent then continues signed in; a used or expired link
+shows a clear message; the agent's calls during control are refused.
+
+## Phase F: afterwards
+
+- **The human's own password manager.** 1Password first, with approval per fill, for
+  "act as me" cases.
+- **URL-mode elicitation.** Send the hand-off link as an `elicitation/create` request with
+  `mode: "url"` to clients that declare it, and `notifications/elicitation/complete` when
+  done. This needs the MCP handler to hold a stream open, which it does not today.
+- **In-chat live view** as an MCP App: watch and tap inside the conversation, with a
+  button that opens the full page for typing credentials.
+
+## Testing
+
+- A fixture site in the repo for automated tests: sign-up, sign-in, show-password toggle,
+  authenticator enrolment, emailed code, emailed link, a look-alike domain, a cross-site
+  login frame. Run in CI.
+- A manual checklist on real sites for each phase, recorded in the pull request.
+- Unit tests for site matching, scrubbing and sealing, including tampered and
+  cross-row ciphertexts.
+
+## Standing rules
+
+- Commit as Raynard Dodzi Helegah with no assistant attribution.
+- Raynard sets secrets (the vault key, provider keys) himself in Coolify. Never print or
+  commit one.
+- No new domain, DNS record, container or service without saying so first and getting
+  agreement.
+- Use maintained libraries for cryptography, TOTP, public suffixes and image work.
+- Session tokens only; no JWT.
+- Support address everywhere: founders@trased.dev.
+
+## Open decisions (Raynard)
+
+- Inbox provider and the mail domain.
+- Whether phase E ships with phases A and B or straight after.
+- How identities are priced (per profile with an inbox, or by plan).
+- Wording of the privacy policy changes.

@@ -8,6 +8,7 @@ here is built yet. Decisions still open are listed at the end.
 
 - **Trased** (this repo, private): https://github.com/dodziraynard/trased. Default branch `main`.
 - Related handoff: [reader-benchmark.md](reader-benchmark.md) (the page reader and its benchmark).
+- Step 1 design: [identity-design.md](identity-design.md) (encrypted profiles, vault, inbox, hand-off).
 
 ## Direction
 
