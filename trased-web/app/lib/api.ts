@@ -82,3 +82,5 @@ export type Account = {
 	billing: { available: boolean; subscribed: boolean };
 };
 export type Key = { id: string; name: string; created_at: string };
+export type SavedLogin = { site: string; username: string; source: string; created_at: string; last_used_at: string | null };
+export type SavedProfile = { name: string; cookies: number; created_at: string; updated_at: string; credentials: SavedLogin[] };

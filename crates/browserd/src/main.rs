@@ -89,6 +89,8 @@ impl Daemon {
             ])
             .args(&self.extra_flags)
             .arg("about:blank")
+            // Chrome and the pages it runs get none of this daemon's secrets.
+            .env_remove("BROWSERD_TOKEN")
             .stdin(std::process::Stdio::null())
             .stdout(std::process::Stdio::null())
             .process_group(0)

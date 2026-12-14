@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import type { MetaFunction } from "react-router";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import { API, ApiError, call, pendingPlan, session, setSession, type Account, type Key, type Plan } from "~/lib/api";
+import { API, ApiError, call, pendingPlan, session, setSession, type Account, type Key, type Plan, type SavedProfile } from "~/lib/api";
 import { capture } from "~/lib/posthog.client";
 
 export const meta: MetaFunction = () => [{ title: "Dashboard: Trased" }, { name: "robots", content: "noindex" }];
@@ -31,6 +31,7 @@ export default function Dashboard() {
 	const [account, setAccount] = useState<Account | null>(null);
 	const [plans, setPlans] = useState<Plan[]>([]);
 	const [keys, setKeys] = useState<Key[]>([]);
+	const [profiles, setProfiles] = useState<SavedProfile[]>([]);
 	const [name, setName] = useState("");
 	const [fresh, setFresh] = useState<{ name: string; key: string } | null>(null);
 	const [problem, setProblem] = useState<string | null>(null);
@@ -48,9 +49,14 @@ export default function Dashboard() {
 	};
 
 	const load = async () => {
-		const [a, k] = await Promise.all([call<Account>("GET", "/api/auth/me"), call<{ keys: Key[] }>("GET", "/api/keys")]);
+		const [a, k, p] = await Promise.all([
+			call<Account>("GET", "/api/auth/me"),
+			call<{ keys: Key[] }>("GET", "/api/keys"),
+			call<{ profiles: SavedProfile[] }>("GET", "/api/profiles")
+		]);
 		setAccount(a);
 		setKeys(k.keys);
+		setProfiles(p.profiles);
 		return a;
 	};
 
@@ -94,6 +100,20 @@ export default function Dashboard() {
 			setFresh(made);
 			setName("");
 			capture("api_key_created");
+			await load();
+		} catch (err) {
+			fail(err);
+		} finally {
+			setBusy(null);
+		}
+	};
+
+	// `what` names the row for the busy and confirming states: "profile:<name>" or "login:<name>:<site>:<username>".
+	const remove = async (what: string, path: string) => {
+		setBusy(what);
+		try {
+			await call("DELETE", path);
+			setConfirming(null);
 			await load();
 		} catch (err) {
 			fail(err);
@@ -325,6 +345,121 @@ export default function Dashboard() {
 							{busy === "key" ? "Creating…" : "Create key"}
 						</button>
 					</form>
+				</section>
+
+				<section aria-labelledby="profiles" className="mt-14">
+					<h2 id="profiles" className="font-mono text-xs uppercase tracking-widest text-neutral-500">
+						Profiles and saved logins
+					</h2>
+					<p className="mt-3 max-w-2xl text-sm text-neutral-400">
+						A profile keeps a browser signed in between sessions. The logins it holds are typed into sites by Trased, and their passwords
+						are never shown to your agent or here.
+					</p>
+					<ul className="mt-4 divide-y divide-neutral-900 rounded border border-neutral-800">
+						{profiles.length === 0 && (
+							<li className="p-4 text-sm text-neutral-500">
+								No profiles yet. Open a session with a <code className="font-mono text-[13px] text-neutral-300">profile</code> name and it
+								appears here when the session closes.
+							</li>
+						)}
+						{profiles.map((p) => {
+							const row = `profile:${p.name}`;
+							return (
+								<li key={p.name} className="p-4">
+									<div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+										<div className="min-w-0">
+											<div className="truncate font-mono text-[13px]">{p.name}</div>
+											<div className="text-xs text-neutral-500">
+												{confirming === row
+													? "Its sign-ins and saved logins are erased. The accounts on the sites themselves are not touched."
+													: `${p.cookies} ${p.cookies === 1 ? "cookie" : "cookies"} · last used ${new Date(p.updated_at).toLocaleDateString()}`}
+											</div>
+										</div>
+										{confirming === row ? (
+											<div className="flex shrink-0 gap-2">
+												<button
+													type="button"
+													disabled={busy !== null}
+													onClick={() => remove(row, `/api/profiles/${encodeURIComponent(p.name)}`)}
+													className="h-8 rounded bg-red-600 px-3 text-[13px] font-medium text-white hover:bg-red-500 disabled:opacity-60"
+												>
+													{busy === row ? "Deleting…" : "Delete profile"}
+												</button>
+												<button
+													type="button"
+													onClick={() => setConfirming(null)}
+													className="h-8 rounded bg-neutral-900 px-3 text-[13px] text-white hover:bg-neutral-800"
+												>
+													Keep
+												</button>
+											</div>
+										) : (
+											<button
+												type="button"
+												onClick={() => setConfirming(row)}
+												className="h-8 shrink-0 rounded bg-neutral-900 px-3 text-[13px] text-white hover:bg-neutral-800"
+											>
+												Delete
+											</button>
+										)}
+									</div>
+									{p.credentials.length > 0 && (
+										<ul className="mt-3 space-y-2 border-l border-neutral-800 pl-4">
+											{p.credentials.map((c) => {
+												const login = `login:${p.name}:${c.site}:${c.username}`;
+												return (
+													<li key={login} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+														<div className="min-w-0 text-sm">
+															<span className="text-white">{c.site}</span> <span className="break-all text-neutral-400">{c.username}</span>
+															<div className="text-xs text-neutral-500">
+																{confirming === login
+																	? "Your agent can no longer sign in with it. The account on the site is not touched."
+																	: c.last_used_at
+																		? `Last used ${new Date(c.last_used_at).toLocaleDateString()}`
+																		: "Saved, not used to sign in yet"}
+															</div>
+														</div>
+														{confirming === login ? (
+															<div className="flex shrink-0 gap-2">
+																<button
+																	type="button"
+																	disabled={busy !== null}
+																	onClick={() =>
+																		remove(
+																			login,
+																			`/api/profiles/${encodeURIComponent(p.name)}/credentials?site=${encodeURIComponent(c.site)}&username=${encodeURIComponent(c.username)}`
+																		)
+																	}
+																	className="h-8 rounded bg-red-600 px-3 text-[13px] font-medium text-white hover:bg-red-500 disabled:opacity-60"
+																>
+																	{busy === login ? "Deleting…" : "Delete login"}
+																</button>
+																<button
+																	type="button"
+																	onClick={() => setConfirming(null)}
+																	className="h-8 rounded bg-neutral-900 px-3 text-[13px] text-white hover:bg-neutral-800"
+																>
+																	Keep
+																</button>
+															</div>
+														) : (
+															<button
+																type="button"
+																onClick={() => setConfirming(login)}
+																className="h-8 shrink-0 rounded bg-neutral-900 px-3 text-[13px] text-white hover:bg-neutral-800"
+															>
+																Delete
+															</button>
+														)}
+													</li>
+												);
+											})}
+										</ul>
+									)}
+								</li>
+							);
+						})}
+					</ul>
 				</section>
 
 				<section aria-labelledby="start" className="mt-14">

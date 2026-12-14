@@ -4,7 +4,7 @@
 use std::sync::Arc;
 
 use axum::Json;
-use axum::extract::{Path, State};
+use axum::extract::{Path, Query, State};
 use axum::http::{HeaderMap, StatusCode, header::AUTHORIZATION};
 use axum::response::{IntoResponse, Response};
 use serde::Deserialize;
@@ -111,6 +111,61 @@ pub async fn revoke_key(State(state): State<Arc<AppState>>, headers: HeaderMap, 
     match db::api_keys::revoke_for_user(&state.db, &user.id, &id).await {
         Ok(true) => StatusCode::NO_CONTENT.into_response(),
         Ok(false) => error(StatusCode::NOT_FOUND, "No such key"),
+        Err(e) => server_error(e),
+    }
+}
+
+/// GET /api/profiles: the account's saved profiles and the logins each holds. Never a cookie or a password.
+pub async fn profiles(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
+    let user = match user(&state, &headers).await {
+        Ok(u) => u,
+        Err(r) => return r,
+    };
+    let read = async {
+        let mut profiles = db::profiles::list(&state.db, &user.id).await?;
+        for profile in profiles.as_array_mut().into_iter().flatten() {
+            let name = profile["name"].as_str().unwrap_or_default().to_string();
+            profile["credentials"] = db::credentials::list(&state.db, &user.id, &name).await?;
+        }
+        anyhow::Ok(profiles)
+    };
+    match read.await {
+        Ok(profiles) => Json(json!({ "profiles": profiles })).into_response(),
+        Err(e) => server_error(e),
+    }
+}
+
+/// DELETE /api/profiles/{name}: the profile, its sign-ins and its logins.
+pub async fn delete_profile(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(name): Path<String>) -> Response {
+    let user = match user(&state, &headers).await {
+        Ok(u) => u,
+        Err(r) => return r,
+    };
+    match db::profiles::delete(&state.db, &user.id, &name).await {
+        Ok(true) => StatusCode::NO_CONTENT.into_response(),
+        Ok(false) => error(StatusCode::NOT_FOUND, "No such profile"),
+        Err(e) => server_error(e),
+    }
+}
+
+#[derive(Debug, Deserialize)]
+pub struct LoginQuery {
+    pub site: String,
+    pub username: String,
+}
+
+/// DELETE /api/profiles/{name}/credentials?site=&username=
+pub async fn delete_login(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(name): Path<String>, Query(q): Query<LoginQuery>) -> Response {
+    let user = match user(&state, &headers).await {
+        Ok(u) => u,
+        Err(r) => return r,
+    };
+    match db::credentials::delete(&state.db, &user.id, &name, &q.site, &q.username).await {
+        Ok(true) => {
+            db::credentials::record(&state.db, &user.id, &name, &q.site, "delete", None).await;
+            StatusCode::NO_CONTENT.into_response()
+        }
+        Ok(false) => error(StatusCode::NOT_FOUND, "No such login"),
         Err(e) => server_error(e),
     }
 }
