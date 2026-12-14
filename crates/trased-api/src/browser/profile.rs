@@ -62,6 +62,15 @@ pub async fn restore(s: &Session, state: &Value) -> anyhow::Result<()> {
     Ok(())
 }
 
+/// Puts the storage script back for a session picked up after a restart: scripts added for new
+/// documents go when the connection that added them does.
+pub async fn rearm(s: &Session) {
+    let storage: serde_json::Map<String, Value> = s.storage.lock().await.iter().map(|(origin, items)| (origin.clone(), Value::Object(items.clone()))).collect();
+    if !storage.is_empty() {
+        let _ = s.call("Page.addScriptToEvaluateOnNewDocument", json!({ "source": restore_script(&Value::Object(storage)) })).await;
+    }
+}
+
 /// Notes the local storage of the page the session is on, so it is not lost
 /// when the session moves to another site. Cheap enough to call before every navigation.
 pub async fn remember_storage(s: &Session) {
@@ -74,7 +83,11 @@ pub async fn remember_storage(s: &Session) {
     let Ok(r) = s.call("Runtime.evaluate", json!({ "expression": read, "returnByValue": true })).await else { return };
     let Some(parsed) = r["result"]["value"].as_str().and_then(|t| serde_json::from_str::<Value>(t).ok()) else { return };
     let (Some(origin), Some(items)) = (parsed[0].as_str(), parsed[1].as_object()) else { return };
-    s.storage.lock().await.insert(origin.to_string(), items.clone());
+    let changed = s.storage.lock().await.insert(origin.to_string(), items.clone()).as_ref() != Some(items);
+    // Kept as it changes, so a restart of the server never leaves the profile with less than the session had.
+    if changed {
+        s.kept().await;
+    }
 }
 
 /// What the session leaves behind for the next one with its profile.

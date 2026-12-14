@@ -200,7 +200,11 @@ async fn wait_for(browser: &Browser, db: &PgPool, s: &Session, id: &str, up_to: 
         Some(h) if h.id == id => h.ended.subscribe(),
         _ => return outcome_of(s, id).await.unwrap_or("unknown"),
     };
-    let _ = tokio::time::timeout(up_to, changes.changed()).await;
+    // A server that is stopping answers "waiting" now: the agent asks again and the next run answers.
+    tokio::select! {
+        _ = tokio::time::timeout(up_to, changes.changed()) => {}
+        _ = browser.sessions.stopping() => {}
+    }
     if active(browser, db, s).await.as_deref() == Some(id) { "waiting" } else { outcome_of(s, id).await.unwrap_or("unknown") }
 }
 

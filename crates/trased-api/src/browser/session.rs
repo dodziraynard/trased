@@ -7,8 +7,10 @@ use sqlx::PgPool;
 use tokio::sync::{Mutex, RwLock};
 use trased_cdp::Cdp;
 
+use super::survive::Keeper;
 use super::{Browser, PoolError, page};
 use crate::db;
+use crate::db::live_sessions::Taken;
 
 /// How long an embedded frame gets to answer one call.
 const FRAME_PATIENCE: Duration = Duration::from_millis(1500);
@@ -23,8 +25,14 @@ pub struct Session {
     pub cdp: Arc<Cdp>,
     /// The flat-mode session id of the page's target.
     pub target: String,
+    /// The page's target in the browser, which outlives a connection to it.
+    pub target_id: String,
     pub opened: Instant,
     last_used: Mutex<Instant>,
+    /// Writes the session down so another run of the server can pick it up. None in tests and tools that run without one.
+    pub(crate) keeper: Option<Arc<Keeper>>,
+    /// When `last_used` was last written down.
+    used_kept: Mutex<Instant>,
     /// One action at a time per page: a `look` in the middle of a click would read a half-changed page.
     pub turn: Mutex<()>,
     /// Embedded frames that live in their own process (anything from another
@@ -114,7 +122,58 @@ impl Elements {
     }
 }
 
+/// What a session is made from, when it opens and when it is picked up again after a restart.
+/// Everything else a session holds starts empty.
+pub struct Parts {
+    pub id: String,
+    pub key_id: String,
+    pub owner: Option<String>,
+    pub slot: usize,
+    pub cdp: Arc<Cdp>,
+    pub target: String,
+    pub target_id: String,
+    pub opened: Instant,
+    pub last_used: Instant,
+    pub accept_cookie_banners: bool,
+    pub viewport: (u32, u32),
+    pub block_ads: bool,
+    pub profile: Option<(String, String)>,
+    pub keeper: Option<Arc<Keeper>>,
+    pub secrets: Vec<super::login::Secret>,
+    pub storage: HashMap<String, serde_json::Map<String, Value>>,
+}
+
 impl Session {
+    pub fn build(p: Parts) -> Session {
+        Session {
+            id: p.id,
+            key_id: p.key_id,
+            owner: p.owner,
+            slot: p.slot,
+            cdp: p.cdp,
+            target: p.target,
+            target_id: p.target_id,
+            opened: p.opened,
+            last_used: Mutex::new(p.last_used),
+            keeper: p.keeper,
+            used_kept: Mutex::new(Instant::now()),
+            turn: Mutex::new(()),
+            frames: Mutex::default(),
+            elements: Mutex::default(),
+            notes: Mutex::default(),
+            accept_cookie_banners: p.accept_cookie_banners,
+            identity: std::sync::OnceLock::new(),
+            viewport: p.viewport,
+            block_ads: p.block_ads,
+            profile: p.profile,
+            storage: Mutex::new(p.storage),
+            secrets: Mutex::new(p.secrets),
+            handoff: Mutex::default(),
+            handoff_last: Mutex::default(),
+            handoff_told: Mutex::default(),
+        }
+    }
+
     pub async fn call(&self, method: &str, params: Value) -> anyhow::Result<Value> {
         self.cdp.call(method, params, Some(&self.target)).await
     }
@@ -135,14 +194,31 @@ impl Session {
         }
     }
 
-    /// Keeps a secret out of everything this session returns from now on.
+    /// Keeps a secret out of everything this session returns from now on, and after a restart too:
+    /// it is written down, sealed, before this returns.
     pub async fn hold_secret(&self, secret: &str) {
-        let mut held = self.secrets.lock().await;
-        if !held.iter().any(|s| s.is(secret))
-            && let Some(secret) = super::login::Secret::new(secret)
         {
+            let mut held = self.secrets.lock().await;
+            if held.iter().any(|s| s.is(secret)) {
+                return;
+            }
+            let Some(secret) = super::login::Secret::new(secret) else { return };
             held.push(secret);
         }
+        self.kept().await;
+    }
+
+    /// Writes down what the session holds, so a restart of the server loses none of it.
+    pub async fn kept(&self) {
+        if let Some(keeper) = &self.keeper {
+            keeper.keep(self).await;
+            *self.used_kept.lock().await = Instant::now();
+        }
+    }
+
+    /// How long since the session was last used.
+    pub async fn idle_for(&self) -> Duration {
+        self.last_used.lock().await.elapsed()
     }
 
     /// The secrets held, to hide them from what is about to be returned.
@@ -158,6 +234,13 @@ impl Session {
 
     pub async fn touch(&self) {
         *self.last_used.lock().await = Instant::now();
+        // Written down now and then, so a session picked up after a restart is closed for idleness when it would have been.
+        let Some(keeper) = &self.keeper else { return };
+        let mut kept = self.used_kept.lock().await;
+        if kept.elapsed() > Duration::from_secs(15) {
+            *kept = Instant::now();
+            keeper.used(&self.id);
+        }
     }
 }
 
@@ -166,16 +249,73 @@ pub struct Sessions {
     map: RwLock<HashMap<String, Arc<Session>>>,
     /// Profiles a session is using or about to: two sessions on one profile would overwrite each other.
     profiles: Mutex<std::collections::HashSet<(String, String)>>,
+    /// Writes sessions down and picks them up again after a restart. Set once, at start-up.
+    pub(crate) keeper: std::sync::OnceLock<Arc<Keeper>>,
 }
 
 impl Sessions {
-    /// The session, if it exists and belongs to `key_id`.
+    /// The session, if it exists and belongs to `key_id`. One that a previous run of the server
+    /// left open is picked up here, which can take a moment.
     pub async fn get(&self, id: &str, key_id: &str) -> Option<Arc<Session>> {
-        self.map.read().await.get(id).filter(|s| s.key_id == key_id).cloned()
+        if let Some(found) = self.map.read().await.get(id) {
+            return Some(found.clone()).filter(|s| s.key_id == key_id);
+        }
+        self.keeper.get()?.revive(id, key_id).await
     }
 
-    /// How many sessions an account has open.
+    /// The session, if this process has it.
+    pub(crate) async fn here(&self, id: &str) -> Option<Arc<Session>> {
+        self.map.read().await.get(id).cloned()
+    }
+
+    pub(crate) async fn ids(&self) -> std::collections::HashSet<String> {
+        self.map.read().await.keys().cloned().collect()
+    }
+
+    /// Takes in a session picked up from a previous run.
+    pub(crate) async fn take_in(&self, session: Arc<Session>) {
+        if let Some(profile) = &session.profile {
+            self.profiles.lock().await.insert(profile.clone());
+        }
+        self.map.write().await.insert(session.id.clone(), session);
+    }
+
+    /// Lets go of sessions without closing them: their browsers carry on, for another process to pick up.
+    pub(crate) async fn let_go(&self, keep: impl Fn(&str) -> bool) -> Vec<Arc<Session>> {
+        let mut map = self.map.write().await;
+        let going: Vec<String> = map.keys().filter(|id| !keep(id)).cloned().collect();
+        let mut gone = Vec::new();
+        for id in going {
+            if let Some(session) = map.remove(&id) {
+                if let Some(profile) = &session.profile {
+                    self.profiles.lock().await.remove(profile);
+                }
+                gone.push(session);
+            }
+        }
+        gone
+    }
+
+    /// Whether the server is stopping: nothing new is started, and what is open is being handed on.
+    pub fn is_stopping(&self) -> bool {
+        self.keeper.get().is_some_and(|k| k.is_stopping())
+    }
+
+    /// Resolves when the server begins to stop. Never, for a server that runs without a keeper.
+    pub async fn stopping(&self) {
+        match self.keeper.get() {
+            Some(keeper) => keeper.stopping().await,
+            None => std::future::pending().await,
+        }
+    }
+
+    /// How many sessions an account has open, in every process of the server.
     pub async fn open_for(&self, owner: &str) -> usize {
+        if let Some(keeper) = self.keeper.get()
+            && let Ok(n) = db::live_sessions::open_for(keeper.db(), owner).await
+        {
+            return n as usize;
+        }
         self.map.read().await.values().filter(|s| s.owner.as_deref() == Some(owner)).count()
     }
 
@@ -299,11 +439,52 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
         }
     };
 
+    let keeper = browser.sessions.keeper.get().cloned();
+    if browser.sessions.is_stopping() {
+        unclaim().await;
+        return Err(OpenError::Rejected("Trased is restarting. Try again in a few seconds.".into()));
+    }
+    let keeper_here = &keeper;
+    let forget = |id: String| async move {
+        if let Some(k) = keeper_here {
+            k.forget(&id).await;
+        }
+    };
+
     // The browser is the account's from here: starting it and loading the page are part of the session's length.
     let leased_at = std::time::Instant::now();
-    let (slot, ws) = match browser.pool.lease("headless").await {
-        Ok(leased) => leased,
+    let id = db::generate_id();
+    // A browser is this session's once that is written down: another process of the server may have it otherwise.
+    let mut tried = Vec::new();
+    let slot = loop {
+        let Some(slot) = browser.pool.reserve("headless", &tried).await else {
+            unclaim().await;
+            return Err(OpenError::Busy);
+        };
+        let Some(k) = &keeper else { break slot };
+        match k.claim(&id, key_id, owner.as_deref(), slot, &opts, profile.as_ref()).await {
+            Ok(()) => break slot,
+            Err(Taken::Slot) => {
+                browser.pool.unreserve(slot).await;
+                tried.push(slot);
+            }
+            Err(Taken::Profile) => {
+                browser.pool.unreserve(slot).await;
+                unclaim().await;
+                let name = profile.as_ref().map(|p| p.1.as_str()).unwrap_or_default();
+                return Err(OpenError::Rejected(format!("Profile \"{name}\" is in use by another session. Close that session first, or use a different profile.")));
+            }
+            Err(Taken::Failed(e)) => {
+                browser.pool.unreserve(slot).await;
+                unclaim().await;
+                return Err(OpenError::Failed(e));
+            }
+        }
+    };
+    let ws = match browser.pool.start_reserved(slot).await {
+        Ok(ws) => ws,
         Err(e) => {
+            forget(id).await;
             unclaim().await;
             return Err(match e {
                 PoolError::NoneFree => OpenError::Busy,
@@ -316,33 +497,27 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
         let cdp = Cdp::connect_with(&ws, browser.pool.token()).await?;
         let target = cdp.call("Target.createTarget", json!({ "url": "about:blank" }), None).await?;
         let target_id = target["targetId"].as_str().unwrap_or_default().to_string();
-        let attached = cdp.call("Target.attachToTarget", json!({ "targetId": target_id, "flatten": true }), None).await?;
+        let attached = cdp.call("Target.attachToTarget", json!({ "targetId": &target_id, "flatten": true }), None).await?;
         let sid = attached["sessionId"].as_str().ok_or_else(|| anyhow::anyhow!("no session id from the browser"))?.to_string();
         let now = Instant::now();
-        let session = Arc::new(Session {
-            id: db::generate_id(),
+        let session = Arc::new(Session::build(Parts {
+            id: id.clone(),
             key_id: key_id.to_string(),
             owner: owner.clone(),
             slot,
             cdp,
             target: sid,
+            target_id,
             opened: now,
-            last_used: Mutex::new(now),
-            turn: Mutex::new(()),
-            frames: Mutex::default(),
-            elements: Mutex::default(),
-            notes: Mutex::default(),
+            last_used: now,
             accept_cookie_banners: browser.accept_cookie_banners,
-            identity: std::sync::OnceLock::new(),
             viewport: opts.viewport,
             block_ads: opts.block_ads,
             profile: profile.clone(),
-            storage: Mutex::default(),
-            secrets: Mutex::default(),
-            handoff: Mutex::default(),
-            handoff_last: Mutex::default(),
-            handoff_told: Mutex::default(),
-        });
+            keeper: keeper.clone(),
+            secrets: Vec::new(),
+            storage: HashMap::new(),
+        }));
         watch_frames(&session);
         page::prepare(&session).await?;
         if let Some(state) = &saved {
@@ -357,13 +532,24 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
         Ok(ok) => ok,
         Err(e) => {
             browser.pool.release(slot).await;
+            forget(id).await;
             unclaim().await;
             return Err(OpenError::Failed(e));
         }
     };
 
-    if let Err(e) = db::browser_sessions::started(db, &session.id, key_id, url.as_str(), leased_at.elapsed()).await {
+    let recorded = async {
+        db::browser_sessions::started(db, &session.id, key_id, url.as_str(), leased_at.elapsed()).await?;
+        // From here another run of the server can pick the session up.
+        if let Some(k) = &keeper {
+            k.opened(&session).await?;
+        }
+        anyhow::Ok(())
+    };
+    if let Err(e) = recorded.await {
         browser.pool.release(slot).await;
+        let _ = db::browser_sessions::ended(db, &session.id, "failed").await;
+        forget(id).await;
         unclaim().await;
         return Err(OpenError::Failed(e));
     }
@@ -373,7 +559,7 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
 
 /// Keeps `session.frames` in step with the frames the browser attaches and
 /// detaches as the page changes. Ends when the session or the browser goes.
-fn watch_frames(session: &Arc<Session>) {
+pub(crate) fn watch_frames(session: &Arc<Session>) {
     let mut events = session.cdp.subscribe();
     let weak = Arc::downgrade(session);
     let page = session.target.clone();
@@ -451,6 +637,9 @@ pub async fn close(browser: &Browser, db: &PgPool, id: &str, reason: &str) {
     browser.pool.release(session.slot).await;
     if let Err(e) = db::browser_sessions::ended(db, id, reason).await {
         tracing::warn!(session = id, error = format!("{e:#}"), "session end not recorded");
+    }
+    if let Some(keeper) = &session.keeper {
+        keeper.forget(id).await;
     }
 }
 

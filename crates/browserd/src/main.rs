@@ -6,13 +6,19 @@
 //!   ever listens on loopback.
 //! - `POST /release` kills Chrome and wipes the profile.
 //!
+//! Chrome belongs to the lease, not to a connection: when `trased-api` restarts, its socket
+//! drops and Chrome carries on, with its pages as they were, for the next run to connect to.
+//! A Chrome nobody has been connected to for `BROWSERD_ORPHAN_SECONDS` (15 minutes unless set;
+//! 0 for never) is taken to be abandoned and is released.
+//!
 //! It must only be reachable from `trased-api`, on the internal `browser-ctl`
 //! network. With `BROWSERD_TOKEN` set, every call but `/health` must also carry
 //! that token as a bearer.
 
 use std::path::PathBuf;
 use std::sync::Arc;
-use std::time::Duration;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::time::{Duration, Instant};
 
 use axum::extract::{Request, State};
 use axum::extract::ws::{Message as ClientMsg, WebSocket, WebSocketUpgrade};
@@ -49,6 +55,12 @@ struct Daemon {
     fault: Option<String>,
     /// The token callers must send, when one is set.
     token: Option<String>,
+    /// How many DevTools connections are open right now.
+    clients: AtomicUsize,
+    /// When the leased Chrome was last left with nobody connected: its start, or the last disconnect.
+    alone_since: std::sync::Mutex<Instant>,
+    /// How long a leased Chrome may sit with nobody connected. None for as long as it likes.
+    orphan_after: Option<Duration>,
 }
 
 impl Daemon {
@@ -120,6 +132,7 @@ impl Daemon {
         let ws_url = info["webSocketDebuggerUrl"].as_str().unwrap_or_default().to_string();
         let version = info["Browser"].as_str().unwrap_or_default().to_string();
         tracing::info!(version, "leased");
+        *self.alone_since.lock().unwrap() = Instant::now();
         *self.lease.lock().await = Some(Lease { child, profile, ws_url, version: version.clone() });
         Ok(json!({ "cdp_path": "/cdp", "browser": version, "mode": self.mode }))
     }
@@ -132,7 +145,7 @@ async fn health(State(d): State<Arc<Daemon>>) -> Response {
         return (StatusCode::SERVICE_UNAVAILABLE, Json(json!({ "mode": d.mode, "error": fault }))).into_response();
     }
     let lease = d.lease.lock().await;
-    Json(json!({ "mode": d.mode, "leased": lease.is_some(), "browser": lease.as_ref().map(|l| l.version.clone()) })).into_response()
+    Json(json!({ "mode": d.mode, "leased": lease.is_some(), "browser": lease.as_ref().map(|l| l.version.clone()), "connected": d.clients.load(Ordering::Relaxed) })).into_response()
 }
 
 /// Whether a request carries the token this daemon was started with. Always true when none is set.
@@ -170,7 +183,33 @@ async fn cdp(State(d): State<Arc<Daemon>>, ws: WebSocketUpgrade) -> Response {
     let Some(url) = d.lease.lock().await.as_ref().map(|l| l.ws_url.clone()) else {
         return (StatusCode::CONFLICT, "no browser is leased").into_response();
     };
-    ws.max_message_size(256 << 20).max_frame_size(256 << 20).on_upgrade(move |client| proxy(client, url))
+    ws.max_message_size(256 << 20).max_frame_size(256 << 20).on_upgrade(move |client| async move {
+        d.clients.fetch_add(1, Ordering::Relaxed);
+        proxy(client, url).await;
+        // Chrome stays: whoever was connected may be restarting, and will be back for its pages.
+        *d.alone_since.lock().unwrap() = Instant::now();
+        d.clients.fetch_sub(1, Ordering::Relaxed);
+    })
+}
+
+/// Whether a leased Chrome has been left alone for longer than it may be.
+fn abandoned(connected: usize, alone_for: Duration, limit: Option<Duration>) -> bool {
+    connected == 0 && limit.is_some_and(|limit| alone_for > limit)
+}
+
+/// Releases a Chrome that nobody has connected to for too long. Runs for the life of the daemon.
+fn spawn_orphan_reaper(d: Arc<Daemon>) {
+    tokio::spawn(async move {
+        let mut tick = tokio::time::interval(Duration::from_secs(5));
+        loop {
+            tick.tick().await;
+            let alone_for = d.alone_since.lock().unwrap().elapsed();
+            if d.lease.lock().await.is_some() && abandoned(d.clients.load(Ordering::Relaxed), alone_for, d.orphan_after) {
+                tracing::warn!(seconds = alone_for.as_secs(), "nobody has been connected to this browser; releasing it");
+                d.release().await;
+            }
+        }
+    });
 }
 
 /// Copies frames both ways until either side closes.
@@ -231,6 +270,9 @@ async fn main() -> anyhow::Result<()> {
         lease: Mutex::new(None),
         fault: None,
         token: std::env::var("BROWSERD_TOKEN").ok().map(|t| t.trim().to_string()).filter(|t| !t.is_empty()),
+        clients: AtomicUsize::new(0),
+        alone_since: std::sync::Mutex::new(Instant::now()),
+        orphan_after: Some(env("BROWSERD_ORPHAN_SECONDS", "900").parse::<u64>()?).filter(|s| *s > 0).map(Duration::from_secs),
     };
     if daemon.token.is_none() {
         tracing::warn!("BROWSERD_TOKEN is not set: anything that can reach this port can drive the browser");
@@ -249,6 +291,7 @@ async fn main() -> anyhow::Result<()> {
     }
     daemon.release().await;
     let daemon = Arc::new(daemon);
+    spawn_orphan_reaper(daemon.clone());
 
     let port: u16 = env("BROWSERD_PORT", "7400").parse()?;
     let app = Router::new()
@@ -274,7 +317,17 @@ async fn main() -> anyhow::Result<()> {
 
 #[cfg(test)]
 mod tests {
-    use super::authorised;
+    use super::{abandoned, authorised};
+    use std::time::Duration;
+
+    #[test]
+    fn a_browser_is_abandoned_only_when_alone_for_too_long() {
+        let limit = Some(Duration::from_secs(900));
+        assert!(!abandoned(1, Duration::from_secs(5000), limit), "someone is connected");
+        assert!(!abandoned(0, Duration::from_secs(30), limit), "a server restarting is back well inside the limit");
+        assert!(abandoned(0, Duration::from_secs(901), limit));
+        assert!(!abandoned(0, Duration::from_secs(1_000_000), None), "no limit set");
+    }
 
     #[test]
     fn the_token_is_required_once_it_is_set() {

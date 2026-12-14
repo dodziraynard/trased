@@ -23,13 +23,6 @@ pub async fn ended(pool: &PgPool, id: &str, reason: &str) -> anyhow::Result<()> 
     Ok(())
 }
 
-/// Sessions still open in the table belong to a server that has since
-/// restarted; their browsers are gone.
-pub async fn close_orphans(pool: &PgPool) -> anyhow::Result<u64> {
-    let done = sqlx::query("UPDATE browser_sessions SET ended_at = NOW(), end_reason = 'server_restart' WHERE ended_at IS NULL").execute(pool).await?;
-    Ok(done.rows_affected())
-}
-
 /// Browser seconds a user has used since the month began (UTC), sessions still open included.
 pub async fn seconds_this_month(pool: &PgPool, user_id: &str) -> anyhow::Result<i64> {
     let row: (Option<f64>,) = sqlx::query_as(
