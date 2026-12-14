@@ -14,8 +14,8 @@ Last updated 14 December 2026.
 | Claude Connectors Directory | Not submitted | Raynard, paid Claude plan |
 | Smithery | Not submitted | Raynard, account |
 | mcp.so | Not submitted | Raynard, account |
-| cursor.directory, Cursor Marketplace, MCP Market, awesome-mcp-servers | Blocked: each needs a public GitHub repository | decision needed |
-| ClawHub (OpenClaw's skill registry) | Not started: the skill is not written yet | Raynard publishes, GitHub sign-in |
+| cursor.directory, Cursor Marketplace, MCP Market, awesome-mcp-servers | Ready to submit: public repository is live at https://github.com/dodziraynard/trased-mcp | Raynard, sign-in on each |
+| ClawHub (OpenClaw's skill registry) | Not started: the skill is not written yet; goes in the public repository under `skills/trased/` | Raynard publishes, GitHub sign-in |
 
 ## The official registry
 
