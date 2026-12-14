@@ -86,12 +86,13 @@
 	.navlinks {
 		display: none !important;
 	}
-	h1 {
+	/* The signed-in app sets its own heading sizes (.app-h). */
+	h1:not(.app-h) {
 		font-size: 40px !important;
 		line-height: 1.08 !important;
 		letter-spacing: -1.2px !important;
 	}
-	h2 {
+	h2:not(.app-h) {
 		font-size: 28px !important;
 		line-height: 1.15 !important;
 		letter-spacing: -0.6px !important;

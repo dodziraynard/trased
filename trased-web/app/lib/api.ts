@@ -68,24 +68,27 @@ export function returnPath(take = false): string | null {
 	return null;
 }
 
-/** Remembers the vault link someone followed while signed out, so signing in lands them back on it. */
+/** A page of the signed-in app, with nothing in the address that could lead anywhere else. */
+const APP_PATH = /^\/(dashboard|vault|admin)(\/[a-z0-9-]+)*(\?[^#]*)?$/;
+
+/** Remembers the page of the app someone opened while signed out, so signing in lands them back on it. */
 export function setReturn(path: string | null) {
 	try {
-		if (path && path.startsWith("/vault") && path.length < 600) localStorage.setItem(RETURN, path);
+		if (path && APP_PATH.test(path) && path.length < 600) localStorage.setItem(RETURN, path);
 		else localStorage.removeItem(RETURN);
 	} catch {
 		// Without it they land on the dashboard.
 	}
 }
 
-/** Where to go after signing in: the vault link that was waiting, or the dashboard. */
+/** Where to go after signing in: the hand-off or the page that was waiting, or the dashboard. */
 export function takeReturn(): string {
 	const handoff = returnPath(true);
 	if (handoff) return handoff;
 	try {
 		const path = localStorage.getItem(RETURN);
 		localStorage.removeItem(RETURN);
-		if (path && path.startsWith("/vault")) return path;
+		if (path && APP_PATH.test(path)) return path;
 	} catch {
 		// Storage is off.
 	}
@@ -127,12 +130,25 @@ export type Plan = { id: string; name: string; price: number; minutes: number; b
 export type Account = {
 	email: string;
 	name: string;
+	created_at?: string | null;
 	is_admin?: boolean;
 	plan: Plan;
 	usage: { minutes_used: number; minutes_included: number; browsers_open: number };
 	billing: { available: boolean; subscribed: boolean };
 };
-export type Key = { id: string; name: string; created_at: string };
+export type Key = { id: string; name: string; created_at: string; last_used_at?: string | null };
+/** One browser session an account opened. */
+export type SessionRow = {
+	id: string;
+	url: string;
+	started_at: string;
+	seconds: number;
+	open: boolean;
+	end_reason: string | null;
+	key_name: string | null;
+};
+export type ActivityDay = { day: string; sessions: number; minutes: number };
+export type Activity = { total_sessions: number; days: ActivityDay[]; sessions: SessionRow[] };
 export type SavedProfile = { name: string; cookies: number; created_at: string; updated_at: string };
 /** An API key seen as the agent that holds it, with the apps connected through it. */
 export type Agent = { id: string; name: string; apps: string[] };
