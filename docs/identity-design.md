@@ -92,7 +92,7 @@ the change still restores; an unauthenticated connection to `browserd` is refuse
 
 ## Phase B: the vault
 
-**Status: built on 14 December 2026**, except the dashboard list and the owner's reveal.
+**Status: built on 14 December 2026**, except the owner's reveal.
 The code is the reference where it differs from the sketch below:
 
 - `browser/login.rs` (generation, site matching, hiding), `db/credentials.rs`, field
@@ -112,7 +112,8 @@ The code is the reference where it differs from the sketch below:
 - Known limit: a login matches on the registrable domain, so pages under the same domain
   that strangers can author (user content on the site's own domain) are treated as the
   site. Sites that isolate user content on another domain are unaffected.
-- Not built: the dashboard's list of logins, the owner's reveal, rotation.
+- The dashboard lists each profile's logins and deletes either (built 14 December 2026).
+- Not built: the owner's reveal, rotation.
 
 ### Data
 

@@ -129,6 +129,39 @@ Deferred until now, required for step 1:
 - Update the privacy policy, which currently says nothing is kept.
 - Give `browserd` authentication.
 
+## Bring-your-own-library connection (candidate, not built)
+
+Browserless and others let customers point Playwright, Puppeteer, browser-use or Stagehand
+at a WebSocket address. Trased's browser service already speaks that protocol to the API,
+so the feature is a proxied, authenticated connection per session.
+
+It is held back by one thing. Today every protection sits in the API: private addresses
+are refused when a page is opened, and only http and https are allowed. A raw DevTools
+connection bypasses all of that: the customer can send the browser to any address the
+container can reach, including this server's own network. `browser/net.rs` says the
+browser containers' network enforces the same rule; that has not been verified from
+outside, and two attempts through public redirect services were refused by those services
+before reaching Trased.
+
+Before building it, on the server:
+
+1. Confirm what a browser container can reach: the host, the Docker networks, the
+   database, Coolify, the other browser containers.
+2. If anything private is reachable, restrict the containers' outbound traffic to public
+   addresses. That is new network configuration and needs Raynard's agreement.
+3. Then build: a short-lived connection address per session (no API key in the address),
+   proxied through `trased-api`, counted against the plan like any session.
+
+Done on 14 December 2026: Chrome no longer inherits `BROWSERD_TOKEN` in its environment.
+
+## Plan limits (decision open)
+
+Browserless includes 2, 10, 40 and 100 concurrent browsers at $0, $25, $140 and $350.
+Trased includes 1, 2 and 5 at $0, $19 and $79. Raising the numbers is a one-line change in
+`server/plans.rs` plus the pricing copy. The pool has three browser containers, so the
+pricing page should not promise more at once than the pool can run. Decide the numbers and
+add containers together.
+
 ## Step 2 notes
 
 A shell means running customers' code. The current sandbox is tuned for Chrome; arbitrary
