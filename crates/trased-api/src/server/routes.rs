@@ -55,6 +55,7 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/api/auth/me", get(account::get))
         .route("/api/keys", get(account::keys).post(account::create_key))
         .route("/api/keys/{id}", delete(account::revoke_key))
+        .route("/api/activity", get(account::activity))
         .route("/api/profiles", get(account::profiles))
         .route("/api/profiles/{name}", delete(account::delete_profile))
         .route("/api/vault", get(vault::overview))

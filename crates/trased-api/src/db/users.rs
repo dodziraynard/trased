@@ -48,6 +48,12 @@ pub async fn find_or_create(pool: &PgPool, email: &str, name: &str, google_sub: 
     Ok((user, true))
 }
 
+/// When the account was made, ISO 8601, UTC.
+pub async fn joined(pool: &PgPool, id: &str) -> anyhow::Result<Option<String>> {
+    let row: Option<(String,)> = sqlx::query_as(r#"SELECT to_char(created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') FROM users WHERE id = $1"#).bind(id).fetch_optional(pool).await?;
+    Ok(row.map(|r| r.0))
+}
+
 pub async fn set_plan(pool: &PgPool, id: &str, plan: &str) -> anyhow::Result<()> {
     sqlx::query("UPDATE users SET plan = $2 WHERE id = $1").bind(id).bind(plan).execute(pool).await?;
     Ok(())

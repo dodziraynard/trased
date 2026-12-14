@@ -51,6 +51,8 @@ pub struct OwnedKey {
     pub name: String,
     /// ISO 8601, UTC.
     pub created_at: String,
+    /// When the key last opened a browser. None until it has.
+    pub last_used_at: Option<String>,
 }
 
 /// Creates a key that belongs to `user_id`. The plaintext is returned once.
@@ -62,7 +64,8 @@ pub async fn create_for_user(pool: &PgPool, user_id: &str, name: &str) -> anyhow
 
 pub async fn list_for_user(pool: &PgPool, user_id: &str) -> anyhow::Result<Vec<OwnedKey>> {
     Ok(sqlx::query_as(
-        r#"SELECT id, name, to_char(created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS created_at
+        r#"SELECT id, name, to_char(created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS created_at,
+                  (SELECT to_char(MAX(b.started_at) AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') FROM browser_sessions b WHERE b.api_key_id = api_keys.id) AS last_used_at
            FROM api_keys WHERE user_id = $1 AND revoked_at IS NULL ORDER BY api_keys.created_at"#,
     )
     .bind(user_id)
