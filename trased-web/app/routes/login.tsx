@@ -9,7 +9,8 @@ export const meta: MetaFunction = () => [{ title: "Sign in: Trased" }, { name: "
 const PROBLEMS: Record<string, string> = {
 	link: "That sign-in link has been used or has expired. Ask for a new one.",
 	google: "Google sign-in didn't finish. Try again.",
-	unverified: "Verify your email address with Google, then try again."
+	unverified: "Verify your email address with Google, then try again.",
+	disposable: "Use a permanent email address. Temporary mailboxes can't be used to sign in."
 };
 
 export default function Login() {

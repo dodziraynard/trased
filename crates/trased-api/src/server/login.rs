@@ -115,6 +115,9 @@ pub async fn google_callback(State(state): State<Arc<AppState>>, Query(q): Query
     if info["email_verified"].as_bool() != Some(true) {
         return failed(&state, "unverified");
     }
+    if super::disposable::is_disposable(email) {
+        return failed(&state, "disposable");
+    }
     match db::users::find_or_create(&state.db, email, info["name"].as_str().unwrap_or(""), Some(sub)).await {
         Ok((user, is_new)) => {
             tracing::info!(user = user.id, is_new, "signed in with Google");
@@ -143,6 +146,10 @@ pub async fn email_start(State(state): State<Arc<AppState>>, Json(body): Json<Em
     let email = body.email.trim().to_lowercase();
     if !valid_email(&email) {
         return (StatusCode::BAD_REQUEST, Json(json!({ "error": "Enter a valid email address" }))).into_response();
+    }
+    if super::disposable::is_disposable(&email) {
+        tracing::info!(domain = email.rsplit_once('@').map(|(_, d)| d).unwrap_or(""), "sign-up refused: disposable email domain");
+        return (StatusCode::BAD_REQUEST, Json(json!({ "error": "Use a permanent email address. Temporary mailboxes can't be used to sign in." }))).into_response();
     }
     let token = db::generate_id() + &db::generate_id() + &db::generate_id();
     match db::users::store_login_link(&state.db, &email, &token).await {
