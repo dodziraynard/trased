@@ -65,6 +65,13 @@ pub struct Cli {
     pub stripe_price_starter: Option<String>,
     #[arg(long, env = "STRIPE_PRICE_PRO")]
     pub stripe_price_pro: Option<String>,
+    /// Encrypts saved profiles at rest: 32 random bytes in base64 (`openssl rand -base64 32`).
+    /// Without it profiles are stored as plain JSON. Losing it loses every saved profile.
+    #[arg(long, env = "TRASED_VAULT_KEY", hide_env_values = true)]
+    pub vault_key: Option<String>,
+    /// The token each browser container expects (its BROWSERD_TOKEN)
+    #[arg(long, env = "TRASED_BROWSERD_TOKEN", hide_env_values = true)]
+    pub browserd_token: Option<String>,
     /// Emails of the accounts that can open the admin page, comma-separated
     #[arg(long, env = "TRASED_ADMIN_EMAILS")]
     pub admin_emails: Option<String>,

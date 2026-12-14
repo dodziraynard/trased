@@ -1,4 +1,4 @@
-import { type RouteConfig, route } from "@react-router/dev/routes";
+import { type RouteConfig, layout, route } from "@react-router/dev/routes";
 import { landingPages } from "./lib/landing-pages";
 
 export default [
@@ -18,7 +18,23 @@ export default [
 	route("/terms", "routes/terms.tsx"),
 	route("/login", "routes/login.tsx"),
 	route("/auth/done", "routes/auth-done.tsx"),
-	route("/dashboard", "routes/dashboard.tsx"),
-	route("/admin", "routes/admin.tsx"),
+	// The signed-in app: one shell with the navigation, and a page for each section inside it.
+	layout("routes/app/shell.tsx", [
+		route("/dashboard", "routes/app/overview.tsx"),
+		route("/dashboard/keys", "routes/app/keys.tsx"),
+		route("/dashboard/sessions", "routes/app/sessions.tsx"),
+		route("/dashboard/profiles", "routes/app/profiles.tsx"),
+		route("/dashboard/billing", "routes/app/billing.tsx"),
+		route("/dashboard/account", "routes/app/account.tsx"),
+		// The API hands out links to /vault, so it keeps its address.
+		route("/vault", "routes/app/vault.tsx"),
+		layout("routes/app/admin.tsx", [
+			route("/admin", "routes/app/admin-overview.tsx"),
+			route("/admin/accounts", "routes/app/admin-accounts.tsx"),
+			route("/admin/sessions", "routes/app/admin-sessions.tsx"),
+			route("/admin/system", "routes/app/admin-system.tsx")
+		])
+	]),
+	route("/handoff/:token", "routes/handoff.tsx"),
 	route("*", "routes/not-found.tsx")
 ] satisfies RouteConfig;

@@ -96,7 +96,9 @@ struct Dom {
 
 impl Dom {
     async fn capture(s: &Session, frame: Option<&str>, origin: (f64, f64), viewport: (f64, f64)) -> Dom {
-        let Ok(snap) = s.call_in(frame, "DOMSnapshot.captureSnapshot", json!({ "computedStyles": ["cursor", "display"], "includeDOMRects": true })).await else { return Dom::default() };
+        let Ok(mut snap) = s.call_in(frame, "DOMSnapshot.captureSnapshot", json!({ "computedStyles": ["cursor", "display"], "includeDOMRects": true })).await else { return Dom::default() };
+        // Passwords typed for the caller are gone from the page's text before any of it is read.
+        super::login::hide(&mut snap["strings"], &s.held_secrets().await);
         let strings: Vec<&str> = snap["strings"].as_array().map(|a| a.iter().map(|v| v.as_str().unwrap_or("")).collect()).unwrap_or_default();
         let st = |v: &Value| v.as_i64().and_then(|i| usize::try_from(i).ok()).and_then(|i| strings.get(i).copied()).unwrap_or("");
         let docs = snap["documents"].as_array().cloned().unwrap_or_default();
@@ -333,7 +335,9 @@ struct Ctx {
 async fn read_tree(s: &Session, src: &Source<'_>, dom: &Dom, viewport: (f64, f64), items: &mut Vec<Item>, secrets: &mut HashSet<String>) {
     let cdp = src.placed.map(|p| p.frame.session.as_str());
     let params = src.frame_id.map(|id| json!({ "frameId": id })).unwrap_or_else(|| json!({}));
-    let Ok(ax) = s.call_in(cdp, "Accessibility.getFullAXTree", params).await else { return };
+    let Ok(mut ax) = s.call_in(cdp, "Accessibility.getFullAXTree", params).await else { return };
+    // Passwords typed for the caller are taken out before a name is shortened, so no part of one survives the cut.
+    super::login::hide(&mut ax, &s.held_secrets().await);
     let nodes = ax["nodes"].as_array().cloned().unwrap_or_default();
     let id_of = |n: &Value| n["nodeId"].as_str().unwrap_or_default().to_string();
     let role_of = |n: &Value| n["role"]["value"].as_str().unwrap_or_default().to_string();
@@ -798,7 +802,7 @@ const MORE_BELOW: &str = "↓ more below";
 /// What every answer carries: where the page is, notes, and the text.
 async fn answer(s: &Session, r: &Reading, text: String, controls: usize) -> Value {
     let notes: Vec<String> = std::mem::take(&mut *s.notes.lock().await);
-    json!({ "url": r.url, "title": r.title, "controls": controls, "bytes": text.len(), "text": text, "notes": notes, "more_above": r.more_above, "more_below": r.more_below })
+    s.hide(json!({ "url": r.url, "title": r.title, "controls": controls, "bytes": text.len(), "text": text, "notes": notes, "more_above": r.more_above, "more_below": r.more_below })).await
 }
 
 /// Records what the agent has now been shown. `screen`: these lines are the whole screen.

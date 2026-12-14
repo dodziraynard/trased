@@ -2,6 +2,8 @@
 //! leased from it, and what a session can do with its page.
 
 pub mod blocklist;
+pub mod handoff;
+pub mod login;
 pub mod net;
 pub mod page;
 pub mod pool;
@@ -27,6 +29,8 @@ pub struct Browser {
     pub idle: Duration,
     /// A session is closed at this age whatever it is doing.
     pub max_age: Duration,
+    /// Seals saved profiles at rest, when a vault key is set.
+    pub vault: Option<Arc<crate::vault::Vault>>,
 }
 
 impl Browser {

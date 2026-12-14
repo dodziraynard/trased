@@ -165,7 +165,7 @@ export const landingPages: LandingPage[] = [
 						["Where the browser runs", "Your machine", "Trased's cloud"],
 						["Setup", "Node.js, npx and a browser download", "One URL"],
 						["Works from Claude on the web or a phone", "No, it needs a local process", "Yes"],
-						["Tools", "25+ across several capability groups", "16: open, look, scroll, find, read, click, hover, drag, type, select, upload, press, navigate, tab, screenshot, close"],
+						["Tools", "25+ across several capability groups", "19: open, look, scroll, find, read, click, hover, drag, type, select, upload, press, navigate, tab, screenshot, login, handoff, handoff_wait, close"],
 						["Cookie banners", "The agent clicks them away", "Accepted for the agent"],
 						["Price", "Free and open source", "Free for 100 minutes a month, then from $19"]
 					],

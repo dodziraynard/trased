@@ -4,14 +4,14 @@ use std::time::Duration;
 use axum::Router;
 use axum::extract::{DefaultBodyLimit, State};
 use axum::http::StatusCode;
-use axum::routing::{delete, get, post};
+use axum::routing::{delete, get, post, put};
 use tower_http::cors::{Any, CorsLayer};
 use tower_http::trace::TraceLayer;
 
 use super::config::ServerConfig;
 use super::handlers::{sessions, waitlist};
 use super::mcp;
-use super::{account, admin, billing, login};
+use super::{account, admin, billing, login, vault};
 use super::state::AppState;
 
 pub fn router(state: Arc<AppState>) -> Router {
@@ -34,11 +34,16 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/v1/sessions/{id}/navigate", post(sessions::navigate))
         .route("/v1/sessions/{id}/look", get(sessions::look))
         .route("/v1/sessions/{id}/act", post(sessions::act))
+        .route("/v1/sessions/{id}/login", post(sessions::login))
+        .route("/v1/sessions/{id}/handoff", post(super::handoff::start).get(super::handoff::status))
+        .route("/api/handoff/{token}/ws", get(super::handoff::live))
+        .route("/api/handoff-view/ws", get(super::handoff::live_view))
         .route("/v1/sessions/{id}/screenshot", get(sessions::screenshot))
         .route("/v1/sessions/{id}/markdown", get(sessions::markdown))
         .route("/v1/capture", post(sessions::capture))
         .route("/v1/profiles", get(sessions::profiles))
         .route("/v1/profiles/{name}", delete(sessions::delete_profile))
+        .route("/v1/logins", get(sessions::logins))
         .route("/v1/sessions/{id}/snapshots", post(sessions::snapshot))
         // Signing in, and the dashboard's account API
         .route("/api/auth/providers", get(login::providers))
@@ -51,6 +56,12 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/api/auth/me", get(account::get))
         .route("/api/keys", get(account::keys).post(account::create_key))
         .route("/api/keys/{id}", delete(account::revoke_key))
+        .route("/api/activity", get(account::activity))
+        .route("/api/profiles", get(account::profiles))
+        .route("/api/profiles/{name}", delete(account::delete_profile))
+        .route("/api/vault", get(vault::overview))
+        .route("/api/vault/logins", post(vault::add).delete(vault::delete))
+        .route("/api/vault/logins/access", put(vault::set_access))
         .route("/api/billing/create-checkout-session", post(billing::checkout))
         .route("/api/billing/create-portal-session", post(billing::portal))
         .route("/api/webhooks/stripe", post(billing::webhook))
@@ -85,9 +96,10 @@ pub async fn serve(config: ServerConfig) -> anyhow::Result<()> {
     if orphans > 0 {
         tracing::info!(orphans, "closed session records left open by a previous run");
     }
+    crate::db::handoffs::close_orphans(&db).await?;
     browser.spawn_reaper(db.clone());
     tracing::info!(slots = browser.pool.len(), "browser pool ready");
-    let state = Arc::new(AppState { db, browser, config: Arc::new(config), codes: Default::default(), oauth_states: Default::default() });
+    let state = Arc::new(AppState { db, browser, config: Arc::new(config), codes: Default::default(), view_tickets: Default::default(), oauth_states: Default::default() });
 
     let listener = tokio::net::TcpListener::bind(("0.0.0.0", port)).await?;
     tracing::info!(port, "trased-api listening");

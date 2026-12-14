@@ -49,6 +49,30 @@ pub struct Session {
     pub profile: Option<(String, String)>,
     /// Local storage of the sites visited, by origin, kept for the profile.
     pub storage: Mutex<HashMap<String, serde_json::Map<String, Value>>>,
+    /// Passwords typed into this session's pages on the caller's behalf. They are taken out of everything the session returns.
+    secrets: Mutex<Vec<super::login::Secret>>,
+    /// The hand-off in progress, while a person has the browser.
+    pub handoff: Mutex<Option<Handoff>>,
+    /// The last hand-off and how it ended, for the agent that asks afterwards.
+    pub handoff_last: Mutex<Option<(String, &'static str)>>,
+    /// The id of the ended hand-off whose outcome the agent has already been told.
+    pub handoff_told: Mutex<Option<String>>,
+}
+
+/// A hand-off in progress: the agent has stepped back and its person has, or is about to take, the browser.
+pub struct Handoff {
+    pub id: String,
+    /// What the agent asked the person to do, in the agent's words.
+    pub reason: String,
+    pub created: Instant,
+    /// When the person opened the link.
+    pub opened: Option<Instant>,
+    /// Told to everyone waiting when it ends: "done", "cancelled" or "expired".
+    pub ended: tokio::sync::watch::Sender<Option<&'static str>>,
+    /// The script added to the page for the person's view, to take out again afterwards.
+    pub script: Option<String>,
+    /// Whether the person's view is connected right now. One view at a time.
+    pub live: bool,
 }
 
 /// A tab of the session. Each keeps its own ids and what was last shown of it, so
@@ -170,6 +194,27 @@ impl Session {
         }
     }
 
+    /// Keeps a secret out of everything this session returns from now on.
+    pub async fn hold_secret(&self, secret: &str) {
+        let mut held = self.secrets.lock().await;
+        if !held.iter().any(|s| s.is(secret))
+            && let Some(secret) = super::login::Secret::new(secret)
+        {
+            held.push(secret);
+        }
+    }
+
+    /// The secrets held, to hide them from what is about to be returned.
+    pub async fn held_secrets(&self) -> Vec<super::login::Secret> {
+        self.secrets.lock().await.clone()
+    }
+
+    /// Removes held secrets from a value on its way out.
+    pub async fn hide(&self, mut value: Value) -> Value {
+        super::login::hide(&mut value, &self.held_secrets().await);
+        value
+    }
+
     pub async fn touch(&self) {
         *self.last_used.lock().await = Instant::now();
     }
@@ -289,7 +334,7 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
                 return Err(OpenError::Rejected(format!("Profile \"{name}\" is in use by another session. Close that session first, or use a different profile.")));
             }
             let found = async {
-                let state = db::profiles::load(db, whose, name).await?;
+                let state = db::profiles::load(db, browser.vault.as_deref(), whose, name).await?;
                 let full = state.is_none() && db::profiles::count(db, whose).await? >= db::profiles::MAX;
                 anyhow::Ok((state, full))
             };
@@ -325,7 +370,7 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
     };
 
     let started = async {
-        let cdp = Cdp::connect(&ws).await?;
+        let cdp = Cdp::connect_with(&ws, browser.pool.token()).await?;
         let session = start(cdp, key_id, owner.clone(), slot, browser.accept_cookie_banners, &opts, profile.clone()).await?;
         if let Some(state) = &saved {
             super::profile::restore(&session, state).await?;
@@ -409,6 +454,10 @@ pub async fn start(
         block_ads: opts.block_ads,
         profile,
         storage: Mutex::default(),
+        secrets: Mutex::default(),
+        handoff: Mutex::default(),
+        handoff_last: Mutex::default(),
+        handoff_told: Mutex::default(),
     });
     watch(&session);
     page::prepare(&session, &sid, None).await?;
@@ -584,7 +633,7 @@ pub async fn tabs(s: &Session) -> Vec<Value> {
     let mut out = Vec::new();
     for (number, target_id, here) in tabs {
         let info = s.cdp.call("Target.getTargetInfo", json!({ "targetId": target_id }), None).await.unwrap_or_default();
-        out.push(json!({ "number": number, "title": info["targetInfo"]["title"], "url": info["targetInfo"]["url"], "in_use": here }));
+        out.push(s.hide(json!({ "number": number, "title": info["targetInfo"]["title"], "url": info["targetInfo"]["url"], "in_use": here })).await);
     }
     out
 }
@@ -601,12 +650,18 @@ pub async fn tab_list(s: &Session) -> String {
 /// Ends a session: the browser is killed and its profile wiped. Safe to call twice.
 pub async fn close(browser: &Browser, db: &PgPool, id: &str, reason: &str) {
     let Some(session) = browser.sessions.map.write().await.remove(id) else { return };
+    // Anyone waiting on a hand-off is told the session went away under it.
+    if let Some(handoff) = session.handoff.lock().await.take() {
+        db::handoffs::finish(db, &handoff.id, "session closed").await;
+        *session.handoff_last.lock().await = Some((handoff.id.clone(), "session closed"));
+        let _ = handoff.ended.send(Some("session closed"));
+    }
     // Before the browser is destroyed, keep what the next session with this profile starts from.
     if let Some((whose, name)) = &session.profile {
         let kept = async {
             let _turn = session.turn.lock().await;
             let state = tokio::time::timeout(Duration::from_secs(10), super::profile::capture(&session)).await??;
-            db::profiles::save(db, whose, name, &state).await
+            db::profiles::save(db, browser.vault.as_deref(), whose, name, &state).await
         };
         if let Err(e) = kept.await {
             tracing::warn!(session = id, profile = name, error = format!("{e:#}"), "profile not saved");

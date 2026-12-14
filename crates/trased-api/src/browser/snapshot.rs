@@ -128,8 +128,9 @@ pub async fn capture(s: &Session) -> anyhow::Result<Value> {
         elsewhere.push(json!({ "frame_id": placed.frame.frame_id, "title": placed.frame.title, "x": placed.x, "y": placed.y, "dom": dom, "ax": ax }));
     }
 
-    let shot = s.call("Page.captureScreenshot", json!({ "format": "png" })).await?;
-    Ok(json!({
+    let shot = page::capture_png(s, json!({ "format": "png" })).await?;
+    // A password typed for the caller is hidden wherever the page holds it, whatever kind of field it is in now.
+    Ok(s.hide(json!({
         "url": page["url"],
         "title": page["title"],
         "viewport": page["viewport"],
@@ -143,6 +144,7 @@ pub async fn capture(s: &Session) -> anyhow::Result<Value> {
         "frames": elsewhere,
         "screenshot": { "format": "png", "data": shot["data"] }
     }))
+    .await)
 }
 
 #[cfg(test)]

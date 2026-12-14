@@ -30,6 +30,9 @@ fn browser_error(e: anyhow::Error) -> Response {
     error(StatusCode::BAD_GATEWAY, format!("The browser could not do that: {e}"))
 }
 
+/// What an agent is told when it calls a session its person has taken over.
+pub const HANDED_OVER: &str = "A person has this browser for now, to do what only they can. Call handoff with its id to wait for them to finish.";
+
 /// The caller's session, with its turn taken and its idle clock reset.
 async fn owned(state: &AppState, headers: &HeaderMap, id: &str) -> Result<Arc<Session>, Response> {
     let key = api_key(state, headers).await?;
@@ -37,6 +40,10 @@ async fn owned(state: &AppState, headers: &HeaderMap, id: &str) -> Result<Arc<Se
         return Err(error(StatusCode::NOT_FOUND, "No such session. It may have closed after sitting idle."));
     };
     session.touch().await;
+    // While its person has the browser, the agent stays out: it would be reading what they type.
+    if crate::browser::handoff::active(&state.browser, &state.db, &session).await.is_some() {
+        return Err(error(StatusCode::CONFLICT, HANDED_OVER));
+    }
     Ok(session)
 }
 
@@ -237,6 +244,34 @@ pub async fn act(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(id
     }
 }
 
+#[derive(Debug, Deserialize)]
+pub struct LoginRequest {
+    /// "fill" or "create".
+    pub action: String,
+    /// The username or email. Needed for create; for fill only when the profile has several logins for the site.
+    pub username: Option<String>,
+    /// Ids from `look`, to say which fields when they are not found.
+    pub username_id: Option<i64>,
+    pub password_id: Option<i64>,
+    /// create only: letters and digits, for a site that rejected the first password.
+    #[serde(default)]
+    pub simple: bool,
+}
+
+/// POST /v1/sessions/{id}/login
+pub async fn login(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(id): Path<String>, Json(body): Json<LoginRequest>) -> Response {
+    let s = match owned(&state, &headers, &id).await {
+        Ok(s) => s,
+        Err(r) => return r,
+    };
+    let _turn = s.turn.lock().await;
+    let request = crate::browser::login::Request { action: &body.action, username: body.username.as_deref(), username_id: body.username_id, password_id: body.password_id, simple: body.simple, site_url: &state.config.site_url };
+    match crate::browser::login::login(&state.browser, &state.db, &s, request).await {
+        Ok(v) => Json(v).into_response(),
+        Err(e) => browser_error(e),
+    }
+}
+
 #[derive(Debug, Default, Deserialize)]
 pub struct ScreenshotQuery {
     /// The whole page from top to bottom, where the default is what is on screen.
@@ -399,6 +434,22 @@ pub async fn delete_profile(State(state): State<Arc<AppState>>, headers: HeaderM
     match db::profiles::delete(&state.db, &owner, &name).await {
         Ok(true) => StatusCode::NO_CONTENT.into_response(),
         Ok(false) => error(StatusCode::NOT_FOUND, "No such profile"),
+        Err(e) => server_error(e),
+    }
+}
+
+/// GET /v1/logins: the logins this key may sign in with. Never their passwords.
+pub async fn logins(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
+    let key = match api_key(&state, &headers).await {
+        Ok(k) => k,
+        Err(r) => return r,
+    };
+    let owner = match db::api_keys::owner(&state.db, &key).await {
+        Ok(user) => db::profiles::owner_of(user.as_deref(), &key),
+        Err(e) => return server_error(e),
+    };
+    match db::logins::list_for_key(&state.db, &owner, &key).await {
+        Ok(list) => Json(json!({ "logins": list })).into_response(),
         Err(e) => server_error(e),
     }
 }

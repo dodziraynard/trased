@@ -91,7 +91,37 @@ Authorization: Bearer YOUR_API_KEY
 | `navigate`   | Go to another URL in the same session, keeping its cookies and sign-in.                                                     |
 | `tab`        | List the session's tabs, or switch to one. A tab a link or sign-in popup opens is announced in the next answer, and when a popup closes itself, work goes back to the tab that opened it. |
 | `screenshot` | A PNG of the screen. Set `full_page` for the whole page.                                                                    |
+| `login`      | Fill a sign-in or sign-up form without seeing the password: `fill` types the login your vault holds for this site, `create` makes and saves a new one. |
+| `handoff`    | Hand the browser to you for a step only you can do, in the conversation or by link. What you type is never shown to the agent. |
+| `handoff_wait` | Wait for you to finish. Returns the moment you press Done.                                                                |
 | `close`      | End the session. A profile's cookies and sign-ins are saved first; the browser is destroyed with everything else in it.     |
+
+
+## Signing in
+
+Go to the site's sign-in or sign-up page and call `login`. Any session works, with or without a profile.
+
+- `create` with a `username` makes a strong password, saves it to your vault and types it into the form.
+- `fill` types the login your vault holds for that site.
+
+Your agent never sees the password, and neither does the app it runs in. Trased types it into the page, then removes it from everything the session returns: page text, markdown, addresses and screenshots. A login is only typed on the site it was saved for, only on an https page, and only into a password field.
+
+### The vault
+
+Your logins live in the [vault](https://trased.dev/vault), and you choose which agents may use each one. An agent is an API key, shown with the apps connected through it. A login an agent creates is open to that agent. A login you add yourself is open to the agents you tick.
+
+When an agent reaches a sign-in page and has no login it may use, `login` answers with a link. Open it and the vault shows the form with the site filled in and that agent ticked, or the saved login with one button to allow the agent. Then tell the agent to try again.
+
+## When your agent needs you
+
+Some steps are yours alone: signing in to an account of your own, approving a two-factor prompt, solving a CAPTCHA. For these your agent calls `handoff` and steps back until you are done.
+
+- **In the conversation.** In a chat app that shows MCP Apps, such as Claude, a card appears in the chat. Press **Open the browser** and your agent's browser fills the view. Tap, type and scroll as you would on the site, then press **Done**.
+- **By link.** Every hand-off also comes with a link. It opens the same browser in a tab on any device, signed in to your Trased account. The link stays good for 10 minutes.
+
+The bar at the top always shows the real site's address. What you type goes to the site and your agent can't see it; a password you type stays hidden from everything the agent reads afterwards. You have 15 minutes with the browser. Press **Done** and your agent carries on from the page you left. With a profile, the sign-in is saved at that moment, so next time there is nothing to hand over.
+
+If you press **Done** with a password typed and the site's own button not yet pressed, Trased asks before handing back.
 
 ## Staying signed in
 
@@ -121,6 +151,7 @@ Ask in your own words. Here are three things to try.
 
 - **Cookie banners** are accepted as pages load, so your agent sees the page.
 - **Passwords and one-time codes** your agent types never come back in what it reads.
+- **Steps only you can do** come to you as a hand-off, in the conversation or by link, and your agent waits.
 - **Private addresses** such as localhost and cloud metadata are refused.
 - **Sign-ins** are saved when a session with a profile closes, including one that times out.
 - **Idle sessions** close after 5 minutes without a call, and every session closes at 20 minutes.

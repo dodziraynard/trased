@@ -127,7 +127,8 @@ pub async fn info(s: &Session) -> anyhow::Result<Value> {
         .call("Runtime.evaluate", json!({ "expression": "JSON.stringify([location.href, document.title, innerWidth, innerHeight])", "returnByValue": true }))
         .await?;
     let parsed: Value = serde_json::from_str(r["result"]["value"].as_str().unwrap_or("[]")).unwrap_or(Value::Null);
-    Ok(json!({ "url": parsed[0], "title": parsed[1], "viewport": { "width": parsed[2], "height": parsed[3] } }))
+    // A form sent with GET puts what was typed in the address: a held password never leaves in it.
+    Ok(s.hide(json!({ "url": parsed[0], "title": parsed[1], "viewport": { "width": parsed[2], "height": parsed[3] } })).await)
 }
 
 pub async fn navigate(s: &Session, url: &str) -> anyhow::Result<Value> {
@@ -476,7 +477,7 @@ async fn aim(s: &Session, id: i64) -> anyhow::Result<Result<((f64, f64), Target)
         Some("OFFSCREEN") => Err(refused("This element is off screen and the page would not scroll to it. A dialog may have locked the page: deal with that first.")),
         Some(what) => {
             let close = closer(s, &t).await.map(|c| format!(" Close it with {c} first.")).unwrap_or_default();
-            Err(refused(format!("covered: {what} is on top of this element.{close}")))
+            Err(s.hide(refused(format!("covered: {what} is on top of this element.{close}"))).await)
         }
         None => Ok(((x, y), t)),
     })
@@ -707,7 +708,7 @@ pub async fn select(s: &Session, id: i64, option: &str) -> anyhow::Result<Value>
         Some(error @ ("no option" | "several")) => {
             let options: Vec<&str> = r["options"].as_array().into_iter().flatten().filter_map(Value::as_str).collect();
             let which = if error == "several" { "Several options say" } else { "No option says" };
-            return Ok(refused(format!("{which} \"{option}\": {}. Give the whole option.", options.join(" | "))));
+            return Ok(s.hide(refused(format!("{which} \"{option}\": {}. Give the whole option.", options.join(" | ")))).await);
         }
         Some("disabled") => return Ok(refused("That can't be chosen: the page has it turned off.")),
         _ => {}
@@ -867,13 +868,133 @@ pub async fn type_text(s: &Session, id: i64, text: &str) -> anyhow::Result<Value
     if s.call_in(frame, "DOM.focus", json!({ "backendNodeId": t.node })).await.is_err() {
         return Ok(refused(NOT_A_FIELD));
     }
-    let obj = s.call_in(frame, "DOM.resolveNode", json!({ "backendNodeId": t.node })).await?;
-    let field = s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": obj["object"]["objectId"], "functionDeclaration": TAKES_TEXT, "returnByValue": true })).await?;
-    if field["result"]["value"] != true {
+    if !replace_contents(s, frame, t.node, text).await? {
         return Ok(refused(NOT_A_FIELD));
     }
-    s.call_in(frame, "Input.insertText", json!({ "text": text })).await?;
     done(s).await
+}
+
+/// Selects what a focused field holds and types over it. False, with nothing typed, when it can't take text.
+async fn replace_contents(s: &Session, frame: Option<&str>, node: i64, text: &str) -> anyhow::Result<bool> {
+    let obj = s.call_in(frame, "DOM.resolveNode", json!({ "backendNodeId": node })).await?;
+    let field = s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": obj["object"]["objectId"], "functionDeclaration": TAKES_TEXT, "returnByValue": true })).await?;
+    if field["result"]["value"] != true {
+        return Ok(false);
+    }
+    s.call_in(frame, "Input.insertText", json!({ "text": text })).await?;
+    Ok(true)
+}
+
+/// Types into a field of the page's own document, by node. Used for logins, which are never typed into a frame from another site.
+pub async fn put(s: &Session, node: i64, text: &str) -> anyhow::Result<()> {
+    s.call("DOM.focus", json!({ "backendNodeId": node })).await?;
+    anyhow::ensure!(replace_contents(s, None, node, text).await?, "that field can't take text");
+    Ok(())
+}
+
+/// Whether a node is a password field right now: nothing else is given a stored password.
+async fn password_field(s: &Session, node: i64) -> bool {
+    let Ok(d) = s.call("DOM.describeNode", json!({ "backendNodeId": node })).await else { return false };
+    let attrs: Vec<&str> = d["node"]["attributes"].as_array().map(|a| a.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
+    d["node"]["nodeName"].as_str().is_some_and(|n| n.eq_ignore_ascii_case("input")) && attrs.chunks(2).any(|p| p[0].eq_ignore_ascii_case("type") && p.get(1).is_some_and(|v| v.eq_ignore_ascii_case("password")))
+}
+
+/// The fields a login goes into, as nodes of the page's own document.
+pub struct LoginFields {
+    pub username: Option<i64>,
+    pub passwords: Vec<i64>,
+}
+
+/// Finds the visible sign-in or sign-up fields. `[username or null, ...password fields]`.
+/// Open shadow roots are searched; fields that are hidden, disabled or read-only are not counted.
+const FIND_LOGIN_FIELDS: &str = r#"(function(creating) {
+  const all = [];
+  const walk = (root) => {
+    for (const el of root.querySelectorAll('input')) all.push(el);
+    for (const el of root.querySelectorAll('*')) if (el.shadowRoot) walk(el.shadowRoot);
+  };
+  walk(document);
+  const shown = (el) => {
+    const r = el.getBoundingClientRect(), st = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && st.visibility !== 'hidden' && st.display !== 'none' && !el.disabled && !el.readOnly;
+  };
+  const inputs = all.filter(shown);
+  const hint = (el) => ((el.autocomplete || '') + ' ' + (el.name || '') + ' ' + (el.id || '')).toLowerCase();
+  const texty = (el) => ['email', 'text', 'tel', ''].includes((el.getAttribute('type') || '').toLowerCase());
+  let passwords = inputs.filter((el) => el.type === 'password');
+  if (creating) passwords = passwords.filter((el) => !hint(el).includes('current-password')).slice(0, 2);
+  else passwords = (passwords.filter((el) => !hint(el).includes('new-password')).length ? passwords.filter((el) => !hint(el).includes('new-password')) : passwords).slice(0, 1);
+  let user = null;
+  if (passwords.length) {
+    for (let i = inputs.indexOf(passwords[0]) - 1; i >= 0; i--) if (texty(inputs[i])) { user = inputs[i]; break; }
+  } else {
+    const named = inputs.filter((el) => texty(el) && /user|email|login/.test(hint(el)));
+    const texts = inputs.filter(texty);
+    user = named[0] || (texts.length === 1 ? texts[0] : null);
+  }
+  return [user, ...passwords];
+})"#;
+
+/// The fields for a login. The outer error is the browser failing; the inner one is a reason to give the caller.
+pub async fn login_fields(s: &Session, creating: bool, username_id: Option<i64>, password_id: Option<i64>) -> anyhow::Result<Result<LoginFields, String>> {
+    // Ids from the caller: they must be in the page's own document and, for the password, a password field.
+    let own = |id: i64| async move {
+        match target(s, id).await {
+            Some(Target { frame: None, node }) => Ok(node),
+            Some(_) => Err("That field is in a frame from another site. A login is only typed into the page it was saved for.".to_string()),
+            None => Err("No element with that id is on the page. Look again.".to_string()),
+        }
+    };
+    let mut fields = LoginFields { username: None, passwords: Vec::new() };
+    if let Some(id) = username_id {
+        match own(id).await {
+            Ok(node) => fields.username = Some(node),
+            Err(why) => return Ok(Err(why)),
+        }
+    }
+    if let Some(id) = password_id {
+        match own(id).await {
+            Ok(node) => fields.passwords.push(node),
+            Err(why) => return Ok(Err(why)),
+        }
+    }
+    if username_id.is_none() || password_id.is_none() {
+        // In a world of its own, so the page's scripts can neither see nor change the search.
+        let tree = s.call("Page.getFrameTree", json!({})).await?;
+        let frame_id = tree["frameTree"]["frame"]["id"].as_str().unwrap_or_default();
+        let world = s.call("Page.createIsolatedWorld", json!({ "frameId": frame_id, "worldName": "trased-login" })).await?;
+        let found = s
+            .call("Runtime.evaluate", json!({ "expression": format!("{FIND_LOGIN_FIELDS}({creating})"), "contextId": world["executionContextId"], "returnByValue": false }))
+            .await?;
+        let mut nodes: Vec<Option<i64>> = Vec::new();
+        if let Some(array) = found["result"]["objectId"].as_str() {
+            let props = s.call("Runtime.getProperties", json!({ "objectId": array, "ownProperties": true })).await?;
+            let mut items: Vec<(usize, Option<i64>)> = Vec::new();
+            for p in props["result"].as_array().into_iter().flatten() {
+                let Some(index) = p["name"].as_str().and_then(|n| n.parse::<usize>().ok()) else { continue };
+                let node = match p["value"]["objectId"].as_str() {
+                    Some(object) => s.call("DOM.describeNode", json!({ "objectId": object })).await.ok().and_then(|d| d["node"]["backendNodeId"].as_i64()),
+                    None => None,
+                };
+                items.push((index, node));
+            }
+            items.sort_by_key(|(i, _)| *i);
+            nodes = items.into_iter().map(|(_, n)| n).collect();
+        }
+        if username_id.is_none() {
+            fields.username = nodes.first().copied().flatten();
+        }
+        if password_id.is_none() {
+            fields.passwords = nodes.iter().skip(1).filter_map(|n| *n).collect();
+        }
+    }
+    // Whatever found them, a password goes only into a password field.
+    for node in &fields.passwords {
+        if !password_field(s, *node).await {
+            return Ok(Err("That is not a password field. A saved password is only typed into a password field.".to_string()));
+        }
+    }
+    Ok(Ok(fields))
 }
 
 /// Presses one of the keys a form needs.
@@ -921,8 +1042,79 @@ pub async fn screenshot(s: &Session, full_page: bool) -> anyhow::Result<Vec<u8>>
         params["captureBeyondViewport"] = json!(true);
         params["clip"] = json!({ "x": 0, "y": 0, "width": w.max(s.viewport.0 as f64), "height": h.clamp(1.0, MAX_FULL_PAGE), "scale": 1 });
     }
-    let r = s.call("Page.captureScreenshot", params).await?;
+    let r = capture_png(s, params).await?;
     Ok(base64::engine::general_purpose::STANDARD.decode(r["data"].as_str().unwrap_or_default())?)
+}
+
+/// Covers or uncovers fields that hold a held password, and says whether one is showing as page text.
+/// Field text is drawn as dots, the way a password field draws it, so a "show password" toggle reveals nothing in a picture.
+const MASK_SECRETS: &str = r#"(function(secrets, on) {
+  const kept = (globalThis.__trasedMasked ||= new Map());
+  let asText = false;
+  const walk = (root) => {
+    for (const el of root.querySelectorAll('input, textarea')) {
+      if (on) {
+        if (typeof el.value === 'string' && secrets.some((x) => el.value.includes(x))) {
+          kept.set(el, [el.style.getPropertyValue('-webkit-text-security'), el.style.getPropertyPriority('-webkit-text-security')]);
+          el.style.setProperty('-webkit-text-security', 'disc', 'important');
+        }
+      } else if (kept.has(el)) {
+        const [value, priority] = kept.get(el);
+        if (value) el.style.setProperty('-webkit-text-security', value, priority); else el.style.removeProperty('-webkit-text-security');
+        kept.delete(el);
+      }
+    }
+    for (const el of root.querySelectorAll('*')) if (el.shadowRoot) walk(el.shadowRoot);
+  };
+  walk(document);
+  if (on && document.documentElement) asText = secrets.some((x) => (document.documentElement.innerText || '').includes(x));
+  return asText;
+})"#;
+
+/// A screenshot with every held password drawn as dots. Refused when one is written out as page text,
+/// where it can't be covered.
+pub(super) async fn capture_png(s: &Session, params: Value) -> anyhow::Result<Value> {
+    let secrets = s.held_secrets().await;
+    if secrets.is_empty() {
+        return s.call("Page.captureScreenshot", params).await;
+    }
+    let list = serde_json::to_string(&secrets.iter().map(|s| s.value()).collect::<Vec<_>>())?;
+    // Every document of the page: its own and same-site frames each in a world the page's scripts can't reach,
+    // and frames from other sites through their own sessions.
+    let mut worlds: Vec<(Option<String>, Option<i64>)> = Vec::new();
+    let tree = s.call("Page.getFrameTree", json!({})).await?;
+    let mut ids = vec![tree["frameTree"]["frame"]["id"].as_str().unwrap_or_default().to_string()];
+    child_frame_ids(&tree["frameTree"], &mut ids);
+    let attached: Vec<super::session::Frame> = s.frames.lock().await.clone();
+    for id in ids.iter().filter(|id| !attached.iter().any(|f| &f.frame_id == *id)) {
+        if let Ok(world) = s.call("Page.createIsolatedWorld", json!({ "frameId": id, "worldName": "trased-mask" })).await {
+            worlds.push((None, world["executionContextId"].as_i64()));
+        }
+    }
+    worlds.extend(attached.iter().map(|f| (Some(f.session.clone()), None)));
+
+    let run = |on: bool, world: (Option<String>, Option<i64>)| {
+        let list = list.clone();
+        async move {
+            let mut params = json!({ "expression": format!("{MASK_SECRETS}({list}, {on})"), "returnByValue": true });
+            if let Some(context) = world.1 {
+                params["contextId"] = json!(context);
+            }
+            s.call_in(world.0.as_deref(), "Runtime.evaluate", params).await.map(|r| r["result"]["value"].as_bool() == Some(true)).unwrap_or(false)
+        }
+    };
+    let mut as_text = false;
+    for world in &worlds {
+        as_text |= run(true, world.clone()).await;
+    }
+    let shot = if as_text { None } else { Some(s.call("Page.captureScreenshot", params).await) };
+    for world in &worlds {
+        run(false, world.clone()).await;
+    }
+    match shot {
+        Some(shot) => shot,
+        None => anyhow::bail!("a saved password is written out as text on this page, so a picture of it would show the password. Use look or read instead"),
+    }
 }
 
 /// The page's visible content as plain HTML, ready for a markdown converter.
@@ -982,9 +1174,17 @@ pub async fn markdown(s: &Session, max_chars: usize) -> anyhow::Result<Value> {
     if let Some(problem) = r["exceptionDetails"]["text"].as_str() {
         anyhow::bail!("the page could not be read ({problem})");
     }
-    let html = r["result"]["value"].as_str().unwrap_or_default().to_string();
+    let secrets = s.held_secrets().await;
+    // Hidden in the HTML, before the converter rewrites it, and again in what the converter made.
+    // The stand-in is a plain word here, because the converter would escape the brackets of the usual one.
+    const STAND_IN: &str = "TRASEDHIDDENVALUE";
+    let html = super::login::hide_in(r["result"]["value"].as_str().unwrap_or_default(), &secrets);
+    let html = if secrets.is_empty() { html } else { html.replace(super::login::HIDDEN, STAND_IN) };
     // A large page takes real time to convert: keep it off the async workers.
     let full = tokio::task::spawn_blocking(move || to_markdown(&html)).await??;
+    // Hidden before the cut, so no part of a held password is left at the end.
+    let full = super::login::hide_in(&full, &secrets);
+    let full = if secrets.is_empty() { full } else { full.replace(STAND_IN, super::login::HIDDEN) };
     let cut: String = full.chars().take(max_chars).collect();
     let truncated = cut.len() < full.len();
     Ok(json!({ "url": page["url"], "title": page["title"], "markdown": cut, "truncated": truncated }))

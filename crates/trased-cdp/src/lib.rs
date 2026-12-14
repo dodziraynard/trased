@@ -11,6 +11,7 @@ use futures_util::{SinkExt, StreamExt};
 use serde_json::{Value, json};
 use tokio::sync::{Mutex, broadcast, mpsc, oneshot};
 use tokio_tungstenite::tungstenite::Message;
+use tokio_tungstenite::tungstenite::client::IntoClientRequest;
 use tokio_tungstenite::tungstenite::protocol::WebSocketConfig;
 
 /// How long a single call may take before it is given up on.
@@ -40,7 +41,16 @@ pub struct Cdp {
 
 impl Cdp {
     pub async fn connect(url: &str) -> anyhow::Result<Arc<Cdp>> {
-        let (ws, _) = tokio_tungstenite::connect_async_with_config(url, Some(ws_config()), false).await?;
+        Self::connect_with(url, None).await
+    }
+
+    /// Connects, sending `bearer` as the Authorization header when the endpoint asks for a token.
+    pub async fn connect_with(url: &str, bearer: Option<&str>) -> anyhow::Result<Arc<Cdp>> {
+        let mut request = url.into_client_request()?;
+        if let Some(token) = bearer {
+            request.headers_mut().insert("authorization", format!("Bearer {token}").parse()?);
+        }
+        let (ws, _) = tokio_tungstenite::connect_async_with_config(request, Some(ws_config()), false).await?;
         let (mut sink, mut stream) = ws.split();
         let (out, mut out_rx) = mpsc::unbounded_channel::<Message>();
         let pending: Pending = Arc::new(Mutex::new(HashMap::new()));

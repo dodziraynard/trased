@@ -4,12 +4,14 @@ pub mod auth;
 pub mod billing;
 pub mod config;
 pub mod handlers;
+pub mod handoff;
 pub mod login;
 pub mod mcp;
 pub mod plans;
 pub mod resend;
 pub mod routes;
 pub mod state;
+pub mod vault;
 
 pub use config::ServerConfig;
 pub use routes::serve;

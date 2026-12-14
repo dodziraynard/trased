@@ -108,6 +108,7 @@ A refused request answers with its reason as \`{ "error": "..." }\`.
 | \`401\` | No API key, or one that is wrong or revoked. |
 | \`402\` | Your plan's limit: all its browsers are in use, or this month's browser time is used up. The message says which. |
 | \`404\` | No such session. It may have closed after sitting idle. |
+| \`409\` | A person has this session's browser for a [hand-off](#tag/hand-off). Wait for it to end. |
 | \`502\` | The browser could not do it, such as a page that would not open. |
 | \`503\` | No browser is free right now. Try again shortly. |`;
 
@@ -157,9 +158,18 @@ export const openapi = {
 		{ name: "Look and act", description: "Read what is on screen, then click, hover, drag, type, choose, upload and press keys." },
 		{ name: "Outputs", description: "Take the page away: as markdown, as a picture, or whole." },
 		{
+			name: "Hand-off",
+			description:
+				"For a step only a person can do: signing in to an account of their own, a two-factor prompt, a CAPTCHA. The agent hands its browser to the person who owns the key, waits, and carries on from the page they leave."
+		},
+		{
 			name: "Profiles",
 			description:
-				"Saved sign-ins. A profile holds the cookies and site storage a session ended with, under a name you choose, and belongs to your account."
+				"A browser that stays signed in. A profile holds the cookies and site storage a session ended with, under a name you choose, and belongs to your account."
+		},
+		{
+			name: "Vault",
+			description: `The logins your account holds. Each one lists the API keys that may sign in with it, and starts with the key that created it or the ones you tick on the [Vault page](${SITE}/vault). Passwords go in and are typed into sites; they are never returned.`
 		}
 	],
 	paths: {
@@ -386,6 +396,133 @@ export const openapi = {
 				}
 			}
 		},
+		"/v1/sessions/{id}/login": {
+			post: {
+				tags: ["Look and act"],
+				operationId: "login",
+				summary: "Sign in or sign up",
+				description:
+					"Fills the sign-in or sign-up form on screen without the password ever leaving Trased. `create` makes a strong password, saves it to your account's vault and types it into the password fields; the key that created it can use it from then on. `fill` types the login the vault holds for this site, when this key is on that login's access list. It works in any session, with or without a profile. A login is only typed on the site it was saved for, only on an https page, and only into a password field. From then on the password is removed from everything the session returns. Click the form's own button afterwards. When nothing is saved for the site, or this key has not been given the login, `error` says which and ends with a link to the Vault page: pass it to the account's owner, who adds the login or allows the key there, then call again.",
+				parameters: [sessionId],
+				requestBody: {
+					required: true,
+					content: {
+						"application/json": {
+							schema: { $ref: "#/components/schemas/LoginRequest" },
+							examples: {
+								create: { summary: "Sign up", value: { action: "create", username: "ada@acme.com" } },
+								fill: { summary: "Sign in", value: { action: "fill" } }
+							}
+						}
+					}
+				},
+				responses: {
+					"200": {
+						description: "What was filled, or why nothing was.",
+						content: {
+							"application/json": {
+								schema: { $ref: "#/components/schemas/LoginResult" },
+								examples: {
+									filled: {
+										summary: "Filled",
+										value: {
+											ok: true,
+											site: "example.com",
+											username: "ada@acme.com",
+											filled: ["username", "password"],
+											url: "https://app.example.com/login",
+											title: "Sign in"
+										}
+									},
+									refused: {
+										summary: "Refused",
+										value: {
+											ok: false,
+											error:
+												"No login is saved for example.net. A login saved for one site is never used on another. Ask the person you work for to add it here, then try again: https://trased.dev/vault?add=example.net&agent=key_8f2c1d"
+										}
+									}
+								}
+							}
+						}
+					},
+					...refusals
+				}
+			}
+		},
+		"/v1/sessions/{id}/handoff": {
+			post: {
+				tags: ["Hand-off"],
+				operationId: "startHandoff",
+				summary: "Hand the browser to a person",
+				description: `Starts a hand-off and returns a link. Give the link to the person who owns this key: it opens this session's browser on their own device, signed in to their Trased account, with the real site's address always in view. They tap, type and scroll as they would on the site and press Done. What they type is never returned to you, and a password they type is removed from everything the session returns afterwards.\n\nThe link stays good for 10 minutes, and the person has 15 minutes once it is open. Until the hand-off ends, every other call on this session answers \`409\`. With a profile, the sign-in is saved the moment they press Done.\n\nOver [MCP](${SITE}/docs/mcp) the same hand-off can show inside the conversation, with no link to open.`,
+				parameters: [sessionId],
+				requestBody: {
+					required: false,
+					content: {
+						"application/json": {
+							schema: {
+								type: "object",
+								properties: {
+									reason: { type: "string", maxLength: 300, description: "One line the person sees, saying what you need them to do." }
+								}
+							},
+							example: { reason: "Sign in to Acme so I can download the March invoice" }
+						}
+					}
+				},
+				responses: {
+					"201": {
+						description: "The hand-off has started.",
+						content: {
+							"application/json": {
+								schema: { $ref: "#/components/schemas/Handoff" },
+								example: {
+									id: "h4nd0ffId8f2c1dQ",
+									status: "waiting",
+									url: `${SITE}/handoff/3b1f…e9a2`,
+									open_within_seconds: 600
+								}
+							}
+						}
+					},
+					"200": {
+						description: "A hand-off is already open on this session. Its link was returned when it started.",
+						content: { "application/json": { schema: { $ref: "#/components/schemas/Handoff" }, example: { id: "h4nd0ffId8f2c1dQ", status: "waiting" } } }
+					},
+					"400": error("This key can't hand off.", "A hand-off goes to the account that owns the key, and this key has no account. Use a key made in the dashboard."),
+					...refusals
+				}
+			},
+			get: {
+				tags: ["Hand-off"],
+				operationId: "handoffStatus",
+				summary: "Wait for the person",
+				description:
+					"Says how a hand-off stands. With `wait`, the call holds for up to that many seconds and answers the moment the person finishes, so a loop of these calls learns at once without asking often.",
+				parameters: [
+					sessionId,
+					{ name: "id", in: "query", required: true, schema: { type: "string" }, description: "The hand-off's id." },
+					{ name: "wait", in: "query", schema: { type: "integer", minimum: 0, maximum: 50, default: 0 }, description: "Seconds to wait for it to end." }
+				],
+				responses: {
+					"200": {
+						description: "How it stands.",
+						content: {
+							"application/json": {
+								schema: { $ref: "#/components/schemas/Handoff" },
+								examples: {
+									waiting: { summary: "Still with the person", value: { id: "h4nd0ffId8f2c1dQ", status: "waiting" } },
+									done: { summary: "Finished", value: { id: "h4nd0ffId8f2c1dQ", status: "done" } }
+								}
+							}
+						}
+					},
+					"401": refusals["401"],
+					"404": error("No such session, or no hand-off with that id on it.", "This session has no hand-off with that id.")
+				}
+			}
+		},
 		"/v1/sessions/{id}/markdown": {
 			get: {
 				tags: ["Outputs"],
@@ -491,12 +628,47 @@ export const openapi = {
 				tags: ["Profiles"],
 				operationId: "deleteProfile",
 				summary: "Delete a profile",
-				description: "Erases the profile and the sign-ins it holds. The next session with that name starts empty.",
+				description:
+					"Erases the profile and the sign-ins it holds. The next session with that name starts empty. Logins in the vault stay.",
 				parameters: [{ name: "name", in: "path", required: true, schema: { $ref: "#/components/schemas/ProfileName" } }],
 				responses: {
 					"204": { description: "Deleted." },
 					"401": refusals["401"],
 					"404": error("No profile has that name.", "No such profile")
+				}
+			}
+		},
+		"/v1/logins": {
+			get: {
+				tags: ["Vault"],
+				operationId: "listLogins",
+				summary: "List the logins this key can use",
+				description:
+					"The logins in the account's vault that this API key is on the access list of: where and for whom. Passwords are never returned. The account's owner adds logins, chooses which keys may use each, and deletes them on the Vault page.",
+				responses: {
+					"200": {
+						description: "The logins.",
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									properties: { logins: { type: "array", items: { $ref: "#/components/schemas/Login" } } }
+								},
+								example: {
+									logins: [
+										{
+											site: "example.com",
+											username: "ada@acme.com",
+											source: "generated",
+											created_at: "2026-12-14T18:02:11Z",
+											last_used_at: "2026-12-14T18:30:40Z"
+										}
+									]
+								}
+							}
+						}
+					},
+					"401": refusals["401"]
 				}
 			}
 		}
@@ -645,6 +817,65 @@ export const openapi = {
 					key: { type: "string", enum: ["Enter", "Tab", "Escape"], description: "For `press`." },
 					direction: { type: "string", enum: ["down", "up"], description: "For `scroll`. Down when left out." },
 					tab: { type: "integer", description: "The number of the tab to switch to. For `tab`; left out, the tabs are listed." }
+				}
+			},
+			Handoff: {
+				type: "object",
+				required: ["id", "status"],
+				properties: {
+					id: { type: "string", description: "The hand-off's id, to wait with." },
+					status: {
+						type: "string",
+						enum: ["waiting", "done", "cancelled", "expired", "session closed"],
+						description: "`waiting` while the person has the browser or has yet to open it. Then how it ended."
+					},
+					url: { type: "string", format: "uri", description: "The link for the person. Returned once, when the hand-off starts." },
+					open_within_seconds: { type: "integer", description: "How long the link stays good before it is first opened." }
+				}
+			},
+			LoginRequest: {
+				type: "object",
+				required: ["action"],
+				properties: {
+					action: { type: "string", enum: ["fill", "create"] },
+					username: {
+						type: "string",
+						description: "The username or email. Needed for `create`; for `fill` only when this key can use several logins for the site."
+					},
+					username_id: { type: "integer", description: "The id of the username field from the latest look, if it was not found." },
+					password_id: { type: "integer", description: "The id of the password field from the latest look, if it was not found." },
+					simple: { type: "boolean", description: "`create` only: letters and digits, for a site that rejected the first password." }
+				}
+			},
+			LoginResult: {
+				type: "object",
+				properties: {
+					ok: { type: "boolean" },
+					site: { type: "string", description: "The site the login belongs to: the page's registrable domain." },
+					username: { type: "string" },
+					filled: { type: "array", items: { type: "string", enum: ["username", "password"] } },
+					next: { type: "string", description: "What to do when only part of the sign-in was on this page." },
+					note: { type: "string" },
+					url: { type: "string" },
+					title: { type: "string" },
+					error: {
+						type: "string",
+						description: "Why nothing was filled, when `ok` is false. Ends with a Vault link when the owner can put it right."
+					}
+				}
+			},
+			Login: {
+				type: "object",
+				properties: {
+					site: { type: "string" },
+					username: { type: "string" },
+					source: {
+						type: "string",
+						enum: ["generated", "saved"],
+						description: "`generated` was made by Trased at sign-up; `saved` was added by the account's owner on the Vault page."
+					},
+					created_at: { type: "string", format: "date-time" },
+					last_used_at: { type: "string", format: "date-time", nullable: true }
 				}
 			},
 			ActResult: {

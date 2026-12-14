@@ -52,10 +52,15 @@ pub async fn get(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Resp
         Ok(s) => s,
         Err(e) => return server_error(e),
     };
+    let joined = match db::users::joined(&state.db, &user.id).await {
+        Ok(j) => j,
+        Err(e) => return server_error(e),
+    };
     let plan = plans::get(&user.plan);
     Json(json!({
         "email": user.email,
         "name": user.name,
+        "created_at": joined,
         "is_admin": super::admin::is_admin(&state, &user.email),
         "plan": plan_json(plan),
         "usage": { "minutes_used": (seconds as f64 / 60.0 * 10.0).round() / 10.0, "minutes_included": plan.minutes, "browsers_open": state.browser.sessions.open_for(&user.id).await },
@@ -111,6 +116,43 @@ pub async fn revoke_key(State(state): State<Arc<AppState>>, headers: HeaderMap, 
     match db::api_keys::revoke_for_user(&state.db, &user.id, &id).await {
         Ok(true) => StatusCode::NO_CONTENT.into_response(),
         Ok(false) => error(StatusCode::NOT_FOUND, "No such key"),
+        Err(e) => server_error(e),
+    }
+}
+
+/// GET /api/activity: the account's own sessions, counted by day and listed newest first.
+pub async fn activity(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
+    let user = match user(&state, &headers).await {
+        Ok(u) => u,
+        Err(r) => return r,
+    };
+    match db::browser_sessions::activity(&state.db, &user.id).await {
+        Ok(v) => Json(v).into_response(),
+        Err(e) => server_error(e),
+    }
+}
+
+/// GET /api/profiles: the account's saved profiles. Never a cookie.
+pub async fn profiles(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
+    let user = match user(&state, &headers).await {
+        Ok(u) => u,
+        Err(r) => return r,
+    };
+    match db::profiles::list(&state.db, &user.id).await {
+        Ok(profiles) => Json(json!({ "profiles": profiles })).into_response(),
+        Err(e) => server_error(e),
+    }
+}
+
+/// DELETE /api/profiles/{name}: the profile and the sign-ins it kept.
+pub async fn delete_profile(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(name): Path<String>) -> Response {
+    let user = match user(&state, &headers).await {
+        Ok(u) => u,
+        Err(r) => return r,
+    };
+    match db::profiles::delete(&state.db, &user.id, &name).await {
+        Ok(true) => StatusCode::NO_CONTENT.into_response(),
+        Ok(false) => error(StatusCode::NOT_FOUND, "No such profile"),
         Err(e) => server_error(e),
     }
 }

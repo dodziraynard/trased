@@ -41,7 +41,7 @@ async fn main() -> anyhow::Result<()> {
                 "serverInfo": { "name": "trased", "title": "Trased", "version": env!("CARGO_PKG_VERSION") },
                 "instructions": tools::INSTRUCTIONS,
             }),
-            "tools/list" => json!({ "tools": tools::list() }),
+            "tools/list" => json!({ "tools": tools::list(false).as_array().into_iter().flatten().filter(|t| !matches!(t["name"].as_str(), Some("login" | "handoff" | "handoff_wait"))).collect::<Vec<_>>() }),
             "tools/call" => call(&cdp, &mut sessions, params["name"].as_str().unwrap_or_default(), &params["arguments"]).await,
             _ => json!({}),
         };

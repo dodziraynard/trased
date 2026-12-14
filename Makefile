@@ -1,4 +1,4 @@
-.PHONY: dev web api test-api
+.PHONY: dev web api test-api view
 
 web:
 	cd trased-web && pnpm dev
@@ -12,3 +12,8 @@ dev:
 
 test-api:
 	RUST_LOG=warn cargo test -p trased-api -- --nocapture
+
+# Rebuild the in-chat hand-off view that the API embeds (crates/trased-api/assets/handoff-view.html).
+# Run after changing trased-web/view or the hand-off screen, and commit the result.
+view:
+	cd trased-web && pnpm run build:view

@@ -54,9 +54,25 @@ async fn main() -> anyhow::Result<()> {
         tracing::warn!("RESEND_API_KEY is not set: waitlist signups are stored without a confirmation email");
     }
 
-    let pool = Pool::parse(&cli.browser_slots)?;
+    let pool = Pool::parse(&cli.browser_slots, cli.browserd_token.clone())?;
+    if !pool.is_empty() && pool.token().is_none() {
+        tracing::warn!("TRASED_BROWSERD_TOKEN is not set: browser containers are called without a token");
+    }
     if pool.is_empty() {
         tracing::warn!("TRASED_BROWSER_SLOTS is empty: sessions can't be opened");
+    }
+    // A key that is set but wrong stops the server: storing profiles unsealed by mistake is worse.
+    let vault = trased_api::vault::Vault::from_env(cli.vault_key.as_deref())?.map(Arc::new);
+    match &vault {
+        Some(vault) => {
+            let sealed = db::profiles::seal_all(&db, vault).await?;
+            tracing::info!(sealed, "saved profiles are encrypted at rest");
+            let moved = db::logins::move_old(&db, vault).await?;
+            if moved > 0 {
+                tracing::info!(moved, "logins moved from profiles to their accounts");
+            }
+        }
+        None => tracing::warn!("TRASED_VAULT_KEY is not set: saved profiles are stored unencrypted"),
     }
     let allow_private = cli.allow_private.eq_ignore_ascii_case("on");
     if allow_private {
@@ -69,6 +85,7 @@ async fn main() -> anyhow::Result<()> {
         accept_cookie_banners: !cli.cookie_banners.eq_ignore_ascii_case("leave"),
         idle: Duration::from_secs(cli.idle_seconds),
         max_age: Duration::from_secs(cli.session_minutes * 60),
+        vault: vault.clone(),
     });
 
     let set = |v: &Option<String>| v.clone().filter(|v| !v.trim().is_empty());

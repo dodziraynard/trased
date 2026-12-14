@@ -1,6 +1,7 @@
 //! Model Context Protocol endpoint: the same browser sessions as `/v1`, as
 //! tools an agent can call.
 
+mod apps;
 mod handler;
 pub mod oauth;
 mod protocol;

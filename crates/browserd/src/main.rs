@@ -6,21 +6,25 @@
 //!   ever listens on loopback.
 //! - `POST /release` kills Chrome and wipes the profile.
 //!
-//! It trusts its callers: it must only be reachable from `trased-api`, on the
-//! internal `browser-ctl` network.
+//! It must only be reachable from `trased-api`, on the internal `browser-ctl`
+//! network. With `BROWSERD_TOKEN` set, every call but `/health` must also carry
+//! that token as a bearer.
 
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
 
-use axum::extract::State;
+use axum::extract::{Request, State};
 use axum::extract::ws::{Message as ClientMsg, WebSocket, WebSocketUpgrade};
 use axum::http::StatusCode;
+use axum::http::header::AUTHORIZATION;
+use axum::middleware::{self, Next};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
 use axum::{Json, Router};
 use futures_util::{SinkExt, StreamExt};
 use serde_json::{Value, json};
+use subtle::ConstantTimeEq;
 use tokio::process::{Child, Command};
 use tokio::sync::Mutex;
 use tokio_tungstenite::tungstenite::Message as ChromeMsg;
@@ -43,6 +47,8 @@ struct Daemon {
     lease: Mutex<Option<Lease>>,
     /// Why Chrome could not start when this container booted, if it could not.
     fault: Option<String>,
+    /// The token callers must send, when one is set.
+    token: Option<String>,
 }
 
 impl Daemon {
@@ -87,6 +93,8 @@ impl Daemon {
             ])
             .args(&self.extra_flags)
             .arg("about:blank")
+            // Chrome and the pages it runs get none of this daemon's secrets.
+            .env_remove("BROWSERD_TOKEN")
             .stdin(std::process::Stdio::null())
             .stdout(std::process::Stdio::null())
             .process_group(0)
@@ -129,6 +137,22 @@ async fn health(State(d): State<Arc<Daemon>>) -> Response {
     }
     let lease = d.lease.lock().await;
     Json(json!({ "mode": d.mode, "leased": lease.is_some(), "browser": lease.as_ref().map(|l| l.version.clone()) })).into_response()
+}
+
+/// Whether a request carries the token this daemon was started with. Always true when none is set.
+fn authorised(expected: Option<&str>, header: Option<&str>) -> bool {
+    let Some(expected) = expected else { return true };
+    let given = header.and_then(|h| h.strip_prefix("Bearer ")).unwrap_or_default();
+    given.as_bytes().ct_eq(expected.as_bytes()).into()
+}
+
+async fn guard(State(d): State<Arc<Daemon>>, request: Request, next: Next) -> Response {
+    let header = request.headers().get(AUTHORIZATION).and_then(|v| v.to_str().ok());
+    if authorised(d.token.as_deref(), header) {
+        next.run(request).await
+    } else {
+        (StatusCode::UNAUTHORIZED, Json(json!({ "error": "a token is required" }))).into_response()
+    }
 }
 
 async fn lease(State(d): State<Arc<Daemon>>) -> Response {
@@ -210,7 +234,11 @@ async fn main() -> anyhow::Result<()> {
         profiles: PathBuf::from(env("BROWSERD_PROFILE_DIR", "/tmp/trased-profiles")),
         lease: Mutex::new(None),
         fault: None,
+        token: std::env::var("BROWSERD_TOKEN").ok().map(|t| t.trim().to_string()).filter(|t| !t.is_empty()),
     };
+    if daemon.token.is_none() {
+        tracing::warn!("BROWSERD_TOKEN is not set: anything that can reach this port can drive the browser");
+    }
     // Anything left by a previous run is someone else's session data.
     let _ = tokio::fs::remove_dir_all(&daemon.profiles).await;
 
@@ -228,10 +256,12 @@ async fn main() -> anyhow::Result<()> {
 
     let port: u16 = env("BROWSERD_PORT", "7400").parse()?;
     let app = Router::new()
-        .route("/health", get(health))
         .route("/lease", post(lease))
         .route("/release", post(release))
         .route("/cdp", get(cdp))
+        .route_layer(middleware::from_fn_with_state(daemon.clone(), guard))
+        // Health stays open: the container's own check calls it without a token.
+        .route("/health", get(health))
         .with_state(daemon.clone());
 
     let listener = tokio::net::TcpListener::bind(("0.0.0.0", port)).await?;
@@ -244,4 +274,21 @@ async fn main() -> anyhow::Result<()> {
         .await?;
     daemon.release().await;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::authorised;
+
+    #[test]
+    fn the_token_is_required_once_it_is_set() {
+        assert!(authorised(None, None), "no token set: open, as before");
+        assert!(authorised(None, Some("Bearer anything")));
+        assert!(authorised(Some("s3cret"), Some("Bearer s3cret")));
+        assert!(!authorised(Some("s3cret"), None));
+        assert!(!authorised(Some("s3cret"), Some("Bearer wrong")));
+        assert!(!authorised(Some("s3cret"), Some("Bearer s3cre")));
+        assert!(!authorised(Some("s3cret"), Some("s3cret")), "the bearer scheme is required");
+        assert!(!authorised(Some("s3cret"), Some("Bearer ")));
+    }
 }
