@@ -87,6 +87,12 @@ impl Cdp {
 
     /// Calls `method`. `session` is the flat-mode session id of a target; `None` talks to the browser itself.
     pub async fn call(&self, method: &str, params: Value, session: Option<&str>) -> anyhow::Result<Value> {
+        self.send(method, params, session).await?.await
+    }
+
+    /// Sends a call and returns its reply to wait for later, so several go out in order without
+    /// each waiting on the last: a target held at start answers some only once it runs.
+    pub async fn send(&self, method: &str, params: Value, session: Option<&str>) -> anyhow::Result<impl Future<Output = anyhow::Result<Value>> + use<'_>> {
         let id = self.next_id.fetch_add(1, Ordering::Relaxed);
         let mut msg = json!({ "id": id, "method": method, "params": params });
         if let Some(s) = session {
@@ -98,15 +104,18 @@ impl Cdp {
             self.pending.lock().await.remove(&id);
             anyhow::bail!("{method}: browser connection closed");
         }
-        match tokio::time::timeout(CALL_TIMEOUT, rx).await {
-            Ok(Ok(Ok(value))) => Ok(value),
-            Ok(Ok(Err(e))) => anyhow::bail!("{method}: {e}"),
-            Ok(Err(_)) => anyhow::bail!("{method}: browser connection closed"),
-            Err(_) => {
-                self.pending.lock().await.remove(&id);
-                anyhow::bail!("{method}: no reply in {}s", CALL_TIMEOUT.as_secs())
+        let method = method.to_string();
+        Ok(async move {
+            match tokio::time::timeout(CALL_TIMEOUT, rx).await {
+                Ok(Ok(Ok(value))) => Ok(value),
+                Ok(Ok(Err(e))) => anyhow::bail!("{method}: {e}"),
+                Ok(Err(_)) => anyhow::bail!("{method}: browser connection closed"),
+                Err(_) => {
+                    self.pending.lock().await.remove(&id);
+                    anyhow::bail!("{method}: no reply in {}s", CALL_TIMEOUT.as_secs())
+                }
             }
-        }
+        })
     }
 
     pub fn subscribe(&self) -> broadcast::Receiver<Event> {

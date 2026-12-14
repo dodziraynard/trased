@@ -75,8 +75,8 @@ pub fn list() -> Value {
         {
             "name": "drag",
             "title": "Drag",
-            "description": "Drag a control with the mouse and drop it on another, as sortable lists and boards need. Returns what changed.",
-            "inputSchema": { "type": "object", "properties": { "session_id": session, "id": element, "to": { "type": "integer", "description": "The id of the control to drop it on." } }, "required": ["session_id", "id", "to"] }
+            "description": "Drag a control with the mouse and drop it on another, or on words shown on the page, as sortable lists and boards need. Returns what changed.",
+            "inputSchema": { "type": "object", "properties": { "session_id": session, "id": element, "to": { "type": "integer", "description": "The id of the control to drop it on." }, "to_text": { "type": "string", "description": "Or words shown where to drop it, for a spot with no id." } }, "required": ["session_id", "id"] }
         },
         {
             "name": "type",
@@ -258,7 +258,12 @@ pub async fn act(s: &session::Session, name: &str, args: &Value, allow_private: 
             }
         }
         "drag" => {
-            let (Some(el), Some(to)) = (element, args["to"].as_i64()) else { return failed("drag needs the id of the control to drag and the id to drop it on (`to`)") };
+            let to = match (args["to"].as_i64(), args["to_text"].as_str().filter(|w| !w.trim().is_empty())) {
+                (Some(to), _) => page::Onto::Id(to),
+                (None, Some(words)) => page::Onto::Words(words),
+                (None, None) => return failed("drag needs where to drop it: the id of a control (`to`) or words shown there (`to_text`)"),
+            };
+            let Some(el) = element else { return failed("drag needs the id of the control to drag") };
             match acted(page::drag(s, el, to).await) {
                 Ok(()) => changed(s).await,
                 Err(e) => e,

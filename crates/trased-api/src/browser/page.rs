@@ -11,15 +11,21 @@ use super::Session;
 const LOAD_TIMEOUT: Duration = Duration::from_secs(15);
 
 /// Sets up a tab of the session, by its CDP session.
-pub async fn prepare(s: &Session, tab: &str) -> anyhow::Result<()> {
-    let call = |method: &'static str, params: Value| s.cdp.call(method, params, Some(tab));
-    call("Page.enable", json!({})).await?;
-    call("DOM.enable", json!({})).await?;
-    call("Network.enable", json!({})).await?;
+pub async fn prepare(s: &Session, tab: &str, first_script: Option<String>) -> anyhow::Result<()> {
+    // The tab is held before its first request, and a new one has no page to answer from until
+    // it runs: send everything, let it run, then wait for the replies.
+    let mut sent = Vec::new();
+    let mut send = async |method: &'static str, params: Value| -> anyhow::Result<()> {
+        sent.push(s.cdp.send(method, params, Some(tab)).await?);
+        Ok(())
+    };
+    send("Page.enable", json!({})).await?;
+    send("DOM.enable", json!({})).await?;
+    send("Network.enable", json!({})).await?;
     // Frames from other sites run in their own process; attach to each as it appears.
-    call("Target.setAutoAttach", json!({ "autoAttach": true, "waitForDebuggerOnStart": false, "flatten": true })).await?;
+    send("Target.setAutoAttach", json!({ "autoAttach": true, "waitForDebuggerOnStart": false, "flatten": true })).await?;
     if s.block_ads {
-        call("Network.setBlockedURLs", json!({ "urls": super::blocklist::patterns() })).await?;
+        send("Network.setBlockedURLs", json!({ "urls": super::blocklist::patterns() })).await?;
     }
     // Chrome without a window calls itself "HeadlessChrome". It is the same Chrome, so say Chrome:
     // sites that sniff the name otherwise serve a different page than a person would get.
@@ -30,11 +36,18 @@ pub async fn prepare(s: &Session, tab: &str) -> anyhow::Result<()> {
         let _ = s.identity.set(identity);
     }
     if let Some(identity) = s.identity.get() {
-        call("Emulation.setUserAgentOverride", identity.clone()).await?;
+        send("Emulation.setUserAgentOverride", identity.clone()).await?;
     }
     // No scrollbars: they take width from the page and show up in pictures.
-    call("Emulation.setScrollbarsHidden", json!({ "hidden": true })).await?;
-    call("Emulation.setDeviceMetricsOverride", json!({ "width": s.viewport.0, "height": s.viewport.1, "deviceScaleFactor": 1, "mobile": false })).await?;
+    send("Emulation.setScrollbarsHidden", json!({ "hidden": true })).await?;
+    send("Emulation.setDeviceMetricsOverride", json!({ "width": s.viewport.0, "height": s.viewport.1, "deviceScaleFactor": 1, "mobile": false })).await?;
+    if let Some(source) = first_script {
+        send("Page.addScriptToEvaluateOnNewDocument", json!({ "source": source })).await?;
+    }
+    send("Runtime.runIfWaitingForDebugger", json!({})).await?;
+    for reply in sent {
+        reply.await?;
+    }
     Ok(())
 }
 
@@ -512,44 +525,103 @@ pub async fn hover(s: &Session, id: i64) -> anyhow::Result<Value> {
     done(s).await
 }
 
-/// Drags the element `id` onto the element `to` with the mouse. A page that uses the
-/// browser's own drag and drop gets its drag events; one that follows the mouse gets the moves.
-pub async fn drag(s: &Session, id: i64, to: i64) -> anyhow::Result<Value> {
-    let (_, dragged) = match aim(s, id).await? {
+/// Where to drop what is dragged.
+pub enum Onto<'a> {
+    /// A control, by its id.
+    Id(i64),
+    /// Words shown on the page, for a spot with no control (an empty column, a heading).
+    Words(&'a str),
+}
+
+/// Finds words shown on the page (in the document and its open shadow roots) and gives the centre
+/// on screen of what shows them, brought into view first when `show`. Null when nothing shows them.
+const FIND_WORDS: &str = r#"(function(words, show) {
+  const norm = s => (s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const w = norm(words);
+  if (!w) return null;
+  const seen = el => el && el.checkVisibility();
+  let found = null;
+  const roots = [document];
+  for (let i = 0; i < roots.length && !found; i++) {
+    const walk = document.createTreeWalker(roots[i], NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      if (n.nodeType === 1) { if (n.shadowRoot) roots.push(n.shadowRoot); continue; }
+      if (norm(n.nodeValue).includes(w) && seen(n.parentElement)) { found = n.parentElement; break; }
+    }
+  }
+  // Words split across elements: the innermost visible element that shows them all.
+  if (!found) found = [...document.querySelectorAll('body *')].find(el => seen(el) && norm(el.innerText).includes(w) && ![...el.children].some(c => norm(c.innerText).includes(w)));
+  if (!found) return null;
+  if (show) found.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  const r = found.getBoundingClientRect();
+  return [r.left + r.width / 2, r.top + r.height / 2];
+})"#;
+
+/// Where on screen to drop, brought into view first when `show`. None when it isn't on the page.
+async fn drop_spot(s: &Session, to: &Onto<'_>, show: bool) -> anyhow::Result<Option<(f64, f64)>> {
+    match to {
+        Onto::Id(id) => {
+            let Some(t) = target(s, *id).await else { return Ok(None) };
+            if show {
+                return Ok(centre(s, &t, None).await.ok().map(|(x, y, _)| (x, y)));
+            }
+            Ok(s.call_in(t.frame.as_deref(), "DOM.getBoxModel", json!({ "backendNodeId": t.node })).await.ok().map(|m| {
+                let q = &m["model"]["content"];
+                let f = |i: usize| q[i].as_f64().unwrap_or(0.0);
+                ((f(0) + f(4)) / 2.0, (f(1) + f(5)) / 2.0)
+            }))
+        }
+        Onto::Words(words) => {
+            let r = s.call("Runtime.evaluate", json!({ "expression": format!("{FIND_WORDS}({}, {show})", json!(words)), "returnByValue": true })).await?;
+            Ok(r["result"]["value"].as_array().and_then(|p| Some((p.first()?.as_f64()?, p.get(1)?.as_f64()?))))
+        }
+    }
+}
+
+/// Drags the element `id` onto `to` with the mouse, scrolling with it held when the drop is
+/// off screen. A page that uses the browser's own drag and drop gets its drag events; one that
+/// follows the mouse gets the moves.
+pub async fn drag(s: &Session, id: i64, to: Onto<'_>) -> anyhow::Result<Value> {
+    let aimed = match aim(s, id).await? {
         Ok(aimed) => aimed,
         Err(refusal) => return Ok(refusal),
     };
-    let Some(drop) = target(s, to).await else { return Ok(refused("No element with the `to` id is on the page. Look again.")) };
-    // Bringing the drop target into view may move the dragged one: both must be on screen at once.
-    let Ok((dx, dy, _)) = centre(s, &drop, None).await else { return Ok(refused("No element with the `to` id is on the page. Look again.")) };
-    let Ok((x, y, _)) = centre(s, &dragged, None).await else { return Ok(refused(GONE)) };
-    match centre(s, &drop, None).await {
-        Ok((x, y, _)) if (x, y) == (dx, dy) => {}
-        _ => return Ok(refused("These two don't fit on screen together, so one can't be dragged onto the other.")),
-    }
-    let to_at = (dx, dy);
+    let Some(ahead) = drop_spot(s, &to, false).await? else {
+        return Ok(refused(match to {
+            Onto::Id(_) => "No element with the `to` id is on the page. Look again.".to_string(),
+            Onto::Words(words) => format!("Nothing on the page says \"{words}\"."),
+        }));
+    };
     s.call("Input.setInterceptDrags", json!({ "enabled": true })).await?;
-    let dragged = drag_between(s, ((x, y), dragged), to_at).await;
-    // Whatever happened, the button is let go and drags go back to the page.
+    let mut at = aimed.0;
+    let dropped = drag_onto(s, aimed, &to, ahead, &mut at).await;
+    // Whatever happened, the button is let go where the mouse is and drags go back to the page.
     let events = s.cdp.subscribe();
-    let released = mouse(s, "mouseReleased", to_at, false).await;
+    let released = mouse(s, "mouseReleased", at, false).await;
     s.call("Input.setInterceptDrags", json!({ "enabled": false })).await?;
-    dragged?;
+    let dropped = dropped?;
     released?;
+    if !dropped {
+        return Ok(refused("The place to drop it went off the page during the drag. Look again."));
+    }
     after_action(s, events).await;
     done(s).await
 }
 
-/// Presses on `from`, moves to `to_at` and drops there, the mouse button still held.
-async fn drag_between(s: &Session, from: ((f64, f64), Target), to_at: (f64, f64)) -> anyhow::Result<()> {
+/// Picks up the dragged element, brings the drop into view and moves there, the button held,
+/// keeping `at` where the mouse is. False when the drop could not be found once picked up.
+async fn drag_onto(s: &Session, from: ((f64, f64), Target), to: &Onto<'_>, ahead: (f64, f64), at: &mut (f64, f64)) -> anyhow::Result<bool> {
     let mut events = s.cdp.subscribe();
-    let from = reach(s, from).await?;
-    mouse(s, "mousePressed", from, true).await?;
-    // In steps, as a hand would: pages start a drag only once the mouse has moved a little way.
-    const STEPS: u32 = 10;
-    for i in 1..=STEPS {
-        let f = f64::from(i) / f64::from(STEPS);
-        mouse(s, "mouseMoved", (from.0 + (to_at.0 - from.0) * f, from.1 + (to_at.1 - from.1) * f), true).await?;
+    *at = reach(s, from).await?;
+    mouse(s, "mousePressed", *at, true).await?;
+    // Pages start a drag only once the mouse has moved a little way: a few steps towards the drop.
+    let (dx, dy) = (ahead.0 - at.0, ahead.1 - at.1);
+    let length = dx.hypot(dy).max(1.0);
+    let start = *at;
+    for i in 1..=4 {
+        let d = 4.0 * f64::from(i);
+        *at = (start.0 + dx / length * d, start.1 + dy / length * d);
+        mouse(s, "mouseMoved", *at, true).await?;
     }
     // The browser's own drag and drop, if the page started one: it is handed to us to finish.
     let tab = s.target();
@@ -565,12 +637,21 @@ async fn drag_between(s: &Session, from: ((f64, f64), Target), to_at: (f64, f64)
     .await
     .ok()
     .flatten();
+    // With it held, scroll the drop into view, as a person would, then go to it in steps.
+    let Some(to_at) = drop_spot(s, to, true).await? else { return Ok(false) };
+    const STEPS: u32 = 10;
+    let start = *at;
+    for i in 1..=STEPS {
+        let f = f64::from(i) / f64::from(STEPS);
+        *at = (start.0 + (to_at.0 - start.0) * f, start.1 + (to_at.1 - start.1) * f);
+        mouse(s, "mouseMoved", *at, true).await?;
+    }
     if let Some(data) = data {
         for kind in ["dragEnter", "dragOver", "drop"] {
             s.call("Input.dispatchDragEvent", json!({ "type": kind, "x": to_at.0, "y": to_at.1, "data": data })).await?;
         }
     }
-    Ok(())
+    Ok(true)
 }
 
 /// Run on a <select>: chooses the option that shows `want`, as a person picking it would.
@@ -610,63 +691,74 @@ pub async fn select(s: &Session, id: i64, option: &str) -> anyhow::Result<Value>
     done(s).await
 }
 
-/// Run on a file field: gives it one file, as choosing it from disk would.
-const GIVE_FILE: &str = r#"function(b64, name, type) {
-  const bin = atob(b64), bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+/// Run on an object only `upload` can reach: adds the next piece of the file to it.
+const ADD_PIECE: &str = r#"function(data, base64) {
+  let bytes;
+  if (!base64) bytes = new TextEncoder().encode(data);
+  else if (Uint8Array.fromBase64) bytes = Uint8Array.fromBase64(data);
+  else { const bin = atob(data); bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); }
+  this.blob = new Blob([this.blob, bytes]);
+}"#;
+
+/// Run on a file field: gives it the file gathered in `held`, as choosing it from disk would.
+const GIVE_FILE: &str = r#"function(held, name, type) {
   const dt = new DataTransfer();
-  dt.items.add(new File([bytes], name, { type }));
+  dt.items.add(new File([held.blob], name, { type }));
   this.files = dt.files;
   this.dispatchEvent(new Event('input', { bubbles: true }));
   this.dispatchEvent(new Event('change', { bubbles: true }));
 }"#;
 
-/// The largest file `upload` takes.
-pub const MAX_UPLOAD: usize = 50 * 1024 * 1024;
+/// A file the browser is fetching: the stream to read it from, its name and media type.
+struct Fetching {
+    stream: String,
+    name: String,
+    kind: String,
+}
 
-/// Fetches `url` through the browser, so the browser's network rules apply to it as to
-/// any page. Returns the bytes, a file name and a media type.
-async fn fetch_file(s: &Session, url: &str) -> anyhow::Result<Result<(Vec<u8>, String, String), String>> {
+/// Starts fetching `url` through the browser, so the browser's network rules apply to it as
+/// to any page. Err is why it can't be had, for the agent.
+async fn fetch_file(s: &Session, url: &str) -> anyhow::Result<Result<Fetching, String>> {
     let tree = s.call("Page.getFrameTree", json!({})).await?;
     let r = s.call("Network.loadNetworkResource", json!({ "frameId": tree["frameTree"]["frame"]["id"], "url": url, "options": { "disableCache": false, "includeCredentials": false } })).await?;
     let res = &r["resource"];
-    if res["success"] != true {
+    let Some(stream) = res["stream"].as_str().filter(|_| res["success"] == true) else {
         let why = res["httpStatusCode"].as_i64().map(|c| format!("the site answered {c}")).or(res["netErrorName"].as_str().map(str::to_string)).unwrap_or_else(|| "it could not be fetched".into());
         return Ok(Err(format!("The file could not be fetched: {why}.")));
-    }
+    };
     let header = |name: &str| res["headers"].as_object().and_then(|h| h.iter().find(|(k, _)| k.eq_ignore_ascii_case(name))).and_then(|(_, v)| v.as_str()).unwrap_or_default().to_string();
-    let Some(stream) = res["stream"].as_str() else { return Ok(Err("The file could not be fetched.".into())) };
-    let mut bytes = Vec::new();
-    let read = async {
-        loop {
-            let chunk = s.call("IO.read", json!({ "handle": stream, "size": 1 << 20 })).await?;
-            let data = chunk["data"].as_str().unwrap_or_default();
-            if chunk["base64Encoded"] == true {
-                bytes.extend(base64::engine::general_purpose::STANDARD.decode(data)?);
-            } else {
-                bytes.extend(data.as_bytes());
-            }
-            if bytes.len() > MAX_UPLOAD || chunk["eof"] == true {
-                break;
-            }
-        }
-        anyhow::Ok(())
-    }
-    .await;
-    let _ = s.call("IO.close", json!({ "handle": stream })).await;
-    read?;
-    if bytes.len() > MAX_UPLOAD {
-        return Ok(Err(format!("The file is larger than {} MB, the most `upload` takes.", MAX_UPLOAD >> 20)));
-    }
-    let named = header("content-disposition");
-    let name = named
+    let name = header("content-disposition")
         .split(';')
         .filter_map(|p| p.trim().strip_prefix("filename=").map(|v| v.trim_matches('"').to_string()))
         .next()
         .or_else(|| reqwest::Url::parse(url).ok()?.path_segments()?.next_back().filter(|n| !n.is_empty()).map(str::to_string))
         .unwrap_or_else(|| "file".into());
     let kind = header("content-type").split(';').next().unwrap_or_default().trim().to_string();
-    Ok(Ok((bytes, name, kind)))
+    Ok(Ok(Fetching { stream: stream.to_string(), name, kind }))
+}
+
+/// Reads the fetched file into the field's document a piece at a time and gives it to the
+/// field. Only one piece is held here at once, so a file of any size passes through.
+async fn give_file(s: &Session, frame: Option<&str>, node: i64, file: &Fetching) -> anyhow::Result<()> {
+    let field = s.call_in(frame, "DOM.resolveNode", json!({ "backendNodeId": node })).await?["object"]["objectId"].clone();
+    // An object nothing on the page holds a reference to: the pieces gather in it out of the page's reach.
+    let held = s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": field, "functionDeclaration": "function() { return { blob: new Blob() }; }" })).await?["result"]["objectId"].clone();
+    let given = async {
+        loop {
+            let piece = s.call("IO.read", json!({ "handle": file.stream, "size": 8 << 20 })).await?;
+            if let Some(data) = piece["data"].as_str().filter(|d| !d.is_empty()) {
+                s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": held, "functionDeclaration": ADD_PIECE, "arguments": [{ "value": data }, { "value": piece["base64Encoded"] == true }] })).await?;
+            }
+            if piece["eof"] == true {
+                break;
+            }
+        }
+        s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": field, "functionDeclaration": GIVE_FILE, "arguments": [{ "objectId": held }, { "value": file.name }, { "value": file.kind }] })).await?;
+        anyhow::Ok(())
+    }
+    .await;
+    let _ = s.call_in(frame, "Runtime.releaseObject", json!({ "objectId": held })).await;
+    given
 }
 
 /// Run on an element: whether it is a file field.
@@ -676,10 +768,17 @@ const IS_FILE_FIELD: &str = "function() { return this.tagName === 'INPUT' && thi
 /// that is clicked and the field it opens takes the file.
 pub async fn upload(s: &Session, id: i64, url: &str) -> anyhow::Result<Value> {
     let Some(t) = target(s, id).await else { return Ok(refused(GONE)) };
-    let (bytes, name, kind) = match fetch_file(s, url).await? {
+    let file = match fetch_file(s, url).await? {
         Ok(file) => file,
         Err(why) => return Ok(refused(why)),
     };
+    let given = give_to(s, id, &t, &file).await;
+    let _ = s.call("IO.close", json!({ "handle": file.stream })).await;
+    given
+}
+
+/// Finds the field `id` stands for, and gives it the file.
+async fn give_to(s: &Session, id: i64, t: &Target, file: &Fetching) -> anyhow::Result<Value> {
     let field = if ask_bool(s, t.frame.as_deref(), t.node, IS_FILE_FIELD).await {
         (t.frame.clone(), t.node)
     } else {
@@ -715,11 +814,7 @@ pub async fn upload(s: &Session, id: i64, url: &str) -> anyhow::Result<Value> {
         let frame = session.filter(|f| *f != s.target());
         (frame, node)
     };
-    let (frame, node) = field;
-    let obj = s.call_in(frame.as_deref(), "DOM.resolveNode", json!({ "backendNodeId": node })).await?;
-    let b64 = base64::engine::general_purpose::STANDARD.encode(&bytes);
-    s.call_in(frame.as_deref(), "Runtime.callFunctionOn", json!({ "objectId": obj["object"]["objectId"], "functionDeclaration": GIVE_FILE, "arguments": [{ "value": b64 }, { "value": name }, { "value": kind }] }))
-        .await?;
+    give_file(s, field.0.as_deref(), field.1, file).await?;
     settle(s).await;
     done(s).await
 }

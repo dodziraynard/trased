@@ -83,7 +83,7 @@ Authorization: Bearer YOUR_API_KEY
 | `read`       | The whole page as markdown, below the fold included.                                                                        |
 | `click`      | A real mouse click on a control, by id. Returns what changed on screen, or the new page. Refused with a reason if something covers the control. |
 | `hover`      | Move the mouse over a control without clicking, to open a menu or show a row's hidden actions. Returns what changed.       |
-| `drag`       | Drag a control and drop it on another (`to`), for sortable lists and boards. Returns what changed.                          |
+| `drag`       | Drag a control and drop it on another (`to`), or on words shown where it should go (`to_text`), for sortable lists and boards. A drop below the screen is scrolled to while the control is held. Returns what changed. |
 | `type`       | Replace a field's contents. Set `submit` to press Enter afterwards. Returns what changed.                                   |
 | `select`     | Choose an option in a dropdown by the words it shows. Returns what changed.                                                 |
 | `upload`     | Give a file field a file from an http or https address. Takes the field, or the button that opens it. Returns what changed. |

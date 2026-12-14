@@ -81,6 +81,10 @@ async fn call(cdp: &Arc<Cdp>, sessions: &mut HashMap<String, Arc<Session>>, name
         for target_id in tabs {
             let _ = s.cdp.call("Target.closeTarget", json!({ "targetId": target_id }), None).await;
         }
+        // New tabs are held until a session sets them up; with no session left, let any tab run.
+        if sessions.is_empty() {
+            let _ = cdp.call("Target.setAutoAttach", json!({ "autoAttach": false, "waitForDebuggerOnStart": false }), None).await;
+        }
         return tools::text("Closed.");
     }
     let _turn = s.turn.lock().await;

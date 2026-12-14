@@ -62,6 +62,13 @@ pub async fn restore(s: &Session, state: &Value) -> anyhow::Result<()> {
     Ok(())
 }
 
+/// The script that gives a tab a page opened the local storage the profile has, as the first tab got it.
+pub async fn tab_script(s: &Session) -> Option<String> {
+    s.profile.as_ref()?;
+    let storage: serde_json::Map<String, Value> = s.storage.lock().await.iter().map(|(origin, items)| (origin.clone(), Value::Object(items.clone()))).collect();
+    (!storage.is_empty()).then(|| restore_script(&Value::Object(storage)))
+}
+
 /// Notes the local storage of the page the session is on, so it is not lost
 /// when the session moves to another site. Cheap enough to call before every navigation.
 pub async fn remember_storage(s: &Session) {

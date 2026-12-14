@@ -59,8 +59,8 @@ pub struct Tab {
     pub target_id: String,
     /// The tab that opened it.
     pub opener: Option<String>,
-    /// The flat-mode CDP session attached to it; None for a moment while it attaches.
-    pub session: Option<String>,
+    /// The flat-mode CDP session attached to it.
+    pub session: String,
     /// Its ids and what was last shown of it, while another tab is in use.
     kept: Option<(Elements, Shown)>,
 }
@@ -347,12 +347,30 @@ pub async fn start(
     opts: &OpenOptions,
     profile: Option<(String, String)>,
 ) -> anyhow::Result<Arc<Session>> {
-    // Tabs a page opens are announced here; `watch` keeps the ones this session's pages open.
+    // Tabs closing are announced here.
     cdp.call("Target.setDiscoverTargets", json!({ "discover": true }), None).await?;
+    // Every new tab is attached and held before its first request, so it is set up (what the browser
+    // calls itself, its window) before a site sees it. `watch` takes the ones this session's pages open.
+    cdp.call("Target.setAutoAttach", json!({ "autoAttach": true, "waitForDebuggerOnStart": true, "flatten": true, "filter": [{ "type": "page" }] }), None).await?;
+    let mut events = cdp.subscribe();
     let target = cdp.call("Target.createTarget", json!({ "url": "about:blank" }), None).await?;
     let target_id = target["targetId"].as_str().unwrap_or_default().to_string();
-    let attached = cdp.call("Target.attachToTarget", json!({ "targetId": target_id, "flatten": true }), None).await?;
-    let sid = attached["sessionId"].as_str().ok_or_else(|| anyhow::anyhow!("no session id from the browser"))?.to_string();
+    let sid = tokio::time::timeout(Duration::from_secs(5), async {
+        loop {
+            match events.recv().await {
+                Ok(e) if e.session_id.is_none() && e.method == "Target.attachedToTarget" && e.params["targetInfo"]["targetId"] == target_id.as_str() => {
+                    break e.params["sessionId"].as_str().map(str::to_string);
+                }
+                Ok(_) | Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
+                Err(_) => break None,
+            }
+        }
+    })
+    .await
+    .ok()
+    .flatten()
+    .ok_or_else(|| anyhow::anyhow!("the browser did not attach the new tab"))?;
+    in_use().insert(target_id.clone());
     let now = Instant::now();
     let session = Arc::new(Session {
         id: db::generate_id(),
@@ -361,7 +379,7 @@ pub async fn start(
         slot,
         cdp,
         target: std::sync::Mutex::new(sid.clone()),
-        tabs: Mutex::new(vec![Tab { number: 1, target_id, opener: None, session: Some(sid.clone()), kept: None }]),
+        tabs: Mutex::new(vec![Tab { number: 1, target_id, opener: None, session: sid.clone(), kept: None }]),
         opened: now,
         last_used: Mutex::new(now),
         turn: Mutex::new(()),
@@ -377,8 +395,24 @@ pub async fn start(
         storage: Mutex::default(),
     });
     watch(&session);
-    page::prepare(&session, &sid).await?;
+    page::prepare(&session, &sid, None).await?;
     Ok(session)
+}
+
+/// The tabs of every session open in this process, by target id. A tab one of them opens is
+/// that session's to set up; any other new tab is let go at once.
+fn in_use() -> std::sync::MutexGuard<'static, HashSet<String>> {
+    static TABS: std::sync::LazyLock<std::sync::Mutex<HashSet<String>>> = std::sync::LazyLock::new(Default::default);
+    TABS.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+impl Drop for Session {
+    fn drop(&mut self) {
+        let mut tabs = in_use();
+        for t in self.tabs.get_mut().iter() {
+            tabs.remove(&t.target_id);
+        }
+    }
 }
 
 /// Keeps `session.frames` and `session.tabs` in step with the frames and tabs
@@ -398,13 +432,13 @@ fn watch(session: &Arc<Session>) {
             // From the browser itself: tabs opening and closing.
             let Some(tab) = event.session_id.clone() else {
                 match event.method.as_str() {
-                    "Target.targetCreated" => tab_opened(&session, &event.params["targetInfo"]).await,
+                    "Target.attachedToTarget" if event.params["targetInfo"]["type"] == "page" => tab_opened(&session, &event.params).await,
                     "Target.targetDestroyed" => tab_closed(&session, event.params["targetId"].as_str().unwrap_or_default()).await,
                     _ => {}
                 }
                 continue;
             };
-            if !session.tabs.lock().await.iter().any(|t| t.session.as_deref() == Some(tab.as_str())) {
+            if !session.tabs.lock().await.iter().any(|t| t.session == tab) {
                 continue;
             }
             match event.method.as_str() {
@@ -447,33 +481,35 @@ fn watch(session: &Arc<Session>) {
     });
 }
 
-/// A tab opened by one of the session's: it joins the session, set up like the first.
-async fn tab_opened(s: &Session, info: &Value) {
-    let (Some(target_id), Some(opener)) = (info["targetId"].as_str(), info["openerId"].as_str()) else { return };
-    if info["type"] != "page" {
-        return;
-    }
+/// A new tab, attached and held before its first request. One a page of this session opened
+/// joins it, set up like the first; any other is let go, unless another session here opened it.
+async fn tab_opened(s: &Session, params: &Value) {
+    let info = &params["targetInfo"];
+    let (Some(target_id), Some(sid)) = (info["targetId"].as_str(), params["sessionId"].as_str()) else { return };
+    let opener = info["openerId"].as_str();
     let number = {
         let mut tabs = s.tabs.lock().await;
-        if !tabs.iter().any(|t| t.target_id == opener) || tabs.iter().any(|t| t.target_id == target_id) {
+        let mine = opener.is_some_and(|o| tabs.iter().any(|t| t.target_id == o)) && !tabs.iter().any(|t| t.target_id == target_id);
+        if !mine {
+            drop(tabs);
+            if params["waitingForDebugger"] == true && opener.is_none_or(|o| !in_use().contains(o)) {
+                let _ = s.cdp.call("Runtime.runIfWaitingForDebugger", json!({}), Some(sid)).await;
+            }
             return;
         }
         let number = tabs.iter().map(|t| t.number).max().unwrap_or(0) + 1;
-        tabs.push(Tab { number, target_id: target_id.to_string(), opener: Some(opener.to_string()), session: None, kept: None });
+        tabs.push(Tab { number, target_id: target_id.to_string(), opener: opener.map(str::to_string), session: sid.to_string(), kept: None });
+        in_use().insert(target_id.to_string());
         number
     };
     s.notes.lock().await.push(format!("A new tab opened (tab {number}). `tab` switches to it."));
-    let Ok(attached) = s.cdp.call("Target.attachToTarget", json!({ "targetId": target_id, "flatten": true }), None).await else { return };
-    let Some(sid) = attached["sessionId"].as_str() else { return };
-    if let Some(t) = s.tabs.lock().await.iter_mut().find(|t| t.target_id == target_id) {
-        t.session = Some(sid.to_string());
-    }
-    if let Err(e) = page::prepare(s, sid).await {
+    if let Err(e) = page::prepare(s, sid, super::profile::tab_script(s).await).await {
         tracing::warn!(session = s.id, error = format!("{e:#}"), "new tab not set up");
+        let _ = s.cdp.call("Runtime.runIfWaitingForDebugger", json!({}), Some(sid)).await;
     }
     // The browser brings a new tab to the front; work stays in the tab in use until `tab` moves it.
     let here = s.target();
-    let in_use = s.tabs.lock().await.iter().find(|t| t.session.as_deref() == Some(here.as_str())).map(|t| t.target_id.clone());
+    let in_use = s.tabs.lock().await.iter().find(|t| t.session == here).map(|t| t.target_id.clone());
     if let Some(in_use) = in_use {
         let _ = s.cdp.call("Target.activateTarget", json!({ "targetId": in_use }), None).await;
     }
@@ -485,13 +521,12 @@ async fn tab_closed(s: &Session, target_id: &str) {
         let mut tabs = s.tabs.lock().await;
         let Some(i) = tabs.iter().position(|t| t.target_id == target_id) else { return };
         let gone = tabs.remove(i);
-        let in_use = gone.session.as_deref().is_some_and(|g| g == s.target());
+        in_use().remove(&gone.target_id);
+        let in_use = gone.session == s.target();
         let back = tabs.iter().find(|t| gone.opener.as_ref() == Some(&t.target_id)).or(tabs.last()).map(|t| t.number).filter(|_| in_use);
         (gone, back)
     };
-    if let Some(tab) = &gone.session {
-        s.frames.lock().await.retain(|f| &f.tab != tab);
-    }
+    s.frames.lock().await.retain(|f| f.tab != gone.session);
     if let Some(back) = back
         && switch_tab(s, back).await.is_ok()
     {
@@ -501,27 +536,18 @@ async fn tab_closed(s: &Session, target_id: &str) {
 
 /// Moves work to the tab numbered `number`, keeping the ids of the one left.
 pub async fn switch_tab(s: &Session, number: usize) -> Result<(), String> {
-    // A tab is attached as it opens: give one that has just opened a moment.
-    for _ in 0..20 {
-        match s.tabs.lock().await.iter().find(|t| t.number == number) {
-            None => return Err(format!("There is no tab {number}. `tab` lists them.")),
-            Some(t) if t.session.is_some() => break,
-            Some(_) => {}
-        }
-        tokio::time::sleep(Duration::from_millis(100)).await;
-    }
     // A profile keeps each site's local storage: note the tab's before leaving it.
     super::profile::remember_storage(s).await;
     let target_id = {
         let mut tabs = s.tabs.lock().await;
         let here = s.target();
         let Some(to) = tabs.iter().position(|t| t.number == number) else { return Err(format!("There is no tab {number}. `tab` lists them.")) };
-        let Some(sid) = tabs[to].session.clone() else { return Err(format!("Tab {number} is still opening. Try again.")) };
+        let sid = tabs[to].session.clone();
         if sid != here {
             let mut elements = s.elements.lock().await;
             let mut shown = s.shown.lock().await;
             let left = (std::mem::take(&mut *elements), std::mem::take(&mut *shown));
-            if let Some(from) = tabs.iter_mut().find(|t| t.session.as_deref() == Some(here.as_str())) {
+            if let Some(from) = tabs.iter_mut().find(|t| t.session == here) {
                 from.kept = Some(left);
             }
             (*elements, *shown) = tabs[to].kept.take().unwrap_or_default();
@@ -533,19 +559,27 @@ pub async fn switch_tab(s: &Session, number: usize) -> Result<(), String> {
     Ok(())
 }
 
-/// The tabs as lines for the agent: number, title and address, and which is in use.
-pub async fn tab_list(s: &Session) -> String {
+/// The session's tabs: `{ number, title, url, in_use }` each.
+pub async fn tabs(s: &Session) -> Vec<Value> {
     let tabs: Vec<(usize, String, bool)> = {
         let here = s.target();
-        s.tabs.lock().await.iter().map(|t| (t.number, t.target_id.clone(), t.session.as_deref() == Some(here.as_str()))).collect()
+        s.tabs.lock().await.iter().map(|t| (t.number, t.target_id.clone(), t.session == here)).collect()
     };
     let mut out = Vec::new();
     for (number, target_id, here) in tabs {
         let info = s.cdp.call("Target.getTargetInfo", json!({ "targetId": target_id }), None).await.unwrap_or_default();
-        let (title, url) = (info["targetInfo"]["title"].as_str().unwrap_or_default(), info["targetInfo"]["url"].as_str().unwrap_or_default());
-        out.push(format!("tab {number}: {title} — {url}{}", if here { " (in use)" } else { "" }));
+        out.push(json!({ "number": number, "title": info["targetInfo"]["title"], "url": info["targetInfo"]["url"], "in_use": here }));
     }
-    out.join("\n")
+    out
+}
+
+/// The tabs as lines for the agent: number, title and address, and which is in use.
+pub async fn tab_list(s: &Session) -> String {
+    let lines: Vec<String> = tabs(s).await.iter().map(|t| {
+        let (title, url) = (t["title"].as_str().unwrap_or_default(), t["url"].as_str().unwrap_or_default());
+        format!("tab {}: {title} — {url}{}", t["number"], if t["in_use"] == true { " (in use)" } else { "" })
+    }).collect();
+    lines.join("\n")
 }
 
 /// Ends a session: the browser is killed and its profile wiped. Safe to call twice.
