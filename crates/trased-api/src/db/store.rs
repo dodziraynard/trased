@@ -168,6 +168,23 @@ async fn migrate(pool: &PgPool) -> anyhow::Result<()> {
     )
     .execute(pool)
     .await?;
+    // Times an agent handed its browser to its person, to sign in to something only they can.
+    sqlx::query(
+        "CREATE TABLE IF NOT EXISTS handoffs (
+            id          TEXT PRIMARY KEY,
+            token_hash  TEXT NOT NULL UNIQUE,
+            owner       TEXT NOT NULL,
+            session_id  TEXT NOT NULL,
+            key_id      TEXT NOT NULL,
+            reason      TEXT NOT NULL DEFAULT '',
+            created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            opened_at   TIMESTAMPTZ,
+            ended_at    TIMESTAMPTZ,
+            outcome     TEXT
+        )",
+    )
+    .execute(pool)
+    .await?;
     // A session token stands for an API key (a connected app) or for a signed-in user (the dashboard).
     sqlx::query("ALTER TABLE sessions ALTER COLUMN api_key_id DROP NOT NULL").execute(pool).await?;
     sqlx::query("ALTER TABLE sessions ADD COLUMN IF NOT EXISTS user_id TEXT").execute(pool).await?;

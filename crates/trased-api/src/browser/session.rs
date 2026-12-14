@@ -47,6 +47,24 @@ pub struct Session {
     pub storage: Mutex<HashMap<String, serde_json::Map<String, Value>>>,
     /// Passwords typed into this session's pages on the caller's behalf. They are taken out of everything the session returns.
     secrets: Mutex<Vec<super::login::Secret>>,
+    /// The hand-off in progress, while a person has the browser.
+    pub handoff: Mutex<Option<Handoff>>,
+    /// The last hand-off and how it ended, for the agent that asks afterwards.
+    pub handoff_last: Mutex<Option<(String, &'static str)>>,
+}
+
+/// A hand-off in progress: the agent has stepped back and its person has, or is about to take, the browser.
+pub struct Handoff {
+    pub id: String,
+    pub created: Instant,
+    /// When the person opened the link.
+    pub opened: Option<Instant>,
+    /// Told to everyone waiting when it ends: "done", "cancelled" or "expired".
+    pub ended: tokio::sync::watch::Sender<Option<&'static str>>,
+    /// The script added to the page for the person's view, to take out again afterwards.
+    pub script: Option<String>,
+    /// Whether the person's view is connected right now. One view at a time.
+    pub live: bool,
 }
 
 /// A frame rendered out of process, reached through its own CDP session.
@@ -315,6 +333,8 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
             profile: profile.clone(),
             storage: Mutex::default(),
             secrets: Mutex::default(),
+            handoff: Mutex::default(),
+            handoff_last: Mutex::default(),
         });
         watch_frames(&session);
         page::prepare(&session).await?;
@@ -403,6 +423,12 @@ fn watch_frames(session: &Arc<Session>) {
 /// Ends a session: the browser is killed and its profile wiped. Safe to call twice.
 pub async fn close(browser: &Browser, db: &PgPool, id: &str, reason: &str) {
     let Some(session) = browser.sessions.map.write().await.remove(id) else { return };
+    // Anyone waiting on a hand-off is told the session went away under it.
+    if let Some(handoff) = session.handoff.lock().await.take() {
+        db::handoffs::finish(db, &handoff.id, "session closed").await;
+        *session.handoff_last.lock().await = Some((handoff.id.clone(), "session closed"));
+        let _ = handoff.ended.send(Some("session closed"));
+    }
     // Before the browser is destroyed, keep what the next session with this profile starts from.
     if let Some((whose, name)) = &session.profile {
         let kept = async {
