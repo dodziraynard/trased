@@ -51,11 +51,15 @@ pub struct Session {
     pub handoff: Mutex<Option<Handoff>>,
     /// The last hand-off and how it ended, for the agent that asks afterwards.
     pub handoff_last: Mutex<Option<(String, &'static str)>>,
+    /// The id of the ended hand-off whose outcome the agent has already been told.
+    pub handoff_told: Mutex<Option<String>>,
 }
 
 /// A hand-off in progress: the agent has stepped back and its person has, or is about to take, the browser.
 pub struct Handoff {
     pub id: String,
+    /// What the agent asked the person to do, in the agent's words.
+    pub reason: String,
     pub created: Instant,
     /// When the person opened the link.
     pub opened: Option<Instant>,
@@ -335,6 +339,7 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
             secrets: Mutex::default(),
             handoff: Mutex::default(),
             handoff_last: Mutex::default(),
+            handoff_told: Mutex::default(),
         });
         watch_frames(&session);
         page::prepare(&session).await?;

@@ -21,13 +21,21 @@ pub const OPEN_WITHIN: Duration = Duration::from_secs(10 * 60);
 /// Once opened, the person has this long.
 pub const CONTROL_FOR: Duration = Duration::from_secs(15 * 60);
 
-/// The two limits in force. Tests shorten them through the environment; nothing else should.
-fn limits() -> (Duration, Duration) {
-    static LIMITS: std::sync::OnceLock<(Duration, Duration)> = std::sync::OnceLock::new();
+/// A pass for the in-chat view must be used within this long of being made.
+pub const PASS_FOR: Duration = Duration::from_secs(60);
+
+/// The limits in force. Tests shorten them through the environment; nothing else should.
+fn limits() -> (Duration, Duration, Duration) {
+    static LIMITS: std::sync::OnceLock<(Duration, Duration, Duration)> = std::sync::OnceLock::new();
     *LIMITS.get_or_init(|| {
         let seconds = |name: &str, default: Duration| std::env::var(name).ok().and_then(|v| v.parse().ok()).map(Duration::from_secs).unwrap_or(default);
-        (seconds("TRASED_HANDOFF_OPEN_SECONDS", OPEN_WITHIN), seconds("TRASED_HANDOFF_CONTROL_SECONDS", CONTROL_FOR))
+        (seconds("TRASED_HANDOFF_OPEN_SECONDS", OPEN_WITHIN), seconds("TRASED_HANDOFF_CONTROL_SECONDS", CONTROL_FOR), seconds("TRASED_HANDOFF_PASS_SECONDS", PASS_FOR))
     })
+}
+
+/// How long a pass for the in-chat view stays good.
+pub fn pass_for() -> Duration {
+    limits().2
 }
 
 /// How long the person has once they have opened the link.
@@ -130,6 +138,17 @@ pub async fn active(browser: &Browser, db: &PgPool, s: &Session) -> Option<Strin
     Some(id)
 }
 
+/// How an open hand-off stands, for the person's view: what was asked, whether a view is connected, whether anyone has opened it, and the seconds left.
+pub async fn standing(s: &Session) -> Option<(String, bool, bool, u64)> {
+    let held = s.handoff.lock().await;
+    let h = held.as_ref()?;
+    let left = match h.opened {
+        None => limits().0.saturating_sub(h.created.elapsed()),
+        Some(at) => limits().1.saturating_sub(at.elapsed()),
+    };
+    Some((h.reason.clone(), h.live, h.opened.is_some(), left.as_secs()))
+}
+
 pub enum Started {
     /// A new hand-off: its id and the link for the person.
     New { id: String, url: String },
@@ -149,17 +168,31 @@ pub async fn start(browser: &Browser, db: &PgPool, s: &Session, owner: &str, rea
     let reason: String = reason.trim().chars().take(300).collect();
     db::handoffs::create(db, &id, &token, owner, &s.id, &s.key_id, &reason).await?;
     let (ended, _) = tokio::sync::watch::channel(None);
-    *s.handoff.lock().await = Some(Handoff { id: id.clone(), created: Instant::now(), opened: None, ended, script: None, live: false });
+    *s.handoff.lock().await = Some(Handoff { id: id.clone(), reason: reason.clone(), created: Instant::now(), opened: None, ended, script: None, live: false });
     Ok(Started::New { id, url: format!("{}/handoff/{token}", site_url.trim_end_matches('/')) })
 }
 
 /// How the hand-off `id` ended, if it was this session's last one.
-async fn outcome_of(s: &Session, id: &str) -> Option<&'static str> {
+pub async fn outcome_of(s: &Session, id: &str) -> Option<&'static str> {
     s.handoff_last.lock().await.as_ref().filter(|(last, _)| last == id).map(|(_, outcome)| *outcome)
 }
 
+/// Whether the agent has been told how the hand-off `id` ended.
+pub async fn told(s: &Session, id: &str) -> bool {
+    s.handoff_told.lock().await.as_deref() == Some(id)
+}
+
 /// How a hand-off stands: "waiting", or how it ended. Waits up to `up_to` for it to end.
+/// This is the agent's question, so an ending it returns counts as told to the agent.
 pub async fn wait(browser: &Browser, db: &PgPool, s: &Session, id: &str, up_to: Duration) -> &'static str {
+    let status = wait_for(browser, db, s, id, up_to).await;
+    if !matches!(status, "waiting" | "unknown") {
+        *s.handoff_told.lock().await = Some(id.to_string());
+    }
+    status
+}
+
+async fn wait_for(browser: &Browser, db: &PgPool, s: &Session, id: &str, up_to: Duration) -> &'static str {
     if active(browser, db, s).await.as_deref() != Some(id) {
         return outcome_of(s, id).await.unwrap_or("unknown");
     }
