@@ -1,4 +1,4 @@
-.PHONY: dev web api test-api view
+.PHONY: dev web api test-api view e2e
 
 web:
 	cd trased-web && pnpm dev
@@ -17,3 +17,7 @@ test-api:
 # Run after changing trased-web/view or the hand-off screen, and commit the result.
 view:
 	cd trased-web && pnpm run build:view
+
+# The end-to-end suite: the real API, database, browser container and website. See e2e/README.md.
+e2e:
+	python3 e2e/run.py
