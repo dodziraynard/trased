@@ -107,6 +107,7 @@ A refused request answers with its reason as \`{ "error": "..." }\`.
 | \`401\` | No API key, or one that is wrong or revoked. |
 | \`402\` | Your plan's limit: all its browsers are in use, or this month's browser time is used up. The message says which. |
 | \`404\` | No such session. It may have closed after sitting idle. |
+| \`409\` | A person has this session's browser for a [hand-off](#tag/hand-off). Wait for it to end. |
 | \`502\` | The browser could not do it, such as a page that would not open. |
 | \`503\` | No browser is free right now. Try again shortly. |`;
 
@@ -155,6 +156,11 @@ export const openapi = {
 		},
 		{ name: "Look and act", description: "Read what is on screen, then click, type and press keys." },
 		{ name: "Outputs", description: "Take the page away: as markdown, as a picture, or whole." },
+		{
+			name: "Hand-off",
+			description:
+				"For a step only a person can do: signing in to an account of their own, a two-factor prompt, a CAPTCHA. The agent hands its browser to the person who owns the key, waits, and carries on from the page they leave."
+		},
 		{
 			name: "Profiles",
 			description:
@@ -416,6 +422,79 @@ export const openapi = {
 						}
 					},
 					...refusals
+				}
+			}
+		},
+		"/v1/sessions/{id}/handoff": {
+			post: {
+				tags: ["Hand-off"],
+				operationId: "startHandoff",
+				summary: "Hand the browser to a person",
+				description: `Starts a hand-off and returns a link. Give the link to the person who owns this key: it opens this session's browser on their own device, signed in to their Trased account, with the real site's address always in view. They tap, type and scroll as they would on the site and press Done. What they type is never returned to you, and a password they type is removed from everything the session returns afterwards.\n\nThe link stays good for 10 minutes, and the person has 15 minutes once it is open. Until the hand-off ends, every other call on this session answers \`409\`. With a profile, the sign-in is saved the moment they press Done.\n\nOver [MCP](${SITE}/docs/mcp) the same hand-off can show inside the conversation, with no link to open.`,
+				parameters: [sessionId],
+				requestBody: {
+					required: false,
+					content: {
+						"application/json": {
+							schema: {
+								type: "object",
+								properties: {
+									reason: { type: "string", maxLength: 300, description: "One line the person sees, saying what you need them to do." }
+								}
+							},
+							example: { reason: "Sign in to Acme so I can download the March invoice" }
+						}
+					}
+				},
+				responses: {
+					"201": {
+						description: "The hand-off has started.",
+						content: {
+							"application/json": {
+								schema: { $ref: "#/components/schemas/Handoff" },
+								example: {
+									id: "h4nd0ffId8f2c1dQ",
+									status: "waiting",
+									url: `${SITE}/handoff/3b1f…e9a2`,
+									open_within_seconds: 600
+								}
+							}
+						}
+					},
+					"200": {
+						description: "A hand-off is already open on this session. Its link was returned when it started.",
+						content: { "application/json": { schema: { $ref: "#/components/schemas/Handoff" }, example: { id: "h4nd0ffId8f2c1dQ", status: "waiting" } } }
+					},
+					"400": error("This key can't hand off.", "A hand-off goes to the account that owns the key, and this key has no account. Use a key made in the dashboard."),
+					...refusals
+				}
+			},
+			get: {
+				tags: ["Hand-off"],
+				operationId: "handoffStatus",
+				summary: "Wait for the person",
+				description:
+					"Says how a hand-off stands. With `wait`, the call holds for up to that many seconds and answers the moment the person finishes, so a loop of these calls learns at once without asking often.",
+				parameters: [
+					sessionId,
+					{ name: "id", in: "query", required: true, schema: { type: "string" }, description: "The hand-off's id." },
+					{ name: "wait", in: "query", schema: { type: "integer", minimum: 0, maximum: 50, default: 0 }, description: "Seconds to wait for it to end." }
+				],
+				responses: {
+					"200": {
+						description: "How it stands.",
+						content: {
+							"application/json": {
+								schema: { $ref: "#/components/schemas/Handoff" },
+								examples: {
+									waiting: { summary: "Still with the person", value: { id: "h4nd0ffId8f2c1dQ", status: "waiting" } },
+									done: { summary: "Finished", value: { id: "h4nd0ffId8f2c1dQ", status: "done" } }
+								}
+							}
+						}
+					},
+					"401": refusals["401"],
+					"404": error("No such session, or no hand-off with that id on it.", "This session has no hand-off with that id.")
 				}
 			}
 		},
@@ -705,6 +784,20 @@ export const openapi = {
 					id: { type: "integer", description: "The control's id from the latest look. For `click` and `type`." },
 					text: { type: "string", description: "What to type. For `type`." },
 					key: { type: "string", enum: ["Enter", "Tab", "Escape"], description: "For `press`." }
+				}
+			},
+			Handoff: {
+				type: "object",
+				required: ["id", "status"],
+				properties: {
+					id: { type: "string", description: "The hand-off's id, to wait with." },
+					status: {
+						type: "string",
+						enum: ["waiting", "done", "cancelled", "expired", "session closed"],
+						description: "`waiting` while the person has the browser or has yet to open it. Then how it ended."
+					},
+					url: { type: "string", format: "uri", description: "The link for the person. Returned once, when the hand-off starts." },
+					open_within_seconds: { type: "integer", description: "How long the link stays good before it is first opened." }
 				}
 			},
 			LoginRequest: {

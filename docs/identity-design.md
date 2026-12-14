@@ -294,8 +294,9 @@ What was built:
 - The link and what is typed stay out of analytics: the address is scrubbed from every
   event, and recording, click capture and heatmaps are off on the page.
 
-Known limits: the picture is sent at one pixel per CSS pixel, because Chrome's screencast
-ignores the emulated pixel density, so text is softer on a phone than on the site itself.
+The moving picture is sent at one pixel per CSS pixel, because Chrome's screencast ignores
+the emulated pixel density; whenever the page holds still it is sent again as a still at
+the screen's own sharpness, up to three pixels per point.
 Not yet tried: a sign-in that opens a pop-up window. The page shows one tab.
 
 For accounts nobody can be invited to.
@@ -351,6 +352,105 @@ response under 300 ms at the median, typing shown within 150 ms.
 Android phone without zooming; the agent then continues signed in; a used or expired link
 shows a clear message; the agent's calls during control are refused.
 
+### The hand-off inside the conversation (MCP App)
+
+**Status: built on 14 December 2026** on branch `handoff-app`, waiting to be merged.
+Checked against the real browser image: 69 protocol checks, 58 checks of the view mounted
+by the official host bridge in a sandbox on another origin under the CSP the resource
+declares (desktop and a phone-sized touch browser), and the link flow's own checks
+unchanged. Not yet seen inside Claude, ChatGPT or any other real chat app.
+
+A chat app that renders MCP Apps (the `io.modelcontextprotocol/ui` extension,
+specification of 26 January 2026) shows a piece of interface with a tool's result, in a
+sandboxed frame. Trased has one such view, `ui://trased/handoff.html`, linked from the
+`handoff` tool. The person gets a card in the conversation; one press and the card becomes
+the agent's browser, the same screen as the page at `/handoff/<token>`. The link flow is
+untouched and is what every other client keeps using.
+
+**How a client gets it.**
+
+- A client says it renders views in `initialize` (`capabilities.extensions` names the
+  extension with the MIME type `text/html;profile=mcp-app`). The server keeps no session
+  state, so the session id it hands back carries the answer (it ends `.ui`).
+- `handoff` names the view in its `_meta` for every client, in both spellings
+  (`_meta.ui.resourceUri` and the older `_meta["ui/resourceUri"]`). A client that does not
+  render views ignores it.
+- `resources/list` and `resources/read` serve the view to any authenticated client. The
+  document is whole: script and styles are inside it, and its CSP metadata allows
+  connections to this API (`https` and `wss`) and nothing else.
+- Only in a session that renders views: the result of `handoff` gains a structured part
+  naming the hand-off for the view, its text tells the agent the browser is in the
+  conversation and to wait with `handoff_wait`, and the tool list gains `handoff_view`.
+  A plain session gets today's text, to the letter.
+- `handoff_wait` is listed for everyone. A chat app mounts a new view for every call of a
+  tool that has one, so waiting must use a tool without a view.
+
+**Who may open the browser from the view.**
+
+The page at `/handoff/<token>` requires the signed-in owner of the key. A frame inside a
+chat app has no Trased sign-in, and must not be given one. What it does have is the chat
+app, which holds the connector's key and will call tools on the view's behalf. So:
+
+1. The view calls `handoff_view`, a tool marked for views alone (`visibility: ["app"]`).
+   The chat app keeps such tools out of the agent's tool list and sends the call with the
+   connector's key. Whoever is in that conversation is the holder of that key, which is the
+   same person the agent's calls already act for.
+2. With `open: true`, and only while the hand-off is open and nobody has the browser on
+   screen, the answer carries a **pass**: 32 random bytes, stored only as a hash, good for
+   60 seconds, for that one hand-off, used up by the first connection. Making a new pass
+   voids the one before. A pass cannot outlive its hand-off.
+3. The view connects to `wss://…/api/handoff-view/ws` and sends the pass in its first
+   message. It is never in an address, a log line or analytics.
+
+What the agent can and cannot see:
+
+- It sees the hand-off's id and the link, as it always has. The link still needs the
+  owner's sign-in.
+- It never sees a pass. The pass is in the result of a call the view made, which goes to
+  the view. It is not in the `handoff` result, whose structured part is kept in the
+  conversation's transcript and replayed when the conversation is opened again, and which
+  some hosts show to the model.
+- `handoff_view` does not exist for a session that never said it renders views, so a
+  client that lists every tool to its model never lists this one.
+
+What could still go wrong, and why it is bounded:
+
+- *A host that ignores `visibility` and shows `handoff_view` to its model.* A page that
+  injects instructions could then have the agent ask for a pass. The pass opens the
+  agent's own browser session, which the agent already drives; it lets its holder see the
+  screen and type for at most 15 minutes, on a hand-off the agent itself started. Typed
+  secrets are never sent to a view, and password fields are dots on screen. The exposure
+  that matters is someone else watching while the person types, and the one-view-at-a-time
+  rule prevents it: the second connection is refused. What remains is narrow: a person who
+  types a password through the link, leaves without pressing Done, and a pass holder who
+  connects afterwards to a site that has its own "show password" button.
+- *Replay.* A pass works once and for a minute. A stored tool result holds none.
+- *A second viewer.* One view at a time, across both doors. The other is told the browser
+  is open elsewhere.
+- *An old conversation opened again.* The view mounts, asks how the hand-off stands, and
+  shows that it is over. It asks for a pass only when the person presses the button.
+
+**How the agent learns it is over.** Its wait call returns, as before. The view also
+updates the model's context (read with the next message). If the agent had stopped
+waiting, the ended card offers one button, "Tell your agent you're done", which sends a
+message from the person. Nothing is sent on a timer.
+
+**The view's shape.** In the conversation it is a short card, as the hosts' guidelines
+ask of inline content: what the agent asked, "Open the browser", and "Open in a new tab"
+for the link. Pressing the first asks the host for full screen where it is offered, since
+an inline frame on a phone gives vertical swipes to the conversation; without full screen
+it runs in a 640-pixel box. It leaves full screen when the hand-off ends.
+
+**Where the document lives.** It is built from the same component as the page
+(`trased-web/app/components/handoff-screen.tsx`) by `pnpm run build:view` into
+`crates/trased-api/assets/handoff-view.html`, which the API embeds. The built file is in
+the repository because the API's image is built from `crates/` alone, without Node.
+`pnpm run check:view` fails when it is older than its source.
+
+**Done asks once.** On both the page and the view: if a password has been typed and the
+page has not moved on since (no new page, and the password field still there), Done asks
+"You haven't pressed the site's sign-in button yet. Finish anyway?" before handing back.
+
 ## Phase F: afterwards
 
 - **The human's own password manager.** 1Password first, with approval per fill, for
@@ -358,8 +458,8 @@ shows a clear message; the agent's calls during control are refused.
 - **URL-mode elicitation.** Send the hand-off link as an `elicitation/create` request with
   `mode: "url"` to clients that declare it, and `notifications/elicitation/complete` when
   done. This needs the MCP handler to hold a stream open, which it does not today.
-- **In-chat live view** as an MCP App: watch and tap inside the conversation, with a
-  button that opens the full page for typing credentials.
+- **In-chat live view** as an MCP App: built, see "The hand-off inside the conversation"
+  under Phase E.
 
 ## Testing
 
