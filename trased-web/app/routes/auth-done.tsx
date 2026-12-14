@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import type { MetaFunction } from "react-router";
 import { useNavigate } from "react-router";
-import { setSession, takeReturn } from "~/lib/api";
+import { call, setSession, takeReturn } from "~/lib/api";
 import { capture } from "~/lib/posthog.client";
 
 export const meta: MetaFunction = () => [{ title: "Signing in: Trased" }, { name: "robots", content: "noindex" }];
@@ -16,6 +16,13 @@ export default function AuthDone() {
 		if (token && token.startsWith("trss_")) {
 			setSession(token);
 			capture("signed_in");
+			// A first sign-in is a sign-up: the account was made a moment ago. Counted once, here, for the conversion goal.
+			call<{ created_at?: string | null }>("GET", "/api/auth/me")
+				.then((me) => {
+					const made = me.created_at ? Date.parse(me.created_at) : NaN;
+					if (Date.now() - made < 5 * 60 * 1000) capture("signed_up");
+				})
+				.catch(() => {});
 			navigate(takeReturn(), { replace: true });
 		} else {
 			navigate("/login?error=link", { replace: true });
