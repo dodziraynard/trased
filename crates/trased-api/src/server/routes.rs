@@ -37,6 +37,7 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/v1/sessions/{id}/login", post(sessions::login))
         .route("/v1/sessions/{id}/handoff", post(super::handoff::start).get(super::handoff::status))
         .route("/api/handoff/{token}/ws", get(super::handoff::live))
+        .route("/api/handoff-view/ws", get(super::handoff::live_view))
         .route("/v1/sessions/{id}/screenshot", get(sessions::screenshot))
         .route("/v1/sessions/{id}/markdown", get(sessions::markdown))
         .route("/v1/capture", post(sessions::capture))
@@ -98,7 +99,7 @@ pub async fn serve(config: ServerConfig) -> anyhow::Result<()> {
     crate::db::handoffs::close_orphans(&db).await?;
     browser.spawn_reaper(db.clone());
     tracing::info!(slots = browser.pool.len(), "browser pool ready");
-    let state = Arc::new(AppState { db, browser, config: Arc::new(config), codes: Default::default(), oauth_states: Default::default() });
+    let state = Arc::new(AppState { db, browser, config: Arc::new(config), codes: Default::default(), view_tickets: Default::default(), oauth_states: Default::default() });
 
     let listener = tokio::net::TcpListener::bind(("0.0.0.0", port)).await?;
     tracing::info!(port, "trased-api listening");

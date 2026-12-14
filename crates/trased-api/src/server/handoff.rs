@@ -93,58 +93,145 @@ pub async fn status(State(state): State<Arc<AppState>>, headers: HeaderMap, Path
     Json(json!({ "id": q.id, "status": status })).into_response()
 }
 
-/// GET /api/handoff/{token}/ws: the person's live view.
+/// A pass for the in-chat view: it opens one hand-off, once, and only for a short while.
+pub struct ViewTicket {
+    pub session_id: String,
+    pub key_id: String,
+    pub handoff_id: String,
+    pub expires: Instant,
+}
+
+/// Makes a pass for the hand-off `handoff_id`. Any earlier pass for it stops working.
+async fn mint_ticket(state: &AppState, s: &Session, handoff_id: &str) -> String {
+    use rand::RngCore;
+    let mut raw = [0u8; 32];
+    rand::rngs::OsRng.fill_bytes(&mut raw);
+    let ticket = hex::encode(raw);
+    let now = Instant::now();
+    let mut all = state.view_tickets.lock().await;
+    all.retain(|_, t| t.expires > now && t.handoff_id != handoff_id);
+    all.insert(db::handoffs::hash(&ticket), ViewTicket { session_id: s.id.clone(), key_id: s.key_id.clone(), handoff_id: handoff_id.to_string(), expires: now + handoff::pass_for() });
+    ticket
+}
+
+/// What the in-chat view is told about a hand-off. With `open`, and while nobody else has the
+/// browser on screen, the answer carries a pass and the address to connect to.
+///
+/// The view asks through the chat app, which calls this with the connector's own key: whoever
+/// is in that conversation is the holder of the key the session belongs to.
+pub async fn view(state: &AppState, key_id: &str, session_id: &str, handoff_id: &str, open: bool) -> Value {
+    let Some(s) = state.browser.sessions.get(session_id, key_id).await else {
+        return json!({ "status": "session closed" });
+    };
+    if handoff::active(&state.browser, &state.db, &s).await.as_deref() != Some(handoff_id) {
+        let status = handoff::outcome_of(&s, handoff_id).await.unwrap_or("ended");
+        return json!({ "status": status, "told": handoff::told(&s, handoff_id).await });
+    }
+    let Some((reason, live, opened, seconds_left)) = handoff::standing(&s).await else {
+        return json!({ "status": "ended" });
+    };
+    let mut out = json!({ "status": "waiting", "reason": reason, "live": live, "opened": opened, "seconds_left": seconds_left });
+    if open && !live {
+        s.touch().await;
+        out["ticket"] = json!(mint_ticket(state, &s, handoff_id).await);
+        let base = state.config.public_url.trim_end_matches('/');
+        let ws = if let Some(rest) = base.strip_prefix("https://") { format!("wss://{rest}") } else { base.replacen("http://", "ws://", 1) };
+        out["ws"] = json!(format!("{ws}/api/handoff-view/ws"));
+    }
+    out
+}
+
+/// Which way the person came to the live view.
+pub enum Door {
+    /// The link, opened in a browser by the signed-in owner of the key.
+    Link(String),
+    /// The view inside a chat app, holding a pass.
+    Pass,
+}
+
+/// GET /api/handoff/{token}/ws: the person's live view, from the link.
 pub async fn live(State(state): State<Arc<AppState>>, Path(token): Path<String>, ws: WebSocketUpgrade) -> Response {
-    ws.max_message_size(64 * 1024).on_upgrade(move |socket| serve(state, token, socket))
+    ws.max_message_size(64 * 1024).on_upgrade(move |socket| serve(state, Door::Link(token), socket))
+}
+
+/// GET /api/handoff-view/ws: the person's live view, from inside a chat app.
+pub async fn live_view(State(state): State<Arc<AppState>>, ws: WebSocketUpgrade) -> Response {
+    ws.max_message_size(64 * 1024).on_upgrade(move |socket| serve(state, Door::Pass, socket))
 }
 
 async fn tell(socket: &mut WebSocket, message: Value) -> bool {
     socket.send(Message::Text(message.to_string().into())).await.is_ok()
 }
 
-async fn serve(state: Arc<AppState>, token: String, mut socket: WebSocket) {
-    // The first message says who is there. A browser can't send a header with a WebSocket, and the address is no place for a session token.
+async fn serve(state: Arc<AppState>, door: Door, mut socket: WebSocket) {
+    // The first message says who is there. A browser can't send a header with a WebSocket, and the address is no place for a session token or a pass.
     let first = tokio::time::timeout(Duration::from_secs(10), socket.recv()).await;
     let Ok(Some(Ok(Message::Text(first)))) = first else { return };
     let hello: Value = serde_json::from_str(first.as_str()).unwrap_or(Value::Null);
     let refuse = |message: &str| json!({ "t": "error", "message": message });
 
-    let found = match db::handoffs::by_token(&state.db, &token).await {
-        Ok(found) => found,
-        Err(_) => {
-            tell(&mut socket, refuse("Something went wrong. Try again in a moment.")).await;
-            return;
+    let (s, handoff_id, reason) = match door {
+        Door::Link(token) => {
+            let found = match db::handoffs::by_token(&state.db, &token).await {
+                Ok(found) => found,
+                Err(_) => {
+                    tell(&mut socket, refuse("Something went wrong. Try again in a moment.")).await;
+                    return;
+                }
+            };
+            let Some(record) = found else {
+                tell(&mut socket, refuse("This link is not valid.")).await;
+                return;
+            };
+            let user = match hello["session"].as_str() {
+                Some(session) => db::sessions::user_for_token(&state.db, session).await.ok().flatten(),
+                None => None,
+            };
+            let Some(user) = user else {
+                tell(&mut socket, json!({ "t": "signin" })).await;
+                return;
+            };
+            if user != record.owner {
+                tell(&mut socket, refuse("This link belongs to another account. Sign in with the account your agent runs under.")).await;
+                return;
+            }
+            if record.ended {
+                tell(&mut socket, refuse("This hand-off has ended.")).await;
+                return;
+            }
+            let Some(s) = state.browser.sessions.get(&record.session_id, &record.key_id).await else {
+                db::handoffs::finish(&state.db, &record.id, "session closed").await;
+                tell(&mut socket, refuse("The browser session has closed, so there is nothing to take over.")).await;
+                return;
+            };
+            if handoff::active(&state.browser, &state.db, &s).await.as_deref() != Some(record.id.as_str()) {
+                tell(&mut socket, refuse("This hand-off has ended.")).await;
+                return;
+            }
+            (s, record.id, record.reason)
+        }
+        Door::Pass => {
+            // A pass is taken out as it is used, so it opens the browser once.
+            let pass = match hello["ticket"].as_str() {
+                Some(ticket) => state.view_tickets.lock().await.remove(&db::handoffs::hash(ticket)),
+                None => None,
+            };
+            let Some(pass) = pass.filter(|p| p.expires > Instant::now()) else {
+                tell(&mut socket, json!({ "t": "error", "again": true, "message": "This view took too long to open. Open it again." })).await;
+                return;
+            };
+            let Some(s) = state.browser.sessions.get(&pass.session_id, &pass.key_id).await else {
+                tell(&mut socket, refuse("The browser session has closed, so there is nothing to take over.")).await;
+                return;
+            };
+            if handoff::active(&state.browser, &state.db, &s).await.as_deref() != Some(pass.handoff_id.as_str()) {
+                tell(&mut socket, refuse("This hand-off has ended.")).await;
+                return;
+            }
+            let reason = s.handoff.lock().await.as_ref().map(|h| h.reason.clone()).unwrap_or_default();
+            (s, pass.handoff_id, reason)
         }
     };
-    let Some(record) = found else {
-        tell(&mut socket, refuse("This link is not valid.")).await;
-        return;
-    };
-    let user = match hello["session"].as_str() {
-        Some(session) => db::sessions::user_for_token(&state.db, session).await.ok().flatten(),
-        None => None,
-    };
-    let Some(user) = user else {
-        tell(&mut socket, json!({ "t": "signin" })).await;
-        return;
-    };
-    if user != record.owner {
-        tell(&mut socket, refuse("This link belongs to another account. Sign in with the account your agent runs under.")).await;
-        return;
-    }
-    if record.ended {
-        tell(&mut socket, refuse("This hand-off has ended.")).await;
-        return;
-    }
-    let Some(s) = state.browser.sessions.get(&record.session_id, &record.key_id).await else {
-        db::handoffs::finish(&state.db, &record.id, "session closed").await;
-        tell(&mut socket, refuse("The browser session has closed, so there is nothing to take over.")).await;
-        return;
-    };
-    if handoff::active(&state.browser, &state.db, &s).await.as_deref() != Some(record.id.as_str()) {
-        tell(&mut socket, refuse("This hand-off has ended.")).await;
-        return;
-    }
     // One view at a time.
     let (mut ended, deadline) = {
         let mut held = s.handoff.lock().await;
@@ -158,7 +245,7 @@ async fn serve(state: Arc<AppState>, token: String, mut socket: WebSocket) {
         let opened = *h.opened.get_or_insert_with(Instant::now);
         (h.ended.subscribe(), opened + handoff::control_for())
     };
-    db::handoffs::opened(&state.db, &record.id).await;
+    db::handoffs::opened(&state.db, &handoff_id).await;
 
     let screen = hello["screen"].as_object().map(|sc| Screen {
         width: (sc.get("w").and_then(Value::as_f64).unwrap_or(390.0) as u32).clamp(320, 1600),
@@ -178,7 +265,7 @@ async fn serve(state: Arc<AppState>, token: String, mut socket: WebSocket) {
             let (w, h) = screen.map(|sc| (sc.width, sc.height)).unwrap_or(s.viewport);
             tell(
                 &mut socket,
-                json!({ "t": "ready", "reason": record.reason, "url": page_url, "viewport": { "w": w, "h": h }, "seconds_left": deadline.saturating_duration_since(Instant::now()).as_secs() }),
+                json!({ "t": "ready", "reason": reason, "url": page_url, "viewport": { "w": w, "h": h }, "seconds_left": deadline.saturating_duration_since(Instant::now()).as_secs() }),
             )
             .await;
             run(&s, &mut socket, &mut events, &mut ended, deadline).await
