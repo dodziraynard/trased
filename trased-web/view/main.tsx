@@ -136,7 +136,7 @@ function View() {
 		let s = await ask(true);
 		// The service restarting leaves a few seconds with nobody to ask: ask again before giving up.
 		for (let tries = 1; !s && tries <= 3; tries++) {
-			await new Promise((r) => window.setTimeout(r, 1500 * tries));
+			await new Promise((r) => window.setTimeout(r, 1000 * tries));
 			s = await ask(true);
 		}
 		if (s) setStanding(s);
