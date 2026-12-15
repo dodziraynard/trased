@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import type { MetaFunction } from "react-router";
-import DemoVideo from "~/components/demo-video";
 import AgentView from "~/components/home/agent-view";
 import Connect from "~/components/home/connect";
 import Faq, { FAQ } from "~/components/home/faq";
@@ -8,7 +7,8 @@ import Footer from "~/components/home/footer";
 import Hero, { Nav } from "~/components/home/hero";
 import SignIn from "~/components/home/sign-in";
 import Teams from "~/components/home/teams";
-import { Eyebrow, Heading, WRAP } from "~/components/home/ui";
+import TryIt from "~/components/home/try-it";
+import { Heading, WRAP } from "~/components/home/ui";
 import PricingTable from "~/components/pricing-table";
 import { session } from "~/lib/api";
 import { PLANS } from "~/lib/plans";
@@ -73,13 +73,7 @@ export default function Home() {
 			<Nav cta={cta} ctaHref={ctaHref} />
 			<Hero />
 
-			<section id="demo" className={WRAP}>
-				<Eyebrow>Demo</Eyebrow>
-				<h2 className="m-0 mb-10 text-[40px] leading-[1.1] font-medium tracking-[-1.2px]">Watch your agent get past the login.</h2>
-				<div className="aspect-video overflow-hidden border border-[#1f1f1f] bg-[#0a0a0a]">
-					<DemoVideo src="/demo.mp4" poster="/demo-poster.jpg" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
-				</div>
-			</section>
+			<TryIt />
 
 			<SignIn />
 			<Connect />

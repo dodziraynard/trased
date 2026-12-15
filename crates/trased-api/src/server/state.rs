@@ -15,4 +15,6 @@ pub struct AppState {
     pub view_tickets: tokio::sync::Mutex<std::collections::HashMap<String, super::handoff::ViewTicket>>,
     /// Google sign-ins in flight, by the state value sent with them.
     pub oauth_states: super::login::GoogleStates,
+    /// The homepage demo's own share of browsers.
+    pub demo: super::demo::Demos,
 }

@@ -15,7 +15,7 @@ type Props = {
 	/** What the screen fills: the whole window (the page), or the box it is placed in (the in-chat view). */
 	fill?: "window" | "parent";
 	/** Where the person is, for the words shown. A guest was sent a link by a product they use, and may know nothing of agents. */
-	where?: "tab" | "chat" | "guest";
+	where?: "tab" | "chat" | "guest" | "demo";
 	/** A guest link's line from whoever made it, known before connecting. */
 	label?: string;
 	/** A guest link's pass for this browser, given once when the link is first opened. */
@@ -60,7 +60,13 @@ const KEYS = new Set([
 	"PageDown"
 ]);
 
-const ENDINGS: Record<"tab" | "chat" | "guest", Record<string, [string, string]>> = {
+const ENDINGS: Record<"tab" | "chat" | "guest" | "demo", Record<string, [string, string]>> = {
+	demo: {
+		done: ["Back to the agent", "It carries on from the page you left."],
+		cancelled: ["Back to the agent", "It carries on from the page you left."],
+		expired: ["Time is up", "Run the demo again to keep going."],
+		"session closed": ["The demo ended", "Run it again to keep going."]
+	},
 	guest: {
 		done: ["All done", "Thank you. That was everything needed from you here."],
 		cancelled: ["Cancelled", "Nothing more happens here."],
@@ -694,7 +700,7 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 						{phase === "refused" && (
 							<div data-testid="refused">
 								<p role="heading" aria-level={1} className="text-[22px] font-medium leading-7">
-									{where === "chat" ? "The browser can't be opened" : "This link can't be opened"}
+									{where === "chat" || where === "demo" ? "The browser can't be opened" : "This link can't be opened"}
 								</p>
 								<p className="mx-auto mt-2 max-w-sm text-neutral-400">{message}</p>
 							</div>

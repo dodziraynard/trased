@@ -259,6 +259,8 @@ pub enum Door {
     Pass,
     /// A guest link, opened by whoever was given it.
     Guest(String),
+    /// The homepage demo, from the visitor's page that started the run, holding the pass it was given.
+    Demo,
 }
 
 /// The page a guest link opens, served from here so each link can say where it may be framed.
@@ -331,6 +333,11 @@ pub async fn live(State(state): State<Arc<AppState>>, Path(token): Path<String>,
     ws.max_message_size(64 * 1024).on_upgrade(move |socket| serve(state, Door::Link(token), socket))
 }
 
+/// GET /api/demo/live: the visitor taking over the homepage demo's browser.
+pub async fn live_demo(State(state): State<Arc<AppState>>, ws: WebSocketUpgrade) -> Response {
+    ws.max_message_size(64 * 1024).on_upgrade(move |socket| serve(state, Door::Demo, socket))
+}
+
 /// GET /api/handoff-view/ws: the person's live view, from inside a chat app.
 pub async fn live_view(State(state): State<Arc<AppState>>, ws: WebSocketUpgrade) -> Response {
     ws.max_message_size(64 * 1024).on_upgrade(move |socket| serve(state, Door::Pass, socket))
@@ -348,6 +355,8 @@ async fn serve(state: Arc<AppState>, door: Door, mut socket: WebSocket) {
     let refuse = |message: &str| json!({ "t": "error", "message": message });
     // What a guest link's maker wants its opener to see.
     let mut label = String::new();
+    // A demo run's browser is the visitor's only until the run ends.
+    let mut ends: Option<Instant> = None;
 
     let (s, handoff_id, reason) = match door {
         Door::Link(token) => {
@@ -410,6 +419,23 @@ async fn serve(state: Arc<AppState>, door: Door, mut socket: WebSocket) {
             }
             let reason = s.handoff.lock().await.as_ref().map(|h| h.reason.clone()).unwrap_or_default();
             (s, pass.handoff_id, reason)
+        }
+        Door::Demo => {
+            let found = match hello["pass"].as_str() {
+                Some(pass) => state.demo.take_pass(pass).await,
+                None => None,
+            };
+            let Some((s, handoff_id, run_ends)) = found else {
+                tell(&mut socket, refuse("This view took too long to open. Press Take over again.")).await;
+                return;
+            };
+            if handoff::active(&state.browser, &state.db, &s).await.as_deref() != Some(handoff_id.as_str()) {
+                tell(&mut socket, refuse("The agent has the browser again.")).await;
+                return;
+            }
+            let reason = s.handoff.lock().await.as_ref().map(|h| h.reason.clone()).unwrap_or_default();
+            ends = Some(run_ends);
+            (s, handoff_id, reason)
         }
         Door::Guest(token) => {
             let found = match db::handoffs::by_token(&state.db, &token).await {
@@ -476,7 +502,8 @@ async fn serve(state: Arc<AppState>, door: Door, mut socket: WebSocket) {
         }
         h.live = true;
         let opened = *h.opened.get_or_insert_with(Instant::now);
-        (h.ended.subscribe(), opened + handoff::control_for())
+        let deadline = opened + handoff::control_for();
+        (h.ended.subscribe(), ends.map_or(deadline, |e| e.min(deadline)))
     };
     db::handoffs::opened(&state.db, &handoff_id).await;
 

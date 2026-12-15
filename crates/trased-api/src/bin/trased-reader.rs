@@ -79,6 +79,7 @@ async fn call(cdp: &Arc<Cdp>, sessions: &mut HashMap<String, Arc<Session>>, name
                 keeper: None,
                 secrets: Vec::new(),
                 storage: HashMap::new(),
+                hosts: None,
             })
             .await?;
             let info = page::navigate(&s, url.as_str()).await?;

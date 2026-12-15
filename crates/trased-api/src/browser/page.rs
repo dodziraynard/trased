@@ -27,6 +27,10 @@ pub async fn prepare(s: &Session, tab: &str, first_script: Option<String>) -> an
     if s.block_ads {
         send("Network.setBlockedURLs", json!({ "urls": super::blocklist::patterns() })).await?;
     }
+    // A session kept to some sites: every document, in every frame of the tab, is asked about before it is requested.
+    if s.hosts.is_some() {
+        send("Fetch.enable", json!({ "patterns": [{ "urlPattern": "*", "resourceType": "Document", "requestStage": "Request" }] })).await?;
+    }
     // Chrome without a window calls itself "HeadlessChrome". It is the same Chrome, so say Chrome:
     // sites that sniff the name otherwise serve a different page than a person would get.
     if s.identity.get().is_none()

@@ -271,6 +271,11 @@ impl Keeper {
             live_sessions::forget(&self.db, &row.id).await;
             return None;
         }
+        // A demo run belongs to the visitor's page that started it, which went with the old run.
+        if row.key_id == super::session::DEMO_KEY {
+            self.lose(&browser, &row, "server_restart", "a demo run ends with the page that started it").await;
+            return None;
+        }
         if !row.restorable {
             self.lose(&browser, &row, "server_restart", "it held a password or a profile and there is no vault key to keep them with").await;
             return None;
@@ -341,6 +346,7 @@ impl Keeper {
             keeper: browser.sessions.keeper.get().cloned(),
             secrets: sensitive.secrets.iter().filter_map(|s| super::login::Secret::new(s)).collect(),
             storage: sensitive.storage,
+            hosts: None,
         }));
         // While nobody was connected the browser's own daemon answered any message box the page put up
         // (a box left unanswered freezes the page). It says how many, so the agent can be told.

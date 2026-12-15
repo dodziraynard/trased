@@ -48,6 +48,7 @@ export default function AdminOverview() {
 					<Stat label="Sessions in 7 days" value={totals.sessions_7d} />
 					<Stat label="Sessions this month" value={totals.sessions_month} note={`${totals.minutes_month} browser minutes`} />
 					<Stat label="Waitlist" value={totals.waitlist} note="from the form before sign-up opened" />
+					<Stat label="Homepage demo runs today" value={totals.demo_today ?? 0} note={`${totals.demo_7d ?? 0} in 7 days, not in the counts above`} />
 				</StatGrid>
 			</div>
 

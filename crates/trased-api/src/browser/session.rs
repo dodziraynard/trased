@@ -68,6 +68,8 @@ pub struct Session {
     pub handoff_told: Mutex<Option<String>>,
     /// How many direct connections are open to this session's browser right now (see server/direct.rs).
     pub direct: std::sync::atomic::AtomicUsize,
+    /// The only sites its pages may load, as origins, when set (the homepage demo): any other document is refused before it is requested.
+    pub hosts: Option<Vec<String>>,
 }
 
 /// A hand-off in progress: the agent has stepped back and its person has, or is about to take, the browser.
@@ -217,6 +219,7 @@ pub struct Parts {
     pub keeper: Option<Arc<Keeper>>,
     pub secrets: Vec<super::login::Secret>,
     pub storage: HashMap<String, serde_json::Map<String, Value>>,
+    pub hosts: Option<Vec<String>>,
 }
 
 impl Session {
@@ -250,7 +253,14 @@ impl Session {
             handoff_last: Mutex::default(),
             handoff_told: Mutex::default(),
             direct: Default::default(),
+            hosts: p.hosts,
         }
+    }
+
+    /// Whether a page of this session may load `url` as a document.
+    pub fn may_load(&self, url: &str) -> bool {
+        let Some(hosts) = &self.hosts else { return true };
+        allowed(hosts, url)
     }
 
     /// The flat-mode session id of the tab being worked in.
@@ -429,11 +439,17 @@ impl Sessions {
     }
 }
 
+/// The key the homepage demo's sessions are opened under. No API key has it: no caller can reach
+/// a demo session, and no account's usage counts it.
+pub const DEMO_KEY: &str = "demo";
+
 /// How a session was asked for, kept with its usage row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Via {
     Mcp,
     Api,
+    /// The demo on the homepage, run for a visitor with no account.
+    Demo,
 }
 
 impl Via {
@@ -441,6 +457,7 @@ impl Via {
         match self {
             Via::Mcp => "mcp",
             Via::Api => "api",
+            Via::Demo => "demo",
         }
     }
 }
@@ -452,6 +469,8 @@ pub struct OpenOptions {
     pub block_ads: bool,
     /// The saved profile to start from and save back to.
     pub profile: Option<String>,
+    /// The only sites its pages may load (see `Session::hosts`). None: any public site.
+    pub hosts: Option<Vec<String>>,
 }
 
 /// What stops a session opening, as the caller should hear it.
@@ -473,7 +492,7 @@ pub async fn open_within_plan(browser: &Browser, db: &PgPool, key_id: &str, raw_
 
 impl Default for OpenOptions {
     fn default() -> Self {
-        Self { viewport: (1280, 800), block_ads: false, profile: None }
+        Self { viewport: (1280, 800), block_ads: false, profile: None, hosts: None }
     }
 }
 
@@ -492,7 +511,7 @@ impl OpenOptions {
 
     pub fn sized(width: Option<u32>, height: Option<u32>, block_ads: bool) -> Self {
         let d = Self::default();
-        Self { viewport: (width.unwrap_or(d.viewport.0).clamp(MIN_VIEWPORT.0, MAX_VIEWPORT), height.unwrap_or(d.viewport.1).clamp(MIN_VIEWPORT.1, MAX_VIEWPORT)), block_ads, profile: None }
+        Self { viewport: (width.unwrap_or(d.viewport.0).clamp(MIN_VIEWPORT.0, MAX_VIEWPORT), height.unwrap_or(d.viewport.1).clamp(MIN_VIEWPORT.1, MAX_VIEWPORT)), block_ads, profile: None, hosts: None }
     }
 }
 
@@ -625,6 +644,7 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
             keeper: keeper.clone(),
             secrets: Vec::new(),
             storage: HashMap::new(),
+            hosts: opts.hosts.clone(),
         })
         .await?;
         if let Some(state) = &saved {
@@ -733,6 +753,9 @@ impl Drop for Session {
 /// the browser attaches, opens and closes, and answers alert boxes. Ends when
 /// the session or the browser goes.
 fn watch(session: &Arc<Session>) {
+    if session.hosts.is_some() {
+        keep_to_hosts(session);
+    }
     let mut events = session.cdp.subscribe();
     let weak = Arc::downgrade(session);
     tokio::spawn(async move {
@@ -793,6 +816,39 @@ fn watch(session: &Arc<Session>) {
                 }
                 _ => {}
             }
+        }
+    });
+}
+
+/// Answers every document request a session kept to some sites makes: on its sites, it goes ahead;
+/// anywhere else, it is refused before it leaves the browser. On its own, so that a tab being set up
+/// (which waits on its first request) is never waiting on this.
+fn keep_to_hosts(session: &Arc<Session>) {
+    let mut events = session.cdp.subscribe();
+    let weak = Arc::downgrade(session);
+    tokio::spawn(async move {
+        loop {
+            let event = match events.recv().await {
+                Ok(e) => e,
+                Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
+                Err(_) => break,
+            };
+            let Some(session) = weak.upgrade() else { break };
+            // One browser per session: a paused request on it is this session's, in a tab or in one of its frames.
+            let (Some(tab), "Fetch.requestPaused") = (event.session_id.clone(), event.method.as_str()) else { continue };
+            let url = event.params["request"]["url"].as_str().unwrap_or_default();
+            let request = event.params["requestId"].clone();
+            let (method, params) = if session.may_load(url) {
+                ("Fetch.continueRequest", json!({ "requestId": request }))
+            } else {
+                tracing::info!(session = session.id, "a page of a session kept to its sites tried to load another");
+                session.notes.lock().await.push("That page is on another site, which this session can't open.".to_string());
+                ("Fetch.failRequest", json!({ "requestId": request, "errorReason": "BlockedByClient" }))
+            };
+            let cdp = session.cdp.clone();
+            tokio::spawn(async move {
+                let _ = cdp.call(method, params, Some(&tab)).await;
+            });
         }
     });
 }
@@ -975,5 +1031,33 @@ mod viewport_tests {
         // What the last reading found still has its id; the rows long gone don't.
         assert_eq!(e.resolve(e.last), Some((None, 59_999)));
         assert_eq!(e.resolve(1), None);
+    }
+}
+
+/// Whether `url` is on one of `origins` (or a subdomain of one's host), with the same scheme and port.
+pub fn allowed(origins: &[String], url: &str) -> bool {
+    let Ok(u) = url::Url::parse(url) else { return false };
+    let Some(host) = u.host_str() else { return false };
+    origins.iter().any(|o| {
+        let Ok(a) = url::Url::parse(o) else { return false };
+        a.scheme() == u.scheme() && a.port_or_known_default() == u.port_or_known_default() && a.host_str().is_some_and(|h| host == h || host.ends_with(&format!(".{h}")))
+    })
+}
+
+#[cfg(test)]
+mod hosts_tests {
+    use super::allowed;
+
+    #[test]
+    fn only_the_named_sites_over_https() {
+        let hosts = vec!["https://news.ycombinator.com".to_string()];
+        assert!(allowed(&hosts, "https://news.ycombinator.com/item?id=1"));
+        assert!(!allowed(&hosts, "http://news.ycombinator.com/"));
+        assert!(!allowed(&hosts, "https://example.com/"));
+        assert!(!allowed(&hosts, "https://news.ycombinator.com.evil.test/"));
+        assert!(!allowed(&hosts, "https://evilnews.ycombinator.com.test/"));
+        assert!(!allowed(&hosts, "https://user@example.com/news.ycombinator.com"));
+        assert!(!allowed(&hosts, "javascript:alert(1)"));
+        assert!(!allowed(&hosts, "data:text/html,hi"));
     }
 }

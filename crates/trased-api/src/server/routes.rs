@@ -40,6 +40,9 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/api/handoff/g/{token}/ws", get(super::handoff::live_guest))
         .route("/api/handoff/{token}/ws", get(super::handoff::live))
         .route("/api/handoff-view/ws", get(super::handoff::live_view))
+        // The homepage demo: a run, and the visitor taking its browser over
+        .route("/api/demo/ws", get(super::demo::live))
+        .route("/api/demo/live", get(super::handoff::live_demo))
         .route("/v1/sessions/{id}/screenshot", get(sessions::screenshot))
         .route("/v1/sessions/{id}/cdp", get(super::direct::connect))
         .route("/v1/sessions/{id}/markdown", get(sessions::markdown))
@@ -104,7 +107,7 @@ pub async fn serve(config: ServerConfig) -> anyhow::Result<()> {
     let keeper = crate::browser::survive::Keeper::start(&browser, db.clone()).await?;
     browser.spawn_reaper(db.clone());
     tracing::info!(slots = browser.pool.len(), launcher = browser.pool.is_launcher(), "browser pool ready");
-    let state = Arc::new(AppState { db, browser, config: Arc::new(config), codes: Default::default(), view_tickets: Default::default(), oauth_states: Default::default() });
+    let state = Arc::new(AppState { db, browser, config: Arc::new(config), codes: Default::default(), view_tickets: Default::default(), oauth_states: Default::default(), demo: super::demo::Demos::from_env() });
 
     let listener = tokio::net::TcpListener::bind(("0.0.0.0", port)).await?;
     tracing::info!(port, "trased-api listening");
