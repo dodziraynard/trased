@@ -278,7 +278,7 @@ pub async fn call(state: &AppState, key_id: &str, name: &str, args: &Value, ui: 
     }
     if name == "open" {
         let Some(url) = args["url"].as_str() else { return Some(failed("open needs a url")) };
-        return Some(match session::open_within_plan(&state.browser, &state.db, key_id, url, OpenOptions::default().with_profile(args["profile"].as_str().map(str::to_string))).await {
+        return Some(match session::open_within_plan(&state.browser, &state.db, key_id, url, OpenOptions::default().with_profile(args["profile"].as_str().map(str::to_string)), session::Via::Mcp).await {
             Ok((s, info)) => {
                 tracing::info!(session = s.id, "session opened over MCP");
                 let _turn = s.turn.lock().await;

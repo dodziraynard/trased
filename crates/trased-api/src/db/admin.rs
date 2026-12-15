@@ -90,7 +90,7 @@ pub async fn sessions(pool: &PgPool) -> anyhow::Result<Value> {
         &format!(
             "SELECT COALESCE(json_agg(s), '[]'::json)::text FROM (
                 SELECT b.id, b.url, to_char(b.started_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') AS started_at,
-                       ROUND(({SECONDS})::numeric) AS seconds, b.ended_at IS NULL AS open, b.end_reason, u.email, k.name AS key_name
+                       ROUND(({SECONDS})::numeric) AS seconds, b.ended_at IS NULL AS open, b.end_reason, COALESCE(b.via, CASE WHEN b.end_reason = 'captured' THEN 'api' END) AS via, u.email, k.name AS key_name
                 FROM browser_sessions b
                 LEFT JOIN api_keys k ON k.id = b.api_key_id
                 LEFT JOIN users u ON u.id = k.user_id
