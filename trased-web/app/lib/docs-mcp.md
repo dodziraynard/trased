@@ -24,11 +24,11 @@ Or add it to a project's `.mcp.json`:
 }
 ```
 
-Restart Claude Code and it opens Trased's page to connect. Paste an API key from your [dashboard](https://trased.dev/dashboard), and the tools appear.
+Restart Claude Code and it opens Trased's page to connect. Sign in with Google or an email link, press Allow, and the tools appear.
 
 ## Connect Claude Desktop or claude.ai
 
-Open Settings, then Connectors, add a custom connector pointing at `https://api.trased.dev/mcp`, and leave the OAuth fields blank. The first time you connect, Trased asks for an API key.
+Open Settings, then Connectors, add a custom connector pointing at `https://api.trased.dev/mcp`, and leave the OAuth fields blank. The first time you connect, Trased asks you to sign in and allow the app.
 
 ## Connect Cursor
 
@@ -64,7 +64,7 @@ npx mcp-remote https://api.trased.dev/mcp
 
 ## How connecting works
 
-The first time a client connects, it opens a Trased page where you paste an API key once. The client gets its own access and never sees the key. Revoke the key in your dashboard and every client connected with it stops working.
+The first time a client connects, it opens a Trased page where you sign in with Google or an email link and press Allow. A new account is made the first time you sign in. Trased creates a key for that app, named after it, on your [API keys](https://trased.dev/dashboard) page. Revoke the key there and the app is disconnected. You can also connect with a key you already have: choose "Use an API key instead" on that page.
 
 A client that can't open a sign-in page can send the key itself, as a header:
 

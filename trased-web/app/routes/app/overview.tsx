@@ -130,7 +130,7 @@ export default function Overview() {
 										<Snippet
 											title="Give Claude Code a browser"
 											code={MCP}
-											note="Claude opens a Trased page where you paste your key once. The same address works in Cursor, VS Code and any MCP client."
+											note="Claude opens a Trased page where you sign in and press Allow. The same address works in Cursor, VS Code and any MCP client."
 										/>
 									) : (
 										<Snippet title="Read any page as markdown" code={CURL} note="Swap in your key. The response is the page as clean markdown." />

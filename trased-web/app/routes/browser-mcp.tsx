@@ -41,10 +41,10 @@ export default function BrowserMcp() {
 			</ul>
 			<Code label="The address">{MCP_URL}</Code>
 			<P>
-				The first time a client connects, it opens a Trased page where you paste an API key once. The client gets its own access and never
-				sees the key.{" "}
-				<Link to="/login" className="underline">
-					Create a key for free
+				The first time a client connects, it opens a Trased page where you sign in with Google or an email link and press Allow. The tools
+				appear straight after.{" "}
+				<Link to="/pricing" className="underline">
+					The free plan covers 100 browser minutes a month
 				</Link>
 				.
 			</P>
