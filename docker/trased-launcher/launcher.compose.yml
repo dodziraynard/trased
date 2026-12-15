@@ -25,6 +25,12 @@ services:
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:7500/health > /dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      start_period: 10s
+      retries: 10
     networks:
       proxy: {}
       browsers:
@@ -43,6 +49,11 @@ services:
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     mem_limit: 64m
+    healthcheck:
+      test: ["CMD", "./healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 2
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     networks: [proxy]
@@ -53,6 +64,7 @@ services:
       - -shutdowngracetime=5
       - -watchdoginterval=600
       - -stoponwatchdog
+      - -allowhealthcheck
       # Containers the launcher creates may bind-mount nothing outside this empty, nonexistent path.
       - -allowbindmountfrom=/trased-launcher-binds-nothing
       - '-allowGET=(/v1\.[0-9]+)?/(_ping|version|containers/json|containers/[a-zA-Z0-9_.-]+/json|images/json|images/.+/json)'
