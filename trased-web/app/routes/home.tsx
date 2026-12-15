@@ -1480,6 +1480,9 @@ export default function Home() {
 					>
 						<span>{"trased.dev"}</span>
 						<span style={{ display: "flex", gap: "18px", flexWrap: "wrap" }}>
+							<a href="/changelog" style={{ color: "#777" }}>
+								{"Changelog"}
+							</a>
 							<a href="/privacy-policy" style={{ color: "#777" }}>
 								{"Privacy"}
 							</a>

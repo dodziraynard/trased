@@ -89,6 +89,9 @@ export default function SitePage({
 								{n.label}
 							</Link>
 						))}
+						<Link to="/changelog" className="text-neutral-400 hover:text-white">
+							Changelog
+						</Link>
 						<Link to="/privacy-policy" className="text-neutral-400 hover:text-white">
 							Privacy
 						</Link>
