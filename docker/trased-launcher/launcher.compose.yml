@@ -25,7 +25,12 @@ services:
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     mem_limit: 256m
-    networks: [proxy, browsers]
+    networks:
+      proxy: {}
+      browsers:
+        # A fixed name for the API to reach it by (TRASED_LAUNCHER_URL=http://trased-launcher:7500):
+        # Coolify adds a deploy timestamp to container names.
+        aliases: [trased-launcher]
     depends_on: [docker-proxy]
 
   docker-proxy:
