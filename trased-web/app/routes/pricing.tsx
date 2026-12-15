@@ -1,6 +1,6 @@
 import type { MetaFunction } from "react-router";
-import SitePage, { H2, P, pageMeta } from "~/components/site-page";
-import { PLANS } from "~/lib/plans";
+import SitePage, { H2, pageMeta } from "~/components/site-page";
+import { CUSTOM, PLANS } from "~/lib/plans";
 import { SITE } from "~/lib/site";
 
 const TITLE = "Pricing: Trased cloud browsers for AI agents";
@@ -55,7 +55,7 @@ export default function Pricing() {
 			title="Start free. Upgrade when your agent gets busy."
 			lead="You pay for the minutes a browser is open. Reading a page or taking a screenshot uses about ten seconds."
 		>
-			<div className="mt-12 grid gap-px overflow-hidden rounded border border-neutral-800 bg-neutral-800 md:grid-cols-3">
+			<div className="mt-12 grid gap-px overflow-hidden rounded border border-neutral-800 bg-neutral-800 md:grid-cols-2 xl:grid-cols-4">
 				{PLANS.map((p) => (
 					<section key={p.id} aria-labelledby={`plan-${p.id}`} className="flex flex-col bg-black p-7">
 						<h2 id={`plan-${p.id}`} className="font-mono text-xs uppercase tracking-widest text-neutral-500">
@@ -87,14 +87,35 @@ export default function Pricing() {
 						</a>
 					</section>
 				))}
+				<section aria-labelledby="plan-custom" className="flex flex-col bg-black p-7">
+					<h2 id="plan-custom" className="font-mono text-xs uppercase tracking-widest text-neutral-500">
+						{CUSTOM.name}
+					</h2>
+					<p className="mt-4 flex h-12 items-end">
+						<span className="text-3xl font-medium tracking-tight">{CUSTOM.price}</span>
+					</p>
+					<p className="mt-2 text-neutral-400">{CUSTOM.lead}</p>
+					<ul className="mt-6 mb-8 space-y-3 text-[15px]">
+						{CUSTOM.lines.map((line) => (
+							<li key={line} className="flex gap-3">
+								<span
+									aria-hidden="true"
+									className="mt-[3px] grid h-4 w-4 shrink-0 place-items-center border border-neutral-600 text-[11px] leading-none font-bold text-neutral-300"
+								>
+									✓
+								</span>
+								{line}
+							</li>
+						))}
+					</ul>
+					<a
+						href={CUSTOM.href}
+						className="mt-auto inline-flex h-11 items-center justify-center rounded border border-neutral-700 text-sm font-medium text-white hover:opacity-90"
+					>
+						{CUSTOM.cta}
+					</a>
+				</section>
 			</div>
-			<P>
-				Running browsers for your own customers? Write to{" "}
-				<a href="mailto:founders@trased.dev" className="underline">
-					founders@trased.dev
-				</a>
-				.
-			</P>
 
 			<H2 id="questions">Questions</H2>
 			<dl className="mt-2 max-w-[760px] divide-y divide-neutral-900">

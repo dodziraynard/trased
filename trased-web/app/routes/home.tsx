@@ -1201,7 +1201,7 @@ export default function Home() {
 					</p>
 					<div style={{ border: "1px solid #1f1f1f", position: "relative", display: "flex", flexWrap: "wrap" }}>
 						<span style={{ position: "absolute", top: "-1px", left: "-1px", width: "18px", height: "2px", background: "#fff" }}></span>
-						<div style={{ flex: "1 1 300px", padding: "32px 32px 36px", display: "flex", flexDirection: "column" }}>
+						<div style={{ flex: "1 1 250px", padding: "32px 26px 36px", display: "flex", flexDirection: "column" }}>
 							<div className="mono" style={{ fontSize: "12px", letterSpacing: "0.08em", textTransform: "uppercase", color: "#8a8a8a" }}>
 								{"Free"}
 							</div>
@@ -1265,9 +1265,9 @@ export default function Home() {
 						</div>
 						<div
 							style={{
-								flex: "1 1 300px",
+								flex: "1 1 250px",
 								borderLeft: "1px solid #1f1f1f",
-								padding: "32px 32px 36px",
+								padding: "32px 26px 36px",
 								display: "flex",
 								flexDirection: "column"
 							}}
@@ -1335,9 +1335,9 @@ export default function Home() {
 						</div>
 						<div
 							style={{
-								flex: "1 1 300px",
+								flex: "1 1 250px",
 								borderLeft: "1px solid #1f1f1f",
-								padding: "32px 32px 36px",
+								padding: "32px 26px 36px",
 								display: "flex",
 								flexDirection: "column"
 							}}
@@ -1403,14 +1403,77 @@ export default function Home() {
 								</svg>
 							</a>
 						</div>
+						<div
+							style={{
+								flex: "1 1 250px",
+								borderLeft: "1px solid #1f1f1f",
+								padding: "32px 26px 36px",
+								display: "flex",
+								flexDirection: "column"
+							}}
+						>
+							<div className="mono" style={{ fontSize: "12px", letterSpacing: "0.08em", textTransform: "uppercase", color: "#8a8a8a" }}>
+								{"Custom"}
+							</div>
+							<div style={{ margin: "18px 0 6px", display: "flex", alignItems: "baseline", gap: "8px" }}>
+								<span style={{ fontSize: "30px", lineHeight: "48px", letterSpacing: "-0.8px", fontWeight: "500" }}>{"Talk to us"}</span>
+							</div>
+							<p style={{ margin: "0 0 26px", fontSize: "15px", color: "#a3a3a3" }}>{"For products that give their own customers a browser."}</p>
+							<div style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "15px", marginBottom: "32px" }}>
+								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
+										<rect x="0.5" y="0.5" width="15" height="15" fill="none" stroke="#666" />
+										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#d4d4d4" strokeWidth="1.6" />
+									</svg>
+									{"Browsers at a time sized to your product"}
+								</span>
+								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
+										<rect x="0.5" y="0.5" width="15" height="15" fill="none" stroke="#666" />
+										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#d4d4d4" strokeWidth="1.6" />
+									</svg>
+									{"Browser hours priced by volume"}
+								</span>
+								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
+										<rect x="0.5" y="0.5" width="15" height="15" fill="none" stroke="#666" />
+										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#d4d4d4" strokeWidth="1.6" />
+									</svg>
+									{"Everything in Pro"}
+								</span>
+								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
+										<rect x="0.5" y="0.5" width="15" height="15" fill="none" stroke="#666" />
+										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#d4d4d4" strokeWidth="1.6" />
+									</svg>
+									{"A direct line to the founder"}
+								</span>
+							</div>
+							<a
+								href="mailto:founders@trased.dev?subject=Trased%20Custom"
+								style={{
+									marginTop: "auto",
+									display: "inline-flex",
+									alignItems: "center",
+									justifyContent: "center",
+									gap: "8px",
+									height: "44px",
+									padding: "0 16px",
+									background: "transparent",
+									border: "1px solid #3a3a3a",
+									color: "#fff",
+									borderRadius: "4px",
+									fontSize: "14px",
+									fontWeight: "500"
+								}}
+							>
+								{"Talk to us "}
+								<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+									<path d="M3.5 1.5L7 5 3.5 8.5" fill="none" stroke="#fff" strokeWidth="1.4" />
+								</svg>
+							</a>
+						</div>
 					</div>
-					<p style={{ margin: "22px 0 0", fontSize: "14px", color: "#8a8a8a" }}>
-						{"Running browsers for your own customers? Write to "}
-						<a href="mailto:founders@trased.dev" style={{ color: "#fff", textDecoration: "underline" }}>
-							{"founders@trased.dev"}
-						</a>
-						{"."}
-					</p>
 				</section>
 				{/* FOOTER */}
 				<footer style={{ borderTop: "1px solid #1a1a1a", position: "relative", overflow: "hidden" }}>
