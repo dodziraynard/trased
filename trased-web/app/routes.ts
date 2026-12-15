@@ -13,6 +13,8 @@ export default [
 	]),
 	route("/docs/api/scalar.js", "routes/docs-page.ts", { id: "docs-script" }),
 	route("/openapi.json", "routes/openapi-json.ts"),
+	route("/changelog", "routes/changelog.tsx"),
+	route("/changelog.xml", "routes/changelog-xml.ts"),
 	...landingPages.map((p) => route(p.path, "routes/landing.tsx", { id: `landing${p.path}` })),
 	route("/privacy-policy", "routes/privacy-policy.tsx"),
 	route("/terms", "routes/terms.tsx"),
