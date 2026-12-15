@@ -53,7 +53,7 @@ pub fn list(ui: bool) -> Value {
         {
             "name": "read",
             "title": "Read the whole page",
-            "description": "The whole page as markdown, below the fold too: headings, text, links, lists and tables. For reading an article or a document. It has no ids: use `look` to click or type.",
+            "description": "The whole page as markdown, below the fold too: headings, text, links, lists and tables. For reading an article or a document. It has no control ids.",
             "inputSchema": { "type": "object", "properties": { "session_id": session }, "required": ["session_id"] },
             "annotations": { "readOnlyHint": true, "openWorldHint": true }
         },
@@ -74,7 +74,7 @@ pub fn list(ui: bool) -> Value {
         {
             "name": "click",
             "title": "Click",
-            "description": "Click a control with a real mouse. Returns what changed. If something covers it (a cookie banner, a dialog), the click is refused and you are told what is on top.",
+            "description": "Click a control with a real mouse. Returns what changed. If something covers it (a cookie banner, a dialog), the click is refused and the answer says what is on top.",
             "inputSchema": { "type": "object", "properties": { "session_id": session, "id": element }, "required": ["session_id", "id"] },
             "annotations": { "readOnlyHint": false, "destructiveHint": true, "openWorldHint": true }
         },
@@ -144,7 +144,7 @@ pub fn list(ui: bool) -> Value {
         {
             "name": "login",
             "title": "Sign in or sign up",
-            "description": "Fill the sign-in or sign-up form on screen without seeing the password. `fill` types the login the vault holds for this site. `create` makes a strong password for `username`, saves it to the vault and types it into the password fields. A login is only typed on the site it was saved for, and only for an agent its owner has allowed. If none is saved or allowed, the answer has a link to give the person you work for. Afterwards, click the form's own button.",
+            "description": "Fill the sign-in or sign-up form on screen without seeing the password. `fill` types the login the vault holds for this site. `create` makes a strong password for `username`, saves it to the vault and types it into the password fields. A login is only typed on the site it was saved for, and only for an agent its owner has allowed. If none is saved or allowed, the answer has a link where the account's owner can add or allow one. It types only: the form's own button is left unpressed.",
             "inputSchema": { "type": "object", "properties": {
                 "session_id": session,
                 "action": { "type": "string", "enum": ["fill", "create"] },
@@ -158,7 +158,7 @@ pub fn list(ui: bool) -> Value {
         {
             "name": "handoff",
             "title": "Hand the browser to the person",
-            "description": "For a step only the person can do: signing in to an account of their own, a two-factor prompt, a CAPTCHA. Without `handoff_id` it starts a hand-off and returns a link: give the person that link, then call again with the `handoff_id` to wait. With `handoff_id` it waits up to 50 seconds and says whether they are done. Until they finish, the session can't be used. What they type is never shown to you.",
+            "description": "For a step only the person can do: signing in to an account of their own, a two-factor prompt, a CAPTCHA. Without `handoff_id` it starts a hand-off and returns a link for the person, and a `handoff_id`. With `handoff_id` it waits up to 50 seconds and says whether they are done. Until they finish, the session can't be used. What they type is never shown to you.",
             "inputSchema": { "type": "object", "properties": {
                 "session_id": session,
                 "reason": { "type": "string", "description": "One line the person will see, saying what you need them to do." },
@@ -175,10 +175,10 @@ pub fn list(ui: bool) -> Value {
         {
             "name": "handoff_wait",
             "title": "Wait for the person",
-            "description": "Wait for a hand-off to finish: up to 50 seconds, then says whether the person is done. The same as calling `handoff` with a `handoff_id`.",
+            "description": "Wait for a hand-off to finish: up to 50 seconds, then says whether the person is done.",
             "inputSchema": { "type": "object", "properties": {
                 "session_id": session,
-                "handoff_id": { "type": "string", "description": "The id that `handoff` returned." }
+                "handoff_id": { "type": "string", "description": "The hand-off's id." }
             }, "required": ["session_id", "handoff_id"] },
             "annotations": { "readOnlyHint": true, "openWorldHint": false }
         },

@@ -348,6 +348,7 @@ impl Steps<'_> {
 
     async fn type_and_enter(&mut self, id: i64, words: &str) -> anyhow::Result<bool> {
         self.turn().await;
+        let before = self.url().await;
         let typed = {
             let _turn = self.s.turn.lock().await;
             let typed = page::type_text(self.s, id, words).await?;
@@ -356,6 +357,14 @@ impl Steps<'_> {
         };
         if typed["ok"] != true {
             return Ok(false);
+        }
+        // Enter usually loads a new page: give it a moment to land before reading.
+        for _ in 0..12 {
+            if self.url().await != before {
+                tokio::time::sleep(std::time::Duration::from_millis(400)).await;
+                break;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(250)).await;
         }
         let text = self.look().await?;
         self.tell(
@@ -444,6 +453,15 @@ async fn wikipedia(run: &mut Steps<'_>) -> anyhow::Result<String> {
         Some(id) => run.type_and_enter(id, WIKI_TERM).await?,
         None => false,
     };
+    // Enter starts a navigation that may still be landing when the type call returns.
+    if typed {
+        for _ in 0..20 {
+            if run.url().await.contains("/wiki/Headless_browser") {
+                break;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(250)).await;
+        }
+    }
     if !typed || !run.url().await.contains("/wiki/Headless_browser") {
         let page = run.at("Headless_browser");
         run.navigate(&page).await?;
