@@ -130,15 +130,23 @@ def browser_image():
     return tag
 
 
-def container(n=1, grace=None, token=None):
+def container(n=1, grace=None, token=None, allow=(), egress=None, hosts=()):
     """Starts browser container `n` afresh, the way production runs it, and returns its address.
     `grace` is how long the browser keeps a session whose server has gone away; `token` is the
-    shared secret its daemon asks callers for."""
+    shared secret its daemon asks callers for.
+
+    Its pages reach the public internet and the practice site, and nothing else on this machine
+    or its networks: production's rule, with the one exception a test needs. `allow` names more
+    `host:port` pairs to let through; `egress="open"` runs it with no rule at all, as a browser
+    image from before the rule did. `hosts` are `name:address` pairs the container resolves itself."""
     port = port_for(f"E2E_BROWSER_PORT_{n}"); name = f"trased-e2e-browser-{port}"
     _run(["docker", "rm", "-f", name])
     cmd = ["docker", "run", "-d", "--name", name]
     if grace is not None: cmd += ["-e", f"BROWSERD_ORPHAN_SECONDS={grace}"]
     if token: cmd += ["-e", f"BROWSERD_TOKEN={token}"]
+    cmd += ["-e", "BROWSERD_EGRESS_ALLOW=" + ",".join([f"{HOST_FROM_CONTAINER}:{port_for('E2E_SITE_PORT')}", *allow])]
+    if egress: cmd += ["-e", f"BROWSERD_EGRESS={egress}"]
+    for pair in hosts: cmd += ["--add-host", pair]
     cmd += ["--security-opt", f"seccomp={ROOT}/docker/trased-browser/chrome-seccomp.json", "--security-opt", "no-new-privileges:true",
             "--cap-drop", "ALL", "--read-only", "--tmpfs", "/tmp", "--shm-size", "1g", "-p", f"127.0.0.1:{port}:7400", browser_image()]
     r = _run(cmd)
@@ -182,6 +190,8 @@ def psql(q, db):
 
 
 def fresh_db(name):
+    # Two checkouts running the suite at once on one Postgres each set a prefix of their own.
+    name = os.environ.get("E2E_DB_PREFIX", "") + name
     psql(f"drop database if exists {name} with (force)", "postgres"); psql(f"create database {name}", "postgres")
     _cleanup.append((name, lambda name=name: psql(f"drop database if exists {name} with (force)", "postgres")))
     return name

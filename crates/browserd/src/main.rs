@@ -15,9 +15,15 @@
 //! confirm box freezes until it is answered, and a page frozen when the server comes back can't
 //! be picked up. The daemon accepts such boxes and counts them, for `/health` to report.
 //!
+//! Everything the leased Chrome loads leaves through the guard (`guard.rs`), which connects only
+//! to public addresses. `BROWSERD_EGRESS=open` runs without it, for work on a developer's machine;
+//! `BROWSERD_EGRESS_ALLOW` names `host:port` pairs the guard lets through though they are private.
+//!
 //! It must only be reachable from `trased-api`, on the internal `browser-ctl`
 //! network. With `BROWSERD_TOKEN` set, every call but `/health` must also carry
 //! that token as a bearer.
+
+mod guard;
 
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -69,6 +75,8 @@ struct Daemon {
     sitter: std::sync::Mutex<Option<tokio::task::JoinHandle<()>>>,
     /// Message boxes accepted since the last connection ended.
     boxes: Arc<AtomicUsize>,
+    /// Whether Chrome's traffic goes through the guard. False only when it was switched off on purpose.
+    guarded: bool,
 }
 
 impl Daemon {
@@ -108,8 +116,18 @@ impl Daemon {
                 "--password-store=basic",
                 "--window-size=1280,800",
             ])
-            .args(&self.extra_flags)
-            .arg("about:blank")
+            .args(&self.extra_flags);
+        if self.guarded {
+            cmd.arg(format!("--proxy-server=socks5://127.0.0.1:{}", guard::PORT))
+                // Chrome skips its proxy for loopback and link-local addresses unless told otherwise.
+                .arg("--proxy-bypass-list=<-loopback>")
+                // Names are looked up by the guard and nowhere else.
+                .arg("--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1")
+                // WebRTC may not open a path of its own around the proxy.
+                .arg("--force-webrtc-ip-handling-policy=disable_non_proxied_udp")
+                .arg("--webrtc-ip-handling-policy=disable_non_proxied_udp");
+        }
+        cmd.arg("about:blank")
             // Chrome and the pages it runs get none of this daemon's secrets.
             .env_remove("BROWSERD_TOKEN")
             .stdin(std::process::Stdio::null())
@@ -143,11 +161,16 @@ impl Daemon {
         tracing::info!(version, "leased");
         *self.alone_since.lock().unwrap() = Instant::now();
         *self.lease.lock().await = Some(Lease { child, profile, ws_url, version: version.clone() });
-        Ok(json!({ "cdp_path": "/cdp", "browser": version, "mode": self.mode }))
+        Ok(json!({ "cdp_path": "/cdp", "browser": version, "mode": self.mode, "egress": self.egress() }))
     }
 }
 
 impl Daemon {
+    /// How the leased Chrome reaches the network, as callers are told: "guarded" or "open".
+    fn egress(&self) -> &'static str {
+        if self.guarded { "guarded" } else { "open" }
+    }
+
     /// Starts minding the leased Chrome's pages: nobody else is connected to answer a message box.
     async fn mind(&self) {
         let Some(url) = self.lease.lock().await.as_ref().map(|l| l.ws_url.clone()) else { return };
@@ -208,7 +231,7 @@ async fn health(State(d): State<Arc<Daemon>>) -> Response {
         return (StatusCode::SERVICE_UNAVAILABLE, Json(json!({ "mode": d.mode, "error": fault }))).into_response();
     }
     let lease = d.lease.lock().await;
-    Json(json!({ "mode": d.mode, "leased": lease.is_some(), "browser": lease.as_ref().map(|l| l.version.clone()), "connected": d.clients.load(Ordering::Relaxed), "boxes_accepted": d.boxes.load(Ordering::Relaxed) })).into_response()
+    Json(json!({ "mode": d.mode, "egress": d.egress(), "leased": lease.is_some(), "browser": lease.as_ref().map(|l| l.version.clone()), "connected": d.clients.load(Ordering::Relaxed), "boxes_accepted": d.boxes.load(Ordering::Relaxed) })).into_response()
 }
 
 /// Whether a request carries the token this daemon was started with. Always true when none is set.
@@ -341,7 +364,18 @@ async fn main() -> anyhow::Result<()> {
         orphan_after: Some(env("BROWSERD_ORPHAN_SECONDS", "900").parse::<u64>()?).filter(|s| *s > 0).map(Duration::from_secs),
         sitter: std::sync::Mutex::new(None),
         boxes: Arc::new(AtomicUsize::new(0)),
+        guarded: !env("BROWSERD_EGRESS", "guarded").eq_ignore_ascii_case("open"),
     };
+    if daemon.guarded {
+        let rules = guard::Rules::parse(&env("BROWSERD_EGRESS_ALLOW", ""))?;
+        if !rules.allow.is_empty() {
+            tracing::warn!(allowed = ?rules.allow, "the guard lets these private addresses through");
+        }
+        let listener = tokio::net::TcpListener::bind(("127.0.0.1", guard::PORT)).await?;
+        tokio::spawn(guard::serve(listener, Arc::new(rules)));
+    } else {
+        tracing::warn!("BROWSERD_EGRESS=open: pages can reach private and local addresses");
+    }
     if daemon.token.is_none() {
         tracing::warn!("BROWSERD_TOKEN is not set: anything that can reach this port can drive the browser");
     }

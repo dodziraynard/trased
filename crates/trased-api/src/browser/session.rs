@@ -61,6 +61,8 @@ pub struct Session {
     pub handoff_last: Mutex<Option<(String, &'static str)>>,
     /// The id of the ended hand-off whose outcome the agent has already been told.
     pub handoff_told: Mutex<Option<String>>,
+    /// How many direct connections are open to this session's browser right now (see server/direct.rs).
+    pub direct: std::sync::atomic::AtomicUsize,
 }
 
 /// A hand-off in progress: the agent has stepped back and its person has, or is about to take, the browser.
@@ -171,6 +173,7 @@ impl Session {
             handoff: Mutex::default(),
             handoff_last: Mutex::default(),
             handoff_told: Mutex::default(),
+            direct: Default::default(),
         }
     }
 
@@ -594,6 +597,8 @@ pub(crate) fn watch_frames(session: &Arc<Session>) {
                     }
                 }
                 // An alert or confirm box freezes the page until it is answered, and nobody is there to answer it.
+                // Code connected directly answers its own boxes, as its library expects to.
+                "Page.javascriptDialogOpening" if session.direct.load(std::sync::atomic::Ordering::Relaxed) > 0 => {}
                 "Page.javascriptDialogOpening" => {
                     let message: String = event.params["message"].as_str().unwrap_or_default().chars().take(120).collect();
                     let kind = event.params["type"].as_str().unwrap_or("dialog").to_string();

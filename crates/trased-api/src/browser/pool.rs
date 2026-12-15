@@ -131,6 +131,16 @@ impl Pool {
         }
     }
 
+    /// Whether everything the slot's browser loads leaves through its daemon's guard, which connects
+    /// only to public addresses. False when the daemon does not say so: an older one, or one that can't be reached.
+    pub async fn egress_guarded(&self, slot: usize) -> bool {
+        let asked = self.http.get(format!("{}/health", self.slots[slot].url)).timeout(Duration::from_secs(3)).send().await;
+        match asked {
+            Ok(res) => res.json::<Value>().await.ok().is_some_and(|v| v["egress"] == "guarded"),
+            Err(_) => false,
+        }
+    }
+
     /// Kills the browser at `url`, whether or not this pool has it as busy. For a browser a previous run left behind.
     pub async fn release_at(&self, url: &str) {
         match self.slot_at(url) {

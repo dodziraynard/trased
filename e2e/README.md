@@ -67,6 +67,7 @@ checkout's `browserd` over the one in that image, which takes seconds.
 | `handoff_view` | The same hand-off shown inside a chat app that supports MCP Apps, and the one-time pass that lets it in. |
 | `dashboard` | Signing in, keys, sessions, profiles, the vault's page, billing, admin pages, and the same on a phone. |
 | `connect` | A new person connects an app by signing in on the connector's page: the emailed link, the approval page, the key the app is given, and every refusal on the way. |
+| `direct` | Code written for Playwright, Puppeteer or Stagehand drives a session's browser over its `cdp_url`: who may connect, the session's own calls alongside it, the vault left out once it has, private and local addresses still out of reach whatever the code sends, and the connection ending with the session and coming back after a restart. |
 | `survival` | Open sessions, hand-offs, profiles and hidden passwords live through a restart or a crash of the server. |
 
 ## How it is put together
@@ -142,3 +143,5 @@ test reads controls through four names near the middle of `e2e/lib/trased.py`:
 Change those four and no area needs to know the format changed. The branch also adds tools
 and removes none that the suite calls (`handoff`, `handoff_wait`, `handoff_view`, `look`,
 `close`), so nothing here names a tool it will not find.
+
+Browser containers run with the guard that production runs with: pages reach public addresses and the practice site, and nothing else on this machine. `container(allow=[...])` lets more `host:port` pairs through for a test that needs them. Set `E2E_DB_PREFIX` (and `E2E_WORK`) when two checkouts run the suite at once on one Postgres.

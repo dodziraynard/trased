@@ -84,7 +84,7 @@ pub async fn open(State(state): State<Arc<AppState>>, headers: HeaderMap, Json(b
     match session::open_within_plan(&state.browser, &state.db, &key, &body.url, opts).await {
         Ok((s, page)) => {
             tracing::info!(session = s.id, "session opened");
-            let body = json!({
+            let mut body = json!({
                 "id": s.id,
                 "url": page["url"],
                 "title": page["title"],
@@ -93,6 +93,10 @@ pub async fn open(State(state): State<Arc<AppState>>, headers: HeaderMap, Json(b
                 "idle_timeout_seconds": state.browser.idle.as_secs(),
                 "max_seconds": state.browser.max_age.as_secs()
             });
+            // Where Playwright, Puppeteer or Stagehand connect to drive this browser themselves.
+            if let Some(address) = super::super::direct::address(&state, &s).await {
+                body["cdp_url"] = json!(address);
+            }
             (StatusCode::CREATED, Json(body)).into_response()
         }
         Err(e) => open_error(e),
