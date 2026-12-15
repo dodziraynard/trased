@@ -103,7 +103,7 @@ pub async fn serve(config: ServerConfig) -> anyhow::Result<()> {
     // Sessions a previous run left open are picked up here, before the first call is answered.
     let keeper = crate::browser::survive::Keeper::start(&browser, db.clone()).await?;
     browser.spawn_reaper(db.clone());
-    tracing::info!(slots = browser.pool.len(), "browser pool ready");
+    tracing::info!(slots = browser.pool.len(), launcher = browser.pool.is_launcher(), "browser pool ready");
     let state = Arc::new(AppState { db, browser, config: Arc::new(config), codes: Default::default(), view_tickets: Default::default(), oauth_states: Default::default() });
 
     let listener = tokio::net::TcpListener::bind(("0.0.0.0", port)).await?;

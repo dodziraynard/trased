@@ -42,17 +42,26 @@ pub async fn overview(State(state): State<Arc<AppState>>, headers: HeaderMap) ->
         Err(e) => return server_error(e),
     };
     // What the paid plans bring in each month, from the plan each account is on.
+    let counts = state.browser.pool.counts().await;
     let revenue: i64 = plans::ALL.iter().map(|p| p.price as i64 * totals["plans"][p.id].as_i64().unwrap_or(0)).sum();
     Json(json!({
         "totals": totals,
         "monthly_revenue": revenue,
-        "browsers": { "total": state.browser.pool.len(), "free": state.browser.pool.free().await, "open_sessions": state.browser.sessions.count().await },
+        "browsers": {
+            "mode": if state.browser.pool.is_launcher() { "launcher" } else { "fixed" },
+            "total": counts.total,
+            "free": counts.total.map(|t| t.saturating_sub(counts.busy)),
+            "busy": counts.busy,
+            "idle": counts.idle,
+            "starting": counts.starting,
+            "open_sessions": state.browser.sessions.count().await,
+        },
         // Whether what customers leave with us is protected, so a missing key shows up here and not in a breach.
         "security": {
             "vault_key": state.browser.vault.is_some(),
             "profiles_sealed": sealed,
             "profiles_plain": plain,
-            "browser_token": state.browser.pool.token().is_some(),
+            "browser_token": state.browser.pool.tokened(),
         },
         "plans": plans::ALL.iter().map(|p| json!({ "id": p.id, "name": p.name, "price": p.price, "minutes": p.minutes })).collect::<Vec<_>>(),
         "days": days,

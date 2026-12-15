@@ -203,6 +203,13 @@ b2.close(); s.close()
 # ---- only a browser behind the rule takes direct connections
 
 a.stop()
+if LAUNCHER:
+    # These need a browser started with a host name of the test's and one with the rule switched off. The launcher
+    # starts every browser alike, behind the rule, and takes neither setting from anyone, so there is nothing to compare.
+    print("NOTE launcher mode: the checks on a browser without the rule do not apply; every launched browser has it", flush=True)
+    pw.stop()
+    check("nothing the server answered carried the daemon's token", not a.leaks(TOKEN), a.leaks(TOKEN)[:3])
+    finish()
 # As production runs: private addresses are refused at the door too, so the practice site is given a public name here.
 NAME = "example.com"; named = f"http://{NAME}:{site.port}"
 container(1, token=TOKEN, allow=[f"{NAME}:{site.port}"], hosts=[f"{NAME}:{HOST_FROM_CONTAINER}"])

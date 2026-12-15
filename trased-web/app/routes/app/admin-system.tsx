@@ -1,7 +1,7 @@
 import { ShieldCheck, TriangleAlert } from "lucide-react";
 import { PageHeader, Panel, SectionTitle, Stat, StatGrid } from "~/components/app/ui";
 import { useAdmin, type AdminData } from "./admin";
-import { Refresh } from "./admin-overview";
+import { inUse, Refresh } from "./admin-overview";
 
 type Check = { ok: boolean; title: string; detail: string };
 
@@ -22,7 +22,11 @@ function checks(data: AdminData): Check[] {
 		{
 			ok: s.browser_token,
 			title: "Browser containers",
-			detail: s.browser_token ? "Called with a token." : "Called without a token. Set TRASED_BROWSERD_TOKEN on trased-api and BROWSERD_TOKEN on each browser."
+			detail: !s.browser_token
+				? "Called without a token. Set TRASED_BROWSERD_TOKEN on trased-api and BROWSERD_TOKEN on each browser."
+				: data.browsers.mode === "launcher"
+					? "Each browser has a token of its own, from the launcher."
+					: "Called with a token."
 		}
 	];
 }
@@ -43,11 +47,19 @@ export default function AdminSystem() {
 			<section aria-labelledby="pool" className="mt-8">
 				<SectionTitle id="pool">Browser pool</SectionTitle>
 				<div className="mt-3">
-					<StatGrid>
-						<Stat label="Browsers" value={browsers.total} note="slots the API can lease" />
-						<Stat label="In use" value={browsers.total - browsers.free} unit={`of ${browsers.total}`} note={`${browsers.free} free`} />
-						<Stat label="Sessions open" value={browsers.open_sessions} note={`${totals.sessions_today} opened today`} />
-					</StatGrid>
+					{browsers.mode === "launcher" ? (
+						<StatGrid>
+							<Stat label="In use" value={inUse(browsers)} unit={browsers.total == null ? undefined : `of ${browsers.total}`} note={browsers.total == null ? "no maximum set" : "the launcher's maximum"} />
+							<Stat label="Ready" value={browsers.idle ?? 0} note={`${browsers.starting ?? 0} starting`} />
+							<Stat label="Sessions open" value={browsers.open_sessions} note={`${totals.sessions_today} opened today`} />
+						</StatGrid>
+					) : (
+						<StatGrid>
+							<Stat label="Browsers" value={browsers.total ?? 0} note="slots the API can lease" />
+							<Stat label="In use" value={inUse(browsers)} unit={`of ${browsers.total ?? 0}`} note={`${browsers.free ?? 0} free`} />
+							<Stat label="Sessions open" value={browsers.open_sessions} note={`${totals.sessions_today} opened today`} />
+						</StatGrid>
+					)}
 				</div>
 			</section>
 

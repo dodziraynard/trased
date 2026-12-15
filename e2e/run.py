@@ -5,6 +5,8 @@
     python3 e2e/run.py vault        one area (or several)
     python3 e2e/run.py --list       the areas
 
+    E2E_LAUNCHER=1 python3 e2e/run.py   every area with browsers from trased-launcher
+
 Each area is a script under e2e/areas that starts its own API, database, browser
 containers and practice site, and takes them down again. See e2e/README.md.
 """
@@ -16,7 +18,7 @@ sys.path.insert(0, str(HERE / "lib"))
 import trased
 
 # In the order they are run: the cheapest and most basic first, so a broken build fails early.
-AREAS = ["usage", "encryption", "vault", "vault_access", "handoff_api", "handoff_guest", "handoff_page", "handoff_view", "dashboard", "connect", "direct", "survival"]
+AREAS = ["usage", "encryption", "vault", "vault_access", "handoff_api", "handoff_guest", "handoff_page", "handoff_view", "dashboard", "connect", "direct", "survival", "launcher"]
 
 
 def main():
@@ -29,7 +31,7 @@ def main():
     todo = args or AREAS
     trased.ensure_services(); trased.build(); trased.browser_image()
     # One set of ports for the run, each checked free now; every area reuses them in turn.
-    for name in ("E2E_API_PORT", "E2E_WEB_PORT", "E2E_SITE_PORT", "E2E_BROWSER_PORT_1", "E2E_BROWSER_PORT_2", "E2E_HOST_PORT", "E2E_SANDBOX_PORT"):
+    for name in ("E2E_API_PORT", "E2E_WEB_PORT", "E2E_SITE_PORT", "E2E_BROWSER_PORT_1", "E2E_BROWSER_PORT_2", "E2E_HOST_PORT", "E2E_SANDBOX_PORT", "E2E_LAUNCHER_PORT"):
         trased.port_for(name)
     (trased.WORK / "logs").mkdir(exist_ok=True)
     results = []; t0 = time.time()

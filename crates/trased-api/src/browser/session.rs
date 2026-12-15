@@ -547,25 +547,31 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
     // A browser is this session's once that is written down: another process of the server may have it otherwise.
     let mut tried = Vec::new();
     let slot = loop {
-        let Some(slot) = browser.pool.reserve("headless", &tried).await else {
-            unclaim().await;
-            return Err(OpenError::Busy);
+        let slot = match browser.pool.reserve("headless", &tried).await {
+            Ok(slot) => slot,
+            Err(e) => {
+                unclaim().await;
+                return Err(match e {
+                    PoolError::NoneFree => OpenError::Busy,
+                    PoolError::Failed(e) => OpenError::Failed(e),
+                });
+            }
         };
         let Some(k) = &keeper else { break slot };
         match k.claim(&id, key_id, owner.as_deref(), slot, &opts, profile.as_ref()).await {
             Ok(()) => break slot,
             Err(Taken::Slot) => {
-                browser.pool.unreserve(slot).await;
+                browser.pool.discard(slot).await;
                 tried.push(slot);
             }
             Err(Taken::Profile) => {
-                browser.pool.unreserve(slot).await;
+                browser.pool.discard(slot).await;
                 unclaim().await;
                 let name = profile.as_ref().map(|p| p.1.as_str()).unwrap_or_default();
                 return Err(OpenError::Rejected(format!("Profile \"{name}\" is in use by another session. Close that session first, or use a different profile.")));
             }
             Err(Taken::Failed(e)) => {
-                browser.pool.unreserve(slot).await;
+                browser.pool.discard(slot).await;
                 unclaim().await;
                 return Err(OpenError::Failed(e));
             }
@@ -584,7 +590,7 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
     };
 
     let started = async {
-        let cdp = Cdp::connect_with(&ws, browser.pool.token()).await?;
+        let cdp = Cdp::connect_with(&ws, browser.pool.token_of(slot).as_deref()).await?;
         let now = Instant::now();
         let session = start(Parts {
             id: id.clone(),

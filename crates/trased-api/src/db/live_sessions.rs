@@ -23,6 +23,8 @@ pub struct Claim<'a> {
     pub key_id: &'a str,
     pub owner: Option<&'a str>,
     pub slot_url: &'a str,
+    /// The launcher's id for the browser, in launcher mode. Not a secret: its token is had from the launcher.
+    pub launcher_id: Option<&'a str>,
     pub viewport: (u32, u32),
     pub block_ads: bool,
     pub accept_cookie_banners: bool,
@@ -35,8 +37,8 @@ pub struct Claim<'a> {
 /// Writes a session down before its browser starts. One row per browser and per profile, whoever asks.
 pub async fn claim(pool: &PgPool, c: Claim<'_>) -> Result<(), Taken> {
     let done = sqlx::query(
-        "INSERT INTO live_sessions (id, key_id, owner, slot_url, viewport_w, viewport_h, block_ads, accept_cookie_banners, profile_owner, profile_name, restorable, driver)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)",
+        "INSERT INTO live_sessions (id, key_id, owner, slot_url, viewport_w, viewport_h, block_ads, accept_cookie_banners, profile_owner, profile_name, restorable, driver, launcher_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)",
     )
     .bind(c.id)
     .bind(c.key_id)
@@ -50,6 +52,7 @@ pub async fn claim(pool: &PgPool, c: Claim<'_>) -> Result<(), Taken> {
     .bind(c.profile.map(|p| p.1.as_str()))
     .bind(c.restorable)
     .bind(c.driver)
+    .bind(c.launcher_id)
     .execute(pool)
     .await;
     match done {
@@ -130,6 +133,7 @@ pub struct Row {
     pub key_id: String,
     pub owner: Option<String>,
     pub slot_url: String,
+    pub launcher_id: Option<String>,
     pub target_id: Option<String>,
     pub viewport_w: i32,
     pub viewport_h: i32,
@@ -145,7 +149,7 @@ pub struct Row {
     pub idle: f64,
 }
 
-const ROW: &str = "l.id, l.key_id, l.owner, l.slot_url, l.target_id, l.viewport_w, l.viewport_h, l.block_ads, l.accept_cookie_banners, l.profile_owner, l.profile_name, l.sealed, l.restorable,
+const ROW: &str = "l.id, l.key_id, l.owner, l.slot_url, l.launcher_id, l.target_id, l.viewport_w, l.viewport_h, l.block_ads, l.accept_cookie_banners, l.profile_owner, l.profile_name, l.sealed, l.restorable,
      (SELECT EXTRACT(EPOCH FROM (NOW() - b.started_at))::float8 FROM browser_sessions b WHERE b.id = l.id) AS age,
      EXTRACT(EPOCH FROM (NOW() - l.last_used_at))::float8 AS idle";
 
