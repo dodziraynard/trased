@@ -25,6 +25,9 @@ pub fn router(state: Arc<AppState>) -> Router {
 
     Router::new()
         .route("/health", get(health))
+        // The icon Claude and other clients show for the connector, read from the server's own address.
+        .route("/favicon.ico", get(favicon))
+        .route("/apple-touch-icon.png", get(touch_icon))
         // Waitlist
         .route("/v1/waitlist", post(waitlist::join))
         // Browser sessions
@@ -92,6 +95,17 @@ pub fn router(state: Arc<AppState>) -> Router {
 }
 
 /// OK only when the database answers, so a deploy isn't marked healthy without one.
+const FAVICON: &[u8] = include_bytes!("../../assets/favicon.ico");
+const TOUCH_ICON: &[u8] = include_bytes!("../../assets/apple-touch-icon.png");
+
+async fn favicon() -> impl axum::response::IntoResponse {
+    ([(axum::http::header::CONTENT_TYPE, "image/x-icon"), (axum::http::header::CACHE_CONTROL, "public, max-age=86400")], FAVICON)
+}
+
+async fn touch_icon() -> impl axum::response::IntoResponse {
+    ([(axum::http::header::CONTENT_TYPE, "image/png"), (axum::http::header::CACHE_CONTROL, "public, max-age=86400")], TOUCH_ICON)
+}
+
 async fn health(State(state): State<Arc<AppState>>) -> (StatusCode, &'static str) {
     match sqlx::query("SELECT 1").execute(&state.db).await {
         Ok(_) => (StatusCode::OK, "OK"),
