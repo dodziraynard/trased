@@ -15,7 +15,7 @@ services:
     environment:
       DOCKER_HOST: tcp://docker-proxy:2375
       LAUNCHER_TOKEN: ${LAUNCHER_TOKEN}              # set in Coolify: 32+ random characters, the same as TRASED_LAUNCHER_TOKEN on trased-api
-      LAUNCHER_IMAGE: ${LAUNCHER_IMAGE}              # set in Coolify: the browser image's repository, see docs/launcher.md
+      LAUNCHER_IMAGE: ${LAUNCHER_IMAGE:-trased-browser}              # set in Coolify: the browser image's repository, see docs/launcher.md
       LAUNCHER_NETWORK: ${LAUNCHER_NETWORK:-coolify}        # set in Coolify: the Docker network trased-api is on
       LAUNCHER_MIN_IDLE: ${LAUNCHER_MIN_IDLE:-2}
       LAUNCHER_MAX: ${LAUNCHER_MAX:-}
@@ -37,7 +37,30 @@ services:
         # A fixed name for the API to reach it by (TRASED_LAUNCHER_URL=http://trased-launcher:7500):
         # Coolify adds a deploy timestamp to container names.
         aliases: [trased-launcher]
-    depends_on: [docker-proxy]
+    depends_on: [docker-proxy, browser-image]
+
+  # Builds the browser image the launcher starts every browser from, so this one resource is all a
+  # new server needs. Its container does nothing: it only keeps the image in use so image clean-ups
+  # leave it alone. It has no network of its own beyond the proxy's internal one and no privileges.
+  browser-image:
+    build:
+      context: ../..
+      dockerfile: docker/trased-browser/Dockerfile
+    image: trased-browser:latest
+    entrypoint: ["sleep", "infinity"]
+    command: []
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 16m
+    networks: [proxy]
+    # Nothing runs in it, so healthy means the container is up.
+    healthcheck:
+      test: ["CMD", "true"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
 
   docker-proxy:
     image: wollomatic/socket-proxy:1.13.1

@@ -90,14 +90,10 @@ maximum) in launcher mode.
 
 Nothing below has been applied.
 
-1. **Browser image.** The launcher starts containers from an image already on the server; it
-   can't pull or build one (the proxy forbids it). Keep one existing browser app (for example
-   `trased-browser-1`) building from `docker/trased-browser/Dockerfile` as it does now: every
-   deploy of it leaves a new image on the server. On the server, `docker images` shows that
-   image's repository name (Coolify names it after the app). Set `LAUNCHER_IMAGE` to that
-   repository name alone: the launcher then uses the newest image of it, and replaces ready
-   containers on an older image by itself. The browser image must include this branch's
-   browserd (`?only_if_free=1`).
+1. **Browser image.** The launcher's compose file builds it (`browser-image`, tagged
+   `trased-browser:latest`) on every deploy, so this one resource is all a new server needs.
+   `LAUNCHER_IMAGE` defaults to `trased-browser`: the newest image of that repository. The
+   launcher replaces ready containers on an older image by itself.
 2. **Network.** Find the network trased-api is on:
    `docker inspect <trased-api container> --format '{{json .NetworkSettings.Networks}}'`.
    Set `LAUNCHER_NETWORK` to it. The launcher and every browser join it; nothing is published.
@@ -109,7 +105,7 @@ Nothing below has been applied.
    - `LAUNCHER_IMAGE`, `LAUNCHER_NETWORK`: from steps 1 and 2.
    - `LAUNCHER_MIN_IDLE`, `LAUNCHER_MAX`, `LAUNCHER_MEMORY_MB`, `LAUNCHER_CPUS`: see "Sizing".
    - No domain, no published port. Health check: the image's own (`/health`).
-   - Watch paths: `crates/trased-launcher/**`, `docker/trased-launcher/**`, `docker/trased-browser/chrome-seccomp.json`.
+   - Watch paths: `crates/trased-launcher/**`, `crates/browserd/**`, `crates/trased-cdp/**`, `docker/trased-launcher/**`, `docker/trased-browser/**`, `Cargo.toml`, `Cargo.lock`.
 4. **The socket proxy** (in the same compose file): `wollomatic/socket-proxy:1.13.1`, with the
    socket mounted read-only, on a network only the launcher shares, answering only the launcher.
    Its allow-list, as regular expressions over the Docker API path:
@@ -132,8 +128,7 @@ Nothing below has been applied.
    - To switch back: remove `TRASED_LAUNCHER_URL` (or empty it) and redeploy trased-api. Launched
      sessions still open then are closed as `browser_gone`, and their containers are let go
      after `LAUNCHER_ORPHAN_SECONDS` and removed.
-6. Once launcher mode has run well for a while, the browser apps other than the image builder
-   can be stopped.
+6. Once launcher mode has run well, the fixed browser apps can be stopped.
 
 ## Deploys
 
