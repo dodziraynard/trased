@@ -278,6 +278,22 @@ export function Pill({ children, strong }: { children: ReactNode; strong?: boole
 }
 
 /** Sessions as a table: when, where, which key, how long, how it ended. `who` adds the account column the admin sees. */
+/** The address a session opened, linked to the page when it is a web address. */
+function SessionUrl({ url }: { url: string }) {
+	const text = url.replace(/^https?:\/\//, "");
+	let web = false;
+	try {
+		const u = new URL(url);
+		web = u.protocol === "http:" || u.protocol === "https:";
+	} catch {}
+	if (!web) return <>{text}</>;
+	return (
+		<a href={url} target="_blank" rel="noopener noreferrer" className="hover:underline hover:underline-offset-2">
+			{text}
+		</a>
+	);
+}
+
 export function SessionTable({ sessions, who }: { sessions: (SessionRow & { email?: string | null })[]; who?: boolean }) {
 	return (
 		<>
@@ -287,7 +303,7 @@ export function SessionTable({ sessions, who }: { sessions: (SessionRow & { emai
 				{sessions.map((s) => (
 					<li key={s.id} className="px-4 py-3">
 						<div className="flex items-center justify-between gap-3">
-							<span className="min-w-0 truncate font-mono text-[13px]">{s.url.replace(/^https?:\/\//, "")}</span>
+							<span className="min-w-0 truncate font-mono text-[13px]"><SessionUrl url={s.url} /></span>
 							{s.open ? <Pill strong>Open now</Pill> : <span className="shrink-0 text-[13px] tabular-nums text-neutral-300">{length(s.seconds)}</span>}
 						</div>
 						<div className="mt-1 truncate text-[13px] text-neutral-500">
@@ -316,7 +332,7 @@ export function SessionTable({ sessions, who }: { sessions: (SessionRow & { emai
 							<td className={`${TD} text-neutral-400`}>{when(s.started_at)}</td>
 							{who && <td className={TD}>{s.email ?? <span className="text-neutral-500">key "{s.key_name ?? "deleted"}"</span>}</td>}
 							<td className={`${TD} max-w-[220px] truncate font-mono text-[13px] sm:max-w-[360px]`} title={s.url}>
-								{s.url.replace(/^https?:\/\//, "")}
+								<SessionUrl url={s.url} />
 							</td>
 							{!who && <td className={`${TD} hidden text-neutral-400 md:table-cell`}>{s.key_name ?? "deleted key"}</td>}
 							<td className={`${TD} text-right tabular-nums`}>{length(s.seconds)}</td>
