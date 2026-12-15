@@ -109,6 +109,25 @@ async fn migrate(pool: &PgPool) -> anyhow::Result<()> {
 
     // A key made from the dashboard belongs to a user. One made with the CLI has no owner and no plan limits.
     sqlx::query("ALTER TABLE api_keys ADD COLUMN IF NOT EXISTS user_id TEXT").execute(pool).await?;
+    // A connector being connected by signing in: what it asked for, kept until the person answers.
+    sqlx::query(
+        "CREATE TABLE IF NOT EXISTS connect_requests (
+            id_hash         TEXT PRIMARY KEY,
+            client_id       TEXT NOT NULL,
+            redirect_uri    TEXT NOT NULL,
+            state           TEXT,
+            code_challenge  TEXT NOT NULL,
+            user_id         TEXT,
+            grant_hash      TEXT UNIQUE,
+            expires_at      TIMESTAMPTZ NOT NULL
+        )",
+    )
+    .execute(pool)
+    .await?;
+    // A sign-in link asked for on a connector's page finishes that connection.
+    sqlx::query("ALTER TABLE login_links ADD COLUMN IF NOT EXISTS connect_request TEXT").execute(pool).await?;
+    // The key made for a connector when its owner allowed it: one per account and connector.
+    sqlx::query("ALTER TABLE api_keys ADD COLUMN IF NOT EXISTS connect_client_id TEXT").execute(pool).await?;
     sqlx::query(
         "CREATE TABLE IF NOT EXISTS profiles (
             owner       TEXT NOT NULL,

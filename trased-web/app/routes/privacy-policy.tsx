@@ -106,8 +106,9 @@ export default function PrivacyPolicy() {
 
 			<Section title="6. Cookies">
 				<p>
-					This website sets no advertising cookies. Signing in keeps a session token in your browser's local storage, and our analytics
-					keeps nothing on your device between visits.
+					This website sets no advertising cookies. Signing in keeps a session token in your browser's local storage. Once you accept the
+					cookie notice, our analytics keeps a visitor id in a cookie and in local storage so that one visit counts as one. Until then it
+					keeps nothing on your device. You can see the notice again from "Cookie settings" at the foot of any page.
 				</p>
 				<p>
 					Inside a browser session, Trased accepts cookie banners on the pages it opens so that your agent can read them. Those cookies

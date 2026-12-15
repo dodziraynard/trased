@@ -1,3 +1,4 @@
+import { openCookieSettings } from "~/lib/consent";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, type MetaDescriptor } from "react-router";
 import { session } from "~/lib/api";
@@ -89,12 +90,18 @@ export default function SitePage({
 								{n.label}
 							</Link>
 						))}
+						<Link to="/changelog" className="text-neutral-400 hover:text-white">
+							Changelog
+						</Link>
 						<Link to="/privacy-policy" className="text-neutral-400 hover:text-white">
 							Privacy
 						</Link>
 						<Link to="/terms" className="text-neutral-400 hover:text-white">
 							Terms
 						</Link>
+						<button type="button" onClick={openCookieSettings} className="cursor-pointer text-neutral-400 hover:text-white">
+							Cookie settings
+						</button>
 						<a href="mailto:founders@trased.dev" className="text-neutral-400 hover:text-white">
 							founders@trased.dev
 						</a>

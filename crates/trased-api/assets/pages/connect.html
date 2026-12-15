@@ -4,36 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <title>Connect to Trased</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#000;color:#fff;font:16px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px}
-main{width:100%;max-width:420px}
-.mark{font-weight:600;letter-spacing:-.02em;font-size:20px;margin:0 0 40px}
-h1{font-size:28px;line-height:1.15;letter-spacing:-.02em;font-weight:600;margin:0 0 12px}
-p{color:#a3a3a3;margin:0 0 28px}
-label{display:block;font-size:13px;color:#a3a3a3;margin:0 0 8px}
-input[type=password]{width:100%;height:48px;padding:0 14px;background:#0a0a0a;color:#fff;border:1px solid #333;border-radius:8px;font:14px "JetBrains Mono",ui-monospace,Menlo,monospace}
-input[type=password]:focus{outline:2px solid #fff;outline-offset:2px;border-color:#fff}
-button{width:100%;height:48px;margin-top:16px;background:#fff;color:#000;border:0;border-radius:8px;font:600 15px inherit;font-family:inherit;cursor:pointer}
-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.bad{color:#ff8a80;margin:12px 0 0;font-size:14px}
-.foot{margin:28px 0 0;font-size:13px;color:#737373}
-</style>
+{{style}}</style>
 </head>
 <body>
 <main>
 <p class="mark">trased</p>
 <h1>Connect {{client}} to Trased</h1>
-<p>{{client}} will open and drive browser sessions with your API key. It gets its own access and never sees the key.</p>
+<p>Sign in and {{client}} can open and drive browser sessions for you. A new account is made the first time you sign in.</p>
+{{problem}}
+{{google}}
+<form method="post" action="/oauth/connect/email">
+<input type="hidden" name="request" value="{{request}}">
+<label for="e">Email address</label>
+<input id="e" name="email" type="email" placeholder="you@company.com" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false">
+<button type="submit"{{email_class}}>Email me a sign-in link</button>
+</form>
+<details{{key_open}}>
+<summary>Use an API key instead</summary>
 <form method="post" action="/oauth/authorize" autocomplete="off">
 {{hidden}}
 <label for="k">API key</label>
-<input id="k" name="api_key" type="password" placeholder="trsd_…" required autofocus spellcheck="false" autocomplete="off">
-{{problem}}
-<button type="submit">Connect</button>
+<input id="k" name="api_key" type="password" placeholder="trsd_…" required spellcheck="false" autocomplete="off">
+<button type="submit" class="quiet">Connect with this key</button>
 </form>
-<p class="foot">You'll go back to {{host}} after this. Revoke the key to disconnect everything using it.</p>
+</details>
+<p class="foot">You'll go back to {{host}} after this.</p>
 </main>
 </body>
 </html>

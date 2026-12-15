@@ -154,7 +154,7 @@ export const landingPages: LandingPage[] = [
 				heading: "Add it in one line",
 				code: { label: "Claude Code", text: `claude mcp add --transport http trased ${MCP}` },
 				body: [
-					"Other clients take the same address as a remote MCP server. The first connection opens a Trased page where you paste an API key once."
+					"Other clients take the same address as a remote MCP server. The first connection opens a Trased page where you sign in and press Allow."
 				]
 			},
 			{

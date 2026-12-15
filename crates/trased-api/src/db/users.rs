@@ -74,23 +74,28 @@ pub async fn by_stripe_customer(pool: &PgPool, customer: &str) -> anyhow::Result
 }
 
 /// Stores a sign-in link for `email`. False when one was sent in the last minute.
-pub async fn store_login_link(pool: &PgPool, email: &str, token: &str) -> anyhow::Result<bool> {
+/// `connect_request` is the hash of a connector's request id, when the link finishes that connection.
+pub async fn store_login_link(pool: &PgPool, email: &str, token: &str, connect_request: Option<&str>) -> anyhow::Result<bool> {
     let email = email.trim().to_lowercase();
     let recent: Option<(i32,)> = sqlx::query_as("SELECT 1 FROM login_links WHERE email = $1 AND created_at > NOW() - INTERVAL '1 minute' LIMIT 1").bind(&email).fetch_optional(pool).await?;
     if recent.is_some() {
+        // The link already in their inbox finishes this connection, so no second email is needed.
+        if connect_request.is_some() {
+            sqlx::query("UPDATE login_links SET connect_request = $2 WHERE email = $1 AND used_at IS NULL AND created_at > NOW() - INTERVAL '1 minute'").bind(&email).bind(connect_request).execute(pool).await?;
+        }
         return Ok(false);
     }
-    sqlx::query("INSERT INTO login_links (token_hash, email, created_at) VALUES ($1, $2, NOW())").bind(hash(token)).bind(&email).execute(pool).await?;
+    sqlx::query("INSERT INTO login_links (token_hash, email, connect_request, created_at) VALUES ($1, $2, $3, NOW())").bind(hash(token)).bind(&email).bind(connect_request).execute(pool).await?;
     Ok(true)
 }
 
-/// Spends a sign-in link: the email it was sent to, if it is unused and under 15 minutes old.
-pub async fn redeem_login_link(pool: &PgPool, token: &str) -> anyhow::Result<Option<String>> {
-    let row: Option<(String,)> = sqlx::query_as(
-        "UPDATE login_links SET used_at = NOW() WHERE token_hash = $1 AND used_at IS NULL AND created_at > NOW() - INTERVAL '15 minutes' RETURNING email",
+/// Spends a sign-in link: the email it was sent to and the connector request it finishes, if
+/// it is unused and under 15 minutes old.
+pub async fn redeem_login_link(pool: &PgPool, token: &str) -> anyhow::Result<Option<(String, Option<String>)>> {
+    Ok(sqlx::query_as(
+        "UPDATE login_links SET used_at = NOW() WHERE token_hash = $1 AND used_at IS NULL AND created_at > NOW() - INTERVAL '15 minutes' RETURNING email, connect_request",
     )
     .bind(hash(token))
     .fetch_optional(pool)
-    .await?;
-    Ok(row.map(|r| r.0))
+    .await?)
 }

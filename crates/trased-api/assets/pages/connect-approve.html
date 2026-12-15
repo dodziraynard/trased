@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Connect to Trased</title>
+<style>
+{{style}}</style>
+</head>
+<body>
+<main>
+<p class="mark">trased</p>
+<h1>Allow {{client}} to use Trased?</h1>
+<p>{{client}} will open and drive browser sessions on your account, signed in as <span class="who">{{email}}</span>. It gets its own key, listed under API keys on your dashboard, where you can revoke it at any time.</p>
+<form method="post" action="/oauth/approve">
+<input type="hidden" name="grant" value="{{grant}}">
+<button type="submit" name="decision" value="allow">Allow</button>
+<button type="submit" name="decision" value="cancel" class="quiet">Cancel</button>
+</form>
+<p class="foot">You'll go back to {{host}} after this.</p>
+</main>
+</body>
+</html>

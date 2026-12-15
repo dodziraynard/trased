@@ -1,3 +1,5 @@
+import { openCookieSettings } from "~/lib/consent";
+import PricingTable from "~/components/pricing-table";
 import { useEffect, useState, type ChangeEvent, type KeyboardEvent } from "react";
 import type { MetaFunction } from "react-router";
 import DemoVideo from "~/components/demo-video";
@@ -1199,218 +1201,7 @@ export default function Home() {
 					<p style={{ margin: "0 0 44px", fontSize: "17px", color: "#a3a3a3", maxWidth: "640px" }}>
 						{"You pay for the minutes a browser is open. Reading a page or taking a screenshot uses about ten seconds."}
 					</p>
-					<div style={{ border: "1px solid #1f1f1f", position: "relative", display: "flex", flexWrap: "wrap" }}>
-						<span style={{ position: "absolute", top: "-1px", left: "-1px", width: "18px", height: "2px", background: "#fff" }}></span>
-						<div style={{ flex: "1 1 300px", padding: "32px 32px 36px", display: "flex", flexDirection: "column" }}>
-							<div className="mono" style={{ fontSize: "12px", letterSpacing: "0.08em", textTransform: "uppercase", color: "#8a8a8a" }}>
-								{"Free"}
-							</div>
-							<div style={{ margin: "18px 0 6px", display: "flex", alignItems: "baseline", gap: "8px" }}>
-								<span style={{ fontSize: "48px", lineHeight: "1", letterSpacing: "-1.6px", fontWeight: "500" }}>{"$0"}</span>
-								<span style={{ fontSize: "14px", color: "#8a8a8a" }}>{"a month"}</span>
-							</div>
-							<p style={{ margin: "0 0 26px", fontSize: "15px", color: "#a3a3a3" }}>{"Build and test your integration."}</p>
-							<div style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "15px", marginBottom: "32px" }}>
-								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
-										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
-										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
-									</svg>
-									{"100 browser minutes a month"}
-								</span>
-								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
-										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
-										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
-									</svg>
-									{"1 browser at a time"}
-								</span>
-								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
-										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
-										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
-									</svg>
-									{"REST API and MCP server"}
-								</span>
-								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
-										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
-										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
-									</svg>
-									{"Screenshots, markdown, cookie banners handled"}
-								</span>
-							</div>
-							<a
-								href="/login"
-								style={{
-									marginTop: "auto",
-									display: "inline-flex",
-									alignItems: "center",
-									justifyContent: "center",
-									gap: "8px",
-									height: "44px",
-									padding: "0 16px",
-									background: "#1c1c1c",
-									color: "#fff",
-									borderRadius: "4px",
-									fontSize: "14px",
-									fontWeight: "500"
-								}}
-							>
-								{"Start free "}
-								<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-									<path d="M3.5 1.5L7 5 3.5 8.5" fill="none" stroke="#fff" strokeWidth="1.4" />
-								</svg>
-							</a>
-						</div>
-						<div
-							style={{
-								flex: "1 1 300px",
-								borderLeft: "1px solid #1f1f1f",
-								padding: "32px 32px 36px",
-								display: "flex",
-								flexDirection: "column"
-							}}
-						>
-							<div className="mono" style={{ fontSize: "12px", letterSpacing: "0.08em", textTransform: "uppercase", color: "#8a8a8a" }}>
-								{"Starter"}
-							</div>
-							<div style={{ margin: "18px 0 6px", display: "flex", alignItems: "baseline", gap: "8px" }}>
-								<span style={{ fontSize: "48px", lineHeight: "1", letterSpacing: "-1.6px", fontWeight: "500" }}>{"$19"}</span>
-								<span style={{ fontSize: "14px", color: "#8a8a8a" }}>{"a month"}</span>
-							</div>
-							<p style={{ margin: "0 0 26px", fontSize: "15px", color: "#a3a3a3" }}>{"For one agent doing real work."}</p>
-							<div style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "15px", marginBottom: "32px" }}>
-								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
-										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
-										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
-									</svg>
-									{"100 browser hours a month"}
-								</span>
-								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
-										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
-										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
-									</svg>
-									{"2 browsers at a time"}
-								</span>
-								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
-										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
-										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
-									</svg>
-									{"Everything in Free"}
-								</span>
-								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
-										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
-										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
-									</svg>
-									{"Cancel any time"}
-								</span>
-							</div>
-							<a
-								href="/login?plan=starter"
-								style={{
-									marginTop: "auto",
-									display: "inline-flex",
-									alignItems: "center",
-									justifyContent: "center",
-									gap: "8px",
-									height: "44px",
-									padding: "0 16px",
-									background: "#fff",
-									color: "#000",
-									borderRadius: "4px",
-									fontSize: "14px",
-									fontWeight: "500"
-								}}
-							>
-								{"Start with Starter "}
-								<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-									<path d="M3.5 1.5L7 5 3.5 8.5" fill="none" stroke="#000" strokeWidth="1.4" />
-								</svg>
-							</a>
-						</div>
-						<div
-							style={{
-								flex: "1 1 300px",
-								borderLeft: "1px solid #1f1f1f",
-								padding: "32px 32px 36px",
-								display: "flex",
-								flexDirection: "column"
-							}}
-						>
-							<div className="mono" style={{ fontSize: "12px", letterSpacing: "0.08em", textTransform: "uppercase", color: "#8a8a8a" }}>
-								{"Pro"}
-							</div>
-							<div style={{ margin: "18px 0 6px", display: "flex", alignItems: "baseline", gap: "8px" }}>
-								<span style={{ fontSize: "48px", lineHeight: "1", letterSpacing: "-1.6px", fontWeight: "500" }}>{"$79"}</span>
-								<span style={{ fontSize: "14px", color: "#8a8a8a" }}>{"a month"}</span>
-							</div>
-							<p style={{ margin: "0 0 26px", fontSize: "15px", color: "#a3a3a3" }}>{"For agents that run all day."}</p>
-							<div style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "15px", marginBottom: "32px" }}>
-								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
-										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
-										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
-									</svg>
-									{"500 browser hours a month"}
-								</span>
-								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
-										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
-										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
-									</svg>
-									{"5 browsers at a time"}
-								</span>
-								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
-										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
-										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
-									</svg>
-									{"Everything in Starter"}
-								</span>
-								<span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-									<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}>
-										<rect x="0.5" y="0.5" width="15" height="15" fill="#fff" />
-										<path d="M4 8.2l2.6 2.4L12 5.4" fill="none" stroke="#000" strokeWidth="1.6" />
-									</svg>
-									{"Email support from the people who build it"}
-								</span>
-							</div>
-							<a
-								href="/login?plan=pro"
-								style={{
-									marginTop: "auto",
-									display: "inline-flex",
-									alignItems: "center",
-									justifyContent: "center",
-									gap: "8px",
-									height: "44px",
-									padding: "0 16px",
-									background: "#1c1c1c",
-									color: "#fff",
-									borderRadius: "4px",
-									fontSize: "14px",
-									fontWeight: "500"
-								}}
-							>
-								{"Start with Pro "}
-								<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-									<path d="M3.5 1.5L7 5 3.5 8.5" fill="none" stroke="#fff" strokeWidth="1.4" />
-								</svg>
-							</a>
-						</div>
-					</div>
-					<p style={{ margin: "22px 0 0", fontSize: "14px", color: "#8a8a8a" }}>
-						{"Running browsers for your own customers? Write to "}
-						<a href="mailto:founders@trased.dev" style={{ color: "#fff", textDecoration: "underline" }}>
-							{"founders@trased.dev"}
-						</a>
-						{"."}
-					</p>
+					<PricingTable />
 				</section>
 				{/* FOOTER */}
 				<footer style={{ borderTop: "1px solid #1a1a1a", position: "relative", overflow: "hidden" }}>
@@ -1480,12 +1271,18 @@ export default function Home() {
 					>
 						<span>{"trased.dev"}</span>
 						<span style={{ display: "flex", gap: "18px", flexWrap: "wrap" }}>
+							<a href="/changelog" style={{ color: "#777" }}>
+								{"Changelog"}
+							</a>
 							<a href="/privacy-policy" style={{ color: "#777" }}>
 								{"Privacy"}
 							</a>
 							<a href="/terms" style={{ color: "#777" }}>
 								{"Terms"}
 							</a>
+							<button type="button" onClick={openCookieSettings} style={{ color: "#777", background: "none", border: 0, padding: 0, font: "inherit", cursor: "pointer" }}>
+								{"Cookie settings"}
+							</button>
 							<span>{"© 2026 Trased"}</span>
 						</span>
 					</div>

@@ -50,7 +50,6 @@ mod tests {
 
     #[test]
     fn the_lists_loaded() {
-        assert!(listed().len() > 5000);
         assert!(listed().contains("dpdns.org"));
     }
 

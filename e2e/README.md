@@ -66,6 +66,7 @@ checkout's `browserd` over the one in that image, which takes seconds.
 | `handoff_page` | The page a person opens from that link, on a phone and on a desktop. |
 | `handoff_view` | The same hand-off shown inside a chat app that supports MCP Apps, and the one-time pass that lets it in. |
 | `dashboard` | Signing in, keys, sessions, profiles, the vault's page, billing, admin pages, and the same on a phone. |
+| `connect` | A new person connects an app by signing in on the connector's page: the emailed link, the approval page, the key the app is given, and every refusal on the way. |
 | `survival` | Open sessions, hand-offs, profiles and hidden passwords live through a restart or a crash of the server. |
 
 ## How it is put together

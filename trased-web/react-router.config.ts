@@ -7,7 +7,7 @@ export default {
   // content instead of an empty SPA shell (see nginx/default.conf).
   async prerender() {
     return [
-      "/", "/pricing", "/browser-mcp", "/privacy-policy", "/terms", "/login", "/auth/done", "/dashboard", "/vault", "/admin",
+      "/", "/pricing", "/browser-mcp", "/changelog", "/changelog.xml", "/privacy-policy", "/terms", "/login", "/auth/done", "/dashboard", "/vault", "/admin",
       // Every page of the signed-in app, so a link straight to one answers 200.
       "/dashboard/keys", "/dashboard/sessions", "/dashboard/profiles", "/dashboard/billing", "/dashboard/account",
       "/admin/accounts", "/admin/sessions", "/admin/system",
