@@ -32,7 +32,7 @@ const git = (args) => execSync(`git ${args}`, { cwd: here, encoding: 'utf8' }).t
 
 /** The words an agent would type into a find for a name or a fact: the text, or each alternative of a pattern that is only words. */
 const words = (x) => (typeof x === 'string' ? [x] : x instanceof RegExp && /^[\w ]+(\|[\w ]+)*$/.test(x.source) ? x.source.split('|') : []);
-const CONSENT = /^(accept( all| additional| optional)?( cookies)?|allow all( cookies)?|i agree|agree( and continue)?|yes,? i['’]m happy|accept (and|&) (continue|close)|got it|ok)\.?$/i;
+const CONSENT = /^(accept( all| additional| optional)?( cookies)?|accept the use of cookies( and other data for the purposes described)?|allow all( cookies)?|i agree|agree( and continue)?|yes,? i['’]m happy|accept (and|&) (continue|close)|got it|ok)\.?$/i;
 
 /** Waits until the page stops adding elements: the count holds for half a second, or 6 s pass. */
 async function settle(page) {
