@@ -16,10 +16,10 @@ services:
       DOCKER_HOST: tcp://docker-proxy:2375
       LAUNCHER_TOKEN: ${LAUNCHER_TOKEN}              # set in Coolify: 32+ random characters, the same as TRASED_LAUNCHER_TOKEN on trased-api
       LAUNCHER_IMAGE: ${LAUNCHER_IMAGE}              # set in Coolify: the browser image's repository, see docs/launcher.md
-      LAUNCHER_NETWORK: ${LAUNCHER_NETWORK}          # set in Coolify: the Docker network trased-api is on
+      LAUNCHER_NETWORK: ${LAUNCHER_NETWORK:-coolify}        # set in Coolify: the Docker network trased-api is on
       LAUNCHER_MIN_IDLE: ${LAUNCHER_MIN_IDLE:-2}
       LAUNCHER_MAX: ${LAUNCHER_MAX:-}
-      LAUNCHER_MEMORY_MB: ${LAUNCHER_MEMORY_MB:-2048}
+      LAUNCHER_MEMORY_MB: ${LAUNCHER_MEMORY_MB:-1536}
       LAUNCHER_CPUS: ${LAUNCHER_CPUS:-1.0}
     read_only: true
     cap_drop: [ALL]
@@ -31,8 +31,9 @@ services:
   docker-proxy:
     image: wollomatic/socket-proxy:1.13.1
     restart: unless-stopped
-    # Reads the socket as the socket's group; set DOCKER_GID in Coolify to the host's docker group id (getent group docker).
-    user: "65534:${DOCKER_GID}"
+    # Runs as root so it can open the socket (root owns it), with every capability dropped,
+    # no new privileges and a read-only filesystem.
+    user: "0:0"
     read_only: true
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
@@ -60,5 +61,5 @@ networks:
     internal: true
   # The network trased-api is on: the launcher answers the API there, and the browsers join it.
   browsers:
-    name: ${LAUNCHER_NETWORK}
+    name: ${LAUNCHER_NETWORK:-coolify}
     external: true

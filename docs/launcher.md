@@ -104,9 +104,9 @@ Nothing below has been applied.
 3. **New resource: the launcher and its socket proxy**, as one Docker Compose resource from this
    repository, compose file `docker/trased-launcher/launcher.compose.yml`, branch `main` once
    merged. Environment to set on it:
+   - The proxy runs as root (root owns the socket) with every capability dropped, no new privileges and a read-only filesystem.
    - `LAUNCHER_TOKEN`: new, 32+ random characters (`openssl rand -hex 32`).
    - `LAUNCHER_IMAGE`, `LAUNCHER_NETWORK`: from steps 1 and 2.
-   - `DOCKER_GID`: the host's docker group id (`getent group docker | cut -d: -f3`), so the proxy reads the socket without being root.
    - `LAUNCHER_MIN_IDLE`, `LAUNCHER_MAX`, `LAUNCHER_MEMORY_MB`, `LAUNCHER_CPUS`: see "Sizing".
    - No domain, no published port. Health check: the image's own (`/health`).
    - Watch paths: `crates/trased-launcher/**`, `docker/trased-launcher/**`, `docker/trased-browser/chrome-seccomp.json`.
