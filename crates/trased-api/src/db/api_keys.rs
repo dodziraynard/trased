@@ -62,6 +62,22 @@ pub async fn create_for_user(pool: &PgPool, user_id: &str, name: &str) -> anyhow
     Ok((id, key))
 }
 
+/// The key a connector uses on `user_id`'s account, made the first time they allow it.
+/// Allowing the same connector again gives it the same key while that key is live.
+pub async fn for_connector(pool: &PgPool, user_id: &str, client_id: &str, name: &str) -> anyhow::Result<String> {
+    let live: Option<(String,)> = sqlx::query_as("SELECT id FROM api_keys WHERE user_id = $1 AND connect_client_id = $2 AND revoked_at IS NULL ORDER BY created_at LIMIT 1")
+        .bind(user_id)
+        .bind(client_id)
+        .fetch_optional(pool)
+        .await?;
+    if let Some((id,)) = live {
+        return Ok(id);
+    }
+    let (id, _) = create_for_user(pool, user_id, name).await?;
+    sqlx::query("UPDATE api_keys SET connect_client_id = $2 WHERE id = $1").bind(&id).bind(client_id).execute(pool).await?;
+    Ok(id)
+}
+
 pub async fn list_for_user(pool: &PgPool, user_id: &str) -> anyhow::Result<Vec<OwnedKey>> {
     Ok(sqlx::query_as(
         r#"SELECT id, name, to_char(created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS created_at,

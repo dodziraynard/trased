@@ -137,8 +137,8 @@ cookies and site storage until it is deleted.
 
 - A paid Claude plan on the submitting account.
 - The copy above, the icon, documentation and privacy URLs, support contact.
-- **A test account for reviewers:** a Trased account and an API key they can paste, with
-  steps. Create a dedicated account for this; do not reuse a personal one.
+- **A test account for reviewers:** a Trased account they can sign in to on the connector's
+  page (see `docs/connector-sign-in.md`), or an API key they can paste there, with steps. Create a dedicated account for this; do not reuse a personal one.
 - Seven policy acknowledgments, which only the account owner can give.
 - Answer "Required" for authentication; users sign in through OAuth.
 

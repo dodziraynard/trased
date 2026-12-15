@@ -14,5 +14,5 @@ pub struct AppState {
     /// Passes for the in-chat view of a hand-off, by the hash of the pass. Each opens one hand-off, once.
     pub view_tickets: tokio::sync::Mutex<std::collections::HashMap<String, super::handoff::ViewTicket>>,
     /// Google sign-ins in flight, by the state value sent with them.
-    pub oauth_states: tokio::sync::Mutex<std::collections::HashMap<String, std::time::Instant>>,
+    pub oauth_states: super::login::GoogleStates,
 }
