@@ -31,6 +31,7 @@ export type AdminData = {
 		minutes_today: number;
 		minutes_month: number;
 		waitlist: number;
+		waitlist_entries?: { email: string; source: string | null; created_at: string }[];
 	};
 	monthly_revenue: number;
 	browsers: { total: number; free: number; open_sessions: number };

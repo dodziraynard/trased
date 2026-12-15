@@ -31,7 +31,10 @@ pub async fn totals(pool: &PgPool) -> anyhow::Result<Value> {
                 'sessions_month', (SELECT COUNT(*) FROM browser_sessions b WHERE {REAL} AND b.started_at >= date_trunc('month', NOW())),
                 'minutes_today', (SELECT COALESCE(ROUND((SUM({SECONDS}) / 60)::numeric, 1), 0) FROM browser_sessions b WHERE {REAL} AND b.started_at >= date_trunc('day', NOW())),
                 'minutes_month', (SELECT COALESCE(ROUND((SUM({SECONDS}) / 60)::numeric, 1), 0) FROM browser_sessions b WHERE {REAL} AND b.started_at >= date_trunc('month', NOW())),
-                'waitlist', (SELECT COUNT(*) FROM waitlist)
+                'waitlist', (SELECT COUNT(*) FROM waitlist),
+                'waitlist_entries', (SELECT COALESCE(json_agg(w ORDER BY w.created_at DESC), '[]'::json) FROM (
+                    SELECT email, source, to_char(created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') AS created_at
+                    FROM waitlist ORDER BY created_at DESC LIMIT 200) w)
             )::text"
         ),
     )

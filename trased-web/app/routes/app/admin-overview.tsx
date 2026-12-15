@@ -44,7 +44,7 @@ export default function AdminOverview() {
 					<Stat label="Sessions today" value={totals.sessions_today} note={`${totals.minutes_today} browser minutes`} />
 					<Stat label="Sessions in 7 days" value={totals.sessions_7d} />
 					<Stat label="Sessions this month" value={totals.sessions_month} note={`${totals.minutes_month} browser minutes`} />
-					<Stat label="Waitlist" value={totals.waitlist} note="addresses left before launch" />
+					<Stat label="Waitlist" value={totals.waitlist} note="from the form before sign-up opened" />
 				</StatGrid>
 			</div>
 
@@ -87,6 +87,27 @@ export default function AdminOverview() {
 					</Panel>
 				</section>
 			</div>
+
+			{(totals.waitlist_entries ?? []).length > 0 && (
+				<section aria-labelledby="waitlist" className="mt-10">
+					<SectionTitle id="waitlist">Waitlist</SectionTitle>
+					<Panel className="mt-3">
+						<ul className="divide-y divide-neutral-900">
+							{(totals.waitlist_entries ?? []).map((w) => (
+								<li key={w.email} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
+									<span className="min-w-0 truncate" title={w.email}>
+										{w.email}
+									</span>
+									<span className="flex shrink-0 items-center gap-2.5 text-[13px] text-neutral-500">
+										{w.source && <Pill>{w.source}</Pill>}
+										{when(w.created_at)}
+									</span>
+								</li>
+							))}
+						</ul>
+					</Panel>
+				</section>
+			)}
 		</>
 	);
 }
