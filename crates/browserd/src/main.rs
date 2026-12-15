@@ -1,7 +1,8 @@
 //! browserd: the one process in a `trased-browser` container. It owns at most
 //! one Chrome at a time.
 //!
-//! - `POST /lease` starts Chrome on a fresh profile and reports it ready.
+//! - `POST /lease` starts Chrome on a fresh profile and reports it ready. With `?only_if_free=1` it
+//!   refuses (409) when Chrome is leased already, so two callers can never both take one browser.
 //! - `GET  /cdp` is Chrome's DevTools socket, proxied, so Chrome itself only
 //!   ever listens on loopback.
 //! - `POST /release` kills Chrome and wipes the profile.
@@ -30,7 +31,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
-use axum::extract::{Request, State};
+use axum::extract::{Query, Request, State};
 use axum::extract::ws::{Message as ClientMsg, WebSocket, WebSocketUpgrade};
 use axum::http::StatusCode;
 use axum::http::header::AUTHORIZATION;
@@ -61,6 +62,8 @@ struct Daemon {
     extra_flags: Vec<String>,
     profiles: PathBuf,
     lease: Mutex<Option<Lease>>,
+    /// Held for the whole of a lease, so a check that nobody has the browser stays true until it is taken.
+    leasing: Mutex<()>,
     /// Why Chrome could not start when this container booted, if it could not.
     fault: Option<String>,
     /// The token callers must send, when one is set.
@@ -254,7 +257,16 @@ async fn guard(State(d): State<Arc<Daemon>>, request: Request, next: Next) -> Re
     }
 }
 
-async fn lease(State(d): State<Arc<Daemon>>) -> Response {
+#[derive(serde::Deserialize)]
+struct LeaseQuery {
+    only_if_free: Option<String>,
+}
+
+async fn lease(State(d): State<Arc<Daemon>>, Query(q): Query<LeaseQuery>) -> Response {
+    let _leasing = d.leasing.lock().await;
+    if q.only_if_free.is_some_and(|v| v == "1" || v == "true") && d.lease.lock().await.is_some() {
+        return (StatusCode::CONFLICT, Json(json!({ "error": "this browser is leased already" }))).into_response();
+    }
     match d.start().await {
         Ok(v) => Json(v).into_response(),
         Err(e) => {
@@ -361,6 +373,7 @@ async fn main() -> anyhow::Result<()> {
         extra_flags: env("BROWSERD_CHROME_FLAGS", "").split_whitespace().map(str::to_string).collect(),
         profiles: PathBuf::from(env("BROWSERD_PROFILE_DIR", "/tmp/trased-profiles")),
         lease: Mutex::new(None),
+        leasing: Mutex::new(()),
         fault: None,
         token: std::env::var("BROWSERD_TOKEN").ok().map(|t| t.trim().to_string()).filter(|t| !t.is_empty()),
         clients: AtomicUsize::new(0),

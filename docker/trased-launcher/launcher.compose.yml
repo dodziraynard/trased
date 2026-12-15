@@ -1,0 +1,65 @@
+# trased-launcher and the socket proxy it reaches Docker through, as one Coolify resource.
+# Build context: the repo root. See docs/launcher.md for every value marked "set in Coolify".
+#
+# Only the proxy touches the Docker socket, read-only, and it answers only the launcher, on a
+# network of their own that nothing else joins. It allows the few Docker calls the launcher makes
+# and nothing else: no exec, no images pulled or built, no networks, volumes or other containers'
+# removal, and no bind mounts in a container it creates.
+
+services:
+  launcher:
+    build:
+      context: ../..
+      dockerfile: docker/trased-launcher/Dockerfile
+    restart: unless-stopped
+    environment:
+      DOCKER_HOST: tcp://docker-proxy:2375
+      LAUNCHER_TOKEN: ${LAUNCHER_TOKEN}              # set in Coolify: 32+ random characters, the same as TRASED_LAUNCHER_TOKEN on trased-api
+      LAUNCHER_IMAGE: ${LAUNCHER_IMAGE}              # set in Coolify: the browser image's repository, see docs/launcher.md
+      LAUNCHER_NETWORK: ${LAUNCHER_NETWORK:-coolify}        # set in Coolify: the Docker network trased-api is on
+      LAUNCHER_MIN_IDLE: ${LAUNCHER_MIN_IDLE:-2}
+      LAUNCHER_MAX: ${LAUNCHER_MAX:-}
+      LAUNCHER_MEMORY_MB: ${LAUNCHER_MEMORY_MB:-1536}
+      LAUNCHER_CPUS: ${LAUNCHER_CPUS:-1.0}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    networks: [proxy, browsers]
+    depends_on: [docker-proxy]
+
+  docker-proxy:
+    image: wollomatic/socket-proxy:1.13.1
+    restart: unless-stopped
+    # Runs as root so it can open the socket (root owns it), with every capability dropped,
+    # no new privileges and a read-only filesystem.
+    user: "0:0"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 64m
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [proxy]
+    command:
+      - -loglevel=info
+      - -listenip=0.0.0.0
+      - -allowfrom=launcher
+      - -shutdowngracetime=5
+      - -watchdoginterval=600
+      - -stoponwatchdog
+      # Containers the launcher creates may bind-mount nothing outside this empty, nonexistent path.
+      - -allowbindmountfrom=/trased-launcher-binds-nothing
+      - '-allowGET=(/v1\.[0-9]+)?/(_ping|version|containers/json|containers/[a-zA-Z0-9_.-]+/json|images/json|images/.+/json)'
+      - '-allowHEAD=(/v1\.[0-9]+)?/_ping'
+      - '-allowPOST=(/v1\.[0-9]+)?/containers/(create|trased-browser-[a-z0-9-]+-[0-9a-f]{12}/start)'
+      - '-allowDELETE=(/v1\.[0-9]+)?/containers/trased-browser-[a-z0-9-]+-[0-9a-f]{12}'
+
+networks:
+  # The launcher and the proxy only.
+  proxy:
+    internal: true
+  # The network trased-api is on: the launcher answers the API there, and the browsers join it.
+  browsers:
+    name: ${LAUNCHER_NETWORK:-coolify}
+    external: true

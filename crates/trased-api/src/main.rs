@@ -54,8 +54,15 @@ async fn main() -> anyhow::Result<()> {
         tracing::warn!("RESEND_API_KEY is not set: waitlist signups are stored without a confirmation email");
     }
 
-    let pool = Pool::parse(&cli.browser_slots, cli.browserd_token.clone())?;
-    if !pool.is_empty() && pool.token().is_none() {
+    let launcher = cli.launcher_url.clone().filter(|u| !u.trim().is_empty());
+    let pool = match &launcher {
+        Some(url) => {
+            tracing::info!(launcher = url.as_str(), "each session gets a browser container of its own from the launcher");
+            Pool::launcher(url, cli.launcher_token.as_deref().unwrap_or_default())?
+        }
+        None => Pool::parse(&cli.browser_slots, cli.browserd_token.clone())?,
+    };
+    if !pool.is_empty() && !pool.tokened() {
         tracing::warn!("TRASED_BROWSERD_TOKEN is not set: browser containers are called without a token");
     }
     if pool.is_empty() {

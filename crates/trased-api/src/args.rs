@@ -72,6 +72,13 @@ pub struct Cli {
     /// The token each browser container expects (its BROWSERD_TOKEN)
     #[arg(long, env = "TRASED_BROWSERD_TOKEN", hide_env_values = true)]
     pub browserd_token: Option<String>,
+    /// trased-launcher, e.g. `http://trased-launcher:7500`. When set, every session gets a browser
+    /// container of its own from it, and TRASED_BROWSER_SLOTS is not used.
+    #[arg(long, env = "TRASED_LAUNCHER_URL")]
+    pub launcher_url: Option<String>,
+    /// The token trased-launcher expects (its LAUNCHER_TOKEN)
+    #[arg(long, env = "TRASED_LAUNCHER_TOKEN", hide_env_values = true)]
+    pub launcher_token: Option<String>,
     /// Emails of the accounts that can open the admin page, comma-separated
     #[arg(long, env = "TRASED_ADMIN_EMAILS")]
     pub admin_emails: Option<String>,

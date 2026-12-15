@@ -55,6 +55,9 @@ async fn migrate(pool: &PgPool) -> anyhow::Result<()> {
     .execute(pool)
     .await?;
 
+    // How the session was asked for: "mcp" or "api". Older rows have none.
+    sqlx::query("ALTER TABLE browser_sessions ADD COLUMN IF NOT EXISTS via TEXT").execute(pool).await?;
+
     sqlx::query("CREATE INDEX IF NOT EXISTS idx_browser_sessions_key ON browser_sessions (api_key_id, started_at)")
         .execute(pool)
         .await?;
@@ -250,6 +253,8 @@ async fn migrate(pool: &PgPool) -> anyhow::Result<()> {
     // A session's direct connection: the hash of the secret in its address, and when it was first used (see db/direct.rs).
     sqlx::query("ALTER TABLE live_sessions ADD COLUMN IF NOT EXISTS connect_hash TEXT").execute(pool).await?;
     sqlx::query("ALTER TABLE live_sessions ADD COLUMN IF NOT EXISTS direct_at TIMESTAMPTZ").execute(pool).await?;
+    // In launcher mode, the launcher's id for the session's browser, to have it back after a restart.
+    sqlx::query("ALTER TABLE live_sessions ADD COLUMN IF NOT EXISTS launcher_id TEXT").execute(pool).await?;
     // The server processes that are running, each saying so every couple of seconds.
     sqlx::query("CREATE TABLE IF NOT EXISTS api_instances (id TEXT PRIMARY KEY, seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW())").execute(pool).await?;
     // A session token stands for an API key (a connected app) or for a signed-in user (the dashboard).

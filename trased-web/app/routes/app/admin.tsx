@@ -34,7 +34,8 @@ export type AdminData = {
 		waitlist_entries?: { email: string; source: string | null; created_at: string }[];
 	};
 	monthly_revenue: number;
-	browsers: { total: number; free: number; open_sessions: number };
+	/** `total` and `free` are null in launcher mode with no maximum. */
+	browsers: { mode?: "fixed" | "launcher"; total: number | null; free: number | null; busy?: number; idle?: number; starting?: number; open_sessions: number };
 	security?: { vault_key: boolean; profiles_sealed: number; profiles_plain: number; browser_token: boolean };
 	plans: { id: string; name: string; price: number; minutes: number }[];
 	days: (ActivityDay & { signups: number })[];

@@ -124,13 +124,15 @@ impl Keeper {
     /// Writes a session down before its browser starts.
     pub async fn claim(&self, id: &str, key_id: &str, owner: Option<&str>, slot: usize, opts: &OpenOptions, profile: Option<&(String, String)>) -> Result<(), Taken> {
         let Some(browser) = self.browser() else { return Err(Taken::Failed(anyhow::anyhow!("the server is stopping"))) };
+        let (slot_url, launcher_id) = (browser.pool.url_of(slot), browser.pool.launcher_id_of(slot));
         live_sessions::claim(
             &self.db,
             Claim {
                 id,
                 key_id,
                 owner,
-                slot_url: browser.pool.url_of(slot),
+                slot_url: &slot_url,
+                launcher_id: launcher_id.as_deref(),
                 viewport: opts.viewport,
                 block_ads: opts.block_ads,
                 accept_cookie_banners: browser.accept_cookie_banners,
@@ -265,7 +267,7 @@ impl Keeper {
         };
         // The run that had it stopped before its first page loaded: there is no session to carry on, only a browser to free.
         if row.target_id.is_none() {
-            browser.pool.release_at(&row.slot_url).await;
+            browser.pool.release_at(&row.slot_url, row.launcher_id.as_deref()).await;
             live_sessions::forget(&self.db, &row.id).await;
             return None;
         }
@@ -296,7 +298,7 @@ impl Keeper {
         if let Ok(Some((handoff, ..))) = live_sessions::open_handoff(&self.db, &row.id).await {
             db::handoffs::finish(&self.db, &handoff, "session closed").await;
         }
-        browser.pool.release_at(&row.slot_url).await;
+        browser.pool.release_at(&row.slot_url, row.launcher_id.as_deref()).await;
         if let Err(e) = db::browser_sessions::ended(&self.db, &row.id, reason).await {
             tracing::warn!(session = row.id, error = format!("{e:#}"), "session end not recorded");
         }
@@ -305,7 +307,7 @@ impl Keeper {
 
     /// Connects to the browser and page a session was left on and rebuilds the server's side of it.
     async fn reattach(&self, browser: &Arc<Browser>, row: &Row) -> anyhow::Result<Arc<Session>> {
-        let slot = browser.pool.slot_at(&row.slot_url).ok_or_else(|| anyhow::anyhow!("its browser slot is no longer configured"))?;
+        let slot = browser.pool.find(&row.slot_url, row.launcher_id.as_deref()).await.ok_or_else(|| anyhow::anyhow!("its browser is no longer there"))?;
         let target_id = row.target_id.clone().unwrap_or_default();
         let whose = db::profiles::owner_of(row.owner.as_deref(), &row.key_id);
         let sensitive: Sensitive = match &row.sealed {
@@ -316,7 +318,7 @@ impl Keeper {
             None => Sensitive::default(),
         };
 
-        let cdp = tokio::time::timeout(Duration::from_secs(10), Cdp::connect_with(&browser.pool.cdp_url(slot), browser.pool.token())).await.map_err(|_| anyhow::anyhow!("its browser did not answer"))??;
+        let cdp = tokio::time::timeout(Duration::from_secs(10), Cdp::connect_with(&browser.pool.cdp_url(slot), browser.pool.token_of(slot).as_deref())).await.map_err(|_| anyhow::anyhow!("its browser did not answer"))??;
         // The page's id is the browser's own: a browser started afresh has no such page.
         let attached = cdp.call("Target.attachToTarget", json!({ "targetId": &target_id, "flatten": true }), None).await?;
         let target = attached["sessionId"].as_str().ok_or_else(|| anyhow::anyhow!("no session id from the browser"))?.to_string();

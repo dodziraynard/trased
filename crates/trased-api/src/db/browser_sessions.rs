@@ -3,11 +3,12 @@ use sqlx::PgPool;
 /// Records that a browser session began `ago` before now, when its browser was taken: the row is
 /// written once the first page has loaded, and that load is part of the session. The row outlives
 /// the session: it is what usage is counted from.
-pub async fn started(pool: &PgPool, id: &str, api_key_id: &str, url: &str, ago: std::time::Duration) -> anyhow::Result<()> {
-    sqlx::query("INSERT INTO browser_sessions (id, api_key_id, url, started_at) VALUES ($1, $2, $3, NOW() - make_interval(secs => $4))")
+pub async fn started(pool: &PgPool, id: &str, api_key_id: &str, url: &str, via: &str, ago: std::time::Duration) -> anyhow::Result<()> {
+    sqlx::query("INSERT INTO browser_sessions (id, api_key_id, url, via, started_at) VALUES ($1, $2, $3, $4, NOW() - make_interval(secs => $5))")
         .bind(id)
         .bind(api_key_id)
         .bind(url)
+        .bind(via)
         .bind(ago.as_secs_f64())
         .execute(pool)
         .await?;
@@ -44,7 +45,7 @@ pub async fn activity(pool: &PgPool, user_id: &str) -> anyhow::Result<serde_json
     const STAMP: &str = "'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"'";
     let sql = format!(
         "WITH mine AS (
-            SELECT b.id, b.url, b.started_at, b.ended_at, b.end_reason, k.name AS key_name, {SECONDS} AS seconds
+            SELECT b.id, b.url, b.started_at, b.ended_at, b.end_reason, COALESCE(b.via, CASE WHEN b.end_reason = 'captured' THEN 'api' END) AS via, k.name AS key_name, {SECONDS} AS seconds
             FROM browser_sessions b JOIN api_keys k ON k.id = b.api_key_id WHERE k.user_id = $1
         )
         SELECT json_build_object(
@@ -57,7 +58,7 @@ pub async fn activity(pool: &PgPool, user_id: &str) -> anyhow::Result<serde_json
             ) d),
             'sessions', (SELECT COALESCE(json_agg(s), '[]'::json) FROM (
                 SELECT id, url, to_char(started_at AT TIME ZONE 'UTC', {STAMP}) AS started_at, ROUND(seconds::numeric) AS seconds,
-                       ended_at IS NULL AS open, end_reason, key_name
+                       ended_at IS NULL AS open, end_reason, via, key_name
                 FROM mine ORDER BY started_at DESC LIMIT 100
             ) s)
         )::text"

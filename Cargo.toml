@@ -2,7 +2,8 @@
 members = [
 	"crates/trased-api",
 	"crates/trased-cdp",
-	"crates/browserd"
+	"crates/browserd",
+	"crates/trased-launcher"
 ]
 
 resolver = "2"

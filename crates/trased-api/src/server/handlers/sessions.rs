@@ -82,7 +82,7 @@ pub async fn open(State(state): State<Arc<AppState>>, headers: HeaderMap, Json(b
         Err(r) => return r,
     };
     let opts = OpenOptions::sized(body.viewport.width, body.viewport.height, body.block_ads).with_profile(body.profile);
-    match session::open_within_plan(&state.browser, &state.db, &key, &body.url, opts).await {
+    match session::open_within_plan(&state.browser, &state.db, &key, &body.url, opts, session::Via::Api).await {
         Ok((s, page)) => {
             tracing::info!(session = s.id, "session opened");
             let mut body = json!({
@@ -353,7 +353,7 @@ pub async fn capture(State(state): State<Arc<AppState>>, headers: HeaderMap, Jso
         return error(StatusCode::BAD_REQUEST, "Ask for markdown, a screenshot, or both");
     }
     let opts = OpenOptions::sized(body.viewport.width, body.viewport.height, body.block_ads.unwrap_or(true)).with_profile(body.profile.clone());
-    let (s, page) = match session::open_within_plan(&state.browser, &state.db, &key, &body.url, opts).await {
+    let (s, page) = match session::open_within_plan(&state.browser, &state.db, &key, &body.url, opts, session::Via::Api).await {
         Ok(ok) => ok,
         Err(e) => return open_error(e),
     };

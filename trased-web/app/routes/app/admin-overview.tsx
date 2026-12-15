@@ -1,8 +1,11 @@
 import { ArrowRight, RefreshCw } from "lucide-react";
 import { Link } from "react-router";
 import { BTN, DayBars, PageHeader, Panel, Pill, SectionTitle, Stat, StatGrid, when } from "~/components/app/ui";
-import { useAdmin } from "./admin";
+import { useAdmin, type AdminData } from "./admin";
 import { securityIssues } from "./admin-system";
+
+/** Browsers a session has right now, in either mode. */
+export const inUse = (b: AdminData["browsers"]) => b.busy ?? (b.total ?? 0) - (b.free ?? 0);
 
 export function Refresh() {
 	const { refresh, refreshing } = useAdmin();
@@ -40,7 +43,7 @@ export default function AdminOverview() {
 					<Stat label="Accounts" value={totals.users} note={`${totals.users_7d} new in 7 days`} />
 					<Stat label="Paying" value={paying} note={`$${data.monthly_revenue} a month`} />
 					<Stat label="Active in 7 days" value={totals.active_users_7d} note="accounts that opened a browser" />
-					<Stat label="Browsers in use" value={browsers.total - browsers.free} unit={`of ${browsers.total}`} note={`${browsers.open_sessions} sessions open`} />
+					<Stat label="Browsers in use" value={inUse(browsers)} unit={browsers.total == null ? undefined : `of ${browsers.total}`} note={`${browsers.open_sessions} sessions open`} />
 					<Stat label="Sessions today" value={totals.sessions_today} note={`${totals.minutes_today} browser minutes`} />
 					<Stat label="Sessions in 7 days" value={totals.sessions_7d} />
 					<Stat label="Sessions this month" value={totals.sessions_month} note={`${totals.minutes_month} browser minutes`} />

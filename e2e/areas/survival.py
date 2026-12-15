@@ -18,7 +18,7 @@ T = a.signin("owner@acme.test"); KEY, _ = a.user_key(T, "agent")
 T2 = a.signin("second@acme.test"); KEY2, _ = a.user_key(T2, "agent2")
 FREE, _ = a.cli_key("ownerless")
 slot_of = lambda sid: db(f"select slot_url from live_sessions where id='{sid}'")
-open_browsers = lambda: sum(1 for n in (1, 2) if browser_health(n)["leased"])
+open_browsers = leased_browsers
 refused = lambda code: code >= 400
 
 # ---- a polite stop, a crash, and two restarts in a row
@@ -103,7 +103,9 @@ c, v = a.http("POST", "/v1/sessions", {"url": SITE + "/login"}, KEY); check("aft
 c, act = a.http("GET", "/api/activity", tok=T); check("the account's Sessions page shows the session once, still open", c == 200 and json.dumps(act).count(s1.id) == 1, act)
 c, v = a.http("POST", "/v1/sessions", {"url": SITE + "/login"}, FREE); check("with every browser taken, another session is told none is free", c == 503, (c, v))
 check("both sessions answer after the restart", s1.look_full()[0] == 200 and s2.look_full()[0] == 200)
-a.kill(); container(gone, grace=GRACE)      # the second account's browser is replaced while the server is down
+a.kill()      # the second account's browser is replaced while the server is down
+if LAUNCHER: remove_browser_at(slot_of(s2.id))
+else: container(gone, grace=GRACE)
 a.start()
 c, v = s2.look_full(); check("a session whose browser went away is closed, and the agent is told it is gone", c == 404, (c, v))
 check("its record says the browser went away", db(f"select end_reason from browser_sessions where id='{s2.id}'") == "browser_gone", db("select id,end_reason from browser_sessions"))
@@ -144,7 +146,7 @@ plain_s.close(); a.term(); a.start()
 
 # ---- the old and the new server alive together, as during a deploy
 o = S(a, KEY, SITE + "/login"); o.type("Email", "overlap@acme.test")
-connected = lambda: browser_health(1)["connected"] + browser_health(2)["connected"]
+connected = connected_clients
 b = Api(DB, port=free_port(), browsers=2, log="api2.log").start()
 check("a new run starting beside the old one takes none of its sessions", db("select count(distinct driver), count(*) from live_sessions") == "1|1" and connected() == 1)
 n = S(b, KEY2, SITE + "/signup"); check("the new run opens a session on the browser the old run is not using", n.id and open_browsers() == 2 and o.look_full()[0] == 200, (browser_health(1), browser_health(2)))
@@ -237,7 +239,9 @@ a = Api(DB, browsers=2).start(); g = S(a, KEY, SITE + "/login"); slot = slot_of(
 time.sleep(GRACE + 3); check("a browser its server is connected to is kept however long it runs", health_at(slot)["leased"] and health_at(slot)["connected"] == 1 and g.look_full()[0] == 200)
 a.kill(); time.sleep(GRACE / 4); check("a browser left alone for less than its grace is kept", health_at(slot)["leased"] is True and health_at(slot)["connected"] == 0, health_at(slot))
 a.start(); check("and its session is picked up", g.look_full()[0] == 200)
-a.kill(); time.sleep(GRACE + 6); check("left alone past its grace, the browser lets the session go", health_at(slot)["leased"] is False, health_at(slot))
+a.kill(); time.sleep(GRACE + 6)
+# A launched browser that lets go has its container removed too.
+check("left alone past its grace, the browser lets the session go", (lambda h: h is None or h.get("leased") is False)(health_or_none(slot)), health_or_none(slot))
 a.start(); check("and the session is closed when the server returns", g.look_full()[0] == 404 and db(f"select end_reason from browser_sessions where id='{g.id}'") == "browser_gone")
 check("no session record is left open anywhere", db("select count(*) from browser_sessions where ended_at is null") == "0" and db("select count(*) from live_sessions") == "0", db("select id,end_reason from browser_sessions where ended_at is null"))
 a.term()
@@ -250,7 +254,7 @@ frame_fields = lambda text: [i for i, role, _ in controls(text) if role == "text
 s = S(a, KEY, SITE + "/framed"); ids = until(lambda: (lambda x: x if len(x) >= 2 else None)(frame_fields(s.text())), 8)
 check("a page with a frame from another site lists the frame's fields", bool(ids), s.text())
 r = s.act(action="type", id=ids[0], text="in-frame@acme.test"); check("typing into the frame works", r.get("ok") is True, r)
-try: code = plain.open(urllib.request.Request(browser_url(1) + "/release", method="POST", data=b"")).status
+try: code = plain.open(urllib.request.Request((slot_of(s.id) if LAUNCHER else browser_url(1)) + "/release", method="POST", data=b"")).status
 except Exception as e: code = getattr(e, "code", 0)
 check("the browser's daemon refuses a call that lacks its token", code == 401, code)
 first = s.look(); a.kill(); a.start()

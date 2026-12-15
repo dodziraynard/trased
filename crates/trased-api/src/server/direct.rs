@@ -171,7 +171,7 @@ fn closing(code: u16, reason: &'static str) -> Message {
 async fn pass(state: Arc<AppState>, session: Arc<Session>, mut client: WebSocket) {
     let opened = async {
         let mut request = state.browser.pool.cdp_url(session.slot).into_client_request()?;
-        if let Some(token) = state.browser.pool.token() {
+        if let Some(token) = state.browser.pool.token_of(session.slot) {
             request.headers_mut().insert("authorization", format!("Bearer {token}").parse()?);
         }
         let (browser, _) = tokio_tungstenite::connect_async_with_config(request, Some(trased_cdp::ws_config()), false).await?;

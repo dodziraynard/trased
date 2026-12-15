@@ -11,6 +11,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BIN = ROOT / "target" / "debug" / "trased-api"
 BROWSERD = ROOT / "target" / "debug" / "browserd"
+LAUNCHER_BIN = ROOT / "target" / "debug" / "trased-launcher"
+# E2E_LAUNCHER=1 runs every area with each session in a browser container of its own, from
+# trased-launcher, in place of the fixed browser containers.
+LAUNCHER = os.environ.get("E2E_LAUNCHER") == "1"
+LAUNCHER_NET = os.environ.get("E2E_LAUNCHER_NET", "trased-e2e-net")
+LAUNCHER_TOKEN = "e2e-launcher-token-" + "0" * 24
 WORK = Path(os.environ.get("E2E_WORK", "/tmp/trased-e2e"))
 WORK.mkdir(parents=True, exist_ok=True)
 (WORK / "shots").mkdir(exist_ok=True)
@@ -87,7 +93,7 @@ def ensure_services():
 
 def build():
     """Builds the API and browserd from this checkout."""
-    r = subprocess.run(["cargo", "build", "-q", "-p", "trased-api", "-p", "browserd"], cwd=ROOT)
+    r = subprocess.run(["cargo", "build", "-q", "-p", "trased-api", "-p", "browserd", "-p", "trased-launcher"], cwd=ROOT)
     if r.returncode != 0:
         raise SystemExit("cargo build failed")
 
@@ -131,6 +137,14 @@ def browser_image():
 
 
 def container(n=1, grace=None, token=None, allow=(), egress=None, hosts=()):
+    if LAUNCHER:
+        # The launcher starts the browsers; what a test asks of them becomes the launcher's settings.
+        # A shared token means nothing there: every browser has its own.
+        return launcher(grace=grace, allow=allow, egress=egress, hosts=hosts).url
+    return _fixed_container(n, grace, token, allow, egress, hosts)
+
+
+def _fixed_container(n=1, grace=None, token=None, allow=(), egress=None, hosts=()):
     """Starts browser container `n` afresh, the way production runs it, and returns its address.
     `grace` is how long the browser keeps a session whose server has gone away; `token` is the
     shared secret its daemon asks callers for.
@@ -163,15 +177,151 @@ def container(n=1, grace=None, token=None, allow=(), egress=None, hosts=()):
 
 
 def remove_container(n=1):
+    if LAUNCHER: return
     _run(["docker", "rm", "-f", f"trased-e2e-browser-{port_for(f'E2E_BROWSER_PORT_{n}')}"])
 
 
 def browser_health(n=1):
-    return json.loads(plain.open(f"http://127.0.0.1:{port_for(f'E2E_BROWSER_PORT_{n}')}/health", timeout=5).read())
+    if LAUNCHER:
+        return health_or_none(browser_url(n)) or {}
+    return json.loads(plain.open(browser_url(n) + "/health", timeout=5).read())
+
+
+def connected_clients():
+    """How many DevTools connections the browsers have open, in either mode."""
+    urls = [b["url"] for b in launched()] if LAUNCHER else [browser_url(1), browser_url(2)]
+    return sum((health_or_none(u) or {}).get("connected", 0) for u in urls)
+
+
+def remove_browser_at(url):
+    """Takes away the browser container at `url`, as if it crashed or was replaced. Launcher mode."""
+    for b in launched():
+        if b["url"] == url.rstrip("/"):
+            _run(["docker", "rm", "-f", b["info"]["Id"]])
 
 
 def browser_url(n=1):
+    if LAUNCHER:
+        found = launched()
+        return found[n - 1]["url"] if len(found) >= n else "http://127.0.0.1:9"
     return f"http://127.0.0.1:{port_for(f'E2E_BROWSER_PORT_{n}')}"
+
+
+def leased_browsers():
+    """How many browsers have a session's Chrome running, in either mode."""
+    if LAUNCHER:
+        return sum(1 for b in launched() if health_or_none(b["url"]) and health_or_none(b["url"]).get("leased"))
+    return sum(1 for n in (1, 2) if health_or_none(browser_url(n)) and browser_health(n).get("leased"))
+
+
+def health_or_none(url):
+    try: return health_at(url)
+    except Exception: return None
+
+
+# ---- the launcher
+
+class Launcher:
+    """trased-launcher on this machine, starting browser containers on the local Docker."""
+
+    def __init__(self, pool="e2e", min_idle=2, max=None, grace=None, allow=(), port=None, log="launcher.log", image=None):
+        self.pool = pool; self.min_idle = min_idle; self.max = max; self.grace = grace; self.allow = tuple(allow)
+        self.port = port or port_for("E2E_LAUNCHER_PORT"); self.url = f"http://127.0.0.1:{self.port}"
+        self.log = str(WORK / log); self.p = None; self.image = image
+        _cleanup.append(("launcher", self.stop))
+
+    def env(self):
+        e = {k: v for k, v in os.environ.items() if not k.lower().endswith("_proxy")}
+        e.update(LAUNCHER_TOKEN=LAUNCHER_TOKEN, LAUNCHER_IMAGE=self.image or browser_image(), LAUNCHER_NETWORK=LAUNCHER_NET, LAUNCHER_ADDRESS="ip",
+                 LAUNCHER_POOL=self.pool, LAUNCHER_PORT=str(self.port), LAUNCHER_MIN_IDLE=str(self.min_idle), LAUNCHER_MAX="" if self.max is None else str(self.max),
+                 LAUNCHER_MEMORY_MB="1536", LAUNCHER_START_TIMEOUT_SECONDS="40",
+                 LAUNCHER_EGRESS_ALLOW=",".join([f"{HOST_FROM_CONTAINER}:{port_for('E2E_SITE_PORT')}", *self.allow]))
+        if self.grace is not None: e["LAUNCHER_ORPHAN_SECONDS"] = str(self.grace)
+        # E2E_LAUNCHER_DOCKER_HOST runs the launcher through a socket proxy, as production does.
+        if os.environ.get("E2E_LAUNCHER_DOCKER_HOST"): e["DOCKER_HOST"] = os.environ["E2E_LAUNCHER_DOCKER_HOST"]
+        return e
+
+    def start(self, wait_idle=True):
+        if _run(["docker", "network", "inspect", LAUNCHER_NET]).returncode != 0:
+            _run(["docker", "network", "create", LAUNCHER_NET])
+        self.p = subprocess.Popen([str(LAUNCHER_BIN)], env=self.env(), stdout=open(self.log, "a"), stderr=subprocess.STDOUT)
+        for _ in range(200):
+            if self.p.poll() is not None:
+                raise SystemExit("the launcher exited: " + open(self.log).read()[-800:])
+            try:
+                plain.open(self.url + "/health", timeout=1).read(); break
+            except Exception:
+                time.sleep(0.1)
+        if wait_idle:
+            until(lambda: self.status().get("idle", 0) >= min(self.min_idle, self.max or self.min_idle), 60, 0.2)
+        return self
+
+    def alive(self):
+        return self.p is not None and self.p.poll() is None
+
+    def kill(self):
+        self.p.kill(); self.p.wait(5)
+
+    def stop(self):
+        if self.alive():
+            self.p.send_signal(signal.SIGTERM)
+            try: self.p.wait(10)
+            except Exception: self.p.kill()
+
+    def call(self, m, p, body=None, tok=LAUNCHER_TOKEN):
+        r = urllib.request.Request(self.url + p, method=m, data=json.dumps(body).encode() if body is not None else (b"" if m == "POST" else None),
+                                   headers={"Content-Type": "application/json", **({"Authorization": "Bearer " + tok} if tok else {})})
+        try:
+            with plain.open(r, timeout=90) as res:
+                raw = res.read(); return res.status, (json.loads(raw) if raw else None)
+        except urllib.error.HTTPError as e:
+            raw = e.read()
+            try: return e.code, json.loads(raw)
+            except Exception: return e.code, raw
+
+    def status(self):
+        try: return self.call("GET", "/status")[1] or {}
+        except Exception: return {}
+
+    def remove_all(self):
+        for c in _run(["docker", "ps", "-aq", "--filter", f"label=trased.launcher.pool={self.pool}"]).stdout.split():
+            _run(["docker", "rm", "-f", c])
+
+
+_launcher = [None]
+
+
+def launcher(grace=None, allow=(), egress=None, hosts=(), max=None, keep=False):
+    """The launcher every area shares in launcher mode, (re)started with these browser settings.
+    New browser settings start every browser afresh, as `container` does in fixed mode; a new
+    maximum alone (`keep`) restarts only the launcher, which takes its containers over."""
+    if egress or hosts:
+        print("NOTE launcher mode: the launcher has no setting for egress=open or extra hosts; the browsers start guarded as in production", flush=True)
+    cur = _launcher[0]
+    if keep and cur:
+        grace, allow = cur.grace, cur.allow
+    if cur and cur.alive() and cur.grace == grace and cur.allow == tuple(allow) and cur.max == max:
+        return cur
+    if cur:
+        cur.stop()
+        if not keep: cur.remove_all()
+    # Registered before the launcher, so the containers go after it has stopped and can start no more.
+    if not any(n == "launcher-containers" for n, _ in _cleanup):
+        _cleanup.append(("launcher-containers", lambda: Launcher.remove_all(_launcher[0])))
+    L = Launcher(grace=grace, allow=allow, max=max)
+    if not keep: L.remove_all()
+    _launcher[0] = L.start()
+    return L
+
+
+def launched(pool="e2e"):
+    """The pool's browser containers, oldest first: their address, id and whether a session has them."""
+    out = []
+    for c in _run(["docker", "ps", "-q", "--filter", f"label=trased.launcher.pool={pool}"]).stdout.split():
+        info = json.loads(_run(["docker", "inspect", c]).stdout)[0]
+        ip = info["NetworkSettings"]["Networks"].get(LAUNCHER_NET, {}).get("IPAddress")
+        out.append({"id": info["Config"]["Labels"].get("trased.lease"), "url": f"http://{ip}:7400", "created": info["Created"], "info": info})
+    return sorted(out, key=lambda b: b["created"])
 
 
 def health_at(url):
@@ -249,9 +399,12 @@ class Api:
         e.update(DATABASE_URL=f"postgres://{PGUSER}@{PGHOST}:{PGPORT}/{self.db}", TRASED_PORT=str(self.port), TRASED_PUBLIC_URL=self.B,
                  TRASED_SITE_URL=self.site_url, TRASED_BROWSER_SLOTS=slots(self.browsers), TRASED_ALLOW_PRIVATE="on", NO_PROXY="*")
         # Nothing a test does may send an email, take a payment, or use a production secret.
-        for k in ("TRASED_VAULT_KEY", "TRASED_BROWSERD_TOKEN", "RESEND_API_KEY", "STRIPE_SECRET_KEY"):
+        for k in ("TRASED_VAULT_KEY", "TRASED_BROWSERD_TOKEN", "RESEND_API_KEY", "STRIPE_SECRET_KEY", "TRASED_LAUNCHER_URL", "TRASED_LAUNCHER_TOKEN"):
             e.pop(k, None)
         if vault: e["TRASED_VAULT_KEY"] = vault
+        if LAUNCHER and "TRASED_LAUNCHER_URL" not in more and "TRASED_LAUNCHER_URL" not in self.env:
+            # As many browsers in use at once as the fixed mode would have containers.
+            e.update(TRASED_LAUNCHER_URL=launcher(max=self.browsers, keep=True).url, TRASED_LAUNCHER_TOKEN=LAUNCHER_TOKEN)
         e.update(self.env); e.update(more)
         e = {k: v for k, v in e.items() if v is not None}
         self.p = subprocess.Popen([str(binary or BIN)], env=e, stdout=open(self.log, "a"), stderr=subprocess.STDOUT)
