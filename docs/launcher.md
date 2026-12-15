@@ -102,7 +102,7 @@ Nothing below has been applied.
    `docker inspect <trased-api container> --format '{{json .NetworkSettings.Networks}}'`.
    Set `LAUNCHER_NETWORK` to it. The launcher and every browser join it; nothing is published.
 3. **New resource: the launcher and its socket proxy**, as one Docker Compose resource from this
-   repository, compose file `docker/trased-launcher/docker-compose.yml`, branch `main` once
+   repository, compose file `docker/trased-launcher/launcher.compose.yml`, branch `main` once
    merged. Environment to set on it:
    - `LAUNCHER_TOKEN`: new, 32+ random characters (`openssl rand -hex 32`).
    - `LAUNCHER_IMAGE`, `LAUNCHER_NETWORK`: from steps 1 and 2.
