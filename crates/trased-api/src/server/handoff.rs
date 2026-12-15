@@ -7,7 +7,8 @@ use std::time::{Duration, Instant};
 use axum::Json;
 use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
 use axum::extract::{Path, Query, State};
-use axum::http::{HeaderMap, StatusCode};
+use axum::http::header::{CACHE_CONTROL, CONTENT_SECURITY_POLICY, CONTENT_TYPE, REFERRER_POLICY, X_CONTENT_TYPE_OPTIONS, X_FRAME_OPTIONS};
+use axum::http::{HeaderMap, HeaderName, HeaderValue, StatusCode};
 use axum::response::{IntoResponse, Response};
 use base64::Engine;
 use serde::Deserialize;
@@ -31,12 +32,12 @@ pub enum Asked {
     Refused(String),
 }
 
-/// Starts a hand-off of `s` to the person who owns the key.
-pub async fn ask(state: &AppState, s: &Session, reason: &str) -> anyhow::Result<Asked> {
+/// Starts a hand-off of `s`: to the person who owns the key, or with `guest` to whoever is given the link.
+pub async fn ask(state: &AppState, s: &Session, reason: &str, guest: Option<&handoff::Guest>) -> anyhow::Result<Asked> {
     let Some(owner) = db::api_keys::owner(&state.db, &s.key_id).await? else {
         return Ok(Asked::Refused("A hand-off goes to the account that owns the key, and this key has no account. Use a key made in the dashboard.".into()));
     };
-    Ok(match handoff::start(&state.browser, &state.db, s, &owner, reason, &state.config.site_url).await? {
+    Ok(match handoff::start(&state.browser, &state.db, s, &owner, reason, &state.config.site_url, &state.config.public_url, guest).await? {
         Started::New { id, url } => Asked::Started { id, url },
         Started::Already { id } => Asked::Already { id },
     })
@@ -47,6 +48,73 @@ pub struct AskRequest {
     /// What the person is being asked to do, shown to them. Never an instruction to the agent.
     #[serde(default)]
     pub reason: String,
+    /// "guest" for a link that opens without an account. Left out, the link is for the account that owns the key.
+    #[serde(default, rename = "for")]
+    pub whom: Option<String>,
+    /// Guest links: seconds the link may be opened for.
+    #[serde(default)]
+    pub expires_in: Option<u64>,
+    /// Guest links: the sites that may show the link inside a frame of theirs.
+    #[serde(default)]
+    pub embed_origins: Option<Vec<String>>,
+    /// Guest links: a short line for the person opening it.
+    #[serde(default)]
+    pub label: Option<String>,
+}
+
+/// A guest link may be opened for this long unless it says otherwise.
+pub const GUEST_OPEN_FOR: u64 = 15 * 60;
+const GUEST_OPEN_LIMITS: std::ops::RangeInclusive<u64> = 10..=24 * 60 * 60;
+
+/// `origin` as a site that may frame a guest link: a scheme and a host, a port if it has one, nothing after.
+/// Encrypted sites only, and this machine for building against.
+fn embed_origin(origin: &str) -> Option<String> {
+    let url = url::Url::parse(origin).ok()?;
+    let host = url.host_str()?;
+    let local = matches!(host, "localhost" | "127.0.0.1" | "[::1]");
+    // One named site, never a pattern.
+    if !local && !host.chars().all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-') {
+        return None;
+    }
+    if !(url.scheme() == "https" || (url.scheme() == "http" && local)) || !url.username().is_empty() || url.password().is_some() {
+        return None;
+    }
+    let ascii = url.origin().ascii_serialization();
+    // Anything after the host and port means it was an address, which says less than it seems to: frames are allowed by site.
+    (origin.trim_end_matches('/') == ascii).then_some(ascii)
+}
+
+/// What a request for a guest link asked for, checked. `Ok(None)` when it asked for the ordinary link.
+pub fn guest_options(whom: Option<&str>, expires_in: Option<u64>, embed_origins: Option<&[String]>, label: Option<&str>) -> Result<Option<handoff::Guest>, String> {
+    match whom {
+        None | Some("owner") => {
+            if expires_in.is_some() || embed_origins.is_some() || label.is_some() {
+                return Err("expires_in, embed_origins and label belong to a guest link. Add \"for\": \"guest\".".into());
+            }
+            return Ok(None);
+        }
+        Some("guest") => {}
+        Some(_) => return Err("\"for\" is \"guest\" or \"owner\".".into()),
+    }
+    let seconds = expires_in.unwrap_or(GUEST_OPEN_FOR);
+    if !GUEST_OPEN_LIMITS.contains(&seconds) {
+        return Err("expires_in is a number of seconds from 10 to 86400.".into());
+    }
+    let given = embed_origins.unwrap_or_default();
+    if given.len() > 5 {
+        return Err("embed_origins takes up to 5 sites.".into());
+    }
+    let mut origins = Vec::new();
+    for origin in given {
+        let Some(origin) = embed_origin(origin) else {
+            return Err(format!("embed_origins takes sites such as https://app.example.com, and {origin:?} is not one."));
+        };
+        if !origins.contains(&origin) {
+            origins.push(origin);
+        }
+    }
+    let label: String = label.unwrap_or_default().chars().filter(|c| !c.is_control()).collect::<String>().trim().chars().take(80).collect();
+    Ok(Some(handoff::Guest { open_for: Duration::from_secs(seconds), embed_origins: origins, label }))
 }
 
 /// POST /v1/sessions/{id}/handoff
@@ -59,9 +127,21 @@ pub async fn start(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(
         return error(StatusCode::NOT_FOUND, "No such session. It may have closed after sitting idle.");
     };
     s.touch().await;
-    let reason = body.map(|b| b.0.reason).unwrap_or_default();
-    match ask(&state, &s, &reason).await {
-        Ok(Asked::Started { id, url }) => (StatusCode::CREATED, Json(json!({ "id": id, "status": "waiting", "url": url, "open_within_seconds": handoff::OPEN_WITHIN.as_secs() }))).into_response(),
+    let asked = body.map(|b| b.0).unwrap_or_default();
+    let guest = match guest_options(asked.whom.as_deref(), asked.expires_in, asked.embed_origins.as_deref(), asked.label.as_deref()) {
+        Ok(guest) => guest,
+        Err(why) => return error(StatusCode::BAD_REQUEST, why),
+    };
+    match ask(&state, &s, &asked.reason, guest.as_ref()).await {
+        Ok(Asked::Started { id, url }) => {
+            let mut made = json!({ "id": id, "status": "waiting", "url": url, "open_within_seconds": handoff::OPEN_WITHIN.as_secs() });
+            if let Some(g) = &guest {
+                made["for"] = json!("guest");
+                made["open_within_seconds"] = json!(g.open_for.as_secs());
+                made["embed_origins"] = json!(g.embed_origins);
+            }
+            (StatusCode::CREATED, Json(made)).into_response()
+        }
         Ok(Asked::Already { id }) => Json(json!({ "id": id, "status": "waiting" })).into_response(),
         Ok(Asked::Refused(why)) => error(StatusCode::BAD_REQUEST, why),
         Err(e) => server_error(e),
@@ -91,6 +171,34 @@ pub async fn status(State(state): State<Arc<AppState>>, headers: HeaderMap, Path
         return error(StatusCode::NOT_FOUND, "This session has no hand-off with that id.");
     }
     Json(json!({ "id": q.id, "status": status })).into_response()
+}
+
+#[derive(Debug, Default, Deserialize)]
+pub struct EndQuery {
+    /// The hand-off to end. Left out, whichever is open.
+    #[serde(default)]
+    pub id: Option<String>,
+}
+
+/// DELETE /v1/sessions/{id}/handoff: takes an open hand-off back. Its link stops working and the session is the agent's again.
+pub async fn end(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(id): Path<String>, Query(q): Query<EndQuery>) -> Response {
+    let key = match api_key(&state, &headers).await {
+        Ok(k) => k,
+        Err(r) => return r,
+    };
+    let Some(s) = state.browser.sessions.get(&id, &key).await else {
+        return error(StatusCode::NOT_FOUND, "No such session. It may have closed after sitting idle.");
+    };
+    s.touch().await;
+    let open = handoff::active(&state.browser, &state.db, &s).await;
+    match (open, q.id) {
+        (Some(open), wanted) if wanted.as_deref().is_none_or(|w| w == open) => {
+            handoff::finish(&state.browser, &state.db, &s, "withdrawn").await;
+            *s.handoff_told.lock().await = Some(open.clone());
+            Json(json!({ "id": open, "status": "withdrawn" })).into_response()
+        }
+        _ => error(StatusCode::NOT_FOUND, "This session has no open hand-off to end."),
+    }
 }
 
 /// A pass for the in-chat view: it opens one hand-off, once, and only for a short while.
@@ -147,6 +255,65 @@ pub enum Door {
     Link(String),
     /// The view inside a chat app, holding a pass.
     Pass,
+    /// A guest link, opened by whoever was given it.
+    Guest(String),
+}
+
+/// The page a guest link opens, served from here so each link can say where it may be framed.
+const GUEST_HTML: &str = include_str!("../../assets/handoff-guest.html");
+const GUEST_DATA: &str = "__TRASED_GUEST__";
+
+fn attribute(text: &str) -> String {
+    text.replace('&', "&amp;").replace('"', "&quot;").replace('<', "&lt;").replace('>', "&gt;")
+}
+
+/// The guest page for one link: what it should know before it connects, a script that only this answer may run,
+/// and the sites that may frame it. `origins` empty: no site may.
+fn guest_document(public_url: &str, standing: &str, label: &str, origins: &[String]) -> (String, String) {
+    use rand::RngCore;
+    let mut raw = [0u8; 16];
+    rand::rngs::OsRng.fill_bytes(&mut raw);
+    let nonce = hex::encode(raw);
+    let known = json!({ "state": standing, "label": label, "origins": origins }).to_string();
+    let html = GUEST_HTML.replacen("<script", &format!("<script nonce=\"{nonce}\""), 1).replacen(GUEST_DATA, &attribute(&known), 1);
+    let base = public_url.trim_end_matches('/');
+    let socket = if let Some(rest) = base.strip_prefix("https://") { format!("wss://{rest}") } else { base.replacen("http://", "ws://", 1) };
+    let ancestors = if origins.is_empty() { "'none'".to_string() } else { origins.join(" ") };
+    let policy = format!(
+        "default-src 'none'; script-src 'nonce-{nonce}'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' {socket}; base-uri 'none'; form-action 'none'; frame-ancestors {ancestors}"
+    );
+    (html, policy)
+}
+
+/// GET /handoff/g/{token}: the page behind a guest link. It shows nothing of the browser until it has connected and been let in.
+pub async fn guest_page(State(state): State<Arc<AppState>>, Path(token): Path<String>) -> Response {
+    let record = if token.len() == 64 && token.bytes().all(|b| b.is_ascii_hexdigit()) { db::handoffs::by_token(&state.db, &token).await.ok().flatten().filter(|r| r.guest) } else { None };
+    let (status, standing, label, origins) = match &record {
+        Some(r) if r.ended => (StatusCode::GONE, "ended", r.label.as_str(), r.embed_origins.as_slice()),
+        Some(r) => (StatusCode::OK, "open", r.label.as_str(), r.embed_origins.as_slice()),
+        None => (StatusCode::NOT_FOUND, "unknown", "", [].as_slice()),
+    };
+    let (html, policy) = guest_document(&state.config.public_url, standing, label, origins);
+    let mut res = (status, html).into_response();
+    let h = res.headers_mut();
+    h.insert(CONTENT_TYPE, HeaderValue::from_static("text/html; charset=utf-8"));
+    // The address is a key: it is kept by nothing and told to no site reached from here.
+    h.insert(CACHE_CONTROL, HeaderValue::from_static("no-store"));
+    h.insert(REFERRER_POLICY, HeaderValue::from_static("no-referrer"));
+    h.insert(X_CONTENT_TYPE_OPTIONS, HeaderValue::from_static("nosniff"));
+    h.insert(HeaderName::from_static("x-robots-tag"), HeaderValue::from_static("noindex, nofollow"));
+    if origins.is_empty() {
+        h.insert(X_FRAME_OPTIONS, HeaderValue::from_static("DENY"));
+    }
+    if let Ok(policy) = HeaderValue::from_str(&policy) {
+        h.insert(CONTENT_SECURITY_POLICY, policy);
+    }
+    res
+}
+
+/// GET /api/handoff/g/{token}/ws: the live view, from a guest link.
+pub async fn live_guest(State(state): State<Arc<AppState>>, Path(token): Path<String>, ws: WebSocketUpgrade) -> Response {
+    ws.max_message_size(64 * 1024).on_upgrade(move |socket| serve(state, Door::Guest(token), socket))
 }
 
 /// GET /api/handoff/{token}/ws: the person's live view, from the link.
@@ -169,6 +336,8 @@ async fn serve(state: Arc<AppState>, door: Door, mut socket: WebSocket) {
     let Ok(Some(Ok(Message::Text(first)))) = first else { return };
     let hello: Value = serde_json::from_str(first.as_str()).unwrap_or(Value::Null);
     let refuse = |message: &str| json!({ "t": "error", "message": message });
+    // What a guest link's maker wants its opener to see.
+    let mut label = String::new();
 
     let (s, handoff_id, reason) = match door {
         Door::Link(token) => {
@@ -179,7 +348,8 @@ async fn serve(state: Arc<AppState>, door: Door, mut socket: WebSocket) {
                     return;
                 }
             };
-            let Some(record) = found else {
+            // A guest link has its own door.
+            let Some(record) = found.filter(|r| !r.guest) else {
                 tell(&mut socket, refuse("This link is not valid.")).await;
                 return;
             };
@@ -231,6 +401,53 @@ async fn serve(state: Arc<AppState>, door: Door, mut socket: WebSocket) {
             let reason = s.handoff.lock().await.as_ref().map(|h| h.reason.clone()).unwrap_or_default();
             (s, pass.handoff_id, reason)
         }
+        Door::Guest(token) => {
+            let found = match db::handoffs::by_token(&state.db, &token).await {
+                Ok(found) => found,
+                Err(_) => {
+                    tell(&mut socket, refuse("Something went wrong. Try again in a moment.")).await;
+                    return;
+                }
+            };
+            let Some(record) = found.filter(|r| r.guest) else {
+                tell(&mut socket, refuse("This link is not valid.")).await;
+                return;
+            };
+            if record.ended {
+                tell(&mut socket, refuse("This link has ended. Ask for a new one.")).await;
+                return;
+            }
+            let Some(s) = state.browser.sessions.get(&record.session_id, &record.key_id).await else {
+                db::handoffs::finish(&state.db, &record.id, "session closed").await;
+                tell(&mut socket, refuse("This link has ended. Ask for a new one.")).await;
+                return;
+            };
+            if handoff::active(&state.browser, &state.db, &s).await.as_deref() != Some(record.id.as_str()) {
+                tell(&mut socket, refuse("This link has ended. Ask for a new one.")).await;
+                return;
+            }
+            // The link belongs to the first browser that opens it. That browser is given a pass, which it shows from then on;
+            // anyone who comes by the link later has none.
+            let elsewhere = "This link is already open in another browser. Go back to where you first opened it, or ask for a new link.";
+            let let_in = match hello["pass"].as_str() {
+                Some(pass) => db::handoffs::viewer_is(&state.db, &record.id, pass).await.unwrap_or(false),
+                None if record.bound => false,
+                None => {
+                    use rand::RngCore;
+                    let mut raw = [0u8; 32];
+                    rand::rngs::OsRng.fill_bytes(&mut raw);
+                    let pass = hex::encode(raw);
+                    let bound = db::handoffs::bind_viewer(&state.db, &record.id, &pass).await.unwrap_or(false);
+                    bound && tell(&mut socket, json!({ "t": "pass", "pass": pass })).await
+                }
+            };
+            if !let_in {
+                tell(&mut socket, refuse(elsewhere)).await;
+                return;
+            }
+            label = record.label;
+            (s, record.id, record.reason)
+        }
     };
     // One view at a time.
     let (mut ended, deadline) = {
@@ -265,7 +482,7 @@ async fn serve(state: Arc<AppState>, door: Door, mut socket: WebSocket) {
             let (w, h) = screen.map(|sc| (sc.width, sc.height)).unwrap_or(s.viewport);
             tell(
                 &mut socket,
-                json!({ "t": "ready", "reason": reason, "url": page_url, "viewport": { "w": w, "h": h }, "seconds_left": deadline.saturating_duration_since(Instant::now()).as_secs() }),
+                json!({ "t": "ready", "reason": reason, "label": label, "url": page_url, "viewport": { "w": w, "h": h }, "seconds_left": deadline.saturating_duration_since(Instant::now()).as_secs() }),
             )
             .await;
             // A server that is stopping drops the view; the hand-off stays open and the person's page connects again to the next run.
@@ -447,4 +664,77 @@ async fn go(s: &Session, back: bool) -> anyhow::Result<()> {
         s.call("Page.navigateToHistoryEntry", json!({ "entryId": entry["id"] })).await?;
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_ordinary_link_takes_no_guest_options() {
+        assert!(guest_options(None, None, None, None).unwrap().is_none());
+        assert!(guest_options(Some("owner"), None, None, None).unwrap().is_none());
+        // Asking for a guest's settings without asking for a guest link is a mistake worth hearing about.
+        assert!(guest_options(None, Some(60), None, None).is_err());
+        assert!(guest_options(None, None, Some(&["https://app.example.com".to_string()]), None).is_err());
+        assert!(guest_options(Some("anyone"), None, None, None).is_err());
+    }
+
+    #[test]
+    fn a_guest_link_lasts_as_long_as_asked_within_bounds() {
+        assert_eq!(guest_options(Some("guest"), None, None, None).unwrap().unwrap().open_for.as_secs(), GUEST_OPEN_FOR);
+        assert_eq!(guest_options(Some("guest"), Some(120), None, None).unwrap().unwrap().open_for.as_secs(), 120);
+        assert!(guest_options(Some("guest"), Some(1), None, None).is_err());
+        assert!(guest_options(Some("guest"), Some(7 * 24 * 60 * 60), None, None).is_err());
+    }
+
+    #[test]
+    fn only_a_whole_site_may_frame_a_guest_link() {
+        for good in ["https://app.example.com", "https://app.example.com/", "https://app.example.com:8443", "http://localhost:3000", "http://127.0.0.1:5173"] {
+            assert!(embed_origin(good).is_some(), "{good}");
+        }
+        for bad in ["*", "https://*.example.com", "http://app.example.com", "https://app.example.com/path", "https://user@app.example.com", "app.example.com", "javascript:alert(1)", "https://a.example.com https://b.example.com", "'none'", "https://app.example.com; script-src *"] {
+            assert!(embed_origin(bad).is_none(), "{bad}");
+            assert!(guest_options(Some("guest"), None, Some(&[bad.to_string()]), None).is_err(), "{bad}");
+        }
+        let many: Vec<String> = (0..9).map(|n| format!("https://s{n}.example.com")).collect();
+        assert!(guest_options(Some("guest"), None, Some(&many), None).is_err());
+    }
+
+    #[test]
+    fn a_label_is_short_plain_text() {
+        let g = guest_options(Some("guest"), None, None, Some(&format!("  Acme\u{0007}\n Assistant {}", "x".repeat(500)))).unwrap().unwrap();
+        assert!(g.label.starts_with("Acme Assistant"));
+        assert!(g.label.chars().count() <= 80 && !g.label.chars().any(char::is_control));
+    }
+
+    fn policy_part<'a>(policy: &'a str, name: &str) -> &'a str {
+        policy.split(';').map(str::trim).find_map(|part| part.strip_prefix(name)).unwrap_or_default().trim()
+    }
+
+    #[test]
+    fn a_guest_page_is_framed_only_where_its_link_says() {
+        let (_, alone) = guest_document("https://api.example.test", "open", "", &[]);
+        assert_eq!(policy_part(&alone, "frame-ancestors"), "'none'");
+        let (_, framed) = guest_document("https://api.example.test", "open", "", &["https://app.example.com".to_string(), "https://admin.example.com".to_string()]);
+        assert_eq!(policy_part(&framed, "frame-ancestors"), "https://app.example.com https://admin.example.com");
+    }
+
+    #[test]
+    fn a_guest_page_runs_only_its_own_script_and_talks_only_to_this_server() {
+        let (html, policy) = guest_document("https://api.example.test", "open", "", &[]);
+        let nonce = policy_part(&policy, "script-src").trim_start_matches("'nonce-").trim_end_matches('\'').to_string();
+        assert!(nonce.len() >= 32 && html.contains(&format!("<script nonce=\"{nonce}\"")));
+        assert_eq!(policy_part(&policy, "default-src"), "'none'");
+        assert_eq!(policy_part(&policy, "connect-src"), "'self' wss://api.example.test");
+        // Each answer has a script pass of its own.
+        assert_ne!(guest_document("https://api.example.test", "open", "", &[]).1, policy);
+    }
+
+    #[test]
+    fn what_a_guest_page_is_told_cannot_break_out_of_the_page() {
+        let (html, _) = guest_document("https://api.example.test", "open", "\"><script>alert(1)</script>", &[]);
+        assert!(!html.contains("<script>alert(1)"));
+        assert!(!html.contains(GUEST_DATA));
+    }
 }

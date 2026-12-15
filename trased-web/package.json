@@ -6,7 +6,7 @@
 		"dev": "react-router dev",
 		"build": "react-router build",
 		"typecheck": "react-router typegen && tsc",
-		"build:view": "vite build -c vite.view.config.ts && node view/embed.mjs",
+		"build:view": "vite build -c vite.view.config.ts && vite build -c vite.guest.config.ts && node view/embed.mjs",
 		"check:view": "node view/embed.mjs --check"
 	},
 	"dependencies": {

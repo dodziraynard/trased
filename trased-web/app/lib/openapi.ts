@@ -159,7 +159,7 @@ export const openapi = {
 		{
 			name: "Hand-off",
 			description:
-				"For a step only a person can do: signing in to an account of their own, a two-factor prompt, a CAPTCHA. The agent hands its browser to the person who owns the key, waits, and carries on from the page they leave."
+				"For a step only a person can do: signing in to an account of their own, a two-factor prompt, a CAPTCHA. The agent hands its browser to the person who owns the key, waits, and carries on from the page they leave. A guest link hands it to someone with no Trased account, such as a customer of your own product, on its own page or inside a frame on yours."
 		},
 		{
 			name: "Profiles",
@@ -430,7 +430,7 @@ export const openapi = {
 				tags: ["Hand-off"],
 				operationId: "startHandoff",
 				summary: "Hand the browser to a person",
-				description: `Starts a hand-off and returns a link. Give the link to the person who owns this key: it opens this session's browser on their own device, signed in to their Trased account, with the real site's address always in view. They tap, type and scroll as they would on the site and press Done. What they type is never returned to you, and a password they type is removed from everything the session returns afterwards.\n\nThe link stays good for 10 minutes, and the person has 15 minutes once it is open. Until the hand-off ends, every other call on this session answers \`409\`. With a profile, the sign-in is saved the moment they press Done.\n\nOver [MCP](${SITE}/docs/mcp) the same hand-off can show inside the conversation, with no link to open.`,
+				description: `Starts a hand-off and returns a link. Give the link to the person who owns this key: it opens this session's browser on their own device, signed in to their Trased account, with the real site's address always in view. They tap, type and scroll as they would on the site and press Done. What they type is never returned to you, and a password they type is removed from everything the session returns afterwards.\n\nThe link stays good for 10 minutes, and the person has 15 minutes once it is open. Until the hand-off ends, every other call on this session answers \`409\`. With a profile, the sign-in is saved the moment they press Done.\n\nOver [MCP](${SITE}/docs/mcp) the same hand-off can show inside the conversation, with no link to open.\n\n### A link for your own customer\n\nSend \`"for": "guest"\` and the link opens with no Trased account. Use it when the person who must sign in is a customer of your product. The first browser to open the link keeps it: a reload in that tab comes back in, and any other browser is turned away. \`expires_in\` says how many seconds the link may be opened for (15 minutes unless you say), within the life of the session. Once it is open, the person has 15 minutes. \`label\` is a short line they see, such as your product's name. While the link waits, the session stays open without further calls.\n\nTo show the browser inside your own page, name your site in \`embed_origins\` and put the link in a frame:\n\n\`\`\`html\n<iframe src="LINK" style="width:100%;height:640px;border:0"></iframe>\n<script>\n  addEventListener("message", (e) => {\n    if (e.origin === "${API}" && e.data?.source === "trased") console.log(e.data.state);\n  });\n</script>\n\`\`\`\n\nThe frame tells your page how it stands: \`opened\`, then \`done\`, \`cancelled\`, \`expired\`, \`withdrawn\` or \`closed\`. A link opens in a frame only on the sites it names.`,
 				parameters: [sessionId],
 				requestBody: {
 					required: false,
@@ -439,10 +439,20 @@ export const openapi = {
 							schema: {
 								type: "object",
 								properties: {
-									reason: { type: "string", maxLength: 300, description: "One line the person sees, saying what you need them to do." }
+									reason: { type: "string", maxLength: 300, description: "One line the person sees, saying what you need them to do." },
+									for: { type: "string", enum: ["owner", "guest"], default: "owner", description: "`guest` makes a link that opens with no Trased account, for the first browser that opens it." },
+									expires_in: { type: "integer", minimum: 10, maximum: 86400, default: 900, description: "Guest links: seconds the link may be opened for." },
+									embed_origins: { type: "array", maxItems: 5, items: { type: "string", format: "uri" }, description: "Guest links: the sites that may show the link inside a frame, such as `https://app.example.com`." },
+									label: { type: "string", maxLength: 80, description: "Guest links: a short line the person sees, such as your product's name." }
 								}
 							},
-							example: { reason: "Sign in to Acme so I can download the March invoice" }
+							examples: {
+								owner: { summary: "To the person who owns the key", value: { reason: "Sign in to Acme so I can download the March invoice" } },
+								guest: {
+									summary: "To a customer of your product, inside your page",
+									value: { for: "guest", reason: "Sign in to Acme", label: "Northwind Assistant", expires_in: 900, embed_origins: ["https://app.northwind.example"] }
+								}
+							}
 						}
 					}
 				},
@@ -452,11 +462,19 @@ export const openapi = {
 						content: {
 							"application/json": {
 								schema: { $ref: "#/components/schemas/Handoff" },
-								example: {
-									id: "h4nd0ffId8f2c1dQ",
-									status: "waiting",
-									url: `${SITE}/handoff/3b1f…e9a2`,
-									open_within_seconds: 600
+								examples: {
+									owner: { summary: "To the person who owns the key", value: { id: "h4nd0ffId8f2c1dQ", status: "waiting", url: `${SITE}/handoff/3b1f…e9a2`, open_within_seconds: 600 } },
+									guest: {
+										summary: "A guest link",
+										value: {
+											id: "h4nd0ffId8f2c1dQ",
+											status: "waiting",
+											url: `${API}/handoff/g/7c2d…41bf`,
+											for: "guest",
+											open_within_seconds: 900,
+											embed_origins: ["https://app.northwind.example"]
+										}
+									}
 								}
 							}
 						}
@@ -465,8 +483,23 @@ export const openapi = {
 						description: "A hand-off is already open on this session. Its link was returned when it started.",
 						content: { "application/json": { schema: { $ref: "#/components/schemas/Handoff" }, example: { id: "h4nd0ffId8f2c1dQ", status: "waiting" } } }
 					},
-					"400": error("This key can't hand off.", "A hand-off goes to the account that owns the key, and this key has no account. Use a key made in the dashboard."),
+					"400": error("This key can't hand off, or a guest link's settings are not ones it takes.", "A hand-off goes to the account that owns the key, and this key has no account. Use a key made in the dashboard."),
 					...refusals
+				}
+			},
+			delete: {
+				tags: ["Hand-off"],
+				operationId: "endHandoff",
+				summary: "Take a hand-off back",
+				description: "Ends an open hand-off before the person finishes. Its link stops working at once, anyone in the browser is told it ended, and the session is yours again.",
+				parameters: [sessionId, { name: "id", in: "query", schema: { type: "string" }, description: "The hand-off to end. Left out, whichever is open." }],
+				responses: {
+					"200": {
+						description: "The hand-off has ended.",
+						content: { "application/json": { schema: { $ref: "#/components/schemas/Handoff" }, example: { id: "h4nd0ffId8f2c1dQ", status: "withdrawn" } } }
+					},
+					"401": refusals["401"],
+					"404": error("No such session, or no open hand-off on it.", "This session has no open hand-off to end.")
 				}
 			},
 			get: {
@@ -793,11 +826,13 @@ export const openapi = {
 					id: { type: "string", description: "The hand-off's id, to wait with." },
 					status: {
 						type: "string",
-						enum: ["waiting", "done", "cancelled", "expired", "session closed"],
+						enum: ["waiting", "done", "cancelled", "expired", "withdrawn", "session closed"],
 						description: "`waiting` while the person has the browser or has yet to open it. Then how it ended."
 					},
 					url: { type: "string", format: "uri", description: "The link for the person. Returned once, when the hand-off starts." },
-					open_within_seconds: { type: "integer", description: "How long the link stays good before it is first opened." }
+					open_within_seconds: { type: "integer", description: "How long the link stays good before it is first opened." },
+					for: { type: "string", enum: ["guest"], description: "Present on a guest link." },
+					embed_origins: { type: "array", items: { type: "string" }, description: "Guest links: the sites that may show the link in a frame." }
 				}
 			},
 			LoginRequest: {

@@ -218,6 +218,10 @@ async fn migrate(pool: &PgPool) -> anyhow::Result<()> {
     )
     .execute(pool)
     .await?;
+    // A guest hand-off: a link for someone who has no account here (see db/handoffs.rs).
+    for column in ["guest BOOLEAN NOT NULL DEFAULT FALSE", "expires_at TIMESTAMPTZ", "embed_origins TEXT NOT NULL DEFAULT ''", "label TEXT NOT NULL DEFAULT ''", "viewer_hash TEXT"] {
+        sqlx::query(&format!("ALTER TABLE handoffs ADD COLUMN IF NOT EXISTS {column}")).execute(pool).await?;
+    }
     // The open browser sessions, so the next run of the server can pick them up (see db/live_sessions.rs).
     sqlx::query(
         "CREATE TABLE IF NOT EXISTS live_sessions (

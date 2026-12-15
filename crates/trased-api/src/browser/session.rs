@@ -77,6 +77,8 @@ pub struct Handoff {
     pub script: Option<String>,
     /// Whether the person's view is connected right now. One view at a time.
     pub live: bool,
+    /// For a guest link: how long from its making it may be opened. None for the owner's link.
+    pub guest_for: Option<Duration>,
 }
 
 /// A frame rendered out of process, reached through its own CDP session.
@@ -323,6 +325,11 @@ impl Sessions {
         self.map.read().await.len()
     }
 
+    /// The sessions this process holds.
+    pub async fn all(&self) -> Vec<Arc<Session>> {
+        self.map.read().await.values().cloned().collect()
+    }
+
     /// Sessions due to close, each with the reason.
     pub async fn expired(&self, idle: Duration, max_age: Duration) -> Vec<(String, &'static str)> {
         let mut out = Vec::new();
@@ -331,7 +338,8 @@ impl Sessions {
                 out.push((s.id.clone(), "browser_gone"));
             } else if s.opened.elapsed() > max_age {
                 out.push((s.id.clone(), "max_age"));
-            } else if s.last_used.lock().await.elapsed() > idle {
+            } else if s.last_used.lock().await.elapsed() > idle && !s.handoff.lock().await.as_ref().is_some_and(|h| h.guest_for.is_some()) {
+                // A guest link is waited on by someone who calls nothing: the session stays for as long as the link does.
                 out.push((s.id.clone(), "idle"));
             }
         }

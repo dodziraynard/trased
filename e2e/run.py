@@ -16,7 +16,7 @@ sys.path.insert(0, str(HERE / "lib"))
 import trased
 
 # In the order they are run: the cheapest and most basic first, so a broken build fails early.
-AREAS = ["usage", "encryption", "vault", "vault_access", "handoff_api", "handoff_page", "handoff_view", "dashboard", "connect", "survival"]
+AREAS = ["usage", "encryption", "vault", "vault_access", "handoff_api", "handoff_guest", "handoff_page", "handoff_view", "dashboard", "connect", "survival"]
 
 
 def main():

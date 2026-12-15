@@ -1,5 +1,6 @@
-// The agent's browser in a person's hands. Two places show it: the page at /handoff/<link>, and the
-// view a chat app renders inside a conversation. Both are this component, so they cannot drift apart.
+// The agent's browser in a person's hands. Three places show it: the page at /handoff/<link>, the view a
+// chat app renders inside a conversation, and the page a guest link opens for someone with no account.
+// All are this component, so they cannot drift apart.
 // It imports nothing from the site: the in-chat view is one self-contained document.
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 
@@ -13,8 +14,14 @@ type Props = {
 	open: () => Opening | Promise<Opening>;
 	/** What the screen fills: the whole window (the page), or the box it is placed in (the in-chat view). */
 	fill?: "window" | "parent";
-	/** Where the person is, for the words shown when it ends. */
-	where?: "tab" | "chat";
+	/** Where the person is, for the words shown. A guest was sent a link by a product they use, and may know nothing of agents. */
+	where?: "tab" | "chat" | "guest";
+	/** A guest link's line from whoever made it, known before connecting. */
+	label?: string;
+	/** A guest link's pass for this browser, given once when the link is first opened. */
+	onPass?: (pass: string) => void;
+	/** The browser is on screen. */
+	onLive?: () => void;
 	/** The person must sign in first. `expired` when a session they had is no longer good. */
 	onSignIn?: (expired: boolean) => void;
 	onEnded?: (outcome: string) => void;
@@ -53,17 +60,26 @@ const KEYS = new Set([
 	"PageDown"
 ]);
 
-const ENDINGS: Record<"tab" | "chat", Record<string, [string, string]>> = {
+const ENDINGS: Record<"tab" | "chat" | "guest", Record<string, [string, string]>> = {
+	guest: {
+		done: ["All done", "Thank you. That was everything needed from you here."],
+		cancelled: ["Cancelled", "Nothing more happens here."],
+		expired: ["Time ran out", "Ask for a new link when you are ready."],
+		withdrawn: ["This link was ended", "Ask for a new link if you still need one."],
+		"session closed": ["This browser was closed", "Ask for a new link when you are ready."]
+	},
 	tab: {
 		done: ["All done", "Your agent has the browser back and carries on from here. You can close this tab."],
 		cancelled: ["Cancelled", "Your agent has been told you stopped. You can close this tab."],
 		expired: ["Time ran out", "The browser went back to your agent. Ask it for a new link when you are ready."],
+		withdrawn: ["The hand-off was taken back", "Your agent has the browser again."],
 		"session closed": ["The browser was closed", "Your agent ended this browser session, so there is nothing left to take over."]
 	},
 	chat: {
 		done: ["All done", "Your agent has the browser back and carries on from here."],
 		cancelled: ["Cancelled", "Your agent has been told you stopped."],
 		expired: ["Time ran out", "The browser went back to your agent. Ask it to hand over again when you are ready."],
+		withdrawn: ["The hand-off was taken back", "Your agent has the browser again."],
 		"session closed": ["The browser was closed", "Your agent ended this browser session, so there is nothing left to take over."]
 	}
 };
@@ -104,10 +120,11 @@ function typingFor(f: Field | null): {
 }
 
 /** The agent's browser, in a person's hands for a few minutes. */
-export function HandoffScreen({ open, fill = "window", where = "tab", onSignIn, onEnded }: Props) {
+export function HandoffScreen({ open, fill = "window", where = "tab", label = "", onSignIn, onEnded, onPass, onLive }: Props) {
 	// The latest callbacks, without reconnecting when a parent renders again.
-	const given = useRef({ open, onSignIn, onEnded });
-	given.current = { open, onSignIn, onEnded };
+	const given = useRef({ open, onSignIn, onEnded, onPass, onLive });
+	given.current = { open, onSignIn, onEnded, onPass, onLive };
+	const guest = where === "guest";
 
 	const [phase, setPhase] = useState<Phase>("connecting");
 	const [message, setMessage] = useState("");
@@ -213,6 +230,9 @@ export function HandoffScreen({ open, fill = "window", where = "tab", onSignIn, 
 				again.current = 0;
 				drops.current = 0;
 				layout();
+				given.current.onLive?.();
+			} else if (m.t === "pass") {
+				if (typeof m.pass === "string") given.current.onPass?.(m.pass);
 			} else if (m.t === "page") {
 				setUrl(m.url ?? "");
 				// A new page starts with nothing focused, and whatever was typed has been sent on its way.
@@ -449,6 +469,8 @@ export function HandoffScreen({ open, fill = "window", where = "tab", onSignIn, 
 		// Keeps the tap from taking focus away from the typing bar a moment after it gets it.
 		e.preventDefault();
 		const p = at(e.clientX, e.clientY);
+		// Shown inside another page's frame, a press that is kept from taking focus leaves the keyboard with that page: take it here.
+		if (window.parent !== window && !document.hasFocus()) window.focus();
 		if (e.pointerType === "mouse") {
 			if (e.button !== 0) return;
 			// A click on the page takes the keyboard back from whichever button was pressed last, so Enter goes to the site and never to Cancel.
@@ -589,7 +611,7 @@ export function HandoffScreen({ open, fill = "window", where = "tab", onSignIn, 
 								)}
 							</svg>
 						)}
-						<span className="truncate">{live ? site.name : "trased"}</span>
+						<span className="truncate">{live ? site.name : guest ? label || "Secure browser" : "trased"}</span>
 						{live && !site.safe && site.name !== "A blank page" && (
 							<span className="shrink-0 text-xs font-normal text-amber-400">not encrypted</span>
 						)}
@@ -599,7 +621,7 @@ export function HandoffScreen({ open, fill = "window", where = "tab", onSignIn, 
 						data-testid="reason"
 						onClick={() => live && reason && setWhole((w) => !w)}
 					>
-						{live ? reason || "Your agent needs you for this step." : "Your agent's browser"}
+						{live ? reason || (guest ? label || "This step needs you." : "Your agent needs you for this step.") : guest ? "A step that needs you" : "Your agent's browser"}
 					</p>
 				</div>
 				{live && clock && (
@@ -618,7 +640,7 @@ export function HandoffScreen({ open, fill = "window", where = "tab", onSignIn, 
 						data-testid="whole-reason"
 						className="absolute inset-x-0 top-0 z-10 select-text border-b border-white/10 bg-neutral-900 px-4 py-3 text-left text-[14px] leading-5 text-neutral-200"
 					>
-						<span className="block text-[12px] text-neutral-500">Your agent says</span>
+						<span className="block text-[12px] text-neutral-500">{guest ? label || "What is needed" : "Your agent says"}</span>
 						{reason}
 					</button>
 				)}
@@ -641,7 +663,7 @@ export function HandoffScreen({ open, fill = "window", where = "tab", onSignIn, 
 					<div className="absolute inset-0 flex items-center justify-center px-8 text-center">
 						{phase === "connecting" && (
 							<p className="text-neutral-400" role="status">
-								Opening your agent's browser…
+								{guest ? "Opening the browser…" : "Opening your agent's browser…"}
 							</p>
 						)}
 						{phase === "lost" && (
@@ -672,7 +694,7 @@ export function HandoffScreen({ open, fill = "window", where = "tab", onSignIn, 
 						{phase === "refused" && (
 							<div data-testid="refused">
 								<p role="heading" aria-level={1} className="text-[22px] font-medium leading-7">
-									{where === "tab" ? "This link can't be opened" : "The browser can't be opened"}
+									{where === "chat" ? "The browser can't be opened" : "This link can't be opened"}
 								</p>
 								<p className="mx-auto mt-2 max-w-sm text-neutral-400">{message}</p>
 							</div>

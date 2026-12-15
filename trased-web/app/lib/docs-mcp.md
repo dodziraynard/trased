@@ -116,6 +116,10 @@ The bar at the top always shows the real site's address. What you type goes to t
 
 If you press **Done** with a password typed and the site's own button not yet pressed, Trased asks before handing back.
 
+### When the step belongs to someone else
+
+An agent working for your product may need one of your customers to sign in. Ask for a guest link: `handoff` with `for: "guest"`. The link opens with no Trased account, for the first browser that opens it, and your customer sees the real site, your `label` and the same Done button. Name your site in `embed_origins` to show the browser inside your own page. The [API reference](/docs/api#tag/hand-off) has the request and a frame example.
+
 ## Staying signed in
 
 Tell your agent to use a profile, and a sign-in lasts from one session to the next:

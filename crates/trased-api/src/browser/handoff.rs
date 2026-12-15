@@ -125,10 +125,11 @@ const SECRET_VALUES: &str = r#"(() => {
 
 /// The hand-off holding this session, if there is one. One that has run out of time is ended here.
 pub async fn active(browser: &Browser, db: &PgPool, s: &Session) -> Option<String> {
-    let state = s.handoff.lock().await.as_ref().map(|h| (h.id.clone(), h.created, h.opened));
-    let (id, created, opened) = state?;
+    let state = s.handoff.lock().await.as_ref().map(|h| (h.id.clone(), h.created, h.opened, h.guest_for));
+    let (id, created, opened, guest_for) = state?;
     let out_of_time = match opened {
-        None => created.elapsed() > limits().0,
+        // A guest link says for itself how long it may be opened.
+        None => created.elapsed() > guest_for.unwrap_or(limits().0),
         Some(at) => at.elapsed() > limits().1,
     };
     if out_of_time {
@@ -143,7 +144,7 @@ pub async fn standing(s: &Session) -> Option<(String, bool, bool, u64)> {
     let held = s.handoff.lock().await;
     let h = held.as_ref()?;
     let left = match h.opened {
-        None => limits().0.saturating_sub(h.created.elapsed()),
+        None => h.guest_for.unwrap_or(limits().0).saturating_sub(h.created.elapsed()),
         Some(at) => limits().1.saturating_sub(at.elapsed()),
     };
     Some((h.reason.clone(), h.live, h.opened.is_some(), left.as_secs()))
@@ -156,8 +157,19 @@ pub enum Started {
     Already { id: String },
 }
 
-/// Starts a hand-off to the account that owns the session.
-pub async fn start(browser: &Browser, db: &PgPool, s: &Session, owner: &str, reason: &str, site_url: &str) -> anyhow::Result<Started> {
+/// A guest link: for someone with no account here, such as a product's own customer.
+pub struct Guest {
+    /// How long the link may be opened.
+    pub open_for: Duration,
+    /// The sites that may show it inside a frame of theirs. None: it is shown in no frame.
+    pub embed_origins: Vec<String>,
+    /// A line for the person opening it, from whoever made the link.
+    pub label: String,
+}
+
+/// Starts a hand-off. Without `guest` it goes to the account that owns the session, at `site_url`.
+/// With it, the link opens for whoever holds it first, at `public_url`.
+pub async fn start(browser: &Browser, db: &PgPool, s: &Session, owner: &str, reason: &str, site_url: &str, public_url: &str, guest: Option<&Guest>) -> anyhow::Result<Started> {
     if let Some(id) = active(browser, db, s).await {
         return Ok(Started::Already { id });
     }
@@ -166,10 +178,16 @@ pub async fn start(browser: &Browser, db: &PgPool, s: &Session, owner: &str, rea
     let token = hex::encode(raw);
     let id = db::generate_id();
     let reason: String = reason.trim().chars().take(300).collect();
-    db::handoffs::create(db, &id, &token, owner, &s.id, &s.key_id, &reason).await?;
+    let link = guest.map(|g| db::handoffs::GuestLink { open_for_seconds: g.open_for.as_secs(), embed_origins: &g.embed_origins, label: &g.label });
+    db::handoffs::create(db, &id, &token, owner, &s.id, &s.key_id, &reason, link.as_ref()).await?;
     let (ended, _) = tokio::sync::watch::channel(None);
-    *s.handoff.lock().await = Some(Handoff { id: id.clone(), reason: reason.clone(), created: Instant::now(), opened: None, ended, script: None, live: false });
-    Ok(Started::New { id, url: format!("{}/handoff/{token}", site_url.trim_end_matches('/')) })
+    *s.handoff.lock().await = Some(Handoff { id: id.clone(), reason: reason.clone(), created: Instant::now(), opened: None, ended, script: None, live: false, guest_for: guest.map(|g| g.open_for) });
+    let url = match guest {
+        // Served by the API itself, which can say for each link where it may be framed.
+        Some(_) => format!("{}/handoff/g/{token}", public_url.trim_end_matches('/')),
+        None => format!("{}/handoff/{token}", site_url.trim_end_matches('/')),
+    };
+    Ok(Started::New { id, url })
 }
 
 /// How the hand-off `id` ended, if it was this session's last one.
