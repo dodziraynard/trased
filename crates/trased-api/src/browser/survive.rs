@@ -350,9 +350,10 @@ impl Keeper {
         // Everything a connection sets on a page goes with the connection: the window's size, what the browser calls itself, the blocked hosts.
         session::carry_on(&session).await?;
 
-        if let Some((id, reason, made, opened)) = live_sessions::open_handoff(&self.db, &row.id).await? {
+        if let Some((id, reason, made, opened, guest_for)) = live_sessions::open_handoff(&self.db, &row.id).await? {
             let (ended, _) = watch::channel(None);
-            *session.handoff.lock().await = Some(Handoff { id, reason, created: ago(made), opened: opened.map(ago), ended, script: None, live: false });
+            let guest_for = guest_for.map(|seconds| Duration::from_secs_f64(seconds.max(0.0)));
+            *session.handoff.lock().await = Some(Handoff { id, reason, created: ago(made), opened: opened.map(ago), ended, script: None, live: false, guest_for });
         }
         if let Some((id, outcome)) = live_sessions::last_handoff(&self.db, &row.id).await? {
             *session.handoff_last.lock().await = Some((id, outcome_word(&outcome)));
@@ -419,6 +420,7 @@ fn outcome_word(outcome: &str) -> &'static str {
         "done" => "done",
         "cancelled" => "cancelled",
         "expired" => "expired",
+        "withdrawn" => "withdrawn",
         _ => "session closed",
     }
 }
@@ -439,7 +441,7 @@ mod tests {
 
     #[test]
     fn endings_keep_their_words() {
-        for word in ["done", "cancelled", "expired", "session closed"] {
+        for word in ["done", "cancelled", "expired", "withdrawn", "session closed"] {
             assert_eq!(outcome_word(word), word);
         }
         assert_eq!(outcome_word("anything else"), "session closed");

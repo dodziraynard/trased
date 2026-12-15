@@ -66,6 +66,8 @@ pub struct Session {
     pub handoff_last: Mutex<Option<(String, &'static str)>>,
     /// The id of the ended hand-off whose outcome the agent has already been told.
     pub handoff_told: Mutex<Option<String>>,
+    /// How many direct connections are open to this session's browser right now (see server/direct.rs).
+    pub direct: std::sync::atomic::AtomicUsize,
 }
 
 /// A hand-off in progress: the agent has stepped back and its person has, or is about to take, the browser.
@@ -82,6 +84,8 @@ pub struct Handoff {
     pub script: Option<String>,
     /// Whether the person's view is connected right now. One view at a time.
     pub live: bool,
+    /// For a guest link: how long from its making it may be opened. None for the owner's link.
+    pub guest_for: Option<Duration>,
 }
 
 /// A tab of the session. Each keeps its own ids and what was last shown of it, so
@@ -245,6 +249,7 @@ impl Session {
             handoff: Mutex::default(),
             handoff_last: Mutex::default(),
             handoff_told: Mutex::default(),
+            direct: Default::default(),
         }
     }
 
@@ -402,6 +407,11 @@ impl Sessions {
         self.map.read().await.len()
     }
 
+    /// The sessions this process holds.
+    pub async fn all(&self) -> Vec<Arc<Session>> {
+        self.map.read().await.values().cloned().collect()
+    }
+
     /// Sessions due to close, each with the reason.
     pub async fn expired(&self, idle: Duration, max_age: Duration) -> Vec<(String, &'static str)> {
         let mut out = Vec::new();
@@ -410,7 +420,8 @@ impl Sessions {
                 out.push((s.id.clone(), "browser_gone"));
             } else if s.opened.elapsed() > max_age {
                 out.push((s.id.clone(), "max_age"));
-            } else if s.last_used.lock().await.elapsed() > idle {
+            } else if s.last_used.lock().await.elapsed() > idle && !s.handoff.lock().await.as_ref().is_some_and(|h| h.guest_for.is_some()) {
+                // A guest link is waited on by someone who calls nothing: the session stays for as long as the link does.
                 out.push((s.id.clone(), "idle"));
             }
         }
@@ -743,6 +754,8 @@ fn watch(session: &Arc<Session>) {
                     }
                 }
                 // An alert or confirm box freezes the page until it is answered, and nobody is there to answer it.
+                // Code connected directly answers its own boxes, as its library expects to.
+                "Page.javascriptDialogOpening" if session.direct.load(std::sync::atomic::Ordering::Relaxed) > 0 => {}
                 "Page.javascriptDialogOpening" => {
                     let message: String = event.params["message"].as_str().unwrap_or_default().chars().take(120).collect();
                     let kind = event.params["type"].as_str().unwrap_or("dialog").to_string();

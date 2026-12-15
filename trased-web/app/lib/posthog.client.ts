@@ -10,7 +10,7 @@ const LIVE_HOSTS = ["trased.dev", "www.trased.dev"];
 export const isPostHogEnabled = typeof window !== "undefined" && LIVE_HOSTS.includes(window.location.hostname);
 
 /** A hand-off link is a key to someone's browser, so it never leaves the page: every captured address has it taken out. */
-const HANDOFF = /\/handoff\/[^\s/?#"']+/g;
+const HANDOFF = /\/handoff\/(?:g\/)?[^\s/?#"']+/g;
 export const onHandoff = () => typeof window !== "undefined" && window.location.pathname.startsWith("/handoff/");
 
 /** A session token on its way in from a sign-in link is a key too. */

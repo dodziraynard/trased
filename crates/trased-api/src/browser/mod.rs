@@ -46,6 +46,10 @@ impl Browser {
                 if browser.sessions.is_stopping() {
                     continue;
                 }
+                // A hand-off that has run out of time ends here, so a guest link stops holding its session the moment it lapses.
+                for s in browser.sessions.all().await {
+                    handoff::active(&browser, &db, &s).await;
+                }
                 for (id, reason) in browser.sessions.expired(browser.idle, browser.max_age).await {
                     tracing::info!(session = id, reason, "closing session");
                     session::close(&browser, &db, &id, reason).await;

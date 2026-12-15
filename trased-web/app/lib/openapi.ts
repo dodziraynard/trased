@@ -87,6 +87,45 @@ curl ${API}/v1/sessions \\
 
 One session uses a profile at a time. Close the session to save it; a session that times out is saved too. \`/v1/capture\` takes \`profile\` as well, so one call can read a signed-in page. See [Profiles](#tag/profiles).
 
+## Use your own Playwright, Puppeteer or Stagehand code
+
+A new session answers with a \`cdp_url\`. Connect any DevTools client to it, and your own code drives the session's browser, on the page the session opened:
+
+\`\`\`python
+import requests
+from playwright.sync_api import sync_playwright
+
+s = requests.post("${API}/v1/sessions", headers={"Authorization": f"Bearer {key}"},
+                  json={"url": "https://example.com"}).json()
+with sync_playwright() as p:
+    browser = p.chromium.connect_over_cdp(s["cdp_url"])
+    page = browser.contexts[0].pages[0]
+    print(page.title())
+    browser.close()
+requests.delete(f"${API}/v1/sessions/{s['id']}", headers={"Authorization": f"Bearer {key}"})
+\`\`\`
+
+Puppeteer:
+
+\`\`\`js
+const browser = await puppeteer.connect({ browserWSEndpoint: session.cdp_url, defaultViewport: null });
+const [page] = await browser.pages();
+\`\`\`
+
+Stagehand 3:
+
+\`\`\`js
+const stagehand = new Stagehand({ env: "LOCAL", localBrowserLaunchOptions: { cdpUrl: session.cdp_url } });
+await stagehand.init();
+const [page] = stagehand.context.pages();
+\`\`\`
+
+The \`cdp_url\` carries a secret for that session alone, so keep it as you would a key. A client that can send headers can connect to \`wss://api.trased.dev/v1/sessions/{id}/cdp\` with your API key as \`Authorization: Bearer\` instead: Playwright's \`connect_over_cdp(url, headers=...)\`, Puppeteer's \`connect({ browserWSEndpoint, headers })\` and Stagehand's \`cdpHeaders\` all take one.
+
+Being connected counts as using the session, so it stays open while your code is attached, up to its 20 minutes. Closing your client leaves the session open; close it with [DELETE](#tag/sessions/DELETE/v1/sessions/{id}) to stop the clock. If the connection drops while Trased updates, connect to the same \`cdp_url\` again: the page is as you left it.
+
+A session your own code has connected to signs in with your own code: from then on the vault's [login](#tag/vault) is not used in it. The session's other calls, look, act and hand-off among them, keep working alongside your client.
+
 ## What Trased does for you
 
 - **Cookie banners** are accepted as a page loads, in the page and in its frames.
@@ -160,7 +199,7 @@ export const openapi = {
 		{
 			name: "Hand-off",
 			description:
-				"For a step only a person can do: signing in to an account of their own, a two-factor prompt, a CAPTCHA. The agent hands its browser to the person who owns the key, waits, and carries on from the page they leave."
+				"For a step only a person can do: signing in to an account of their own, a two-factor prompt, a CAPTCHA. The agent hands its browser to the person who owns the key, waits, and carries on from the page they leave. A guest link hands it to someone with no Trased account, such as a customer of your own product, on its own page or inside a frame on yours."
 		},
 		{
 			name: "Profiles",
@@ -246,10 +285,25 @@ export const openapi = {
 							viewport: VIEWPORT,
 							profile: null,
 							idle_timeout_seconds: 300,
-							max_seconds: 1200
+							max_seconds: 1200,
+							cdp_url: `wss://api.trased.dev/v1/sessions/${SESSION_ID}/cdp?token=cdp_8kQ2…`
 						})
 					},
 					...opening
+				}
+			}
+		},
+		"/v1/sessions/{id}/cdp": {
+			get: {
+				tags: ["Sessions"],
+				operationId: "connectSession",
+				summary: "Connect your own code",
+				description:
+					"A WebSocket that speaks Chrome's DevTools protocol, for Playwright, Puppeteer, Stagehand or any DevTools client. Connect to the session's `cdp_url`, or to this address with your API key as `Authorization: Bearer`. The introduction above shows each library.",
+				parameters: [sessionId],
+				responses: {
+					"101": { description: "Connected: DevTools messages pass both ways until either side closes or the session ends." },
+					...refusals
 				}
 			}
 		},
@@ -455,7 +509,7 @@ export const openapi = {
 				tags: ["Hand-off"],
 				operationId: "startHandoff",
 				summary: "Hand the browser to a person",
-				description: `Starts a hand-off and returns a link. Give the link to the person who owns this key: it opens this session's browser on their own device, signed in to their Trased account, with the real site's address always in view. They tap, type and scroll as they would on the site and press Done. What they type is never returned to you, and a password they type is removed from everything the session returns afterwards.\n\nThe link stays good for 10 minutes, and the person has 15 minutes once it is open. Until the hand-off ends, every other call on this session answers \`409\`. With a profile, the sign-in is saved the moment they press Done.\n\nOver [MCP](${SITE}/docs/mcp) the same hand-off can show inside the conversation, with no link to open.`,
+				description: `Starts a hand-off and returns a link. Give the link to the person who owns this key: it opens this session's browser on their own device, signed in to their Trased account, with the real site's address always in view. They tap, type and scroll as they would on the site and press Done. What they type is never returned to you, and a password they type is removed from everything the session returns afterwards.\n\nThe link stays good for 10 minutes, and the person has 15 minutes once it is open. Until the hand-off ends, every other call on this session answers \`409\`. With a profile, the sign-in is saved the moment they press Done.\n\nOver [MCP](${SITE}/docs/mcp) the same hand-off can show inside the conversation, with no link to open.\n\n### A link for your own customer\n\nSend \`"for": "guest"\` and the link opens with no Trased account. Use it when the person who must sign in is a customer of your product. The link opens on a short page naming the site and your reason, with one button, Open the browser. Loading the page, by a person or a link checker, leaves the link as it was. The browser that presses the button keeps it: a reload in that tab goes straight back in, and any other browser is turned away. \`expires_in\` is how many seconds the link waits for that press: 15 minutes unless you say, and at most 20 minutes, the longest a session lives. Once pressed, the person has 15 minutes. \`label\` is a short line they see, such as your product's name. While the link waits, the session stays open without further calls.\n\nTo show the browser inside your own page, name your site in \`embed_origins\` and put the link in a frame:\n\n\`\`\`html\n<iframe src="LINK" style="width:100%;height:640px;border:0"></iframe>\n<script>\n  addEventListener("message", (e) => {\n    if (e.origin === "${API}" && e.data?.source === "trased") console.log(e.data.state);\n  });\n</script>\n\`\`\`\n\nThe frame tells your page how it stands: \`shown\` when the page loads, \`opened\` when the person presses the button, then \`done\`, \`cancelled\`, \`expired\`, \`withdrawn\` or \`closed\`. A link opens in a frame only on the sites it names.`,
 				parameters: [sessionId],
 				requestBody: {
 					required: false,
@@ -464,10 +518,20 @@ export const openapi = {
 							schema: {
 								type: "object",
 								properties: {
-									reason: { type: "string", maxLength: 300, description: "One line the person sees, saying what you need them to do." }
+									reason: { type: "string", maxLength: 300, description: "One line the person sees, saying what you need them to do." },
+									for: { type: "string", enum: ["owner", "guest"], default: "owner", description: "`guest` makes a link that opens with no Trased account, for the first browser that opens it." },
+									expires_in: { type: "integer", minimum: 10, maximum: 1200, default: 900, description: "Guest links: seconds the link waits for the person to press Open the browser. At most 1200, the longest a session lives." },
+									embed_origins: { type: "array", maxItems: 5, items: { type: "string", format: "uri" }, description: "Guest links: the sites that may show the link inside a frame, such as `https://app.example.com`." },
+									label: { type: "string", maxLength: 80, description: "Guest links: a short line the person sees, such as your product's name." }
 								}
 							},
-							example: { reason: "Sign in to Acme so I can download the March invoice" }
+							examples: {
+								owner: { summary: "To the person who owns the key", value: { reason: "Sign in to Acme so I can download the March invoice" } },
+								guest: {
+									summary: "To a customer of your product, inside your page",
+									value: { for: "guest", reason: "Sign in to Acme", label: "Northwind Assistant", expires_in: 900, embed_origins: ["https://app.northwind.example"] }
+								}
+							}
 						}
 					}
 				},
@@ -477,11 +541,19 @@ export const openapi = {
 						content: {
 							"application/json": {
 								schema: { $ref: "#/components/schemas/Handoff" },
-								example: {
-									id: "h4nd0ffId8f2c1dQ",
-									status: "waiting",
-									url: `${SITE}/handoff/3b1f…e9a2`,
-									open_within_seconds: 600
+								examples: {
+									owner: { summary: "To the person who owns the key", value: { id: "h4nd0ffId8f2c1dQ", status: "waiting", url: `${SITE}/handoff/3b1f…e9a2`, open_within_seconds: 600 } },
+									guest: {
+										summary: "A guest link",
+										value: {
+											id: "h4nd0ffId8f2c1dQ",
+											status: "waiting",
+											url: `${API}/handoff/g/7c2d…41bf`,
+											for: "guest",
+											open_within_seconds: 900,
+											embed_origins: ["https://app.northwind.example"]
+										}
+									}
 								}
 							}
 						}
@@ -490,8 +562,23 @@ export const openapi = {
 						description: "A hand-off is already open on this session. Its link was returned when it started.",
 						content: { "application/json": { schema: { $ref: "#/components/schemas/Handoff" }, example: { id: "h4nd0ffId8f2c1dQ", status: "waiting" } } }
 					},
-					"400": error("This key can't hand off.", "A hand-off goes to the account that owns the key, and this key has no account. Use a key made in the dashboard."),
+					"400": error("This key can't hand off, or a guest link's settings are not ones it takes.", "A hand-off goes to the account that owns the key, and this key has no account. Use a key made in the dashboard."),
 					...refusals
+				}
+			},
+			delete: {
+				tags: ["Hand-off"],
+				operationId: "endHandoff",
+				summary: "Take a hand-off back",
+				description: "Ends an open hand-off before the person finishes. Its link stops working at once, anyone in the browser is told it ended, and the session is yours again.",
+				parameters: [sessionId, { name: "id", in: "query", schema: { type: "string" }, description: "The hand-off to end. Left out, whichever is open." }],
+				responses: {
+					"200": {
+						description: "The hand-off has ended.",
+						content: { "application/json": { schema: { $ref: "#/components/schemas/Handoff" }, example: { id: "h4nd0ffId8f2c1dQ", status: "withdrawn" } } }
+					},
+					"401": refusals["401"],
+					"404": error("No such session, or no open hand-off on it.", "This session has no open hand-off to end.")
 				}
 			},
 			get: {
@@ -759,7 +846,12 @@ export const openapi = {
 					viewport: { $ref: "#/components/schemas/Viewport" },
 					profile: { type: ["string", "null"], description: "The saved profile the session is using, if any." },
 					idle_timeout_seconds: { type: "integer", description: "The session closes after this long without a call." },
-					max_seconds: { type: "integer", description: "The longest a session stays open." }
+					max_seconds: { type: "integer", description: "The longest a session stays open." },
+					cdp_url: {
+						type: "string",
+						description:
+							"Where Playwright, Puppeteer, Stagehand or any DevTools client connects to drive this session's browser with your own code. It carries a secret for this session alone."
+					}
 				}
 			},
 			SessionState: {
@@ -826,11 +918,13 @@ export const openapi = {
 					id: { type: "string", description: "The hand-off's id, to wait with." },
 					status: {
 						type: "string",
-						enum: ["waiting", "done", "cancelled", "expired", "session closed"],
+						enum: ["waiting", "done", "cancelled", "expired", "withdrawn", "session closed"],
 						description: "`waiting` while the person has the browser or has yet to open it. Then how it ended."
 					},
 					url: { type: "string", format: "uri", description: "The link for the person. Returned once, when the hand-off starts." },
-					open_within_seconds: { type: "integer", description: "How long the link stays good before it is first opened." }
+					open_within_seconds: { type: "integer", description: "How long the link stays good before it is first opened." },
+					for: { type: "string", enum: ["guest"], description: "Present on a guest link." },
+					embed_origins: { type: "array", items: { type: "string" }, description: "Guest links: the sites that may show the link in a frame." }
 				}
 			},
 			LoginRequest: {

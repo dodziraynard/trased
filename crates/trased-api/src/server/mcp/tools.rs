@@ -162,7 +162,11 @@ pub fn list(ui: bool) -> Value {
             "inputSchema": { "type": "object", "properties": {
                 "session_id": session,
                 "reason": { "type": "string", "description": "One line the person will see, saying what you need them to do." },
-                "handoff_id": { "type": "string", "description": "The id a previous call returned, to wait for that hand-off." }
+                "handoff_id": { "type": "string", "description": "The id a previous call returned, to wait for that hand-off." },
+                "for": { "type": "string", "enum": ["owner", "guest"], "description": "Leave out for the person whose Trased account this is. \"guest\" makes a link for someone else, such as a customer of the product you work for: it opens with no Trased account, for the browser that presses Open the browser on it first." },
+                "expires_in": { "type": "integer", "description": "guest only: seconds the link waits for the person to open it, up to 1200. 900 unless you say." },
+                "embed_origins": { "type": "array", "items": { "type": "string" }, "description": "guest only: sites that may show the link inside a frame of theirs, such as https://app.example.com." },
+                "label": { "type": "string", "description": "guest only: a short line the person sees, such as the product's name." }
             }, "required": ["session_id"] },
             "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": false, "openWorldHint": true },
             // A chat app that renders views shows the browser to the person with this tool's result. Others ignore it.
@@ -318,6 +322,7 @@ pub async fn call(state: &AppState, key_id: &str, name: &str, args: &Value, ui: 
                 "done" => text("done: the person has finished. The browser is yours again; look at the page to see where it is."),
                 "cancelled" => text("cancelled: the person chose not to do it. The browser is yours again."),
                 "expired" => text("expired: the person did not finish in time. The browser is yours again; start another hand-off if it is still needed."),
+                "withdrawn" => text("withdrawn: the hand-off was taken back before the person finished. The browser is yours again."),
                 "unknown" => return Some(failed("This session has no hand-off with that id.")),
                 other => text(format!("{other}: the hand-off has ended.")),
             };
@@ -327,7 +332,32 @@ pub async fn call(state: &AppState, key_id: &str, name: &str, args: &Value, ui: 
             return Some(failed("handoff_wait needs the handoff_id that handoff returned"));
         }
         let minutes = crate::browser::handoff::OPEN_WITHIN.as_secs() / 60;
-        return Some(match ask(state, &s, args["reason"].as_str().unwrap_or_default()).await {
+        let origins: Option<Vec<String>> = args["embed_origins"].as_array().map(|list| list.iter().map(|o| o.as_str().unwrap_or_default().to_string()).collect());
+        let guest = match crate::server::handoff::guest_options(args["for"].as_str(), args["expires_in"].as_u64(), origins.as_deref(), args["label"].as_str()) {
+            Ok(guest) => guest,
+            Err(why) => return Some(failed(why)),
+        };
+        if let Some(g) = &guest {
+            // A guest link is for someone who is not in this conversation, so no view of it is shown here.
+            return Some(match ask(state, &s, args["reason"].as_str().unwrap_or_default(), Some(g)).await {
+                Ok(Asked::Started { id, url }) => {
+                    let mut said = text(format!(
+                        "handoff_id: {id}\nlink: {url}\n\nThis link opens this browser for whoever presses Open the browser on it first, with no Trased account, so give it only to the person who should do the step. \
+                         It waits {} seconds for them to open it. Then call {waiter} with this handoff_id to wait for them.",
+                        g.open_for.as_secs()
+                    ));
+                    if ui && name == "handoff" {
+                        // The view in this conversation says the link is someone else's, and offers no way in.
+                        said["structuredContent"] = json!({ "handoff": { "id": id, "session_id": s.id, "status": "waiting", "link": null, "guest": true } });
+                    }
+                    said
+                }
+                Ok(Asked::Already { id }) => text(format!("A hand-off is already open on this session. Call {waiter} with handoff_id {id} to wait for it.")),
+                Ok(Asked::Refused(why)) => failed(why),
+                Err(e) => browser_failed(e),
+            });
+        }
+        return Some(match ask(state, &s, args["reason"].as_str().unwrap_or_default(), None).await {
             Ok(Asked::Started { id, url }) if ui => with_view(
                 text(format!(
                     "handoff_id: {id}\n\nThe browser is being shown to the person inside this conversation. Ask them to do the step there and press Done. \
