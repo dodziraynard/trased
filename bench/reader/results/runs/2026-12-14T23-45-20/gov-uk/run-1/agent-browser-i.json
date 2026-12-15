@@ -1,0 +1,384 @@
+{
+  "coverage": {
+    "firstLook": 2067,
+    "served": [
+      {
+        "url": "https://www.gov.uk/",
+        "title": "Welcome to GOV.UK"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "The best place to find government services and information",
+        "found": true
+      },
+      {
+        "fact": "Benefits",
+        "found": true
+      },
+      {
+        "fact": "Childcare and parenting",
+        "found": true
+      },
+      {
+        "fact": "Disabled people",
+        "found": true
+      },
+      {
+        "fact": "Employing people",
+        "found": true
+      },
+      {
+        "fact": "Passports, travel and living abroad",
+        "found": true
+      },
+      {
+        "fact": "Featured",
+        "found": true
+      },
+      {
+        "fact": "Cost of living support",
+        "found": true
+      },
+      {
+        "fact": "Departments",
+        "found": true
+      },
+      {
+        "fact": "Research and statistics",
+        "found": true
+      },
+      {
+        "fact": "HMRC account: sign in or set up",
+        "found": true
+      },
+      {
+        "fact": "Universal Credit account: sign in",
+        "found": true
+      },
+      {
+        "fact": "Childcare account: sign in",
+        "found": true
+      },
+      {
+        "fact": "Includes eligibility, appeals, tax credits and Universal Credit",
+        "found": false
+      },
+      {
+        "fact": "Parenting, civil partnerships, divorce and Lasting Power of",
+        "found": false
+      },
+      {
+        "fact": "Includes giving birth, fostering, adopting, benefits for children,",
+        "found": false
+      },
+      {
+        "fact": "Voting, community participation, life in the UK, international",
+        "found": false
+      },
+      {
+        "fact": "Legal processes, courts and the police",
+        "found": false
+      },
+      {
+        "fact": "Includes vehicle tax, MOT and driving licences",
+        "found": false
+      },
+      {
+        "fact": "Includes pay, contracts, hiring and redundancies",
+        "found": false
+      },
+      {
+        "fact": "Housing and local services",
+        "found": true
+      },
+      {
+        "fact": "Includes debt and Self Assessment",
+        "found": true
+      },
+      {
+        "fact": "Includes renewing passports and travel advice by country",
+        "found": false
+      },
+      {
+        "fact": "Working, jobs and pensions",
+        "found": true
+      },
+      {
+        "fact": "Find out what the government is doing",
+        "found": false
+      },
+      {
+        "fact": "News stories, speeches, letters and notices",
+        "found": true
+      },
+      {
+        "fact": "Reports, analysis and official statistics",
+        "found": true
+      },
+      {
+        "fact": "Data, Freedom of Information releases and corporate reports",
+        "found": false
+      },
+      {
+        "fact": "Check MOT history of a vehicle",
+        "found": true
+      },
+      {
+        "fact": "Student finance: sign in",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Search GOV.UK"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "HMRC account: sign in or set"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "eVisas: access and use your online"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Personal tax account: sign in or"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Childcare account: sign in"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Benefits"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Births, deaths, marriages and care"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Business and self-employed"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Citizenship and living in the UK"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Crime, justice and the law"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Driving and transport"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Education and learning"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Employing people"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Housing and local services"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Money and tax"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Visas and immigration"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Working, jobs and pensions"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Find a job"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Cost of living support"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Get the GOV.UK app"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "News"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Guidance and regulation"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Research and statistics"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Transparency documents"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "HMRC services: sign in"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Tax your vehicle"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Universal Credit"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Foreign travel advice"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Student finance: sign in"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Self Assessment tax returns"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 2067,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 14,
+        "ms": 1072,
+        "error": false,
+        "view": false,
+        "text": "✓ Welcome to GOV.UK\n  https://www.gov.uk/"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 2053,
+        "ms": 54,
+        "error": false,
+        "view": true,
+        "text": "- region \"Cookies on GOV.UK\" [ref=e1]\n  - heading \"Cookies on GOV.UK\" [level=2, ref=e3]\n  - button \"Accept additional cookies\" [ref=e4]\n  - button \"Reject additional cookies\" [ref=e5]\n  - link \"View cookies\" [ref=e6]\n- link \"Skip to main content\" [ref=e2]\n- navigation \"  Navigation menu  \" [ref=e58]\n  - link \"Go to the GOV.UK homepage\" [ref=e102]\n  - heading \"  Navigation menu  \" [level=2, ref=e73]\n  - button \"Show navigation menu\" [expanded=false, ref=e103]\n  - button \"Show search menu\" [expanded=false, ref=e104]\n- heading \"The best place to find government services and information\" [level=1, ref=e11]\n- combobox \"Search\" [expanded=false, ref=e105]\n- button \"Search GOV.UK\" [ref=e106]\n- heading \"Popular on GOV.UK\" [level=2, ref=e12]\n- link \"HMRC account: sign in or set up\" [ref=e74]\n- link \"eVisas: access and use your online immigration status\" [ref=e75]\n- link \"Universal Credit account: sign in\" [ref=e76]\n- link \"Personal tax account: sign in or set up\" [ref=e77]\n- link \"Childcare account: sign in\" [ref=e78]\n- link \"Check your State Pension forecast\" [ref=e79]\n- heading \"Services and information\" [level=2, ref=e13]\n- heading \"Benefits\" [level=3, ref=e80]\n  - link \"Benefits\" [ref=e107] hint=\"in:Includes eligibility, appeals, tax credits an\"\n- heading \"Births, deaths, marriages and care\" [level=3, ref=e81]\n  - link \"Births, deaths, marriages and care\" [ref=e108]\n- heading \"Business and self-employed\" [level=3, ref=e82]\n  - link \"Business and self-employed\" [ref=e109] hint=\"in:Tools and guidance for businesses\"\n- heading \"Childcare and parenting\" [level=3, ref=e83]\n  - link \"Childcare and parenting\" [ref=e110] hint=\"in:Includes giving birth, fostering, adopting, b\"\n- heading \"Citizenship and living in the UK\" [level=3, ref=e84]\n  - link \"Citizenship and living in the UK\" [ref=e111]\n- heading \"Crime, justice and the law\" [level=3, ref=e85]\n  - link \"Crime, justice and the law\" [ref=e112]\n- heading \"Disabled people\" [level=3, ref=e86]\n  - link \"Disabled people\" [ref=e113] hint=\"in:Includes carers, your rights, benefits and th\"\n- heading \"Driving and transport\" [level=3, ref=e87]\n  - link \"Driving and transport\" [ref=e114] hint=\"in:Includes vehicle tax, MOT and driving licence\"\n- heading \"Education and learning\" [level=3, ref=e88]\n  - link \"Education and learning\" [ref=e115] hint=\"in:Includes student loans, admissions and appren\"\n- heading \"Employing people\" [level=3, ref=e89]\n  - link \"Employing people\" [ref=e116] hint=\"in:Includes pay, contracts, hiring and redundanc\"\n- heading \"Environment and countryside\" [level=3, ref=e90]\n  - link \"Environment and countryside\" [ref=e117] hint=\"in:Includes flooding, recycling, farming and wil\"\n- heading \"Housing and local services\" [level=3, ref=e91]\n  - link \"Housing and local services\" [ref=e118] hint=\"in:Owning or renting and council services\"\n- heading \"Money and tax\" [level=3, ref=e92]\n  - link \"Money and tax\" [ref=e119] hint=\"in:Includes debt and Self Assessment\"\n- heading \"Passports, travel and living abroad\" [level=3, ref=e93]\n  - link \"Passports, travel and living abroad\" [ref=e120]\n- heading \"Visas and immigration\" [level=3, ref=e94]\n  - link \"Visas and immigration\" [ref=e121] hint=\"in:Apply to visit, work, study, settle or seek a\"\n- heading \"Working, jobs and pensions\" [level=3, ref=e95]\n  - link \"Working, jobs and pensions\" [ref=e122]\n- heading \"Featured\" [level=2, ref=e14]\n- heading \"Find a job\" [level=3, ref=e20]\n  - link \"Find a job\" [ref=e59]\n- heading \"National Insurance\" [level=3, ref=e21]\n  - link \"National Insurance\" [ref=e60]\n- heading \"Cost of living support\" [level=3, ref=e22]\n  - link \"Cost of living support\" [ref=e61]\n- heading \"Get the GOV.UK app\" [level=3, ref=e23]\n  - link \"Get the GOV.UK app\" [ref=e62]\n- heading \"Government activity\" [level=2, ref=e15]\n- heading \"Departments\" [level=3, ref=e96]\n  - link \"Departments\" [ref=e123] hint=\"in:Departments, agencies and public bodies\"\n- heading \"News\" [level=3, ref=e97]\n  - link \"News\" [ref=e124] hint=\"in:News stories, speeches, letters and notices\"\n- heading \"Guidance and regulation\" [level=3, ref=e98]\n  - link \"Guidance and regulation\" [ref=e125] hint=\"in:Detailed guidance, regulations and rules\"\n- heading \"Research and statistics\" [level=3, ref=e99]\n  - link \"Research and statistics\" [ref=e126] hint=\"in:Reports, analysis and official statistics\"\n- heading \"Policy papers and consultations\" [level=3, ref=e100]\n  - link \"Policy papers and consultations\" [ref=e127] hint=\"in:Consultations and strategy\"\n- heading \"Transparency documents\" [level=3, ref=e101]\n  - link \"Transparency documents\" [ref=e128]\n- heading \"More on GOV.UK\" [level=2, ref=e16]\n- link \"HMRC services: sign in\" [ref=e63]\n- link \"Check MOT history of a vehicle\" [ref=e64]\n- link \"Tax your vehicle\" [ref=e65]\n- link \"Universal Credit\" [ref=e66]\n- link \"Foreign travel advice\" [ref=e67]\n- link \"Check your State Pension age\" [ref=e68]\n- link \"Childcare account: sign in\" [ref=e69]\n- link \"Student finance: sign in\" [ref=e70]\n- link \"Self Assessment tax returns\" [ref=e71]\n- link \"Apply for a passport\" [ref=e72]\n- heading \"Is this page useful?\" [level=2, ref=e7]\n- button \"Yes  this page is useful \" [ref=e24]\n- button \"No  this page is not useful \" [ref=e25]\n- button \"Report a problem with this page\" [ref=e17]\n- heading \"Services and information\" [level=2, ref=e8]\n- link \"Benefits\" [ref=e26]\n- link \"Births, death, marriages and care\" [ref=e27]\n- link \"Business and self-employed\" [ref=e28]\n- link \"Childcare and parenting\" [ref=e29]\n- link \"Citizenship and living in the UK\" [ref=e30]\n- link \"Crime, justice and the law\" [ref=e31]\n- link \"Disabled people\" [ref=e32]\n- link \"Driving and transport\" [ref=e33]\n- link \"Education and learning\" [ref=e34]\n- link \"Employing people\" [ref=e35]\n- link \"Environment and countryside\" [ref=e36]\n- link \"Housing and local services\" [ref=e37]\n- link \"Money and tax\" [ref=e38]\n- link \"Passports, travel and living abroad\" [ref=e39]\n- link \"Visas and immigration\" [ref=e40]\n- link \"Working, jobs and pensions\" [ref=e41]\n- heading \"Government activity\" [level=2, ref=e9]\n- link \"Departments\" [ref=e42]\n- link \"News\" [ref=e43]\n- link \"Guidance and regulation\" [ref=e44]\n- link \"Research and statistics\" [ref=e45]\n- link \"Policy papers and consultations\" [ref=e46]\n- link \"Transparency\" [ref=e47]\n- link \"How government works\" [ref=e48]\n- link \"Get involved\" [ref=e49]\n- heading \" Support links \" [level=2, ref=e10]\n- link \"Help\" [ref=e50]\n- link \"Privacy\" [ref=e51]\n- link \"Cookies\" [ref=e52]\n- link \"Accessibility statement\" [ref=e53]\n- link \"Contact\" [ref=e54]\n- link \"Terms and conditions\" [ref=e55]\n- link \"Rhestr o Wasanaethau Cymraeg\" [ref=e56]\n- link \"Government Digital Service\" [ref=e57]\n- link \"Open Government Licence v3.0\" [ref=e18]\n- link \"© Crown copyright\" [ref=e19]"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "consent",
+        "ok": false,
+        "note": "accepted Accept additional cookies",
+        "tokens": 2104
+      }
+    ],
+    "success": false,
+    "finalUrls": [
+      "https://www.gov.uk/"
+    ],
+    "tokens": 2118,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 14,
+        "ms": 1145,
+        "error": false,
+        "view": false,
+        "text": "✓ Welcome to GOV.UK\n  https://www.gov.uk/"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 2053,
+        "ms": 44,
+        "error": false,
+        "view": true,
+        "text": "- region \"Cookies on GOV.UK\" [ref=e1]\n  - heading \"Cookies on GOV.UK\" [level=2, ref=e3]\n  - button \"Accept additional cookies\" [ref=e4]\n  - button \"Reject additional cookies\" [ref=e5]\n  - link \"View cookies\" [ref=e6]\n- link \"Skip to main content\" [ref=e2]\n- navigation \"  Navigation menu  \" [ref=e58]\n  - link \"Go to the GOV.UK homepage\" [ref=e102]\n  - heading \"  Navigation menu  \" [level=2, ref=e73]\n  - button \"Show navigation menu\" [expanded=false, ref=e103]\n  - button \"Show search menu\" [expanded=false, ref=e104]\n- heading \"The best place to find government services and information\" [level=1, ref=e11]\n- combobox \"Search\" [expanded=false, ref=e105]\n- button \"Search GOV.UK\" [ref=e106]\n- heading \"Popular on GOV.UK\" [level=2, ref=e12]\n- link \"HMRC account: sign in or set up\" [ref=e74]\n- link \"eVisas: access and use your online immigration status\" [ref=e75]\n- link \"Universal Credit account: sign in\" [ref=e76]\n- link \"Personal tax account: sign in or set up\" [ref=e77]\n- link \"Childcare account: sign in\" [ref=e78]\n- link \"Check your State Pension forecast\" [ref=e79]\n- heading \"Services and information\" [level=2, ref=e13]\n- heading \"Benefits\" [level=3, ref=e80]\n  - link \"Benefits\" [ref=e107] hint=\"in:Includes eligibility, appeals, tax credits an\"\n- heading \"Births, deaths, marriages and care\" [level=3, ref=e81]\n  - link \"Births, deaths, marriages and care\" [ref=e108]\n- heading \"Business and self-employed\" [level=3, ref=e82]\n  - link \"Business and self-employed\" [ref=e109] hint=\"in:Tools and guidance for businesses\"\n- heading \"Childcare and parenting\" [level=3, ref=e83]\n  - link \"Childcare and parenting\" [ref=e110] hint=\"in:Includes giving birth, fostering, adopting, b\"\n- heading \"Citizenship and living in the UK\" [level=3, ref=e84]\n  - link \"Citizenship and living in the UK\" [ref=e111]\n- heading \"Crime, justice and the law\" [level=3, ref=e85]\n  - link \"Crime, justice and the law\" [ref=e112]\n- heading \"Disabled people\" [level=3, ref=e86]\n  - link \"Disabled people\" [ref=e113] hint=\"in:Includes carers, your rights, benefits and th\"\n- heading \"Driving and transport\" [level=3, ref=e87]\n  - link \"Driving and transport\" [ref=e114] hint=\"in:Includes vehicle tax, MOT and driving licence\"\n- heading \"Education and learning\" [level=3, ref=e88]\n  - link \"Education and learning\" [ref=e115] hint=\"in:Includes student loans, admissions and appren\"\n- heading \"Employing people\" [level=3, ref=e89]\n  - link \"Employing people\" [ref=e116] hint=\"in:Includes pay, contracts, hiring and redundanc\"\n- heading \"Environment and countryside\" [level=3, ref=e90]\n  - link \"Environment and countryside\" [ref=e117] hint=\"in:Includes flooding, recycling, farming and wil\"\n- heading \"Housing and local services\" [level=3, ref=e91]\n  - link \"Housing and local services\" [ref=e118] hint=\"in:Owning or renting and council services\"\n- heading \"Money and tax\" [level=3, ref=e92]\n  - link \"Money and tax\" [ref=e119] hint=\"in:Includes debt and Self Assessment\"\n- heading \"Passports, travel and living abroad\" [level=3, ref=e93]\n  - link \"Passports, travel and living abroad\" [ref=e120]\n- heading \"Visas and immigration\" [level=3, ref=e94]\n  - link \"Visas and immigration\" [ref=e121] hint=\"in:Apply to visit, work, study, settle or seek a\"\n- heading \"Working, jobs and pensions\" [level=3, ref=e95]\n  - link \"Working, jobs and pensions\" [ref=e122]\n- heading \"Featured\" [level=2, ref=e14]\n- heading \"Find a job\" [level=3, ref=e20]\n  - link \"Find a job\" [ref=e59]\n- heading \"National Insurance\" [level=3, ref=e21]\n  - link \"National Insurance\" [ref=e60]\n- heading \"Cost of living support\" [level=3, ref=e22]\n  - link \"Cost of living support\" [ref=e61]\n- heading \"Get the GOV.UK app\" [level=3, ref=e23]\n  - link \"Get the GOV.UK app\" [ref=e62]\n- heading \"Government activity\" [level=2, ref=e15]\n- heading \"Departments\" [level=3, ref=e96]\n  - link \"Departments\" [ref=e123] hint=\"in:Departments, agencies and public bodies\"\n- heading \"News\" [level=3, ref=e97]\n  - link \"News\" [ref=e124] hint=\"in:News stories, speeches, letters and notices\"\n- heading \"Guidance and regulation\" [level=3, ref=e98]\n  - link \"Guidance and regulation\" [ref=e125] hint=\"in:Detailed guidance, regulations and rules\"\n- heading \"Research and statistics\" [level=3, ref=e99]\n  - link \"Research and statistics\" [ref=e126] hint=\"in:Reports, analysis and official statistics\"\n- heading \"Policy papers and consultations\" [level=3, ref=e100]\n  - link \"Policy papers and consultations\" [ref=e127] hint=\"in:Consultations and strategy\"\n- heading \"Transparency documents\" [level=3, ref=e101]\n  - link \"Transparency documents\" [ref=e128]\n- heading \"More on GOV.UK\" [level=2, ref=e16]\n- link \"HMRC services: sign in\" [ref=e63]\n- link \"Check MOT history of a vehicle\" [ref=e64]\n- link \"Tax your vehicle\" [ref=e65]\n- link \"Universal Credit\" [ref=e66]\n- link \"Foreign travel advice\" [ref=e67]\n- link \"Check your State Pension age\" [ref=e68]\n- link \"Childcare account: sign in\" [ref=e69]\n- link \"Student finance: sign in\" [ref=e70]\n- link \"Self Assessment tax returns\" [ref=e71]\n- link \"Apply for a passport\" [ref=e72]\n- heading \"Is this page useful?\" [level=2, ref=e7]\n- button \"Yes  this page is useful \" [ref=e24]\n- button \"No  this page is not useful \" [ref=e25]\n- button \"Report a problem with this page\" [ref=e17]\n- heading \"Services and information\" [level=2, ref=e8]\n- link \"Benefits\" [ref=e26]\n- link \"Births, death, marriages and care\" [ref=e27]\n- link \"Business and self-employed\" [ref=e28]\n- link \"Childcare and parenting\" [ref=e29]\n- link \"Citizenship and living in the UK\" [ref=e30]\n- link \"Crime, justice and the law\" [ref=e31]\n- link \"Disabled people\" [ref=e32]\n- link \"Driving and transport\" [ref=e33]\n- link \"Education and learning\" [ref=e34]\n- link \"Employing people\" [ref=e35]\n- link \"Environment and countryside\" [ref=e36]\n- link \"Housing and local services\" [ref=e37]\n- link \"Money and tax\" [ref=e38]\n- link \"Passports, travel and living abroad\" [ref=e39]\n- link \"Visas and immigration\" [ref=e40]\n- link \"Working, jobs and pensions\" [ref=e41]\n- heading \"Government activity\" [level=2, ref=e9]\n- link \"Departments\" [ref=e42]\n- link \"News\" [ref=e43]\n- link \"Guidance and regulation\" [ref=e44]\n- link \"Research and statistics\" [ref=e45]\n- link \"Policy papers and consultations\" [ref=e46]\n- link \"Transparency\" [ref=e47]\n- link \"How government works\" [ref=e48]\n- link \"Get involved\" [ref=e49]\n- heading \" Support links \" [level=2, ref=e10]\n- link \"Help\" [ref=e50]\n- link \"Privacy\" [ref=e51]\n- link \"Cookies\" [ref=e52]\n- link \"Accessibility statement\" [ref=e53]\n- link \"Contact\" [ref=e54]\n- link \"Terms and conditions\" [ref=e55]\n- link \"Rhestr o Wasanaethau Cymraeg\" [ref=e56]\n- link \"Government Digital Service\" [ref=e57]\n- link \"Open Government Licence v3.0\" [ref=e18]\n- link \"© Crown copyright\" [ref=e19]"
+      },
+      {
+        "step": 1,
+        "tool": "click",
+        "tokens": 51,
+        "ms": 14,
+        "error": true,
+        "view": false,
+        "text": "✗ Element '@e4' is covered by <::before> at its click point, so the input would land on that element instead. Dismiss or interact with the covering element first (it is often a dialog, banner, or sticky header)."
+      }
+    ]
+  }
+}

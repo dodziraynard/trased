@@ -1,0 +1,195 @@
+{
+  "coverage": {
+    "firstLook": 92,
+    "served": [
+      {
+        "url": "http://127.0.0.1:46601/checkout.html",
+        "title": "Checkout"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Order total: £42.50",
+        "found": true
+      },
+      {
+        "fact": "Payments are handled by Example Pay.",
+        "found": true
+      },
+      {
+        "fact": "Card number",
+        "found": true
+      },
+      {
+        "fact": "Name on card",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Card number"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Name on card"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Pay £42.50"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Back to basket"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 96,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 92,
+        "ms": 357,
+        "error": false,
+        "view": true,
+        "text": "session_id: Tru8iACVEpeZXkFy\nurl: http://127.0.0.1:46601/checkout.html\ntitle: Checkout\nframe: Example Pay (on top of the page)\nPayments are handled by Example Pay.\n[1 textbox Card number]\n[2 textbox Name on card]\n[3 button Pay £42.50]\n# Checkout\nOrder total: £42.50\n[4 Back to basket]"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 465,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 22
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 16
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 7
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 38
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "http://127.0.0.1:46601/basket.html",
+      "about:blank"
+    ],
+    "tokens": 177,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 94,
+        "ms": 332,
+        "error": false,
+        "view": true,
+        "text": "session_id: OwlP9Xbh4XmwROhZ\nurl: http://127.0.0.1:46601/checkout.html\ntitle: Checkout\nframe: Example Pay (on top of the page)\nPayments are handled by Example Pay.\n[1 textbox Card number]\n[2 textbox Name on card]\n[3 button Pay £42.50]\n# Checkout\nOrder total: £42.50\n[4 Back to basket]"
+      },
+      {
+        "step": 3,
+        "tool": "type",
+        "tokens": 22,
+        "ms": 20,
+        "error": false,
+        "view": true,
+        "text": "[1 textbox Card number (focused) = \"4242 4242 4242 4242\"]"
+      },
+      {
+        "step": 4,
+        "tool": "type",
+        "tokens": 16,
+        "ms": 29,
+        "error": false,
+        "view": true,
+        "text": "[2 textbox Name on card (focused) = \"Ada Lovelace\"]"
+      },
+      {
+        "step": 6,
+        "tool": "click",
+        "tokens": 7,
+        "ms": 726,
+        "error": false,
+        "view": true,
+        "text": "Payment accepted for Ada Lovelace"
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 38,
+        "ms": 328,
+        "error": false,
+        "view": true,
+        "text": "url: http://127.0.0.1:46601/basket.html\ntitle: Basket\n# Your basket\nOne item: a hardback notebook.\n[1 Checkout]"
+      }
+    ]
+  }
+}

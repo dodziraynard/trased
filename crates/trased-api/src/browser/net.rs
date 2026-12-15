@@ -41,6 +41,12 @@ pub fn is_private(ip: IpAddr) -> bool {
 
 /// Parses `raw` and checks a session may open it. The error is safe to show the caller.
 pub async fn check_url(raw: &str, allow_private: bool) -> Result<Url, String> {
+    check(raw, allow_private).await.map(|(url, _)| url)
+}
+
+/// As `check_url`, with the address the host was found at, to connect to that address and no
+/// other (None when private addresses are allowed and the host was not looked up).
+pub async fn check(raw: &str, allow_private: bool) -> Result<(Url, Option<std::net::SocketAddr>), String> {
     let url = Url::parse(raw.trim()).map_err(|_| "Enter a full URL, starting with https://".to_string())?;
     if url.scheme() != "http" && url.scheme() != "https" {
         return Err("Only http and https URLs can be opened".into());
@@ -50,7 +56,7 @@ pub async fn check_url(raw: &str, allow_private: bool) -> Result<Url, String> {
     }
     let Some(host) = url.host_str() else { return Err("The URL has no host".into()) };
     if allow_private {
-        return Ok(url);
+        return Ok((url, None));
     }
     let port = url.port_or_known_default().unwrap_or(443);
     let addrs: Vec<_> = tokio::net::lookup_host((host.trim_matches(['[', ']']), port))
@@ -63,7 +69,7 @@ pub async fn check_url(raw: &str, allow_private: bool) -> Result<Url, String> {
     if addrs.iter().any(|a| is_private(a.ip())) {
         return Err("Private and local addresses can't be opened".into());
     }
-    Ok(url)
+    Ok((url, addrs.first().copied()))
 }
 
 #[cfg(test)]

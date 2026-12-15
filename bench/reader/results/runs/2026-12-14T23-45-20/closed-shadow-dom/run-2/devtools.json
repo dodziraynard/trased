@@ -1,0 +1,207 @@
+{
+  "coverage": {
+    "firstLook": 257,
+    "served": [
+      {
+        "url": "http://127.0.0.1:46601/parcel.html",
+        "title": "Your delivery"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Order #4471",
+        "found": true
+      },
+      {
+        "fact": "Arriving Tuesday 16 December",
+        "found": true
+      },
+      {
+        "fact": "Delivered by Example Post",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Track parcel"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Change address"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Leave with a neighbour"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 257,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 83,
+        "ms": 300,
+        "error": false,
+        "view": false,
+        "text": "Successfully navigated to http://127.0.0.1:46601/parcel.html.\n## Pages\n1: Your delivery (http://127.0.0.1:46601/parcel.html) [selected]\n## Console errors during this call\nmsgid=1 [error] Failed to load resource: the server responded with a status of 404 (Not Found) (0 args)"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 174,
+        "ms": 8,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Your delivery\" url=\"http://127.0.0.1:46601/parcel.html\"\n  uid=1_1 heading \"Your delivery\" level=\"1\"\n  uid=1_2 heading \"Order #4471\" level=\"2\"\n  uid=1_3 \"Arriving Tuesday 16 December\"\n  uid=1_4 \"Delivered by Example Post\"\n  uid=1_5 button \"Track parcel\"\n  uid=1_6 status atomic live=\"polite\" relevant=\"additions text\"\n  uid=1_7 \"Delivery options\"\n  uid=1_8 checkbox \" Leave with a neighbour\"\n  uid=1_9 link \"Change address\" url=\"http://127.0.0.1:46601/address.html\"\n"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 174
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 5
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 192
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 5
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 193
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 25
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 86
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "http://127.0.0.1:46601/address.html"
+    ],
+    "tokens": 763,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 83,
+        "ms": 299,
+        "error": false,
+        "view": false,
+        "text": "Successfully navigated to http://127.0.0.1:46601/parcel.html.\n## Pages\n1: Your delivery (http://127.0.0.1:46601/parcel.html) [selected]\n## Console errors during this call\nmsgid=1 [error] Failed to load resource: the server responded with a status of 404 (Not Found) (0 args)"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 174,
+        "ms": 9,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Your delivery\" url=\"http://127.0.0.1:46601/parcel.html\"\n  uid=1_1 heading \"Your delivery\" level=\"1\"\n  uid=1_2 heading \"Order #4471\" level=\"2\"\n  uid=1_3 \"Arriving Tuesday 16 December\"\n  uid=1_4 \"Delivered by Example Post\"\n  uid=1_5 button \"Track parcel\"\n  uid=1_6 status atomic live=\"polite\" relevant=\"additions text\"\n  uid=1_7 \"Delivery options\"\n  uid=1_8 checkbox \" Leave with a neighbour\"\n  uid=1_9 link \"Change address\" url=\"http://127.0.0.1:46601/address.html\"\n"
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 5,
+        "ms": 259,
+        "error": false,
+        "view": false,
+        "text": "Successfully clicked on the element"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 192,
+        "ms": 9,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Your delivery\" url=\"http://127.0.0.1:46601/parcel.html\"\n  uid=1_1 heading \"Your delivery\" level=\"1\"\n  uid=1_2 heading \"Order #4471\" level=\"2\"\n  uid=1_3 \"Arriving Tuesday 16 December\"\n  uid=1_4 \"Delivered by Example Post\"\n  uid=1_5 button \"Track parcel\" focusable focused\n  uid=1_6 status atomic live=\"polite\" relevant=\"additions text\"\n    uid=2_0 \"Your parcel is at the depot\"\n  uid=1_7 \"Delivery options\"\n  uid=1_8 checkbox \" Leave with a neighbour\"\n  uid=1_9 link \"Change address\" url=\"http://127.0.0.1:46601/address.html\"\n"
+      },
+      {
+        "step": 6,
+        "tool": "click",
+        "tokens": 5,
+        "ms": 255,
+        "error": false,
+        "view": false,
+        "text": "Successfully clicked on the element"
+      },
+      {
+        "step": 7,
+        "tool": "observe",
+        "tokens": 193,
+        "ms": 10,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Your delivery\" url=\"http://127.0.0.1:46601/parcel.html\"\n  uid=1_1 heading \"Your delivery\" level=\"1\"\n  uid=1_2 heading \"Order #4471\" level=\"2\"\n  uid=1_3 \"Arriving Tuesday 16 December\"\n  uid=1_4 \"Delivered by Example Post\"\n  uid=1_5 button \"Track parcel\"\n  uid=1_6 status atomic live=\"polite\" relevant=\"additions text\"\n    uid=2_0 \"Your parcel is at the depot\"\n  uid=1_7 \"Delivery options\"\n  uid=1_8 checkbox \" Leave with a neighbour\" checked focusable focused\n  uid=1_9 link \"Change address\" url=\"http://127.0.0.1:46601/address.html\"\n"
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 25,
+        "ms": 149,
+        "error": false,
+        "view": false,
+        "text": "Successfully clicked on the element\nPage navigated to http://127.0.0.1:46601/address.html."
+      },
+      {
+        "step": 9,
+        "tool": "observe",
+        "tokens": 86,
+        "ms": 8,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=4_0 RootWebArea \"Change address\" url=\"http://127.0.0.1:46601/address.html\"\n  uid=4_1 heading \"Change address\" level=\"1\"\n  uid=4_2 \"Enter your new address\"\n  uid=4_3 \"Address line 1 \"\n  uid=4_4 textbox \"Address line 1 \"\n"
+      }
+    ]
+  }
+}

@@ -5,6 +5,6 @@ mod apps;
 mod handler;
 pub mod oauth;
 mod protocol;
-mod tools;
+pub mod tools;
 
 pub use handler::{handle, not_a_stream};

@@ -76,18 +76,25 @@ Authorization: Bearer YOUR_API_KEY
 
 | Tool         | What it does                                                                                                                |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| `open` | Start a browser on a URL. Returns the session id and the page as text, with an id in brackets before each control. Takes an optional `profile` name to start signed in. |
-| `look`       | What is on screen now: headings, text, and the controls with their ids.                                                     |
+| `open`       | Start a browser on a URL. Returns the session id and the screen as text, with an id in brackets on each control, such as `[12 Sign in]`. Takes an optional `profile` name to start signed in. |
+| `look`       | What is on screen now: headings, text, rows on one line each, and the controls with their ids. Options: `urls` says where each link goes, `controls` keeps only lines with a control, `section` gives the part of the page under a heading. |
+| `scroll`     | Most of a screen down or up. Returns the lines that came into view.                                                         |
+| `find`       | The lines anywhere on the page with all of your words, each with the line after it, marked if they are above or below the screen. |
 | `read`       | The whole page as markdown, below the fold included.                                                                        |
-| `click`      | A real mouse click on a control, by id. Returns the page afterwards. Refused with a reason if something covers the control. |
-| `type`       | Replace a field's contents. Set `submit` to press Enter afterwards.                                                         |
-| `press`      | Enter, Tab or Escape.                                                                                                       |
+| `click`      | A real mouse click on a control, by id. Returns what changed on screen, or the new page. Refused with a reason if something covers the control. |
+| `hover`      | Move the mouse over a control without clicking, to open a menu or show a row's hidden actions. Returns what changed.       |
+| `drag`       | Drag a control and drop it on another (`to`), or on words shown where it should go (`to_text`), for sortable lists and boards. A drop below the screen is scrolled to while the control is held. Returns what changed. |
+| `type`       | Replace a field's contents. Set `submit` to press Enter afterwards. Returns what changed.                                   |
+| `select`     | Choose an option in a dropdown by the words it shows. Returns what changed.                                                 |
+| `upload`     | Give a file field a file from an http or https address. Takes the field, or the button that opens it. Returns what changed. |
+| `press`      | Press Enter, Tab or Escape where the focus is. Returns what changed.                                                        |
 | `navigate`   | Go to another URL in the same session, keeping its cookies and sign-in.                                                     |
+| `tab`        | List the session's tabs, or switch to one. A tab a link or sign-in popup opens is announced in the next answer, and when a popup closes itself, work goes back to the tab that opened it. |
 | `screenshot` | A PNG of the screen. Set `full_page` for the whole page.                                                                    |
 | `login`      | Fill a sign-in or sign-up form without seeing the password: `fill` types the login your vault holds for this site, `create` makes and saves a new one. |
 | `handoff`    | Hand the browser to you for a step only you can do, in the conversation or by link. What you type is never shown to the agent. |
 | `handoff_wait` | Wait for you to finish. Returns the moment you press Done.                                                                |
-| `close`      | End the session. The browser is destroyed with its cookies and everything typed into it.                                    |
+| `close`      | End the session. A profile's cookies and sign-ins are saved first; the browser is destroyed with everything else in it.     |
 
 
 ## Signing in

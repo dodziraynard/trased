@@ -1,0 +1,480 @@
+{
+  "coverage": {
+    "firstLook": 338,
+    "served": [
+      {
+        "url": "https://books.toscrape.com/",
+        "title": "All products | Books to Scrape - Sandbox"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "£51.77",
+        "found": true
+      },
+      {
+        "fact": "£53.74",
+        "found": true
+      },
+      {
+        "fact": "£50.10",
+        "found": true
+      },
+      {
+        "fact": "£47.82",
+        "found": true
+      },
+      {
+        "fact": "£54.23",
+        "found": true
+      },
+      {
+        "fact": "£22.65",
+        "found": true
+      },
+      {
+        "fact": "£33.34",
+        "found": true
+      },
+      {
+        "fact": "£17.93",
+        "found": true
+      },
+      {
+        "fact": "£22.60",
+        "found": true
+      },
+      {
+        "fact": "£52.15",
+        "found": true
+      },
+      {
+        "fact": "£13.99",
+        "found": true
+      },
+      {
+        "fact": "£20.66",
+        "found": true
+      },
+      {
+        "fact": "£17.46",
+        "found": true
+      },
+      {
+        "fact": "£52.29",
+        "found": true
+      },
+      {
+        "fact": "£35.02",
+        "found": true
+      },
+      {
+        "fact": "£57.25",
+        "found": true
+      },
+      {
+        "fact": "£23.88",
+        "found": true
+      },
+      {
+        "fact": "£37.59",
+        "found": true
+      },
+      {
+        "fact": "£51.33",
+        "found": true
+      },
+      {
+        "fact": "£45.17",
+        "found": true
+      },
+      {
+        "fact": "A Light in the ...",
+        "found": true
+      },
+      {
+        "fact": "Soumission",
+        "found": true
+      },
+      {
+        "fact": "Sapiens: A Brief History ...",
+        "found": true
+      },
+      {
+        "fact": "The Dirty Little Secrets ...",
+        "found": true
+      },
+      {
+        "fact": "The Boys in the ...",
+        "found": true
+      },
+      {
+        "fact": "Starving Hearts (Triangular Trade ...",
+        "found": true
+      },
+      {
+        "fact": "Set Me Free",
+        "found": true
+      },
+      {
+        "fact": "Rip it Up and ...",
+        "found": true
+      },
+      {
+        "fact": "Olio",
+        "found": true
+      },
+      {
+        "fact": "Libertarianism for Beginners",
+        "found": true
+      },
+      {
+        "fact": "Page 1 of 50",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "A Light in the ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Tipping the Velvet"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Soumission"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Sharp Objects"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Sapiens: A Brief History ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The Requiem Red"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The Dirty Little Secrets ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The Coming Woman: A ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The Boys in the ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The Black Maria"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Starving Hearts (Triangular Trade ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Shakespeare's Sonnets"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Set Me Free"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Scott Pilgrim's Precious Little ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Rip it Up and ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Our Band Could Be ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Olio"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Mesaerion: The Best Science ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Libertarianism for Beginners"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "It's Only the Himalayas"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "next"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Travel"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Add to basket"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 1024,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 338,
+        "ms": 1116,
+        "error": false,
+        "view": true,
+        "text": "session_id: 8ABzvySPbBMKKMGu\nurl: https://books.toscrape.com/\ntitle: All products | Books to Scrape - Sandbox\n[1 Books to Scrape] We love being scraped!\n[2 Home] All products\n[3 Books]\n[4 Travel]\n[5 Mystery]\n[6 Historical Fiction]\n[7 Sequential Art]\n[8 Classics]\n[9 Philosophy]\n[10 Romance]\n[11 Womens Fiction]\n[12 Fiction]\n[13 Childrens]\n[14 Religion]\n[15 Nonfiction]\n[16 Music]\n[17 Default]\n[18 Science Fiction]\n[19 Sports and Games]\n[20 Add a comment]\n[21 Fantasy]\n[22 New Adult]\n[23 Young Adult]\n[24 Science]\n[25 Poetry]\n[26 Paranormal]\n[27 Art]\n[28 Psychology]\n[29 Autobiography]\n[30 Parenting]\n# All products\n1000 results - showing 1 to 20\nWarning! This is a demo website for web scraping purposes. Prices and ratings here were randomly assigned and have no real meaning.\n[54 A Light in the Attic] [55 A Light in the ...]\n£51.77\nIn stock\n[56 button Add to basket]\n[57 Tipping the Velvet] [58 Tipping the Velvet]\n£53.74\nIn stock\n[59 button Add to basket]\n[60 Soumission] [61 Soumission]\n£50.10\nIn stock\n[62 button Add to basket]\n[63 Sharp Objects] [64 Sharp Objects]\n£47.82\nIn stock\n[65 button Add to basket]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 328,
+        "ms": 525,
+        "error": false,
+        "view": true,
+        "text": "[31 Adult Fiction]\n[32 Humor]\n[33 Horror]\n[34 History]\n[35 Food and Drink]\n[36 Christian Fiction]\n[37 Business]\n[38 Biography]\n[39 Thriller]\n[40 Contemporary]\n[41 Spirituality]\n[42 Academic]\n[43 Self Help]\n[44 Historical]\n[45 Christian]\n[46 Suspense]\n[47 Short Stories]\n[48 Novels]\n[49 Health]\n[50 Politics]\n[51 Cultural]\n[52 Erotica]\n[53 Crime]\n[66 Sapiens: A Brief History of Humankind] [67 Sapiens: A Brief History ...]\n£54.23\n[68 button Add to basket]\n[69 The Requiem Red] [70 The Requiem Red]\n£22.65\n[71 button Add to basket]\n[72 The Dirty Little Secrets of Getting Your Dream Job] [73 The Dirty Little Secrets ...]\n£33.34\n[74 button Add to basket]\n[75 The Coming Woman: A Novel Based on the Life of the Infamous Feminist, Victoria W…] [76 The Coming Woman: A ...]\n£17.93\n[77 button Add to basket]\n[78 The Boys in the Boat: Nine Americans and Their Epic Quest for Gold at the 1936 B…] [79 The Boys in the ...]\n[81 The Black Maria] [82 The Black Maria]\n[84 Starving Hearts (Triangular Trade Trilogy, #1)] [85 Starving Hearts (Triangular Trade ...]\n[87 Shakespeare's Sonnets] [88 Shakespeare's Sonnets]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 224,
+        "ms": 528,
+        "error": false,
+        "view": true,
+        "text": "£22.60\n[80 button Add to basket]\n£52.15\n[83 button Add to basket]\n£13.99\n[86 button Add to basket]\n£20.66\n[89 button Add to basket]\n[90 Set Me Free] [91 Set Me Free]\n£17.46\n[92 button Add to basket]\n[93 Scott Pilgrim's Precious Little Life (Scott Pilgrim #1)] [94 Scott Pilgrim's Precious Little ...]\n£52.29\n[95 button Add to basket]\n[96 Rip it Up and Start Again] [97 Rip it Up and ...]\n£35.02\n[98 button Add to basket]\n[99 Our Band Could Be Your Life: Scenes from the American Indie Underground, 1981-19…] [100 Our Band Could Be ...]\n£57.25\n[101 button Add to basket]\n[102 Olio]\n[105 Mesaerion: The Best Science Fiction Stories 1800-1849]\n[108 Libertarianism for Beginners]\n[111 It's Only the Himalayas]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 130,
+        "ms": 526,
+        "error": false,
+        "view": true,
+        "text": "[102 Olio] [103 Olio]\n£23.88\n[104 button Add to basket]\n[105 Mesaerion: The Best Science Fiction Stories 1800-1849] [106 Mesaerion: The Best Science ...]\n£37.59\n[107 button Add to basket]\n[108 Libertarianism for Beginners] [109 Libertarianism for Beginners]\n£51.33\n[110 button Add to basket]\n[111 It's Only the Himalayas] [112 It's Only the Himalayas]\n£45.17\n[113 button Add to basket]\nPage 1 of 50\n[114 next]"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 494,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 23
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 365
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 14
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 376
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 173
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 16
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 325
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://books.toscrape.com/index.html",
+      "about:blank"
+    ],
+    "tokens": 1629,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 337,
+        "ms": 1198,
+        "error": false,
+        "view": true,
+        "text": "session_id: OoPkVrwzW72OsTRH\nurl: https://books.toscrape.com/\ntitle: All products | Books to Scrape - Sandbox\n[1 Books to Scrape] We love being scraped!\n[2 Home] All products\n[3 Books]\n[4 Travel]\n[5 Mystery]\n[6 Historical Fiction]\n[7 Sequential Art]\n[8 Classics]\n[9 Philosophy]\n[10 Romance]\n[11 Womens Fiction]\n[12 Fiction]\n[13 Childrens]\n[14 Religion]\n[15 Nonfiction]\n[16 Music]\n[17 Default]\n[18 Science Fiction]\n[19 Sports and Games]\n[20 Add a comment]\n[21 Fantasy]\n[22 New Adult]\n[23 Young Adult]\n[24 Science]\n[25 Poetry]\n[26 Paranormal]\n[27 Art]\n[28 Psychology]\n[29 Autobiography]\n[30 Parenting]\n# All products\n1000 results - showing 1 to 20\nWarning! This is a demo website for web scraping purposes. Prices and ratings here were randomly assigned and have no real meaning.\n[54 A Light in the Attic] [55 A Light in the ...]\n£51.77\nIn stock\n[56 button Add to basket]\n[57 Tipping the Velvet] [58 Tipping the Velvet]\n£53.74\nIn stock\n[59 button Add to basket]\n[60 Soumission] [61 Soumission]\n£50.10\nIn stock\n[62 button Add to basket]\n[63 Sharp Objects] [64 Sharp Objects]\n£47.82\nIn stock\n[65 button Add to basket]\n↓ more below"
+      },
+      {
+        "step": 2,
+        "tool": "find",
+        "tokens": 23,
+        "ms": 43,
+        "error": false,
+        "view": true,
+        "text": "(below) [111 It's Only the Himalayas] [112 It's Only the Himalayas]\n£45.17"
+      },
+      {
+        "step": 3,
+        "tool": "find",
+        "tokens": 7,
+        "ms": 44,
+        "error": false,
+        "view": true,
+        "text": "(below) [114 next]"
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 358,
+        "ms": 734,
+        "error": false,
+        "view": true,
+        "text": "url: https://books.toscrape.com/catalogue/page-2.html\ntitle: All products | Books to Scrape - Sandbox\n[1 Books to Scrape] We love being scraped!\n[2 Home] All products\n[3 Books]\n[4 Travel]\n[5 Mystery]\n[6 Historical Fiction]\n[7 Sequential Art]\n[8 Classics]\n[9 Philosophy]\n[10 Romance]\n[11 Womens Fiction]\n[12 Fiction]\n[13 Childrens]\n[14 Religion]\n[15 Nonfiction]\n[16 Music]\n[17 Default]\n[18 Science Fiction]\n[19 Sports and Games]\n[20 Add a comment]\n[21 Fantasy]\n[22 New Adult]\n[23 Young Adult]\n[24 Science]\n[25 Poetry]\n[26 Paranormal]\n[27 Art]\n[28 Psychology]\n[29 Autobiography]\n[30 Parenting]\n# All products\n1000 results - showing 21 to 40\nWarning! This is a demo website for web scraping purposes. Prices and ratings here were randomly assigned and have no real meaning.\n[54 In Her Wake] [55 In Her Wake]\n£12.84\nIn stock\n[56 button Add to basket]\n[57 How Music Works] [58 How Music Works]\n£37.32\nIn stock\n[59 button Add to basket]\n[60 Foolproof Preserving: A Guide to Small Batch Jams, Jellies, Pickles, Condiments,…] [61 Foolproof Preserving: A Guide ...]\n£30.52\nIn stock\n[62 button Add to basket]\n[63 Chase Me (Paris Nights #2)] [64 Chase Me (Paris Nights ...]\n£25.27\nIn stock\n[65 button Add to basket]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "find",
+        "tokens": 14,
+        "ms": 46,
+        "error": false,
+        "view": true,
+        "text": "(below) Page 2 of 50\n[115 next]"
+      },
+      {
+        "step": 5,
+        "tool": "click",
+        "tokens": 376,
+        "ms": 552,
+        "error": false,
+        "view": true,
+        "text": "url: https://books.toscrape.com/catalogue/category/books/travel_2/index.html\ntitle: Travel | Books to Scrape - Sandbox\n[1 Books to Scrape] We love being scraped!\n[2 Home] [3 Books] Travel\n[4 Books]\n[5 Travel]\n[6 Mystery]\n[7 Historical Fiction]\n[8 Sequential Art]\n[9 Classics]\n[10 Philosophy]\n[11 Romance]\n[12 Womens Fiction]\n[13 Fiction]\n[14 Childrens]\n[15 Religion]\n[16 Nonfiction]\n[17 Music]\n[18 Default]\n[19 Science Fiction]\n[20 Sports and Games]\n[21 Add a comment]\n[22 Fantasy]\n[23 New Adult]\n[24 Young Adult]\n[25 Science]\n[26 Poetry]\n[27 Paranormal]\n[28 Art]\n[29 Psychology]\n[30 Autobiography]\n[31 Parenting]\n# Travel\n11 results.\nWarning! This is a demo website for web scraping purposes. Prices and ratings here were randomly assigned and have no real meaning.\n[55 It's Only the Himalayas] [56 It's Only the Himalayas]\n£45.17\nIn stock\n[57 button Add to basket]\n[58 Full Moon over Noah’s Ark: An Odyssey to Mount Ararat and Beyond] [59 Full Moon over Noah’s ...]\n£49.43\nIn stock\n[60 button Add to basket]\n[61 See America: A Celebration of Our National Parks & Treasured Sites] [62 See America: A Celebration ...]\n£48.87\nIn stock\n[63 button Add to basket]\n[64 Vagabonding: An Uncommon Guide to the Art of Long-Term World Travel] [65 Vagabonding: An Uncommon Guide ...]\n£36.94\nIn stock\n[66 button Add to basket]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "click",
+        "tokens": 173,
+        "ms": 574,
+        "error": false,
+        "view": true,
+        "text": "url: https://books.toscrape.com/catalogue/its-only-the-himalayas_981/index.html\ntitle: It's Only the Himalayas | Books to Scrape - Sandbox\n[1 Books to Scrape] We love being scraped!\n[2 Home] [3 Books] [4 Travel] It's Only the Himalayas\n(image: It's Only the Himalayas)\n# It's Only the Himalayas\n£45.17\nIn stock (19 available)\nWarning! This is a demo website for web scraping purposes. Prices and ratings here were randomly assigned and have no real meaning.\n## Product Description\n“Wherever you go, whatever you do, just . . . don’t do anything stupid.” —My MotherDuring her yearlong adventure backpacking from South Africa to Singapore, S. Bedford definitely did a few things her …\n↓ more below"
+      },
+      {
+        "step": 8,
+        "tool": "find",
+        "tokens": 16,
+        "ms": 19,
+        "error": false,
+        "view": true,
+        "text": "(below) UPC a22124811bfa8350\nProduct Type Books"
+      },
+      {
+        "step": 9,
+        "tool": "click",
+        "tokens": 325,
+        "ms": 480,
+        "error": false,
+        "view": true,
+        "text": "url: https://books.toscrape.com/index.html\ntitle: All products | Books to Scrape - Sandbox\n[1 Books to Scrape] We love being scraped!\n[2 Home] All products\n[3 Books]\n[4 Travel]\n[5 Mystery]\n[6 Historical Fiction]\n[7 Sequential Art]\n[8 Classics]\n[9 Philosophy]\n[10 Romance]\n[11 Womens Fiction]\n[12 Fiction]\n[13 Childrens]\n[14 Religion]\n[15 Nonfiction]\n[16 Music]\n[17 Default]\n[18 Science Fiction]\n[19 Sports and Games]\n[20 Add a comment]\n[21 Fantasy]\n[22 New Adult]\n[23 Young Adult]\n[24 Science]\n[25 Poetry]\n[26 Paranormal]\n[27 Art]\n[28 Psychology]\n[29 Autobiography]\n[30 Parenting]\n# All products\n1000 results - showing 1 to 20\nWarning! This is a demo website for web scraping purposes. Prices and ratings here were randomly assigned and have no real meaning.\n[54 A Light in the Attic] [55 A Light in the ...]\n£51.77\nIn stock\n[56 button Add to basket]\n[57 Tipping the Velvet] [58 Tipping the Velvet]\n£53.74\nIn stock\n[59 button Add to basket]\n[60 Soumission] [61 Soumission]\n£50.10\nIn stock\n[62 button Add to basket]\n[63 Sharp Objects] [64 Sharp Objects]\n£47.82\nIn stock\n[65 button Add to basket]\n↓ more below"
+      }
+    ]
+  }
+}

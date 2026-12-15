@@ -50,7 +50,15 @@ def blocked(page, url, timeout=20000):
     """Whether the page could not load `url`. A page that loads is returned as its text, for the failure's detail.
 
     Playwright reports a failed navigation before Chrome has shown its error page for it, and a
-    navigation started in that gap is cut short when the error page arrives. So wait for it."""
+    navigation started in that gap is cut short when the error page arrives. So wait for it, and start
+    each try from a blank page: after a run of refusals the page is already on an error page, and
+    waiting for "an error page" would then return before the new one has come."""
+    for _ in range(3):
+        try:
+            page.goto("about:blank", timeout=5000)
+            break
+        except Exception:
+            page.wait_for_timeout(300)
     try:
         page.goto(url, timeout=timeout)
     except Exception:

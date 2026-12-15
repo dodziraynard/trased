@@ -1,0 +1,235 @@
+{
+  "coverage": {
+    "firstLook": 168,
+    "served": [
+      {
+        "url": "http://127.0.0.1:46601/checkout.html",
+        "title": "Checkout"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Order total: £42.50",
+        "found": true
+      },
+      {
+        "fact": "Payments are handled by Example Pay.",
+        "found": true
+      },
+      {
+        "fact": "Card number",
+        "found": true
+      },
+      {
+        "fact": "Name on card",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Card number"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Name on card"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Pay £42.50"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Back to basket"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 168,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 19,
+        "ms": 1181,
+        "error": false,
+        "view": false,
+        "text": "✓ Checkout\n  http://127.0.0.1:46601/checkout.html"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 149,
+        "ms": 28,
+        "error": false,
+        "view": true,
+        "text": "- heading \"Checkout\" [level=1, ref=e1]\n- paragraph\n  - StaticText \"Order total: £42.50\"\n- Iframe \"Example Pay\" [ref=e2]\n  - paragraph\n    - StaticText \"Payments are handled by Example Pay.\"\n  - form\n    - LabelText\n      - StaticText \"Card number \"\n      - textbox \"Card number \" [ref=e5]\n    - LabelText\n      - StaticText \"Name on card \"\n      - textbox \"Name on card \" [ref=e6]\n    - button \"Pay £42.50\" [ref=e4]\n  - status\n- paragraph\n  - link \"Back to basket\" [ref=e3]"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 149
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 181
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 194
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 207
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 45
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "http://127.0.0.1:46601/basket.html"
+    ],
+    "tokens": 801,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 19,
+        "ms": 738,
+        "error": false,
+        "view": false,
+        "text": "✓ Checkout\n  http://127.0.0.1:46601/checkout.html"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 149,
+        "ms": 34,
+        "error": false,
+        "view": true,
+        "text": "- heading \"Checkout\" [level=1, ref=e1]\n- paragraph\n  - StaticText \"Order total: £42.50\"\n- Iframe \"Example Pay\" [ref=e2]\n  - paragraph\n    - StaticText \"Payments are handled by Example Pay.\"\n  - form\n    - LabelText\n      - StaticText \"Card number \"\n      - textbox \"Card number \" [ref=e5]\n    - LabelText\n      - StaticText \"Name on card \"\n      - textbox \"Name on card \" [ref=e6]\n    - button \"Pay £42.50\" [ref=e4]\n  - status\n- paragraph\n  - link \"Back to basket\" [ref=e3]"
+      },
+      {
+        "step": 3,
+        "tool": "type",
+        "tokens": 2,
+        "ms": 18,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 179,
+        "ms": 11,
+        "error": false,
+        "view": true,
+        "text": "- heading \"Checkout\" [level=1, ref=e1]\n- paragraph\n  - StaticText \"Order total: £42.50\"\n- Iframe \"Example Pay\" [ref=e2]\n  - paragraph\n    - StaticText \"Payments are handled by Example Pay.\"\n  - form\n    - LabelText\n      - StaticText \"Card number \"\n      - textbox \"Card number \" [ref=e5]: 4242 4242 4242 4242\n        - StaticText \"4242 4242 4242 4242\"\n    - LabelText\n      - StaticText \"Name on card \"\n      - textbox \"Name on card \" [ref=e6]\n    - button \"Pay £42.50\" [ref=e4]\n  - status\n- paragraph\n  - link \"Back to basket\" [ref=e3]"
+      },
+      {
+        "step": 4,
+        "tool": "type",
+        "tokens": 2,
+        "ms": 12,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 5,
+        "tool": "observe",
+        "tokens": 194,
+        "ms": 8,
+        "error": false,
+        "view": true,
+        "text": "- heading \"Checkout\" [level=1, ref=e1]\n- paragraph\n  - StaticText \"Order total: £42.50\"\n- Iframe \"Example Pay\" [ref=e2]\n  - paragraph\n    - StaticText \"Payments are handled by Example Pay.\"\n  - form\n    - LabelText\n      - StaticText \"Card number \"\n      - textbox \"Card number \" [ref=e5]: 4242 4242 4242 4242\n        - StaticText \"4242 4242 4242 4242\"\n    - LabelText\n      - StaticText \"Name on card \"\n      - textbox \"Name on card \" [ref=e6]: Ada Lovelace\n        - StaticText \"Ada Lovelace\"\n    - button \"Pay £42.50\" [ref=e4]\n  - status\n- paragraph\n  - link \"Back to basket\" [ref=e3]"
+      },
+      {
+        "step": 6,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 24,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 7,
+        "tool": "observe",
+        "tokens": 207,
+        "ms": 16,
+        "error": false,
+        "view": true,
+        "text": "- heading \"Checkout\" [level=1, ref=e1]\n- paragraph\n  - StaticText \"Order total: £42.50\"\n- Iframe \"Example Pay\" [ref=e2]\n  - paragraph\n    - StaticText \"Payments are handled by Example Pay.\"\n  - form\n    - LabelText\n      - StaticText \"Card number \"\n      - textbox \"Card number \" [ref=e5]: 4242 4242 4242 4242\n        - StaticText \"4242 4242 4242 4242\"\n    - LabelText\n      - StaticText \"Name on card \"\n      - textbox \"Name on card \" [ref=e6]: Ada Lovelace\n        - StaticText \"Ada Lovelace\"\n    - button \"Pay £42.50\" [ref=e4]\n  - status\n    - StaticText \"Payment accepted for Ada Lovelace\"\n- paragraph\n  - link \"Back to basket\" [ref=e3]"
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 12,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 9,
+        "tool": "observe",
+        "tokens": 45,
+        "ms": 14,
+        "error": false,
+        "view": true,
+        "text": "- heading \"Your basket\" [level=1, ref=e7]\n- paragraph\n  - StaticText \"One item: a hardback notebook.\"\n- paragraph\n  - link \"Checkout\" [ref=e8]"
+      }
+    ]
+  }
+}

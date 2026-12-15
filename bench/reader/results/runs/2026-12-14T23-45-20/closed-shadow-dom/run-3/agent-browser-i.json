@@ -1,0 +1,129 @@
+{
+  "coverage": {
+    "firstLook": 90,
+    "served": [
+      {
+        "url": "http://127.0.0.1:46601/parcel.html",
+        "title": "Your delivery"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Order #4471",
+        "found": true
+      },
+      {
+        "fact": "Arriving Tuesday 16 December",
+        "found": false
+      },
+      {
+        "fact": "Delivered by Example Post",
+        "found": false
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Track parcel"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Change address"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Leave with a neighbour"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 90,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 20,
+        "ms": 727,
+        "error": false,
+        "view": false,
+        "text": "✓ Your delivery\n  http://127.0.0.1:46601/parcel.html"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 70,
+        "ms": 26,
+        "error": false,
+        "view": true,
+        "text": "- heading \"Your delivery\" [level=1, ref=e1]\n- heading \"Order #4471\" [level=2, ref=e2]\n- button \"Track parcel\" [ref=e3]\n- checkbox \" Leave with a neighbour\" [checked=false, ref=e4]\n- link \"Change address\" [ref=e5]"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 70
+      },
+      {
+        "step": "read",
+        "ok": false,
+        "note": "",
+        "tokens": 73
+      }
+    ],
+    "success": false,
+    "finalUrls": [
+      "http://127.0.0.1:46601/parcel.html"
+    ],
+    "tokens": 163,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 20,
+        "ms": 741,
+        "error": false,
+        "view": false,
+        "text": "✓ Your delivery\n  http://127.0.0.1:46601/parcel.html"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 70,
+        "ms": 26,
+        "error": false,
+        "view": true,
+        "text": "- heading \"Your delivery\" [level=1, ref=e1]\n- heading \"Order #4471\" [level=2, ref=e2]\n- button \"Track parcel\" [ref=e3]\n- checkbox \" Leave with a neighbour\" [checked=false, ref=e4]\n- link \"Change address\" [ref=e5]"
+      },
+      {
+        "step": 2,
+        "tool": "observe",
+        "tokens": 70,
+        "ms": 15,
+        "error": false,
+        "view": true,
+        "text": "- heading \"Your delivery\" [level=1, ref=e1]\n- heading \"Order #4471\" [level=2, ref=e2]\n- button \"Track parcel\" [ref=e3]\n- checkbox \" Leave with a neighbour\" [checked=false, ref=e4]\n- link \"Change address\" [ref=e5]"
+      },
+      {
+        "step": 2,
+        "tool": "read",
+        "tokens": 3,
+        "ms": 13,
+        "error": false,
+        "view": true,
+        "text": "# Your delivery"
+      }
+    ]
+  }
+}

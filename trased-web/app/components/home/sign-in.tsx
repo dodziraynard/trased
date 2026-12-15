@@ -15,13 +15,13 @@ const STEPS: { tool: string; title: string; body: ReactNode; panel: ReactNode }[
 				<B>open</B>
 				{"  https://app.acme.com/login   profile: acme\n\n"}
 				{"session_id: nATu3YMEee8hEV4y\nurl: https://app.acme.com/login\ntitle: Sign in to Acme\n\n"}
-				{'    heading "Sign in"\n'}
-				<B>[3]</B>
-				{' textbox "Email"\n'}
-				<B>[4]</B>
-				{' textbox "Password"\n'}
-				<B>[5]</B>
-				{' button "Sign in"'}
+				{"# Sign in\n"}
+				<B>[3</B>
+				{" textbox Email]\n"}
+				<B>[4</B>
+				{" textbox Password]\n"}
+				<B>[5</B>
+				{" button Sign in]"}
 			</>
 		)
 	},
@@ -52,9 +52,9 @@ const STEPS: { tool: string; title: string; body: ReactNode; panel: ReactNode }[
 			<>
 				<B>click</B>
 				{"  [5]\n\n"}
-				{'    heading "Enter the code we sent to your phone"\n'}
-				<B>[12]</B>
-				{' textbox "6-digit code"\n\n'}
+				{"# Enter the code we sent to your phone\n"}
+				<B>[2</B>
+				{" textbox 6-digit code]\n\n"}
 				<B>handoff</B>
 				{'  reason: "Enter the sign-in code for Acme"\n\n'}
 				{"handoff_id: hf_8Qk2\nlink: https://trased.dev/handoff/..."}
@@ -72,11 +72,11 @@ const STEPS: { tool: string; title: string; body: ReactNode; panel: ReactNode }[
 				<B>done: the person has finished.</B>
 				{" The browser is yours again; look at the page to see where it is.\n\n"}
 				<B>look</B>
-				{'\n\n    heading "Reports"\n'}
-				<B>[24]</B>
-				{' button "Export CSV"\n'}
-				<B>[25]</B>
-				{' button "New report"'}
+				{"\n\n# Reports\n"}
+				<B>[5</B>
+				{" button Export CSV] "}
+				<B>[6</B>
+				{" button New report]"}
 			</>
 		)
 	},
@@ -89,9 +89,9 @@ const STEPS: { tool: string; title: string; body: ReactNode; panel: ReactNode }[
 				<B>open</B>
 				{"  https://app.acme.com/reports   profile: acme\n\n"}
 				{"title: Reports · Acme\n\n"}
-				{'    heading "Reports"\n'}
-				<B>[24]</B>
-				{' button "Export CSV"'}
+				{"# Reports\n"}
+				<B>[5</B>
+				{" button Export CSV]"}
 			</>
 		)
 	}

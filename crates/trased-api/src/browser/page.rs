@@ -8,37 +8,46 @@ use serde_json::{Value, json};
 
 use super::Session;
 
-/// Roles an agent can act on. Each gets an id in `look`.
-const INTERACTIVE: &[&str] = &[
-    "button", "link", "textbox", "combobox", "checkbox", "radio", "menuitem", "tab", "searchbox", "switch", "slider", "option",
-];
-/// Roles shown without an id, for the context around the controls.
-const CONTEXT: &[&str] = &["heading", "StaticText", "image", "cell", "columnheader", "dialog"];
-
 const LOAD_TIMEOUT: Duration = Duration::from_secs(15);
-const MAX_NAME: usize = 80;
-const MAX_LINES: usize = 600;
 
-pub async fn prepare(s: &Session) -> anyhow::Result<()> {
-    s.call("Page.enable", json!({})).await?;
-    s.call("DOM.enable", json!({})).await?;
-    s.call("Network.enable", json!({})).await?;
+/// Sets up a tab of the session, by its CDP session.
+pub async fn prepare(s: &Session, tab: &str, first_script: Option<String>) -> anyhow::Result<()> {
+    // The tab is held before its first request, and a new one has no page to answer from until
+    // it runs: send everything, let it run, then wait for the replies.
+    let mut sent = Vec::new();
+    let mut send = async |method: &'static str, params: Value| -> anyhow::Result<()> {
+        sent.push(s.cdp.send(method, params, Some(tab)).await?);
+        Ok(())
+    };
+    send("Page.enable", json!({})).await?;
+    send("DOM.enable", json!({})).await?;
+    send("Network.enable", json!({})).await?;
     // Frames from other sites run in their own process; attach to each as it appears.
-    s.call("Target.setAutoAttach", json!({ "autoAttach": true, "waitForDebuggerOnStart": false, "flatten": true })).await?;
+    send("Target.setAutoAttach", json!({ "autoAttach": true, "waitForDebuggerOnStart": false, "flatten": true })).await?;
     if s.block_ads {
-        s.call("Network.setBlockedURLs", json!({ "urls": super::blocklist::patterns() })).await?;
+        send("Network.setBlockedURLs", json!({ "urls": super::blocklist::patterns() })).await?;
     }
     // Chrome without a window calls itself "HeadlessChrome". It is the same Chrome, so say Chrome:
     // sites that sniff the name otherwise serve a different page than a person would get.
-    if let Ok(version) = s.cdp.call("Browser.getVersion", json!({}), None).await
+    if s.identity.get().is_none()
+        && let Ok(version) = s.cdp.call("Browser.getVersion", json!({}), None).await
         && let Some(identity) = identity(&version)
     {
-        s.call("Emulation.setUserAgentOverride", identity.clone()).await?;
         let _ = s.identity.set(identity);
     }
+    if let Some(identity) = s.identity.get() {
+        send("Emulation.setUserAgentOverride", identity.clone()).await?;
+    }
     // No scrollbars: they take width from the page and show up in pictures.
-    s.call("Emulation.setScrollbarsHidden", json!({ "hidden": true })).await?;
-    s.call("Emulation.setDeviceMetricsOverride", json!({ "width": s.viewport.0, "height": s.viewport.1, "deviceScaleFactor": 1, "mobile": false })).await?;
+    send("Emulation.setScrollbarsHidden", json!({ "hidden": true })).await?;
+    send("Emulation.setDeviceMetricsOverride", json!({ "width": s.viewport.0, "height": s.viewport.1, "deviceScaleFactor": 1, "mobile": false })).await?;
+    if let Some(source) = first_script {
+        send("Page.addScriptToEvaluateOnNewDocument", json!({ "source": source })).await?;
+    }
+    send("Runtime.runIfWaitingForDebugger", json!({})).await?;
+    for reply in sent {
+        reply.await?;
+    }
     Ok(())
 }
 
@@ -72,10 +81,11 @@ pub fn identity(version: &Value) -> Option<Value> {
 /// a page. Returns the HTTP status of the document `loader` fetched, if it was seen.
 async fn wait_for_load(s: &Session, mut events: tokio::sync::broadcast::Receiver<trased_cdp::Event>, limit: Duration, loader: Option<&str>) -> Option<i64> {
     let mut status = None;
+    let tab = s.target();
     let _ = tokio::time::timeout(limit, async {
         loop {
             match events.recv().await {
-                Ok(e) if e.session_id.as_deref() != Some(s.target.as_str()) => continue,
+                Ok(e) if e.session_id.as_deref() != Some(tab.as_str()) => continue,
                 Ok(e) if e.method == "Page.loadEventFired" => break,
                 Ok(e) if e.method == "Network.responseReceived" => {
                     if e.params["type"] == "Document" && loader.is_some() && e.params["loaderId"].as_str() == loader {
@@ -96,7 +106,7 @@ async fn wait_for_load(s: &Session, mut events: tokio::sync::broadcast::Receiver
 /// most sites have finished: scripts go on adding content, popups and sign-in
 /// buttons. Done when the element count holds still for a quarter second, or
 /// after a second and a half.
-async fn settle(s: &Session) {
+pub(super) async fn settle(s: &Session) {
     let count = || async {
         s.call("Runtime.evaluate", json!({ "expression": "document.getElementsByTagName('*').length", "returnByValue": true })).await.ok().and_then(|r| r["result"]["value"].as_i64())
     };
@@ -136,11 +146,6 @@ pub async fn navigate(s: &Session, url: &str) -> anyhow::Result<Value> {
     Ok(page)
 }
 
-fn clip(text: &str) -> String {
-    let flat = text.split_whitespace().collect::<Vec<_>>().join(" ");
-    if flat.chars().count() > MAX_NAME { format!("{}…", flat.chars().take(MAX_NAME).collect::<String>()) } else { flat }
-}
-
 /// A frame from another site, placed on the page.
 pub(super) struct Placed {
     pub frame: super::session::Frame,
@@ -173,7 +178,8 @@ pub(super) async fn frames(s: &Session, width: f64, height: f64) -> Frames {
 /// The out-of-process frames that are on screen and big enough to matter.
 /// (A news page carries dozens of 1-pixel tracking frames.)
 async fn placed_frames(s: &Session, width: f64, height: f64) -> Vec<Placed> {
-    let frames = s.frames.lock().await.clone();
+    let tab = s.target();
+    let frames: Vec<_> = s.frames.lock().await.iter().filter(|f| f.tab == tab).cloned().collect();
     let mut out = Vec::new();
     for frame in frames {
         let Ok(owner) = s.call("DOM.getFrameOwner", json!({ "frameId": frame.frame_id })).await else { continue };
@@ -199,184 +205,6 @@ async fn placed_frames(s: &Session, width: f64, height: f64) -> Vec<Placed> {
     out
 }
 
-/// What `look` is building.
-struct Reading {
-    lines: Vec<String>,
-    /// Names already shown (a button's label is also a text node inside it) and secret values to keep out.
-    said: std::collections::HashSet<String>,
-    controls: usize,
-    full: bool,
-    /// The last line, if it is loose text: its index and where the text sits on screen.
-    last_text: Option<(usize, (f64, f64))>,
-    /// Passwords typed for the caller: hidden before a name is shortened, so no part of one survives the cut.
-    secrets: Vec<super::login::Secret>,
-}
-
-/// Adds one accessibility tree to the reading: the page's own, a same-site
-/// frame's (`frame_id`), or a frame's from another site (`placed`).
-async fn read_tree(s: &Session, placed: Option<&Placed>, frame_id: Option<&str>, height: f64, out: &mut Reading) {
-    let cdp = placed.map(|p| p.frame.session.as_str());
-    let dy = placed.map(|p| p.y).unwrap_or(0.0);
-    let params = frame_id.map(|id| json!({ "frameId": id })).unwrap_or_else(|| json!({}));
-    let Ok(ax) = s.call_in(cdp, "Accessibility.getFullAXTree", params).await else { return };
-    let nodes = ax["nodes"].as_array().cloned().unwrap_or_default();
-
-    // The tree arrives as a flat list; walk it from the root so lines come out in reading order.
-    let by_id: std::collections::HashMap<&str, &Value> = nodes.iter().filter_map(|n| Some((n["nodeId"].as_str()?, n))).collect();
-    let mut ordered: Vec<&Value> = Vec::with_capacity(nodes.len());
-    let mut stack: Vec<&Value> = nodes.first().into_iter().collect();
-    let mut visited = std::collections::HashSet::new();
-    while let Some(n) = stack.pop() {
-        if !visited.insert(n["nodeId"].as_str().unwrap_or_default()) {
-            continue;
-        }
-        ordered.push(n);
-        for child in n["childIds"].as_array().into_iter().flatten().rev() {
-            if let Some(c) = child.as_str().and_then(|id| by_id.get(id)) {
-                stack.push(c);
-            }
-        }
-    }
-
-    // What is worth a line of its own: a control, or a heading.
-    let listed = |n: &Value| {
-        let role = n["role"]["value"].as_str().unwrap_or("");
-        n["ignored"].as_bool() != Some(true) && (INTERACTIVE.contains(&role) || role == "heading")
-    };
-    let children = |n: &Value| -> Vec<String> { n["childIds"].as_array().into_iter().flatten().filter_map(Value::as_str).map(str::to_string).collect() };
-    // Nodes with a listed node somewhere beneath them. The list is parents-first, so read it backwards.
-    let mut holds_listed: std::collections::HashSet<String> = Default::default();
-    for n in ordered.iter().rev() {
-        if children(n).iter().any(|c| holds_listed.contains(c) || by_id.get(c.as_str()).is_some_and(|c| listed(c))) {
-            holds_listed.insert(n["nodeId"].as_str().unwrap_or_default().to_string());
-        }
-    }
-    // Nodes under something already printed: their text is in that line's name.
-    let mut spoken_for: std::collections::HashSet<String> = Default::default();
-
-    for n in ordered {
-        if out.full {
-            return;
-        }
-        let under_printed = spoken_for.contains(n["nodeId"].as_str().unwrap_or_default());
-        if under_printed {
-            spoken_for.extend(children(n));
-        }
-        if n["ignored"].as_bool() == Some(true) {
-            continue;
-        }
-        let role = n["role"]["value"].as_str().unwrap_or("");
-        let interactive = INTERACTIVE.contains(&role);
-        if !interactive && !CONTEXT.contains(&role) {
-            continue;
-        }
-        let name = super::login::hide_in(n["name"]["value"].as_str().unwrap_or(""), &out.secrets);
-        let name = name.as_str();
-        // Loose text made only of punctuation (the brackets and bars between links) carries nothing.
-        if role == "StaticText" && (under_printed || !name.chars().any(char::is_alphanumeric) || out.said.contains(name)) {
-            continue;
-        }
-        // A table cell that holds links or buttons is only a wrapper: its
-        // name is their text run together. Let them speak for themselves.
-        if matches!(role, "cell" | "columnheader") && holds_listed.contains(n["nodeId"].as_str().unwrap_or_default()) {
-            continue;
-        }
-        // A heading that is one link, word for word, is said by the link.
-        if role == "heading" && holds_listed.contains(n["nodeId"].as_str().unwrap_or_default()) {
-            let mut below = children(n);
-            let mut echoed = false;
-            while let Some(id) = below.pop() {
-                let Some(c) = by_id.get(id.as_str()) else { continue };
-                if listed(c) && c["name"]["value"].as_str().map(str::trim) == Some(name.trim()) {
-                    echoed = true;
-                    break;
-                }
-                below.extend(children(c));
-            }
-            if echoed {
-                continue;
-            }
-        }
-        // A context line with nothing in it says nothing. (A nameless control stays: it can still be clicked.)
-        if !interactive && name.trim().is_empty() {
-            continue;
-        }
-        let node = n["backendDOMNodeId"].as_i64();
-        let mut rect = None;
-        if let Some(node) = node
-            && let Ok(m) = s.call_in(cdp, "DOM.getBoxModel", json!({ "backendNodeId": node })).await
-            && let Some(q) = m["model"]["border"].as_array()
-        {
-            let f = |i: usize| q.get(i).and_then(Value::as_f64).unwrap_or(0.0);
-            rect = Some((f(1) + dy, f(5) - f(1)));
-        }
-        if interactive && rect.is_none() {
-            continue; // not rendered: nothing to click
-        }
-        if let Some((y, h)) = rect
-            && (y > height || y + h < 0.0)
-        {
-            continue; // off screen
-        }
-        if out.lines.len() >= MAX_LINES {
-            out.lines.push("  … more on this page than fits; scroll or narrow down".into());
-            out.full = true;
-            return;
-        }
-        out.said.insert(name.to_string());
-        if interactive {
-            let node = node.unwrap_or_default();
-            let id = match cdp {
-                Some(frame) => s.elements.lock().await.id_for(frame, node),
-                None => node,
-            };
-            let mut line = format!("[{id}] {role} \"{}\"", clip(name));
-            if let Some(v) = n["value"]["value"].as_str().filter(|v| !v.is_empty()) {
-                // What was typed into a password or one-time-code field never leaves the browser.
-                if secret_field(s, cdp, node).await {
-                    out.said.insert(v.to_string());
-                    line.push_str(" value=\"••••\"");
-                } else {
-                    line.push_str(&format!(" value=\"{}\"", clip(&super::login::hide_in(v, &out.secrets))));
-                }
-            }
-            for p in n["properties"].as_array().into_iter().flatten() {
-                let key = p["name"].as_str().unwrap_or("");
-                let on = p["value"]["value"].as_bool() == Some(true) || p["value"]["value"].as_str() == Some("true");
-                if on && ["focused", "disabled", "expanded", "checked", "selected"].contains(&key) {
-                    line.push(' ');
-                    line.push_str(key);
-                }
-            }
-            out.lines.push(line);
-            out.controls += 1;
-            spoken_for.extend(children(n));
-        } else if role == "StaticText" {
-            // A sentence with a link or a bold word in it arrives in pieces. Pieces that
-            // follow one another on the same or the next line of text are one sentence.
-            let here = rect.map(|(y, h)| (y, h.max(1.0)));
-            let joins = match (out.last_text, here) {
-                (Some((at, (y0, h0))), Some((y, h))) => at + 1 == out.lines.len() && (y - y0).abs() <= 1.6 * h.max(h0),
-                _ => false,
-            };
-            if joins && let Some(line) = out.lines.last_mut().filter(|l| l.chars().count() < 240) {
-                line.pop(); // the closing quote
-                line.push(' ');
-                line.push_str(&clip(name));
-                line.push('"');
-            } else {
-                out.lines.push(format!("  text \"{}\"", clip(name)));
-            }
-            out.last_text = here.map(|r| (out.lines.len() - 1, r));
-        } else {
-            out.lines.push(format!("  {role} \"{}\"", clip(name)));
-            if role != "dialog" {
-                spoken_for.extend(children(n));
-            }
-        }
-    }
-}
-
 /// Ids of the frames inside a frame tree, the root left out.
 fn child_frame_ids(tree: &Value, out: &mut Vec<String>) {
     for child in tree["childFrames"].as_array().into_iter().flatten() {
@@ -385,46 +213,6 @@ fn child_frame_ids(tree: &Value, out: &mut Vec<String>) {
         }
         child_frame_ids(child, out);
     }
-}
-
-/// The page as compact text in reading order. Controls an agent can act on
-/// carry an id in brackets; the id is what `act` takes. Only what is on screen
-/// is listed. Embedded frames are read too: one sitting over the middle of the
-/// screen (a consent dialog, usually) comes first, the rest after the page.
-pub async fn look(s: &Session) -> anyhow::Result<Value> {
-    accept_banners(s).await;
-    let page = info(s).await?;
-    let height = page["viewport"]["height"].as_f64().unwrap_or(800.0);
-    let width = page["viewport"]["width"].as_f64().unwrap_or(1280.0);
-    let Frames { same_site, elsewhere: placed } = frames(s, width, height).await;
-    let mut out = Reading { lines: Vec::new(), said: Default::default(), controls: 0, full: false, last_text: None, secrets: s.held_secrets().await };
-
-    let header = |p: &Placed| {
-        let title = if p.frame.title.trim().is_empty() { "embedded frame" } else { p.frame.title.trim() };
-        format!("  frame \"{}\"{}", clip(title), if p.central { " (on top of the page)" } else { "" })
-    };
-    for p in placed.iter().filter(|p| p.central) {
-        out.lines.push(header(p));
-        read_tree(s, Some(p), None, height, &mut out).await;
-    }
-    read_tree(s, None, None, height, &mut out).await;
-    // Frames from the page's own site share its process, and its node ids.
-    for id in &same_site {
-        read_tree(s, None, Some(id), height, &mut out).await;
-    }
-    for p in placed.iter().filter(|p| !p.central) {
-        let before = out.lines.len();
-        out.lines.push(header(p));
-        read_tree(s, Some(p), None, height, &mut out).await;
-        if out.lines.len() == before + 1 {
-            out.lines.pop(); // nothing readable in it (an ad, a tracker)
-        }
-    }
-
-    let notes: Vec<String> = std::mem::take(&mut *s.notes.lock().await);
-    let text = out.lines.join("\n");
-    let text = super::login::hide_in(&text, &out.secrets);
-    Ok(s.hide(json!({ "url": page["url"], "title": page["title"], "controls": out.controls, "bytes": text.len(), "text": text, "notes": notes })).await)
 }
 
 /// Finds a cookie or consent banner's accept button in one document and clicks
@@ -456,20 +244,21 @@ const ACCEPT_BANNER: &str = r#"(() => {
 
 /// Accepts a cookie or consent banner if one is showing, in the page or in a
 /// frame on it, and leaves a note saying so.
-async fn accept_banners(s: &Session) {
+pub(super) async fn accept_banners(s: &Session) {
     if !s.accept_cookie_banners {
         return;
     }
     let mut events = s.cdp.subscribe();
     if let Some(label) = accept_banner(s).await {
         tracing::info!(session = s.id, label, "cookie banner accepted");
-        s.notes.lock().await.push(format!("A cookie banner was accepted for you (\"{}\").", clip(&label)));
+        s.notes.lock().await.push(format!("A cookie banner was accepted for you (\"{}\").", super::view::clip(&label)));
         // Some sites put consent on a page of its own and send you on once you accept. If
         // that is happening, wait for where it lands; otherwise just let the banner go.
+        let tab = s.target();
         let leaving = tokio::time::timeout(Duration::from_millis(600), async {
             loop {
                 match events.recv().await {
-                    Ok(e) if e.method == "Page.frameStartedLoading" && e.session_id.as_deref() == Some(s.target.as_str()) => break true,
+                    Ok(e) if e.method == "Page.frameStartedLoading" && e.session_id.as_deref() == Some(tab.as_str()) => break true,
                     Ok(_) | Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
                     Err(_) => break false,
                 }
@@ -511,13 +300,6 @@ async fn accept_banner(s: &Session) -> Option<String> {
     None
 }
 
-/// Whether an element is a password or one-time-code field.
-async fn secret_field(s: &Session, frame: Option<&str>, node: i64) -> bool {
-    let Ok(d) = s.call_in(frame, "DOM.describeNode", json!({ "backendNodeId": node })).await else { return true };
-    let attrs: Vec<&str> = d["node"]["attributes"].as_array().map(|a| a.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
-    attrs.chunks(2).any(|p| super::snapshot::is_secret_attr(p[0], p.get(1).copied().unwrap_or("")))
-}
-
 /// Where an id from `look` points now.
 struct Target {
     /// The frame's CDP session; None for the page itself.
@@ -541,10 +323,14 @@ async fn frame_origin(s: &Session, t: &Target) -> anyhow::Result<(f64, f64, Opti
     Ok((f(0), f(1), Some(owner)))
 }
 
-/// The element's centre on screen, after scrolling it into view.
-async fn centre(s: &Session, t: &Target) -> anyhow::Result<(f64, f64, Option<i64>)> {
+/// The element's centre on screen, after scrolling it into view: only as far as needed,
+/// or to the top, middle or bottom of the screen.
+async fn centre(s: &Session, t: &Target, at: Option<&str>) -> anyhow::Result<(f64, f64, Option<i64>)> {
     let frame = t.frame.as_deref();
-    s.call_in(frame, "DOM.scrollIntoViewIfNeeded", json!({ "backendNodeId": t.node })).await?;
+    match at {
+        None => _ = s.call_in(frame, "DOM.scrollIntoViewIfNeeded", json!({ "backendNodeId": t.node })).await?,
+        Some(block) => _ = ask(s, frame, t.node, "function(block) { this.scrollIntoView({ block, inline: 'nearest' }); }", json!([{ "value": block }])).await?,
+    }
     let m = s.call_in(frame, "DOM.getBoxModel", json!({ "backendNodeId": t.node })).await?;
     let q = m["model"]["content"].as_array().cloned().unwrap_or_default();
     let f = |i: usize| q.get(i).and_then(Value::as_f64).unwrap_or(0.0);
@@ -554,24 +340,42 @@ async fn centre(s: &Session, t: &Target) -> anyhow::Result<(f64, f64, Option<i64
 
 /// Run on an element: null when it is the top thing at its own centre (through
 /// shadow roots and same-site frames), else a few words for what is on top.
-const ON_TOP_AT_CENTRE: &str = r#"function() {
+/// With "close", the button that closes what is on top, when it has one.
+const ON_TOP_AT_CENTRE: &str = r#"function(mode) {
   const up = n => n.parentNode || n.host || null;
   const within = (t, el) => { for (let n = t; n; n = up(n)) if (n === el) return true; return false; };
-  const say = t => t.tagName === 'IFRAME' ? 'an embedded frame' : 'a <' + t.tagName.toLowerCase() + '>';
-  let el = this, doc = el.ownerDocument;
+  // The outermost thing around t that stays put on screen: a banner, a dialog, a sticky header.
+  const pinned = t => { let o = null; for (let n = t; n; n = up(n)) if (n.nodeType === 1 && /^(fixed|sticky)$/.test(getComputedStyle(n).position)) o = n; return o; };
+  const words = n => (n.getAttribute('aria-label') || n.innerText || n.title || '').trim().split('\n')[0].replace(/\s+/g, ' ').slice(0, 60);
+  const say = t => {
+    if (t.tagName === 'IFRAME') return 'an embedded frame';
+    const o = pinned(t);
+    if (!o) return 'a <' + t.tagName.toLowerCase() + '>';
+    const name = words(o.matches('[aria-label]') ? o : o.querySelector('[role=dialog][aria-label], h1, h2, h3, [role=heading]') || o);
+    return name ? 'something fixed to the screen ("' + name + '")' : 'something fixed to the screen';
+  };
+  const CLOSE = /^(close|dismiss|no,? thanks|not now|maybe later|skip|hide|collapse|×|✕|x)\b/i;
+  const closer = t => {
+    const o = pinned(t);
+    return o && [...o.querySelectorAll('button, a, [role=button]')].find(b => b.getClientRects().length && CLOSE.test(words(b))) || null;
+  };
+  let el = this, doc = el.ownerDocument, first = true;
   const r = el.getBoundingClientRect();
   let x = r.left + r.width / 2, y = r.top + r.height / 2;
   for (;;) {
+    // The shadow roots the element sits in, closed ones too: from inside, each is its root node.
+    const roots = new Map();
+    for (let root = el.getRootNode(); root instanceof ShadowRoot; root = root.host.getRootNode()) roots.set(root.host, root);
     let t = doc.elementFromPoint(x, y);
-    while (t && t.shadowRoot) { const d = t.shadowRoot.elementFromPoint(x, y); if (!d || d === t) break; t = d; }
-    if (!t) return 'OFFSCREEN';
-    if (!within(t, el)) return say(t);
+    for (;;) { const sr = t && (t.shadowRoot || roots.get(t)); const d = sr && sr.elementFromPoint(x, y); if (!d || d === t) break; t = d; }
+    if (!t) return mode === 'close' ? null : 'OFFSCREEN';
+    if (!within(t, el)) return mode === 'close' ? (first ? closer(t) : null) : say(t);
     let holder = null;
     try { holder = doc.defaultView.frameElement; } catch (e) {}
     if (!holder) return null;
     const fr = holder.getBoundingClientRect();
     x += fr.left + holder.clientLeft; y += fr.top + holder.clientTop;
-    el = holder; doc = holder.ownerDocument;
+    el = holder; doc = holder.ownerDocument; first = false;
   }
 }"#;
 
@@ -598,7 +402,43 @@ async fn covered_by(s: &Session, t: &Target, x: f64, y: f64, owner: Option<i64>)
     {
         return Ok(Some(what));
     }
-    ask(s, t.frame.as_deref(), t.node, ON_TOP_AT_CENTRE, json!([])).await
+    ask(s, t.frame.as_deref(), t.node, ON_TOP_AT_CENTRE, json!([{ "value": "say" }])).await
+}
+
+/// The button that closes what covers the target, as `[id name]`, when there is one.
+async fn closer(s: &Session, t: &Target) -> Option<String> {
+    let frame = t.frame.as_deref();
+    let obj = s.call_in(frame, "DOM.resolveNode", json!({ "backendNodeId": t.node })).await.ok()?;
+    let r = s
+        .call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": obj["object"]["objectId"], "functionDeclaration": ON_TOP_AT_CENTRE, "arguments": [{ "value": "close" }] }))
+        .await
+        .ok()?;
+    let found = r["result"]["objectId"].as_str()?;
+    let node = s.call_in(frame, "DOM.describeNode", json!({ "objectId": found })).await.ok()?["node"]["backendNodeId"].as_i64()?;
+    let name = ask(s, frame, node, "function() { return (this.getAttribute('aria-label') || this.innerText || this.title || '').trim(); }", json!([])).await.ok()??;
+    let id = s.elements.lock().await.id_for(frame, node, None);
+    Some(format!("[{id} {}]", super::view::clip(&name)))
+}
+
+/// Run on an element: resolves once its box is the same two frames apart (it has stopped
+/// moving), or after a couple of seconds. A frame that never comes counts as still.
+const STEADY: &str = r#"async function() {
+  const box = () => { const r = this.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].join(); };
+  const frame = () => new Promise(done => { requestAnimationFrame(() => done()); setTimeout(done, 50); });
+  for (let i = 0; i < 20; i++) {
+    const before = box();
+    await frame();
+    await frame();
+    if (box() === before) return true;
+  }
+  return false;
+}"#;
+
+/// Waits for the target to stop moving, as an animation or a page still laying itself out moves it.
+async fn steady(s: &Session, t: &Target) {
+    let frame = t.frame.as_deref();
+    let Ok(obj) = s.call_in(frame, "DOM.resolveNode", json!({ "backendNodeId": t.node })).await else { return };
+    let _ = s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": obj["object"]["objectId"], "functionDeclaration": STEADY, "awaitPromise": true, "returnByValue": true })).await;
 }
 
 /// Result of an action: `{ ok: true, url, title }`, or `{ ok: false, error }` when the page refused it.
@@ -611,27 +451,59 @@ async fn done(s: &Session) -> anyhow::Result<Value> {
     Ok(json!({ "ok": true, "url": page["url"], "title": page["title"] }))
 }
 
-/// A real mouse click at the element's centre. Refused when something else is on top of it.
-pub async fn click(s: &Session, id: i64) -> anyhow::Result<Value> {
+const GONE: &str = "No element with that id is on the page. Look again.";
+
+/// Where to put the mouse for the control `id`: its centre on screen, scrolled into view.
+/// Err is the refusal to give back when it is gone, off screen or covered.
+async fn aim(s: &Session, id: i64) -> anyhow::Result<Result<((f64, f64), Target), Value>> {
     accept_banners(s).await;
-    const GONE: &str = "No element with that id is on the page. Look again.";
-    let Some(t) = target(s, id).await else { return Ok(refused(GONE)) };
-    let Ok((x, y, owner)) = centre(s, &t).await else { return Ok(refused(GONE)) };
-    match covered_by(s, &t, x, y, owner).await?.as_deref() {
-        Some("OFFSCREEN") => return Ok(refused("This element is off screen and the page would not scroll to it. A dialog may have locked the page: deal with that first.")),
-        Some(what) => return Ok(s.hide(refused(format!("covered: {what} is on top of this element"))).await),
-        None => {}
+    let Some(t) = target(s, id).await else { return Ok(Err(refused(GONE))) };
+    if centre(s, &t, None).await.is_err() {
+        return Ok(Err(refused(GONE)));
     }
-    let mut events = s.cdp.subscribe();
-    // Sent to the page, at a point on screen: the browser passes it down to whichever frame is there.
-    for kind in ["mouseMoved", "mousePressed", "mouseReleased"] {
-        s.call("Input.dispatchMouseEvent", json!({ "type": kind, "x": x, "y": y, "button": "left", "buttons": if kind == "mousePressed" { 1 } else { 0 }, "clickCount": 1 })).await?;
+    steady(s, &t).await;
+    let Ok((mut x, mut y, owner)) = centre(s, &t, None).await else { return Ok(Err(refused(GONE))) };
+    let mut cover = covered_by(s, &t, x, y, owner).await?;
+    // Something fixed to the screen, a header or a banner, may cover it where it landed: try it elsewhere on screen.
+    for at in ["start", "center", "end"] {
+        if cover.is_none() || cover.as_deref() == Some("OFFSCREEN") {
+            break;
+        }
+        let Ok(moved) = centre(s, &t, Some(at)).await else { return Ok(Err(refused(GONE))) };
+        (x, y) = (moved.0, moved.1);
+        cover = covered_by(s, &t, x, y, owner).await?;
     }
-    // If the click started a navigation, wait for the new page before answering.
+    Ok(match cover.as_deref() {
+        Some("OFFSCREEN") => Err(refused("This element is off screen and the page would not scroll to it. A dialog may have locked the page: deal with that first.")),
+        Some(what) => {
+            let close = closer(s, &t).await.map(|c| format!(" Close it with {c} first.")).unwrap_or_default();
+            Err(s.hide(refused(format!("covered: {what} is on top of this element.{close}"))).await)
+        }
+        None => Ok(((x, y), t)),
+    })
+}
+
+/// Moves the mouse onto the target. Moving it can change the page (a menu the mouse
+/// leaves closes, and what was below it moves up): if the target moved, follow it.
+async fn reach(s: &Session, (at, t): ((f64, f64), Target)) -> anyhow::Result<(f64, f64)> {
+    let mut at = at;
+    for _ in 0..3 {
+        mouse(s, "mouseMoved", at, false).await?;
+        match centre(s, &t, None).await {
+            Ok((x, y, _)) if (x - at.0).abs() > 1.0 || (y - at.1).abs() > 1.0 => at = (x, y),
+            _ => break,
+        }
+    }
+    Ok(at)
+}
+
+/// Waits for what an action set off: a new page if one started loading, else the page settling.
+async fn after_action(s: &Session, mut events: tokio::sync::broadcast::Receiver<trased_cdp::Event>) {
+    let tab = s.target();
     let navigating = tokio::time::timeout(Duration::from_millis(400), async {
         loop {
             match events.recv().await {
-                Ok(e) if e.method == "Page.frameStartedLoading" && e.session_id.as_deref() == Some(s.target.as_str()) => break true,
+                Ok(e) if e.method == "Page.frameStartedLoading" && e.session_id.as_deref() == Some(tab.as_str()) => break true,
                 Ok(_) | Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
                 Err(_) => break false,
             }
@@ -642,9 +514,383 @@ pub async fn click(s: &Session, id: i64) -> anyhow::Result<Value> {
     if navigating {
         wait_for_load(s, events, LOAD_TIMEOUT, None).await;
         accept_banners(s).await;
+    } else {
+        settle(s).await;
     }
+}
+
+async fn mouse(s: &Session, kind: &str, (x, y): (f64, f64), held: bool) -> anyhow::Result<()> {
+    // Sent to the page, at a point on screen: the browser passes it down to whichever frame is there.
+    let button = if held || kind != "mouseMoved" { "left" } else { "none" };
+    s.call("Input.dispatchMouseEvent", json!({ "type": kind, "x": x, "y": y, "button": button, "buttons": if held { 1 } else { 0 }, "clickCount": 1 })).await?;
+    Ok(())
+}
+
+/// A real mouse click at the element's centre. Refused when something else is on top of it.
+pub async fn click(s: &Session, id: i64) -> anyhow::Result<Value> {
+    let aimed = match aim(s, id).await? {
+        Ok(aimed) => aimed,
+        Err(refusal) => return Ok(refusal),
+    };
+    let events = s.cdp.subscribe();
+    let at = reach(s, aimed).await?;
+    mouse(s, "mousePressed", at, true).await?;
+    mouse(s, "mouseReleased", at, false).await?;
+    after_action(s, events).await;
     done(s).await
 }
+
+/// The mouse moved over the element's centre, and left there.
+pub async fn hover(s: &Session, id: i64) -> anyhow::Result<Value> {
+    let aimed = match aim(s, id).await? {
+        Ok(aimed) => aimed,
+        Err(refusal) => return Ok(refusal),
+    };
+    reach(s, aimed).await?;
+    settle(s).await;
+    done(s).await
+}
+
+/// Where to drop what is dragged.
+pub enum Onto<'a> {
+    /// A control, by its id.
+    Id(i64),
+    /// Words shown on the page, for a spot with no control (an empty column, a heading).
+    Words(&'a str),
+}
+
+/// Finds words shown on the page (in the document and its open shadow roots) and gives the centre
+/// on screen of what shows them, brought into view first when `show`. Null when nothing shows them.
+const FIND_WORDS: &str = r#"(function(words, show) {
+  const norm = s => (s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const w = norm(words);
+  if (!w) return null;
+  const seen = el => el && el.checkVisibility();
+  let found = null;
+  const roots = [document];
+  for (let i = 0; i < roots.length && !found; i++) {
+    const walk = document.createTreeWalker(roots[i], NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      if (n.nodeType === 1) { if (n.shadowRoot) roots.push(n.shadowRoot); continue; }
+      if (norm(n.nodeValue).includes(w) && seen(n.parentElement)) { found = n.parentElement; break; }
+    }
+  }
+  // Words split across elements: the innermost visible element that shows them all.
+  if (!found) found = [...document.querySelectorAll('body *')].find(el => seen(el) && norm(el.innerText).includes(w) && ![...el.children].some(c => norm(c.innerText).includes(w)));
+  if (!found) return null;
+  if (show) found.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  const r = found.getBoundingClientRect();
+  return [r.left + r.width / 2, r.top + r.height / 2];
+})"#;
+
+/// Where on screen to drop, brought into view first when `show`. None when it isn't on the page.
+async fn drop_spot(s: &Session, to: &Onto<'_>, show: bool) -> anyhow::Result<Option<(f64, f64)>> {
+    match to {
+        Onto::Id(id) => {
+            let Some(t) = target(s, *id).await else { return Ok(None) };
+            if show {
+                return Ok(centre(s, &t, None).await.ok().map(|(x, y, _)| (x, y)));
+            }
+            Ok(s.call_in(t.frame.as_deref(), "DOM.getBoxModel", json!({ "backendNodeId": t.node })).await.ok().map(|m| {
+                let q = &m["model"]["content"];
+                let f = |i: usize| q[i].as_f64().unwrap_or(0.0);
+                ((f(0) + f(4)) / 2.0, (f(1) + f(5)) / 2.0)
+            }))
+        }
+        Onto::Words(words) => {
+            let r = s.call("Runtime.evaluate", json!({ "expression": format!("{FIND_WORDS}({}, {show})", json!(words)), "returnByValue": true })).await?;
+            Ok(r["result"]["value"].as_array().and_then(|p| Some((p.first()?.as_f64()?, p.get(1)?.as_f64()?))))
+        }
+    }
+}
+
+/// Drags the element `id` onto `to` with the mouse, scrolling with it held when the drop is
+/// off screen. A page that uses the browser's own drag and drop gets its drag events; one that
+/// follows the mouse gets the moves.
+pub async fn drag(s: &Session, id: i64, to: Onto<'_>) -> anyhow::Result<Value> {
+    let aimed = match aim(s, id).await? {
+        Ok(aimed) => aimed,
+        Err(refusal) => return Ok(refusal),
+    };
+    let Some(ahead) = drop_spot(s, &to, false).await? else {
+        return Ok(refused(match to {
+            Onto::Id(_) => "No element with the `to` id is on the page. Look again.".to_string(),
+            Onto::Words(words) => format!("Nothing on the page says \"{words}\"."),
+        }));
+    };
+    s.call("Input.setInterceptDrags", json!({ "enabled": true })).await?;
+    let mut at = aimed.0;
+    let dropped = drag_onto(s, aimed, &to, ahead, &mut at).await;
+    // Whatever happened, the button is let go where the mouse is and drags go back to the page.
+    let events = s.cdp.subscribe();
+    let released = mouse(s, "mouseReleased", at, false).await;
+    s.call("Input.setInterceptDrags", json!({ "enabled": false })).await?;
+    let dropped = dropped?;
+    released?;
+    if !dropped {
+        return Ok(refused("The place to drop it went off the page during the drag. Look again."));
+    }
+    after_action(s, events).await;
+    done(s).await
+}
+
+/// Picks up the dragged element, brings the drop into view and moves there, the button held,
+/// keeping `at` where the mouse is. False when the drop could not be found once picked up.
+async fn drag_onto(s: &Session, from: ((f64, f64), Target), to: &Onto<'_>, ahead: (f64, f64), at: &mut (f64, f64)) -> anyhow::Result<bool> {
+    let mut events = s.cdp.subscribe();
+    *at = reach(s, from).await?;
+    mouse(s, "mousePressed", *at, true).await?;
+    // Pages start a drag only once the mouse has moved a little way: a few steps towards the drop.
+    let (dx, dy) = (ahead.0 - at.0, ahead.1 - at.1);
+    let length = dx.hypot(dy).max(1.0);
+    let start = *at;
+    for i in 1..=4 {
+        let d = 4.0 * f64::from(i);
+        *at = (start.0 + dx / length * d, start.1 + dy / length * d);
+        mouse(s, "mouseMoved", *at, true).await?;
+    }
+    // The browser's own drag and drop, if the page started one: it is handed to us to finish.
+    let tab = s.target();
+    let data = tokio::time::timeout(Duration::from_millis(300), async {
+        loop {
+            match events.recv().await {
+                Ok(e) if e.method == "Input.dragIntercepted" && e.session_id.as_deref() == Some(tab.as_str()) => break Some(e.params["data"].clone()),
+                Ok(_) | Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
+                Err(_) => break None,
+            }
+        }
+    })
+    .await
+    .ok()
+    .flatten();
+    // With it held, scroll the drop into view, as a person would, then go to it in steps.
+    let Some(to_at) = drop_spot(s, to, true).await? else { return Ok(false) };
+    const STEPS: u32 = 10;
+    let start = *at;
+    for i in 1..=STEPS {
+        let f = f64::from(i) / f64::from(STEPS);
+        *at = (start.0 + (to_at.0 - start.0) * f, start.1 + (to_at.1 - start.1) * f);
+        mouse(s, "mouseMoved", *at, true).await?;
+    }
+    if let Some(data) = data {
+        for kind in ["dragEnter", "dragOver", "drop"] {
+            s.call("Input.dispatchDragEvent", json!({ "type": kind, "x": to_at.0, "y": to_at.1, "data": data })).await?;
+        }
+    }
+    Ok(true)
+}
+
+/// Run on a <select>: chooses the option that shows `want`, as a person picking it would.
+const CHOOSE: &str = r#"function(want) {
+  if (this.tagName !== 'SELECT') return { error: 'not a dropdown' };
+  if (this.disabled) return { error: 'disabled' };
+  const norm = s => (s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const w = norm(want), all = [...this.options], some = all.filter(o => norm(o.text).includes(w));
+  const o = all.find(o => norm(o.text) === w) || all.find(o => norm(o.value) === w) || (some.length === 1 && some[0]);
+  if (!o) return { error: some.length ? 'several' : 'no option', options: (some.length ? some : all).slice(0, 30).map(o => o.text.trim()) };
+  if (o.disabled || o.parentElement.disabled) return { error: 'disabled' };
+  this.focus();
+  for (const x of all) x.selected = x === o;
+  this.dispatchEvent(new Event('input', { bubbles: true }));
+  this.dispatchEvent(new Event('change', { bubbles: true }));
+  return { chosen: o.text.trim() };
+}"#;
+
+/// Chooses an option in a dropdown by the words it shows.
+pub async fn select(s: &Session, id: i64, option: &str) -> anyhow::Result<Value> {
+    let Some(t) = target(s, id).await else { return Ok(refused(GONE)) };
+    let frame = t.frame.as_deref();
+    let Ok(obj) = s.call_in(frame, "DOM.resolveNode", json!({ "backendNodeId": t.node })).await else { return Ok(refused(GONE)) };
+    let r = s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": obj["object"]["objectId"], "functionDeclaration": CHOOSE, "arguments": [{ "value": option }], "returnByValue": true })).await?;
+    let r = &r["result"]["value"];
+    match r["error"].as_str() {
+        Some("not a dropdown") => return Ok(refused("That isn't a dropdown list. If it opens a menu when clicked, click it, then click the option.")),
+        Some(error @ ("no option" | "several")) => {
+            let options: Vec<&str> = r["options"].as_array().into_iter().flatten().filter_map(Value::as_str).collect();
+            let which = if error == "several" { "Several options say" } else { "No option says" };
+            return Ok(s.hide(refused(format!("{which} \"{option}\": {}. Give the whole option.", options.join(" | ")))).await);
+        }
+        Some("disabled") => return Ok(refused("That can't be chosen: the page has it turned off.")),
+        _ => {}
+    }
+    settle(s).await;
+    done(s).await
+}
+
+/// Run on an object only `upload` can reach: adds the next piece of the file to it, in base64.
+const ADD_PIECE: &str = r#"function(data) {
+  let bytes;
+  if (Uint8Array.fromBase64) bytes = Uint8Array.fromBase64(data);
+  else { const bin = atob(data); bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); }
+  this.blob = new Blob([this.blob, bytes]);
+}"#;
+
+/// Run on a file field: gives it the file gathered in `held`, as choosing it from disk would.
+const GIVE_FILE: &str = r#"function(held, name, type) {
+  const dt = new DataTransfer();
+  dt.items.add(new File([held.blob], name, { type }));
+  this.files = dt.files;
+  this.dispatchEvent(new Event('input', { bubbles: true }));
+  this.dispatchEvent(new Event('change', { bubbles: true }));
+}"#;
+
+/// A file being fetched: the response to read it from, its name and media type.
+struct Fetching {
+    response: reqwest::Response,
+    name: String,
+    kind: String,
+}
+
+/// How many times a file's address may send `upload` on to another.
+const MAX_REDIRECTS: usize = 10;
+
+/// Starts fetching `url`. Redirects are followed here one at a time: every address on the way
+/// is checked as `open` checks one, and connected to only at the address that was checked.
+/// Err is why the file can't be had, for the agent.
+async fn fetch_file(s: &Session, url: &str, allow_private: bool) -> anyhow::Result<Result<Fetching, String>> {
+    // The site sees the browser's own name, as it would from the page.
+    let version = s.cdp.call("Browser.getVersion", json!({}), None).await?;
+    let agent = identity(&version).as_ref().unwrap_or(&version)["userAgent"].as_str().unwrap_or_default().to_string();
+    let mut at = url.to_string();
+    for _ in 0..=MAX_REDIRECTS {
+        let (url, addr) = match super::net::check(&at, allow_private).await {
+            Ok(checked) => checked,
+            Err(why) => return Ok(Err(format!("The file could not be fetched from {at}: {why}."))),
+        };
+        let mut client = reqwest::Client::builder().redirect(reqwest::redirect::Policy::none()).connect_timeout(Duration::from_secs(15)).read_timeout(Duration::from_secs(60)).user_agent(agent.as_str());
+        if let (Some(addr), Some(host)) = (addr, url.host_str()) {
+            client = client.resolve(host, addr);
+        }
+        let response = match client.build()?.get(url.clone()).send().await {
+            Ok(r) => r,
+            Err(e) => return Ok(Err(format!("The file could not be fetched: {e}."))),
+        };
+        let status = response.status();
+        if status.is_redirection()
+            && let Some(next) = response.headers().get(reqwest::header::LOCATION).and_then(|l| l.to_str().ok()).and_then(|l| url.join(l).ok())
+        {
+            at = next.to_string();
+            continue;
+        }
+        if !status.is_success() {
+            return Ok(Err(format!("The file could not be fetched: the site answered {}.", status.as_u16())));
+        }
+        let header = |name: reqwest::header::HeaderName| response.headers().get(name).and_then(|v| v.to_str().ok()).unwrap_or_default().to_string();
+        let name = header(reqwest::header::CONTENT_DISPOSITION)
+            .split(';')
+            .filter_map(|p| p.trim().strip_prefix("filename=").map(|v| v.trim_matches('"').to_string()))
+            .next()
+            .or_else(|| url.path_segments()?.next_back().filter(|n| !n.is_empty()).map(str::to_string))
+            .unwrap_or_else(|| "file".into());
+        let kind = header(reqwest::header::CONTENT_TYPE).split(';').next().unwrap_or_default().trim().to_string();
+        return Ok(Ok(Fetching { response, name, kind }));
+    }
+    Ok(Err(format!("The file could not be fetched: its address sent it on more than {MAX_REDIRECTS} times.")))
+}
+
+/// How much of the file goes to the page in one piece.
+const PIECE: usize = 8 << 20;
+
+/// Reads the fetched file into the field's document a piece at a time and gives it to the
+/// field. Only one piece is held here at once, so a file of any size passes through.
+async fn give_file(s: &Session, frame: Option<&str>, node: i64, mut file: Fetching) -> anyhow::Result<()> {
+    let field = s.call_in(frame, "DOM.resolveNode", json!({ "backendNodeId": node })).await?["object"]["objectId"].clone();
+    // An object nothing on the page holds a reference to: the pieces gather in it out of the page's reach.
+    let held = s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": field, "functionDeclaration": "function() { return { blob: new Blob() }; }" })).await?["result"]["objectId"].clone();
+    let given = async {
+        let mut piece = Vec::with_capacity(PIECE);
+        loop {
+            let chunk = file.response.chunk().await?;
+            if let Some(c) = &chunk {
+                piece.extend_from_slice(c);
+            }
+            if piece.len() >= PIECE || (chunk.is_none() && !piece.is_empty()) {
+                let data = base64::engine::general_purpose::STANDARD.encode(&piece);
+                piece.clear();
+                s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": held, "functionDeclaration": ADD_PIECE, "arguments": [{ "value": data }] })).await?;
+            }
+            if chunk.is_none() {
+                break;
+            }
+        }
+        s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": field, "functionDeclaration": GIVE_FILE, "arguments": [{ "objectId": held }, { "value": file.name }, { "value": file.kind }] })).await?;
+        anyhow::Ok(())
+    }
+    .await;
+    let _ = s.call_in(frame, "Runtime.releaseObject", json!({ "objectId": held })).await;
+    given
+}
+
+/// Run on an element: whether it is a file field.
+const IS_FILE_FIELD: &str = "function() { return this.tagName === 'INPUT' && this.type === 'file'; }";
+
+/// Gives a file field the file at `url`. `id` may be the field, or the button that opens it:
+/// that is clicked and the field it opens takes the file.
+pub async fn upload(s: &Session, id: i64, url: &str, allow_private: bool) -> anyhow::Result<Value> {
+    let Some(t) = target(s, id).await else { return Ok(refused(GONE)) };
+    let file = match fetch_file(s, url, allow_private).await? {
+        Ok(file) => file,
+        Err(why) => return Ok(refused(why)),
+    };
+    give_to(s, id, &t, file).await
+}
+
+/// Finds the field `id` stands for, and gives it the file.
+async fn give_to(s: &Session, id: i64, t: &Target, file: Fetching) -> anyhow::Result<Value> {
+    let field = if ask_bool(s, t.frame.as_deref(), t.node, IS_FILE_FIELD).await {
+        (t.frame.clone(), t.node)
+    } else {
+        // Most pages hide the field behind a button: click it and catch the file chooser it opens.
+        let mut events = s.cdp.subscribe();
+        // The chooser opens in the document the button is in: a frame from another site is a document of its own.
+        let frames: Vec<Option<&str>> = if t.frame.is_some() { vec![None, t.frame.as_deref()] } else { vec![None] };
+        for &f in &frames {
+            s.call_in(f, "Page.setInterceptFileChooserDialog", json!({ "enabled": true })).await?;
+        }
+        let clicked = click(s, id).await;
+        let opened = tokio::time::timeout(Duration::from_secs(2), async {
+            loop {
+                match events.recv().await {
+                    Ok(e) if e.method == "Page.fileChooserOpened" => break e.params["backendNodeId"].as_i64().map(|n| (e.session_id.clone(), n)),
+                    Ok(_) | Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
+                    Err(_) => break None,
+                }
+            }
+        })
+        .await
+        .ok()
+        .flatten();
+        for &f in &frames {
+            let _ = s.call_in(f, "Page.setInterceptFileChooserDialog", json!({ "enabled": false })).await;
+        }
+        let clicked = clicked?;
+        if clicked["ok"] == false {
+            return Ok(clicked);
+        }
+        let Some((session, node)) = opened else { return Ok(refused("That control didn't open a file chooser. Give `upload` the file field, or the button that opens one.")) };
+        // The chooser's field is in the page, or in a frame from another site with its own session.
+        let frame = session.filter(|f| *f != s.target());
+        (frame, node)
+    };
+    give_file(s, field.0.as_deref(), field.1, file).await?;
+    settle(s).await;
+    done(s).await
+}
+
+async fn ask_bool(s: &Session, frame: Option<&str>, node: i64, function: &str) -> bool {
+    let Ok(obj) = s.call_in(frame, "DOM.resolveNode", json!({ "backendNodeId": node })).await else { return false };
+    s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": obj["object"]["objectId"], "functionDeclaration": function, "returnByValue": true }))
+        .await
+        .is_ok_and(|r| r["result"]["value"] == true)
+}
+
+/// Run on an element: whether text can be typed into it. If so, its contents are selected, to be replaced.
+const TAKES_TEXT: &str = r#"function() {
+  const kinds = ['button', 'submit', 'reset', 'checkbox', 'radio', 'image', 'file', 'color', 'range', 'hidden'];
+  const ok = this.isContentEditable || this.tagName === 'TEXTAREA' || (this.tagName === 'INPUT' && !kinds.includes(this.type));
+  if (ok && this.select) this.select();
+  return ok;
+}"#;
 
 /// Replaces the field's contents with `text`, as typing would.
 pub async fn type_text(s: &Session, id: i64, text: &str) -> anyhow::Result<Value> {
@@ -654,23 +900,28 @@ pub async fn type_text(s: &Session, id: i64, text: &str) -> anyhow::Result<Value
     if s.call_in(frame, "DOM.focus", json!({ "backendNodeId": t.node })).await.is_err() {
         return Ok(refused(NOT_A_FIELD));
     }
-    replace_contents(s, frame, t.node, text).await?;
+    if !replace_contents(s, frame, t.node, text).await? {
+        return Ok(refused(NOT_A_FIELD));
+    }
     done(s).await
 }
 
-/// Selects what a focused field holds and types over it.
-async fn replace_contents(s: &Session, frame: Option<&str>, node: i64, text: &str) -> anyhow::Result<()> {
+/// Selects what a focused field holds and types over it. False, with nothing typed, when it can't take text.
+async fn replace_contents(s: &Session, frame: Option<&str>, node: i64, text: &str) -> anyhow::Result<bool> {
     let obj = s.call_in(frame, "DOM.resolveNode", json!({ "backendNodeId": node })).await?;
-    s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": obj["object"]["objectId"], "functionDeclaration": "function(){ if (this.select) this.select(); }" }))
-        .await?;
+    let field = s.call_in(frame, "Runtime.callFunctionOn", json!({ "objectId": obj["object"]["objectId"], "functionDeclaration": TAKES_TEXT, "returnByValue": true })).await?;
+    if field["result"]["value"] != true {
+        return Ok(false);
+    }
     s.call_in(frame, "Input.insertText", json!({ "text": text })).await?;
-    Ok(())
+    Ok(true)
 }
 
 /// Types into a field of the page's own document, by node. Used for logins, which are never typed into a frame from another site.
 pub async fn put(s: &Session, node: i64, text: &str) -> anyhow::Result<()> {
     s.call("DOM.focus", json!({ "backendNodeId": node })).await?;
-    replace_contents(s, None, node, text).await
+    anyhow::ensure!(replace_contents(s, None, node, text).await?, "that field can't take text");
+    Ok(())
 }
 
 /// Whether a node is a password field right now: nothing else is given a stored password.

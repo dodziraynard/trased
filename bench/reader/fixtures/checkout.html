@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Checkout</title>
+<style>body{font:16px system-ui;margin:40px;max-width:720px} iframe{border:1px solid #ccc;width:100%;height:320px}</style></head>
+<body>
+<h1>Checkout</h1>
+<p>Order total: £42.50</p>
+<!-- The card form comes from another site (localhost vs 127.0.0.1), so Chrome renders it in its own process. -->
+<iframe title="Example Pay" src="http://localhost:{port}/pay.html"></iframe>
+<p><a href="/basket.html">Back to basket</a></p>
+</body>
+</html>

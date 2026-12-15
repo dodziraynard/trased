@@ -1,0 +1,309 @@
+{
+  "coverage": {
+    "firstLook": 440,
+    "served": [
+      {
+        "url": "https://html.duckduckgo.com/html/?q=rust+async+runtime",
+        "title": "rust async runtime at DuckDuckGo"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Fundamentals of Asynchronous Programming: Async, Await",
+        "found": true
+      },
+      {
+        "fact": "The Async Ecosystem - Asynchronous Programming",
+        "found": true
+      },
+      {
+        "fact": "Rust Async Runtimes: Tokio vs async-std",
+        "found": true
+      },
+      {
+        "fact": "Async in depth | Tokio -",
+        "found": true
+      },
+      {
+        "fact": "GitHub - smol-rs/smol: A small and",
+        "found": true
+      },
+      {
+        "fact": "Applying Concurrency with Async - The",
+        "found": false
+      },
+      {
+        "fact": "The State of Async Rust: Runtimes",
+        "found": false
+      },
+      {
+        "fact": "Rust Concurrency: When to Use (and",
+        "found": false
+      },
+      {
+        "fact": "Tokio - An asynchronous Rust runtime",
+        "found": true
+      },
+      {
+        "fact": "Tokio vs async-std vs smol in",
+        "found": false
+      },
+      {
+        "fact": "That is exactly what",
+        "found": true
+      },
+      {
+        "fact": "with 150M monthly downloads. This guide compares Tokio,",
+        "found": false
+      },
+      {
+        "fact": "for writing reliable asynchronous applications with",
+        "found": true
+      },
+      {
+        "fact": "A small and fast",
+        "found": true
+      },
+      {
+        "fact": "decides which task to check. (In practice, the",
+        "found": false
+      },
+      {
+        "fact": "-agnostic fashion requires conditional compilation, compatibility layers and",
+        "found": false
+      },
+      {
+        "fact": "are extremely useful in a variety of scenarios,",
+        "found": false
+      },
+      {
+        "fact": "for writing reliable asynchronous applications with",
+        "found": true
+      },
+      {
+        "fact": "/ await but ships no executor, so every",
+        "found": false
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Fundamentals of Asynchronous Programming: Async, Await"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The Async Ecosystem - Asynchronous Programming"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Rust Async Runtimes: Tokio vs async-std"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Async in depth | Tokio -"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "GitHub - smol-rs/smol: A small and"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Applying Concurrency with Async - The"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "The State of Async Rust: Runtimes"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Rust Concurrency: When to Use (and"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Tokio - An asynchronous Rust runtime"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Tokio vs async-std vs smol in"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Next"
+        },
+        "found": false
+      }
+    ],
+    "tokens": 440,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 440,
+        "ms": 1026,
+        "error": false,
+        "view": true,
+        "text": "session_id: 8Pqd2lx9JkNfjL2P\nurl: https://html.duckduckgo.com/html/?q=rust+async+runtime\ntitle: rust async runtime at DuckDuckGo\n\n[39] link \"DuckDuckGo\"\n[6] textbox \"\" value=\"rust async runtime\"\n[42] button \"\"\n[7] combobox \"\" value=\"All Regions\"\n[8] combobox \"\" value=\"Any Time\"\n[270] link \"Fundamentals of Asynchronous Programming: Async, Await ... - Learn Rust\"\n[274] link \"\"\n[276] link \"doc.rust-lang.org/book/ch17-00-async-await.html\"\n[277] link \"That is exactly what Rust's async (short for asynchronous) abstraction gives us.…\"\n[288] link \"The Async Ecosystem - Asynchronous Programming in Rust\"\n[292] link \"\"\n[294] link \"rust-lang.github.io/async-book/08_ecosystem/00_chapter.html\"\n[295] link \"Learn about async runtimes, libraries, and traits for writing and executing asyn…\"\n[306] link \"Rust Async Runtimes: Tokio vs async-std vs smol 2026 | Rustify\"\n[310] link \"\"\n[312] link \"rustify.rs/articles/rust-async-runtimes-tokio-vs-async-std-2026\"\n[313] link \"Tokio dominates async Rust with 150M monthly downloads. This guide compares Toki…\"\n[321] link \"Async in depth | Tokio - An asynchronous Rust runtime\"\n[325] link \"\"\n[327] link \"tokio.rs/tokio/tutorial/async\"\n[328] link \"Tokio is a runtime for writing reliable asynchronous applications with Rust. It …\"\n[335] link \"GitHub - smol-rs/smol: A small and fast async runtime for Rust\"\n[339] link \"\"\n[341] link \"github.com/smol-rs/smol\"\n[342] link \"A small and fast async runtime for Rust. Contribute to smol-rs/smol development …\""
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 5301
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 968
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "navigate",
+        "ok": true,
+        "note": "",
+        "tokens": 444
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 311
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": false,
+        "note": "not found",
+        "tokens": 311
+      }
+    ],
+    "success": false,
+    "finalUrls": [
+      "https://html.duckduckgo.com/html/",
+      "about:blank"
+    ],
+    "tokens": 7791,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 456,
+        "ms": 995,
+        "error": false,
+        "view": true,
+        "text": "session_id: uErOXnrmFfbekHjh\nurl: https://html.duckduckgo.com/html/?q=rust+async+runtime\ntitle: rust async runtime at DuckDuckGo\n\n[40] link \"DuckDuckGo\"\n[6] textbox \"\" value=\"rust async runtime\"\n[43] button \"\"\n[7] combobox \"\" value=\"All Regions\"\n[8] combobox \"\" value=\"Any Time\"\n[271] link \"Fundamentals of Asynchronous Programming: Async, Await ... - Learn Rust\"\n[275] link \"\"\n[277] link \"doc.rust-lang.org/book/ch17-00-async-await.html\"\n[278] link \"That is exactly what Rust's async (short for asynchronous) abstraction gives us.…\"\n[289] link \"The Async Ecosystem - Asynchronous Programming in Rust\"\n[293] link \"\"\n[295] link \"rust-lang.github.io/async-book/08_ecosystem/00_chapter.html\"\n[296] link \"Rust标准库不提供异步运行时，社区提供Tokio、async-std、smol等流行运行时，它们通常包含反应器和执行器。\"\n[301] link \"Rust Async Runtimes: Tokio vs async-std vs smol 2026 | Rustify\"\n[305] link \"\"\n[307] link \"rustify.rs/articles/rust-async-runtimes-tokio-vs-async-std-2026\"\n[308] link \"Tokio dominates async Rust with 150M monthly downloads. This guide compares Toki…\"\n[316] link \"Async in depth | Tokio - An asynchronous Rust runtime\"\n[320] link \"\"\n[322] link \"tokio.rs/tokio/tutorial/async\"\n[10] link \"Tokio is a runtime for writing reliable asynchronous applications with Rust. It …\"\n[330] link \"GitHub - smol-rs/smol: A small and fast async runtime for Rust\"\n[333] link \"\"\n[335] link \"github.com/smol-rs/smol\"\n[336] link \"A small and fast async runtime for Rust. Contribute to smol-rs/smol development …\""
+      },
+      {
+        "step": 2,
+        "tool": "observe",
+        "tokens": 456,
+        "ms": 29,
+        "error": false,
+        "view": true,
+        "text": "session_id: uErOXnrmFfbekHjh\nurl: https://html.duckduckgo.com/html/?q=rust+async+runtime\ntitle: rust async runtime at DuckDuckGo\n\n[40] link \"DuckDuckGo\"\n[6] textbox \"\" value=\"rust async runtime\"\n[43] button \"\"\n[7] combobox \"\" value=\"All Regions\"\n[8] combobox \"\" value=\"Any Time\"\n[271] link \"Fundamentals of Asynchronous Programming: Async, Await ... - Learn Rust\"\n[275] link \"\"\n[277] link \"doc.rust-lang.org/book/ch17-00-async-await.html\"\n[278] link \"That is exactly what Rust's async (short for asynchronous) abstraction gives us.…\"\n[289] link \"The Async Ecosystem - Asynchronous Programming in Rust\"\n[293] link \"\"\n[295] link \"rust-lang.github.io/async-book/08_ecosystem/00_chapter.html\"\n[296] link \"Rust标准库不提供异步运行时，社区提供Tokio、async-std、smol等流行运行时，它们通常包含反应器和执行器。\"\n[301] link \"Rust Async Runtimes: Tokio vs async-std vs smol 2026 | Rustify\"\n[305] link \"\"\n[307] link \"rustify.rs/articles/rust-async-runtimes-tokio-vs-async-std-2026\"\n[308] link \"Tokio dominates async Rust with 150M monthly downloads. This guide compares Toki…\"\n[316] link \"Async in depth | Tokio - An asynchronous Rust runtime\"\n[320] link \"\"\n[322] link \"tokio.rs/tokio/tutorial/async\"\n[10] link \"Tokio is a runtime for writing reliable asynchronous applications with Rust. It …\"\n[330] link \"GitHub - smol-rs/smol: A small and fast async runtime for Rust\"\n[333] link \"\"\n[335] link \"github.com/smol-rs/smol\"\n[336] link \"A small and fast async runtime for Rust. Contribute to smol-rs/smol development …\""
+      },
+      {
+        "step": 2,
+        "tool": "read",
+        "tokens": 4845,
+        "ms": 9,
+        "error": false,
+        "view": true,
+        "text": "url: https://html.duckduckgo.com/html/?q=rust+async+runtime\ntitle: rust async runtime at DuckDuckGo\n\n[](https://html.duckduckgo.com/html/)\n\n## [Fundamentals of Asynchronous Programming: Async, Await ... - Learn Rust](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fdoc.rust%2Dlang.org%2Fbook%2Fch17%2D00%2Dasync%2Dawait.html\\&rut=41875cfc427952dad2b7fb689135f2d04acddd92aa26dcf8fb06c6e6eb2c5067)\n\n [ ![](https://external-content.duckduckgo.com/ip3/doc.rust-lang.org.ico) ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fdoc.rust%2Dlang.org%2Fbook%2Fch17%2D00%2Dasync%2Dawait.html\\&rut=41875cfc427952dad2b7fb689135f2d04acddd92aa26dcf8fb06c6e6eb2c5067) [ doc.rust-lang.org/book/ch17-00-async-await.html ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fdoc.rust%2Dlang.org%2Fbook%2Fch17%2D00%2Dasync%2Dawait.html\\&rut=41875cfc427952dad2b7fb689135f2d04acddd92aa26dcf8fb06c6e6eb2c5067) \n\n[That is exactly what **Rust's** **async** (short for asynchronous) abstraction gives us. In this chapter, you'll learn all about **async** as we cover the following topics: How to use **Rust's** **async** and await syntax and execute asynchronous functions with a **runtime** How to use the **async** model to solve some of the same challenges we looked at in Chapter 16](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fdoc.rust%2Dlang.org%2Fbook%2Fch17%2D00%2Dasync%2Dawait.html\\&rut=41875cfc427952dad2b7fb689135f2d04acddd92aa26dcf8fb06c6e6eb2c5067)\n\n## [The Async Ecosystem - Asynchronous Programming in Rust](https://duckduckgo.com/l/?uddg=https%3A%2F%2Frust%2Dlang.github.io%2Fasync%2Dbook%2F08_ecosystem%2F00_chapter.html\\&rut=60a51fefec0afb113f8a0638133bed94dc8d28c76e0ed165f23eb51671798f61)\n\n [ ![](https://external-content.duckduckgo.com/ip3/rust-lang.github.io.ico) ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Frust%2Dlang.github.io%2Fasync%2Dbook%2F08_ecosystem%2F00_chapter.html\\&rut=60a51fefec0afb113f8a0638133bed94dc8d28c76e0ed165f23eb51671798f61) [ rust-lang.github.io/async-book/08\\_ecosystem/00\\_chapter.html ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Frust%2Dlang.github.io%2Fasync%2Dbook%2F08_ecosystem%2F00_chapter.html\\&rut=60a51fefec0afb113f8a0638133bed94dc8d28c76e0ed165f23eb51671798f61) \n\n[Rust标准库不提供异步运行时，社区提供Tokio、async-std、smol等流行运行时，它们通常包含反应器和执行器。](https://duckduckgo.com/l/?uddg=https%3A%2F%2Frust%2Dlang.github.io%2Fasync%2Dbook%2F08_ecosystem%2F00_chapter.html\\&rut=60a51fefec0afb113f8a0638133bed94dc8d28c76e0ed165f23eb51671798f61)\n\n## [Rust Async Runtimes: Tokio vs async-std vs smol 2026 | Rustify](https://duckduckgo.com/l/?uddg=https%3A%2F%2Frustify.rs%2Farticles%2Frust%2Dasync%2Druntimes%2Dtokio%2Dvs%2Dasync%2Dstd%2D2026\\&rut=d9bafe7289099a9127169abd6439c2feb8da41503a5bb3394a78bb565884a394)\n\n [ ![](https://external-content.duckduckgo.com/ip3/rustify.rs.ico) ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Frustify.rs%2Farticles%2Frust%2Dasync%2Druntimes%2Dtokio%2Dvs%2Dasync%2Dstd%2D2026\\&rut=d9bafe7289099a9127169abd6439c2feb8da41503a5bb3394a78bb565884a394) [ rustify.rs/articles/rust-async-runtimes-tokio-vs-async-std-2026 ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Frustify.rs%2Farticles%2Frust%2Dasync%2Druntimes%2Dtokio%2Dvs%2Dasync%2Dstd%2D2026\\&rut=d9bafe7289099a9127169abd6439c2feb8da41503a5bb3394a78bb565884a394) \n\n[Tokio dominates **async** **Rust** with 150M monthly downloads. This guide compares Tokio, **async**-std, and smol on performance and ecosystem lock-in.](https://duckduckgo.com/l/?uddg=https%3A%2F%2Frustify.rs%2Farticles%2Frust%2Dasync%2Druntimes%2Dtokio%2Dvs%2Dasync%2Dstd%2D2026\\&rut=d9bafe7289099a9127169abd6439c2feb8da41503a5bb3394a78bb565884a394)\n\n## [Async in depth | Tokio - An asynchronous Rust runtime](https://duckduckgo.com/l/?uddg=https%3A%2F%2Ftokio.rs%2Ftokio%2Ftutorial%2Fasync\\&rut=a9794bb79ffa7e3e328656448a7aba7983f85cef75b23ae8044c7fa7a4c171e4)\n\n [ ![](https://external-content.duckduckgo.com/ip3/tokio.rs.ico) ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Ftokio.rs%2Ftokio%2Ftutorial%2Fasync\\&rut=a9794bb79ffa7e3e328656448a7aba7983f85cef75b23ae8044c7fa7a4c171e4) [ tokio.rs/tokio/tutorial/async ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Ftokio.rs%2Ftokio%2Ftutorial%2Fasync\\&rut=a9794bb79ffa7e3e328656448a7aba7983f85cef75b23ae8044c7fa7a4c171e4) \n\n[Tokio is a **runtime** for writing reliable asynchronous applications with **Rust**. It provides **async** I/O, networking, scheduling, timers, and more.](https://duckduckgo.com/l/?uddg=https%3A%2F%2Ftokio.rs%2Ftokio%2Ftutorial%2Fasync\\&rut=a9794bb79ffa7e3e328656448a7aba7983f85cef75b23ae8044c7fa7a4c171e4)\n\n## [GitHub - smol-rs/smol: A small and fast async runtime for Rust](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fgithub.com%2Fsmol%2Drs%2Fsmol\\&rut=be88621ea3566e98de2f449cd05879899a868c7cb56c853b5d0fef8530140694)\n\n [ ![](https://external-content.duckduckgo.com/ip3/github.com.ico) ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fgithub.com%2Fsmol%2Drs%2Fsmol\\&rut=be88621ea3566e98de2f449cd05879899a868c7cb56c853b5d0fef8530140694) [ github.com/smol-rs/smol ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fgithub.com%2Fsmol%2Drs%2Fsmol\\&rut=be88621ea3566e98de2f449cd05879899a868c7cb56c853b5d0fef8530140694) \n\n[A small and fast **async** **runtime** for **Rust**. Contribute to smol-rs/smol development by creating an account on GitHub.](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fgithub.com%2Fsmol%2Drs%2Fsmol\\&rut=be88621ea3566e98de2f449cd05879899a868c7cb56c853b5d0fef8530140694)\n\n## [Applying Concurrency with Async - The Rust Programming Language](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fdoc.rust%2Dlang.org%2Fstable%2Fbook%2Fch17%2D02%2Dconcurrency%2Dwith%2Dasync.html\\&rut=1b459cd6251aeb434e2c5660721db3e0e1d9e0511ebd759d13b42e82725219ac)\n\n [ ![](https://external-content.duckduckgo.com/ip3/doc.rust-lang.org.ico) ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fdoc.rust%2Dlang.org%2Fstable%2Fbook%2Fch17%2D02%2Dconcurrency%2Dwith%2Dasync.html\\&rut=1b459cd6251aeb434e2c5660721db3e0e1d9e0511ebd759d13b42e82725219ac) [ doc.rust-lang.org/stable/book/ch17-02-concurrency-with-async.html ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fdoc.rust%2Dlang.org%2Fstable%2Fbook%2Fch17%2D02%2Dconcurrency%2Dwith%2Dasync.html\\&rut=1b459cd6251aeb434e2c5660721db3e0e1d9e0511ebd759d13b42e82725219ac) \n\n[With **async** **Rust**, the **runtime** decides which task to check. (In practice, the details get complicated because an **async** **runtime** might use operating system threads under the hood as part of how it manages concurrency, so guaranteeing fairness can be more work for a runtime—but it's still possible!)](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fdoc.rust%2Dlang.org%2Fstable%2Fbook%2Fch17%2D02%2Dconcurrency%2Dwith%2Dasync.html\\&rut=1b459cd6251aeb434e2c5660721db3e0e1d9e0511ebd759d13b42e82725219ac)\n\n## [The State of Async Rust: Runtimes - Corrode Rust Consulting](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcorrode.dev%2Fblog%2Fasync%2F\\&rut=bfeae5fd7c3e3687138c4b1049b5da0afe416841c21c97190205a94058237607)\n\n [ ![](https://external-content.duckduckgo.com/ip3/corrode.dev.ico) ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcorrode.dev%2Fblog%2Fasync%2F\\&rut=bfeae5fd7c3e3687138c4b1049b5da0afe416841c21c97190205a94058237607) [ corrode.dev/blog/async/ ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcorrode.dev%2Fblog%2Fasync%2F\\&rut=bfeae5fd7c3e3687138c4b1049b5da0afe416841c21c97190205a94058237607) \n\n[Writing your **async** code in a **runtime**-agnostic fashion requires conditional compilation, compatibility layers and handling edge-cases. This is the rationale behind most libraries gravitating towards the One True **Runtime** — Tokio. Executor coupling is a big problem for **async** **Rust** as it breaks the ecosystem into silos.](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcorrode.dev%2Fblog%2Fasync%2F\\&rut=bfeae5fd7c3e3687138c4b1049b5da0afe416841c21c97190205a94058237607)\n\n## [Rust Concurrency: When to Use (and Avoid) Async Runtimes](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fdev.to%2Fleapcell%2Frust%2Dconcurrency%2Dwhen%2Dto%2Duse%2Dand%2Davoid%2Dasync%2Druntimes%2D1dl9\\&rut=4ef9e60939c374b36dfb7a2d93ad1a7a07deb7d712615099c172f0e2644621d5)\n\n [ ![](https://external-content.duckduckgo.com/ip3/dev.to.ico) ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fdev.to%2Fleapcell%2Frust%2Dconcurrency%2Dwhen%2Dto%2Duse%2Dand%2Davoid%2Dasync%2Druntimes%2D1dl9\\&rut=4ef9e60939c374b36dfb7a2d93ad1a7a07deb7d712615099c172f0e2644621d5) [ dev.to/leapcell/rust-concurrency-when-to-use-and-avoid-async-runtimes-1dl9 ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fdev.to%2Fleapcell%2Frust%2Dconcurrency%2Dwhen%2Dto%2Duse%2Dand%2Davoid%2Dasync%2Druntimes%2D1dl9\\&rut=4ef9e60939c374b36dfb7a2d93ad1a7a07deb7d712615099c172f0e2644621d5) \n\n[**Rust's** asynchronous **runtimes** are extremely useful in a variety of scenarios, especially in high-concurrency and high-performance I/O-intensive applications. Below are some common use cases for **Rust** **async** **runtimes**: Network Programming Web servers and clients: Handling a large number of concurrent connections is a key requirement for web servers. Asynchronous **runtimes** allow servers to ...](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fdev.to%2Fleapcell%2Frust%2Dconcurrency%2Dwhen%2Dto%2Duse%2Dand%2Davoid%2Dasync%2Druntimes%2D1dl9\\&rut=4ef9e60939c374b36dfb7a2d93ad1a7a07deb7d712615099c172f0e2644621d5)\n\n## [Tokio - An asynchronous Rust runtime](https://duckduckgo.com/l/?uddg=https%3A%2F%2Ftokio.rs%2F\\&rut=deb37b26c424e9397ff869333c6084f65a3b4071fd3854114b30705c63bf47cb)\n\n [ ![](https://external-content.duckduckgo.com/ip3/tokio.rs.ico) ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Ftokio.rs%2F\\&rut=deb37b26c424e9397ff869333c6084f65a3b4071fd3854114b30705c63bf47cb) [ tokio.rs ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Ftokio.rs%2F\\&rut=deb37b26c424e9397ff869333c6084f65a3b4071fd3854114b30705c63bf47cb) \n\n[Tokio is a **runtime** for writing reliable asynchronous applications with **Rust**. It provides **async** I/O, networking, scheduling, timers, and more.](https://duckduckgo.com/l/?uddg=https%3A%2F%2Ftokio.rs%2F\\&rut=deb37b26c424e9397ff869333c6084f65a3b4071fd3854114b30705c63bf47cb)\n\n## [Tokio vs async-std vs smol in 2026: Choosing the Right Rust Async Runtime](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.pistack.xyz%2Fposts%2F2026%2D09%2D03%2Drust%2Dasync%2Druntimes%2Dtokio%2Dasync%2Dstd%2Dsmol%2Dcomparison%2F\\&rut=f1c1eeae5c1c7bb660b8d14988dfafc125b857c96b33b7b55b7f68e8504e0546)\n\n [ ![](https://external-content.duckduckgo.com/ip3/www.pistack.xyz.ico) ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.pistack.xyz%2Fposts%2F2026%2D09%2D03%2Drust%2Dasync%2Druntimes%2Dtokio%2Dasync%2Dstd%2Dsmol%2Dcomparison%2F\\&rut=f1c1eeae5c1c7bb660b8d14988dfafc125b857c96b33b7b55b7f68e8504e0546) [ www.pistack.xyz/posts/2026-09-03-rust-async-runtimes-tokio-async-std-smol-comparison/ ](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.pistack.xyz%2Fposts%2F2026%2D09%2D03%2Drust%2Dasync%2Druntimes%2Dtokio%2Dasync%2Dstd%2Dsmol%2Dcomparison%2F\\&rut=f1c1eeae5c1c7bb660b8d14988dfafc125b857c96b33b7b55b7f68e8504e0546) \n\n[**Rust's** standard library defines **async** / await but ships no executor, so every **async** program selects a **runtime** — Tokio, smol or **async**-std — that supplies the scheduler and I/O primitives.](https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.pistack.xyz%2Fposts%2F2026%2D09%2D03%2Drust%2Dasync%2Druntimes%2Dtokio%2Dasync%2Dstd%2Dsmol%2Dcomparison%2F\\&rut=f1c1eeae5c1c7bb660b8d14988dfafc125b857c96b33b7b55b7f68e8504e0546)\n\n[Feedback](https://duckduckgo.com/feedback.html) \n\n![](https://duckduckgo.com/t/sl_h)"
+      },
+      {
+        "step": 3,
+        "tool": "observe",
+        "tokens": 456,
+        "ms": 42,
+        "error": false,
+        "view": true,
+        "text": "session_id: uErOXnrmFfbekHjh\nurl: https://html.duckduckgo.com/html/?q=rust+async+runtime\ntitle: rust async runtime at DuckDuckGo\n\n[40] link \"DuckDuckGo\"\n[6] textbox \"\" value=\"rust async runtime\"\n[43] button \"\"\n[7] combobox \"\" value=\"All Regions\"\n[8] combobox \"\" value=\"Any Time\"\n[271] link \"Fundamentals of Asynchronous Programming: Async, Await ... - Learn Rust\"\n[275] link \"\"\n[277] link \"doc.rust-lang.org/book/ch17-00-async-await.html\"\n[278] link \"That is exactly what Rust's async (short for asynchronous) abstraction gives us.…\"\n[289] link \"The Async Ecosystem - Asynchronous Programming in Rust\"\n[293] link \"\"\n[295] link \"rust-lang.github.io/async-book/08_ecosystem/00_chapter.html\"\n[296] link \"Rust标准库不提供异步运行时，社区提供Tokio、async-std、smol等流行运行时，它们通常包含反应器和执行器。\"\n[301] link \"Rust Async Runtimes: Tokio vs async-std vs smol 2026 | Rustify\"\n[305] link \"\"\n[307] link \"rustify.rs/articles/rust-async-runtimes-tokio-vs-async-std-2026\"\n[308] link \"Tokio dominates async Rust with 150M monthly downloads. This guide compares Toki…\"\n[316] link \"Async in depth | Tokio - An asynchronous Rust runtime\"\n[320] link \"\"\n[322] link \"tokio.rs/tokio/tutorial/async\"\n[10] link \"Tokio is a runtime for writing reliable asynchronous applications with Rust. It …\"\n[330] link \"GitHub - smol-rs/smol: A small and fast async runtime for Rust\"\n[333] link \"\"\n[335] link \"github.com/smol-rs/smol\"\n[336] link \"A small and fast async runtime for Rust. Contribute to smol-rs/smol development …\""
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 512,
+        "ms": 652,
+        "error": false,
+        "view": true,
+        "text": "session_id: uErOXnrmFfbekHjh\nurl: https://doc.rust-lang.org/book/ch17-00-async-await.html\ntitle: Fundamentals of Asynchronous Programming: Async, Await, Futures, and Streams - The Rust Programming Language\n\n[500] link \"Rc<T>, the Reference Counted Smart Pointer\"\n[504] link \"RefCell<T> and the Interior Mutability Pattern\"\n[508] link \"Reference Cycles Can Leak Memory\"\n[511] link \"Fearless Concurrency\"\n[515] link \"Using Threads to Run Code Simultaneously\"\n[518] link \"Transfer Data Between Threads with Message Passing\"\n[521] link \"Shared-State Concurrency\"\n[524] link \"Extensible Concurrency with Send and Sync\"\n[527] link \"Fundamentals of Asynchronous Programming: Async, Await, Futures, and Streams\"\n[532] link \"Parallelism and Concurrency\"\n[535] link \"Futures and the Async Syntax\"\n[538] link \"Applying Concurrency with Async\"\n[541] link \"Working With Any Number of Futures\"\n[544] link \"Streams: Futures in Sequence\"\n[547] link \"A Closer Look at the Traits for Async\"\n[550] link \"Futures, Tasks, and Threads\"\n[553] link \"Object Oriented Programming Features\"\n[557] link \"Characteristics of Object-Oriented Languages\"\n[560] link \"Using Trait Objects to Abstract over Shared Behavior\"\n[665] button \"Change theme\"\n[682] button \"Toggle Searchbar\"\n  heading \"The Rust Programming Language\"\n[688] link \"Print this book\"\n[692] link \"Git repository\"\n[714] link \"Fundamentals of Asynchronous Programming: Async, Await, Futures, and Streams\"\n  text \"Many operations we ask the computer to do can take a while to finish. It would b… Asynchronous programming is an abstraction that lets us express our code in terms of potential pausing po… This chapter builds on Chapter 16’s use of threads for parallelism and concurren…\"\n  text \"async and await syntax that let us express how operations could be asynchronous, and the third-p… Let’s consider an example. Say you’re exporting a video you’ve created of a fami… synchronously —you couldn’t do anything else on your computer while that task was running. Tha…\"\n  text \"Now say you’re downloading a video shared by someone else, which can also take a…\""
+      },
+      {
+        "step": 5,
+        "tool": "navigate",
+        "tokens": 444,
+        "ms": 887,
+        "error": false,
+        "view": true,
+        "text": "session_id: uErOXnrmFfbekHjh\nurl: https://html.duckduckgo.com/html/?q=rust+async+runtime\ntitle: rust async runtime at DuckDuckGo\n\n[35] link \"DuckDuckGo\"\n[5] textbox \"\" value=\"rust async runtime\"\n[38] button \"\"\n[6] combobox \"\" value=\"All Regions\"\n[7] combobox \"\" value=\"Any Time\"\n[266] link \"Fundamentals of Asynchronous Programming: Async, Await ... - Learn Rust\"\n[270] link \"\"\n[272] link \"doc.rust-lang.org/book/ch17-00-async-await.html\"\n[273] link \"That is exactly what Rust's async (short for asynchronous) abstraction gives us.…\"\n[285] link \"The Async Ecosystem - Asynchronous Programming in Rust\"\n[289] link \"\"\n[291] link \"rust-lang.github.io/async-book/08_ecosystem/00_chapter.html\"\n[292] link \"Learn about async runtimes, libraries, and traits for writing and executing asyn…\"\n[303] link \"GitHub - smol-rs/smol: A small and fast async runtime for Rust\"\n[307] link \"\"\n[309] link \"github.com/smol-rs/smol\"\n[310] link \"A small and fast async runtime for Rust. Contribute to smol-rs/smol development …\"\n[318] link \"Rust Async Runtimes: Tokio vs async-std vs smol 2026 | Rustify\"\n[322] link \"\"\n[324] link \"rustify.rs/articles/rust-async-runtimes-tokio-vs-async-std-2026\"\n[325] link \"Tokio dominates async Rust with 150M monthly downloads. This guide compares Toki…\"\n[333] link \"Futures and the Async Syntax - The Rust Programming Language\"\n[337] link \"\"\n[339] link \"doc.rust-lang.org/book/ch17-01-futures-and-syntax.html\"\n[340] link \"The futures crate is an official home for Rust experimentation for async code, a…\""
+      },
+      {
+        "step": 6,
+        "tool": "type",
+        "tokens": 311,
+        "ms": 1018,
+        "error": false,
+        "view": true,
+        "text": "session_id: uErOXnrmFfbekHjh\nurl: https://html.duckduckgo.com/html/\ntitle: tokio rust at DuckDuckGo\n\n[626] link \"DuckDuckGo\"\n[579] textbox \"\" value=\"tokio rust\"\n[629] button \"\"\n[580] combobox \"\" value=\"All Regions\"\n[581] combobox \"\" value=\"Any Time\"\n[854] link \"Tokio (software)\"\n[856] link \"\"\n  text \"Tokio is a software library for the Rust programming language. It provides a run…\"\n[857] link \"More at Wikipedia\"\n[860] link \"Official site\"\n[863] link \"\"\n[865] link \"tokio.rs\"\n[866] link \"Tokio (software)\"\n[870] link \"Tokio - An asynchronous Rust runtime\"\n[873] link \"\"\n[875] link \"tokio.rs\"\n[876] link \"Tokio is a library for writing fast, reliable, and easy network applications wit…\"\n[882] link \"tokio - Rust - Docs.rs\"\n[885] link \"\"\n[887] link \"docs.rs/tokio/latest/tokio/\"\n[888] link \"Tokio is an event-driven, non-blocking I/O platform for writing asynchronous app…\"\n[894] link \"GitHub - tokio-rs/tokio: A runtime for writing reliable asynchronous ...\"\n[897] link \"\"\n[899] link \"github.com/tokio-rs/tokio\""
+      },
+      {
+        "step": 8,
+        "tool": "observe",
+        "tokens": 311,
+        "ms": 65,
+        "error": false,
+        "view": true,
+        "text": "session_id: uErOXnrmFfbekHjh\nurl: https://html.duckduckgo.com/html/\ntitle: tokio rust at DuckDuckGo\n\n[626] link \"DuckDuckGo\"\n[579] textbox \"\" value=\"tokio rust\"\n[629] button \"\"\n[580] combobox \"\" value=\"All Regions\"\n[581] combobox \"\" value=\"Any Time\"\n[854] link \"Tokio (software)\"\n[856] link \"\"\n  text \"Tokio is a software library for the Rust programming language. It provides a run…\"\n[857] link \"More at Wikipedia\"\n[860] link \"Official site\"\n[863] link \"\"\n[865] link \"tokio.rs\"\n[866] link \"Tokio (software)\"\n[870] link \"Tokio - An asynchronous Rust runtime\"\n[873] link \"\"\n[875] link \"tokio.rs\"\n[876] link \"Tokio is a library for writing fast, reliable, and easy network applications wit…\"\n[882] link \"tokio - Rust - Docs.rs\"\n[885] link \"\"\n[887] link \"docs.rs/tokio/latest/tokio/\"\n[888] link \"Tokio is an event-driven, non-blocking I/O platform for writing asynchronous app…\"\n[894] link \"GitHub - tokio-rs/tokio: A runtime for writing reliable asynchronous ...\"\n[897] link \"\"\n[899] link \"github.com/tokio-rs/tokio\""
+      }
+    ]
+  }
+}

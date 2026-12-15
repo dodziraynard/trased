@@ -1,0 +1,541 @@
+{
+  "coverage": {
+    "firstLook": 505,
+    "served": [
+      {
+        "url": "https://chromestatus.com/features",
+        "title": "Chrome Platform Status"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Chrome Platform Status",
+        "found": true
+      },
+      {
+        "fact": "Features",
+        "found": true
+      },
+      {
+        "fact": "Restrict CSS url() referrer-policy() modifier by the base",
+        "found": true
+      },
+      {
+        "fact": "SVG: <mpath> can reference basic shapes",
+        "found": true
+      },
+      {
+        "fact": "Dedicated workers in shared workers",
+        "found": true
+      },
+      {
+        "fact": "Updated Voice Search UI on Chrome for Android",
+        "found": true
+      },
+      {
+        "fact": "Make timeline names global by default",
+        "found": true
+      },
+      {
+        "fact": "Change default install state of site permissions for",
+        "found": false
+      },
+      {
+        "fact": "Agentic extensions for WebDriver BiDi",
+        "found": false
+      },
+      {
+        "fact": "WebRTC Encoded Transform: generateKeyFrame",
+        "found": false
+      },
+      {
+        "fact": "WebAppLaunch: user activation on focus-existing launch delivery",
+        "found": false
+      },
+      {
+        "fact": "CSS prefers-bold-text media query",
+        "found": false
+      },
+      {
+        "fact": "The `::interest-button` pseudo element",
+        "found": false
+      },
+      {
+        "fact": "Mute media and defer media events in skipped",
+        "found": false
+      },
+      {
+        "fact": "Support WebHID in Extension Service Workers on Android",
+        "found": false
+      },
+      {
+        "fact": "Opening links in a split tab",
+        "found": false
+      },
+      {
+        "fact": "WebTransport anticipated concurrent incoming streams",
+        "found": false
+      },
+      {
+        "fact": "Expose ProgressEvent in service workers",
+        "found": false
+      },
+      {
+        "fact": "object-fit and object-position apply to SVG documents in",
+        "found": false
+      },
+      {
+        "fact": "Host and screenshot restrictions for chrome.debugger API",
+        "found": false
+      },
+      {
+        "fact": "Ask-before-HTTP warning on by default",
+        "found": false
+      },
+      {
+        "fact": "Background layer count independence",
+        "found": false
+      },
+      {
+        "fact": "Restrict CSS url() referrer-policy() modifier by",
+        "found": true
+      },
+      {
+        "fact": "Navigation URLs for web notifications",
+        "found": true
+      },
+      {
+        "fact": "Change default install state of site",
+        "found": false
+      },
+      {
+        "fact": "PaymentHandlerAppError interface",
+        "found": false
+      },
+      {
+        "fact": "Custom Highlight API Extensions",
+        "found": false
+      },
+      {
+        "fact": "Mute media and defer media events",
+        "found": false
+      },
+      {
+        "fact": "Wasm Wide Arithmetic",
+        "found": false
+      },
+      {
+        "fact": "Focusable interface and sequential focus navigation",
+        "found": false
+      },
+      {
+        "fact": "WebGPU: Texture Compression Unaligned",
+        "found": false
+      },
+      {
+        "fact": "Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget",
+        "found": false
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Chrome Platform Status"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Shipping 2026"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "JS/HTML"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "hint": "https://chromestatus.com/features?start=100"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "SVG: <mpath> can reference basic shapes"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Deprecate and Remove RTCError.httpRequestStatusCode"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Global Privacy Control in Chrome"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Image Preview for HTML Images"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Implement CSS random-item() function"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Agentic extensions for WebDriver BiDi"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Long Animation Frames: PerformanceScriptTiming.stackTrace"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "WebAppLaunch: user activation on focus-existing launch"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "SharedWorkerConnectEventEmptyStringData"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Custom Highlight API Extensions"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "AV2 Decoder"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "document.advanceFocus() and beforefocus"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "WebTransport connection statistics"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Responsive Image Fine-Tuning Knobs"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Opening links in a split tab"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Decisions API"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "WebTransportWriter: atomic writes and reliable stream"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Ship anchor-visible and anchor-valid, and deprecate"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Capability Elements Icon-only mode"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Compression dictionary transport Updates"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Host and screenshot restrictions for chrome.debugger"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Avoid caching module failures"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "scroll-snap-stop: before"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "WebTransport reliability attributes"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "hint": "https://chromestatus.com/features?start=200"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "100"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Restrict CSS url() referrer-policy() modifier by"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Navigation URLs for web notifications"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Change default install state of site"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "PaymentHandlerAppError interface"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Custom Highlight API Extensions"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Mute media and defer media events"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Wasm Wide Arithmetic"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Focusable interface and sequential focus navigation"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "WebGPU: Texture Compression Unaligned"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget"
+        },
+        "found": false
+      }
+    ],
+    "tokens": 505,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 505,
+        "ms": 1543,
+        "error": false,
+        "view": true,
+        "text": "session_id: qdfqODBH9dITlO1K\nurl: https://chromestatus.com/features\ntitle: Chrome Platform Status\n\n[82] button \"\"\n[85] link \"Chrome Platform Status\"\n  heading \"Chrome Platform Status\"\n  dialog \"Menu\"\n[108] link \"Roadmap\"\n[110] link \"Release notes\"\n[126] link \"All features\"\n[128] link \"Shipping 2026\"\n[130] link \"Shipping 2027\"\n  text \"Stats\"\n[134] link \"CSS\"\n[136] link \"CSS Animation\"\n[138] link \"JS/HTML\"\n[140] link \"Web Features\"\n  text \"Reports\"\n[144] link \"Spec Mentors\"\n[146] link \"External Reviews\"\n  heading \"Features\"\n[184] button \"\"\n[7] textbox \"\"\n[190] button \"\"\n  text \"1 100 of 3625\"\n[25] button \"\" disabled\n[202] link \"\"\n[207] link \"Restrict CSS url() referrer-policy() modifier by the base referrer policy\"\n[210] link \"Support SVG and MathML <template for> patch targets\"\n[213] link \"SVG image sizing with preserveAspectRatio=\"none\"\"\n[216] link \"SVG: <mpath> can reference basic shapes\"\n[219] link \"Voice search UI on Chrome for Android (Google App Voice Plate)\"\n[222] link \"AsyncContext\"\n[225] link \"Required RTCSessionDescriptionInit.type\"\n[228] link \"Deprecate and Remove RTCError.httpRequestStatusCode\"\n[231] link \"AudioContext async state transitions\"\n[234] link \"Dedicated workers in shared workers\"\n[237] link \"Navigation URLs for web notifications\"\n[240] link \"Global Privacy Control in Chrome\"\n[243] link \"Updated Voice Search UI on Chrome for Android (Google App Voice Plate)\"\n[246] link \"Convert RTCIceCandidatePair from dictionary to interface\"\n[249] link \"Chrome Extensions - Click-to-script phase 2b fluid site access\"\n[252] link \"Image Preview for HTML Images\"\n[255] link \"Make timeline names global by default\"\n[755] link \"Help\"\n[756] link \"Discuss\"\n[757] link \"File an issue\"\n[758] link \"Privacy\"\n  frame \"Sign In - Google Accounts\"\n[10000000] button \"Sign in with Google. Opens in new tab\""
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 3664
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 1002
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "navigate",
+        "ok": true,
+        "note": "",
+        "tokens": 543
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 525
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 462
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://chromestatus.com/feature/4882016087703552",
+      "about:blank"
+    ],
+    "tokens": 6700,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 504,
+        "ms": 1464,
+        "error": false,
+        "view": true,
+        "text": "session_id: yXdwmpH689gGHbQb\nurl: https://chromestatus.com/features\ntitle: Chrome Platform Status\n\n[79] button \"\"\n[82] link \"Chrome Platform Status\"\n  heading \"Chrome Platform Status\"\n  dialog \"Menu\"\n[105] link \"Roadmap\"\n[107] link \"Release notes\"\n[123] link \"All features\"\n[125] link \"Shipping 2026\"\n[127] link \"Shipping 2027\"\n  text \"Stats\"\n[131] link \"CSS\"\n[133] link \"CSS Animation\"\n[135] link \"JS/HTML\"\n[137] link \"Web Features\"\n  text \"Reports\"\n[141] link \"Spec Mentors\"\n[143] link \"External Reviews\"\n  heading \"Features\"\n[181] button \"\"\n[7] textbox \"\"\n[187] button \"\"\n  text \"1 100 of 3625\"\n[25] button \"\" disabled\n[199] link \"\"\n[205] link \"Restrict CSS url() referrer-policy() modifier by the base referrer policy\"\n[208] link \"Support SVG and MathML <template for> patch targets\"\n[211] link \"SVG image sizing with preserveAspectRatio=\"none\"\"\n[214] link \"SVG: <mpath> can reference basic shapes\"\n[217] link \"Voice search UI on Chrome for Android (Google App Voice Plate)\"\n[220] link \"AsyncContext\"\n[223] link \"Required RTCSessionDescriptionInit.type\"\n[226] link \"Deprecate and Remove RTCError.httpRequestStatusCode\"\n[229] link \"AudioContext async state transitions\"\n[232] link \"Dedicated workers in shared workers\"\n[235] link \"Navigation URLs for web notifications\"\n[238] link \"Global Privacy Control in Chrome\"\n[241] link \"Updated Voice Search UI on Chrome for Android (Google App Voice Plate)\"\n[244] link \"Convert RTCIceCandidatePair from dictionary to interface\"\n[247] link \"Chrome Extensions - Click-to-script phase 2b fluid site access\"\n[250] link \"Image Preview for HTML Images\"\n[253] link \"Make timeline names global by default\"\n[755] link \"Help\"\n[756] link \"Discuss\"\n[757] link \"File an issue\"\n[758] link \"Privacy\"\n  frame \"Sign In - Google Accounts\"\n[10000000] button \"Sign in with Google. Opens in new tab\""
+      },
+      {
+        "step": 2,
+        "tool": "observe",
+        "tokens": 504,
+        "ms": 282,
+        "error": false,
+        "view": true,
+        "text": "session_id: yXdwmpH689gGHbQb\nurl: https://chromestatus.com/features\ntitle: Chrome Platform Status\n\n[79] button \"\"\n[82] link \"Chrome Platform Status\"\n  heading \"Chrome Platform Status\"\n  dialog \"Menu\"\n[105] link \"Roadmap\"\n[107] link \"Release notes\"\n[123] link \"All features\"\n[125] link \"Shipping 2026\"\n[127] link \"Shipping 2027\"\n  text \"Stats\"\n[131] link \"CSS\"\n[133] link \"CSS Animation\"\n[135] link \"JS/HTML\"\n[137] link \"Web Features\"\n  text \"Reports\"\n[141] link \"Spec Mentors\"\n[143] link \"External Reviews\"\n  heading \"Features\"\n[181] button \"\"\n[7] textbox \"\"\n[187] button \"\"\n  text \"1 100 of 3625\"\n[25] button \"\" disabled\n[199] link \"\"\n[205] link \"Restrict CSS url() referrer-policy() modifier by the base referrer policy\"\n[208] link \"Support SVG and MathML <template for> patch targets\"\n[211] link \"SVG image sizing with preserveAspectRatio=\"none\"\"\n[214] link \"SVG: <mpath> can reference basic shapes\"\n[217] link \"Voice search UI on Chrome for Android (Google App Voice Plate)\"\n[220] link \"AsyncContext\"\n[223] link \"Required RTCSessionDescriptionInit.type\"\n[226] link \"Deprecate and Remove RTCError.httpRequestStatusCode\"\n[229] link \"AudioContext async state transitions\"\n[232] link \"Dedicated workers in shared workers\"\n[235] link \"Navigation URLs for web notifications\"\n[238] link \"Global Privacy Control in Chrome\"\n[241] link \"Updated Voice Search UI on Chrome for Android (Google App Voice Plate)\"\n[244] link \"Convert RTCIceCandidatePair from dictionary to interface\"\n[247] link \"Chrome Extensions - Click-to-script phase 2b fluid site access\"\n[250] link \"Image Preview for HTML Images\"\n[253] link \"Make timeline names global by default\"\n[755] link \"Help\"\n[756] link \"Discuss\"\n[757] link \"File an issue\"\n[758] link \"Privacy\"\n  frame \"Sign In - Google Accounts\"\n[10000000] button \"Sign in with Google. Opens in new tab\""
+      },
+      {
+        "step": 2,
+        "tool": "read",
+        "tokens": 3160,
+        "ms": 16,
+        "error": false,
+        "view": true,
+        "text": "url: https://chromestatus.com/features\ntitle: Chrome Platform Status\n\n[![](https://chromestatus.com/static/img/chrome_logo.svg) Chrome Platform Status](https://chromestatus.com/roadmap) \n\n[&#10;&#10;Roadmap&#10;&#10;](https://chromestatus.com/roadmap)\n\n[&#10;&#10;Release notes&#10;&#10; &#10;&#10;](https://chromestatus.com/release-notes)\n\n[&#10;&#10;All features&#10;&#10;](https://chromestatus.com/features)\n\n[&#10;&#10;Shipping 2026&#10;&#10;](https://chromestatus.com/features?q=shipping_year:2026)\n\n[&#10;&#10;Shipping 2027&#10;&#10;](https://chromestatus.com/features?q=shipping_year:2027)\n\n* * *\n\nStats\n\n[&#10;&#10;CSS&#10;&#10;](https://chromestatus.com/metrics/css/popularity)\n\n[&#10;&#10;CSS Animation&#10;&#10;](https://chromestatus.com/metrics/css/animated)\n\n[&#10;&#10;JS/HTML&#10;&#10;](https://chromestatus.com/metrics/feature/popularity)\n\n[&#10;&#10;Web Features&#10;&#10;](https://chromestatus.com/metrics/webfeature/popularity)\n\n* * *\n\nReports\n\n[&#10;&#10;Spec Mentors&#10;&#10;](https://chromestatus.com/reports/spec_mentors)\n\n[&#10;&#10;External Reviews&#10;&#10;](https://chromestatus.com/reports/external_reviews) \n\n## Features\n\n \n\n \n\n1 - 100 of 3625\n\n[ ](https://chromestatus.com/features?start=100)\n\n[Restrict CSS url() referrer-policy() modifier by the base referrer policy](https://chromestatus.com/feature/5161680020045824) \n\n[Support SVG and MathML \\<template for> patch targets](https://chromestatus.com/feature/5150585446858752) \n\n[SVG image sizing with preserveAspectRatio=\"none\"](https://chromestatus.com/feature/5142356289519616) \n\n[SVG: \\<mpath> can reference basic shapes](https://chromestatus.com/feature/5143730880380928) \n\n[Voice search UI on Chrome for Android (Google App Voice Plate)](https://chromestatus.com/feature/5124733904486400) \n\n[AsyncContext](https://chromestatus.com/feature/4924906256072704) \n\n[Required RTCSessionDescriptionInit.type](https://chromestatus.com/feature/5108483996385280) \n\n[Deprecate and Remove RTCError.httpRequestStatusCode](https://chromestatus.com/feature/5116347410415616) \n\n[AudioContext async state transitions](https://chromestatus.com/feature/5121097476472832) \n\n[Dedicated workers in shared workers](https://chromestatus.com/feature/5195921611685888) \n\n[Navigation URLs for web notifications](https://chromestatus.com/feature/5171292356608000) \n\n[Global Privacy Control in Chrome](https://chromestatus.com/feature/6471593202155520) \n\n[Updated Voice Search UI on Chrome for Android (Google App Voice Plate)](https://chromestatus.com/feature/5149597570826240) \n\n[Convert RTCIceCandidatePair from dictionary to interface](https://chromestatus.com/feature/6213843624787968) \n\n[Chrome Extensions - Click-to-script phase 2b fluid site access](https://chromestatus.com/feature/5168812180766720) \n\n[Image Preview for HTML Images](https://chromestatus.com/feature/5122368753238016) \n\n[Make timeline names global by default](https://chromestatus.com/feature/6259062047113216) \n\n[Tree-scope animation timeline names ](https://chromestatus.com/feature/5097864555528192) \n\n[Local only external protocols](https://chromestatus.com/feature/5072678196215808) \n\n[Implement CSS random-item() function](https://chromestatus.com/feature/5168050646155264) \n\n[Change default install state of site permissions for newly installed extensions from All Sites to On-Click](https://chromestatus.com/feature/5107498989256704) \n\n[Selectedcontent in select multiple](https://chromestatus.com/feature/5115032697438208) \n\n[SVG Arc Path: flag interpolation threshold](https://chromestatus.com/feature/5168559834660864) \n\n[Agentic extensions for WebDriver BiDi](https://chromestatus.com/feature/6233739003822080) \n\n[View Transitions: shadowRoots option in startViewTransition()](https://chromestatus.com/feature/5206462350622720) \n\n[Allow input in select in HTML parser](https://chromestatus.com/feature/4828291285516288) \n\n[Long Animation Frames: Configurable durationThreshold](https://chromestatus.com/feature/5152379853996032) \n\n[WebRTC Encoded Transform: generateKeyFrame](https://chromestatus.com/feature/5191490363064320) \n\n[Long Animation Frames: PerformanceScriptTiming.stackTrace](https://chromestatus.com/feature/6225832942108672) \n\n[PaymentHandlerAppError interface](https://chromestatus.com/feature/5632603200815104) \n\n[CSS color-mix() with one or more colors](https://chromestatus.com/feature/5009529854099456) \n\n[ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests](https://chromestatus.com/feature/5124748525830144) \n\n[WebAppLaunch: user activation on focus-existing launch delivery](https://chromestatus.com/feature/5191118118584320) \n\n[performance.now() in AudioWorkletGlobalScope](https://chromestatus.com/feature/5108412173123584) \n\n[IdP Privacy Policy \\& Terms of Service in FedCM UIs](https://chromestatus.com/feature/6044940529434624) \n\n[\\<input type=\"checkbox\" defaultindeterminate>](https://chromestatus.com/feature/5169777256562688) \n\n[SharedWorkerConnectEventEmptyStringData](https://chromestatus.com/feature/5142074717503488) \n\n[Server Side Gemini Powered Scam Checks for Desktop](https://chromestatus.com/feature/5094379441225728) \n\n[CSS prefers-bold-text media query](https://chromestatus.com/feature/6309160944795648) \n\n[MutationObserver reflection for \\<template for>](https://chromestatus.com/feature/5132879771336704) \n\n[Custom Highlight API Extensions](https://chromestatus.com/feature/5087826772361216) \n\n[Implement MediaStreamTrackHandle](https://chromestatus.com/feature/5079474436702208) \n\n[Disallow adding new private fields to non-extensible objects](https://chromestatus.com/feature/5166974027038720) \n\n[The \\`::interest-button\\` pseudo element](https://chromestatus.com/feature/5070829070188544) \n\n[AV2 Decoder](https://chromestatus.com/feature/4683517308043264) \n\n[Wasm Acquire-Release Atomics](https://chromestatus.com/feature/4805187624632320) \n\n[WebTransportError API alignment and serialization](https://chromestatus.com/feature/5158277221580800) \n\n[MediaSession: Return Promise\\<undefined> from setMicrophoneActive() and setCameraActive()](https://chromestatus.com/feature/5188639100370944) \n\n[document.advanceFocus() and beforefocus](https://chromestatus.com/feature/5134711960764416) \n\n[CSS border side radius shorthands](https://chromestatus.com/feature/6690354148540416) \n\n[Mute media and defer media events in skipped content-visibility subtrees](https://chromestatus.com/feature/5121817965625344) \n\n[Web Smart Card API: Allow developers to release a SmartCardContext explicitly](https://chromestatus.com/feature/5141169477648384) \n\n[WebTransport connection statistics](https://chromestatus.com/feature/5120203192139776) \n\n[Wasm Compact Import Section](https://chromestatus.com/feature/5356719323611136) \n\n[ Support WebHID in Extension Service Workers on Android](https://chromestatus.com/feature/6220740243357696) \n\n[No-Vary-Search: Deprecate and remove old syntax](https://chromestatus.com/feature/5186837663580160) \n\n[Responsive Image Fine-Tuning Knobs](https://chromestatus.com/feature/5135400531263488) \n\n[The focusreset event](https://chromestatus.com/feature/5068521917775872) \n\n[Add javascriptURLs option to SanitizerConfig and Sanitizer](https://chromestatus.com/feature/5169798320357376) \n\n[Wasm Wide Arithmetic](https://chromestatus.com/feature/6655880882946048) \n\n[Opening links in a split tab](https://chromestatus.com/feature/5136319775899648) \n\n[WebTransport send groups and send-stream prioritization](https://chromestatus.com/feature/5235261159112704) \n\n[WebTransport congestion control](https://chromestatus.com/feature/5180947573112832) \n\n[WebTransport receive stream](https://chromestatus.com/feature/5109912169480192) \n\n[Decisions API](https://chromestatus.com/feature/5155080092385280) \n\n[CSSPseudoElement.selectorText](https://chromestatus.com/feature/5071155760332800) \n\n[Updated UA styles for customizable select](https://chromestatus.com/feature/6270612585709568) \n\n[Resource timing: get encoded/decoded body size with CORS instead of TAO](https://chromestatus.com/feature/5195340595724288) \n\n[WebTransport anticipated concurrent incoming streams](https://chromestatus.com/feature/5089961022980096) \n\n[WebTransportWriter: atomic writes and reliable stream reset](https://chromestatus.com/feature/5073738176528384) \n\n[Focusable interface and sequential focus navigation](https://chromestatus.com/feature/5176582107955200) \n\n[Expose ProgressEvent in service workers](https://chromestatus.com/feature/5069584943153152) \n\n[CSS position-visibility:anchor{s}-valid](https://chromestatus.com/feature/5136856479039488) \n\n[Ship anchor-visible and anchor-valid, and deprecate the plural versions](https://chromestatus.com/feature/5136123851571200) \n\n[Prompt API Thinking Mode](https://chromestatus.com/feature/5098001721851904) \n\n[RemoveTreatAsPublicAddress](https://chromestatus.com/feature/5187021965492224) \n\n[WebTransport draining](https://chromestatus.com/feature/6427766428925952) \n\n[Capability Elements Icon-only mode](https://chromestatus.com/feature/5107682460696576) \n\n[WebGPU: atomic-vec2u-min-max](https://chromestatus.com/feature/4882016087703552) \n\n[object-fit and object-position apply to SVG documents in \\<object> and \\<embed>](https://chromestatus.com/feature/4886345347629056) \n\n[WebGPU: Texture Compression Unaligned](https://chromestatus.com/feature/5080544005193728) \n\n[Compression dictionary transport Updates](https://chromestatus.com/feature/4895435813683200) \n\n[\\<rangegroup> element](https://chromestatus.com/feature/5199707839266816) \n\n[MediaTrackConstraintSet.cursor for getDisplayMedia](https://chromestatus.com/feature/5090039641014272) \n\n[Permissions Policy for workers](https://chromestatus.com/feature/5073502741856256) \n\n[Host and screenshot restrictions for chrome.debugger API](https://chromestatus.com/feature/5072259281715200) \n\n[CSS scroll-driven animations: tree-scoped timeline names](https://chromestatus.com/feature/6301748095483904) \n\n[WebTransport Datagram readable stream type](https://chromestatus.com/feature/5148774971342848) \n\n[Ask-before-HTTP warning on by default](https://chromestatus.com/feature/5143933628841984) \n\n[Avoid caching module failures](https://chromestatus.com/feature/5214647044145152) \n\n[Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget](https://chromestatus.com/feature/5138797158334464) \n\n[WebGPU HDR texture import](https://chromestatus.com/feature/5147993689948160) \n\n[WebRTC Encoded Source](https://chromestatus.com/feature/5177374353260544) \n\n[scroll-snap-stop: before](https://chromestatus.com/feature/5133912740331520) \n\n[Background layer count independence ](https://chromestatus.com/feature/5144333908049920) \n\n[WebTransport keying material export](https://chromestatus.com/feature/4860330806214656) \n\n[WebGL drawingBufferToneMapping](https://chromestatus.com/feature/5424242161221632) \n\n[WebTransport reliability attributes](https://chromestatus.com/feature/5094058497277952) \n\n[Trusted Types support in CSP Embedded Enforcement](https://chromestatus.com/feature/5199775795380224) \n\n[Deprecate and remove WebRTC peer connection method](https://chromestatus.com/feature/5160724576993280) \n\nPrevious \n\n1 [ ](https://chromestatus.com/features?start=0) \n\n2 [ ](https://chromestatus.com/features?start=100) \n\n3 [ ](https://chromestatus.com/features?start=200) \n\n4 [ ](https://chromestatus.com/features?start=300) \n\n5 [ ](https://chromestatus.com/features?start=400) \n\n...\n\n37 [ ](https://chromestatus.com/features?start=3600) \n\nNext [ ](https://chromestatus.com/features?start=100) \n\n25\n\n50\n\n100\n\n \n\n items per page \n\n[Help](https://github.com/GoogleChrome/chromium-dashboard/wiki/) [Discuss](https://groups.google.com/a/chromium.org/forum/#!newtopic/blink-dev) [File an issue](https://github.com/GoogleChrome/chromium-dashboard/issues) [Privacy](https://policies.google.com/privacy)"
+      },
+      {
+        "step": 3,
+        "tool": "observe",
+        "tokens": 504,
+        "ms": 139,
+        "error": false,
+        "view": true,
+        "text": "session_id: yXdwmpH689gGHbQb\nurl: https://chromestatus.com/features\ntitle: Chrome Platform Status\n\n[79] button \"\"\n[82] link \"Chrome Platform Status\"\n  heading \"Chrome Platform Status\"\n  dialog \"Menu\"\n[105] link \"Roadmap\"\n[107] link \"Release notes\"\n[123] link \"All features\"\n[125] link \"Shipping 2026\"\n[127] link \"Shipping 2027\"\n  text \"Stats\"\n[131] link \"CSS\"\n[133] link \"CSS Animation\"\n[135] link \"JS/HTML\"\n[137] link \"Web Features\"\n  text \"Reports\"\n[141] link \"Spec Mentors\"\n[143] link \"External Reviews\"\n  heading \"Features\"\n[181] button \"\"\n[7] textbox \"\"\n[187] button \"\"\n  text \"1 100 of 3625\"\n[25] button \"\" disabled\n[199] link \"\"\n[205] link \"Restrict CSS url() referrer-policy() modifier by the base referrer policy\"\n[208] link \"Support SVG and MathML <template for> patch targets\"\n[211] link \"SVG image sizing with preserveAspectRatio=\"none\"\"\n[214] link \"SVG: <mpath> can reference basic shapes\"\n[217] link \"Voice search UI on Chrome for Android (Google App Voice Plate)\"\n[220] link \"AsyncContext\"\n[223] link \"Required RTCSessionDescriptionInit.type\"\n[226] link \"Deprecate and Remove RTCError.httpRequestStatusCode\"\n[229] link \"AudioContext async state transitions\"\n[232] link \"Dedicated workers in shared workers\"\n[235] link \"Navigation URLs for web notifications\"\n[238] link \"Global Privacy Control in Chrome\"\n[241] link \"Updated Voice Search UI on Chrome for Android (Google App Voice Plate)\"\n[244] link \"Convert RTCIceCandidatePair from dictionary to interface\"\n[247] link \"Chrome Extensions - Click-to-script phase 2b fluid site access\"\n[250] link \"Image Preview for HTML Images\"\n[253] link \"Make timeline names global by default\"\n[755] link \"Help\"\n[756] link \"Discuss\"\n[757] link \"File an issue\"\n[758] link \"Privacy\"\n  frame \"Sign In - Google Accounts\"\n[10000000] button \"Sign in with Google. Opens in new tab\""
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 498,
+        "ms": 15316,
+        "error": false,
+        "view": true,
+        "text": "session_id: yXdwmpH689gGHbQb\nurl: https://chromestatus.com/feature/5161680020045824\ntitle: Restrict CSS url() referrer-policy() modifier by the base referrer policy - Chrome Platform Status\n\n[79] button \"\"\n[82] link \"Chrome Platform Status\"\n  heading \"Chrome Platform Status\"\n  dialog \"Menu\"\n[105] link \"Roadmap\"\n[107] link \"Release notes\"\n[123] link \"All features\"\n[125] link \"Shipping 2026\"\n[127] link \"Shipping 2027\"\n  text \"Stats\"\n[131] link \"CSS\"\n[133] link \"CSS Animation\"\n[135] link \"JS/HTML\"\n[137] link \"Web Features\"\n  text \"Reports\"\n[141] link \"Spec Mentors\"\n[143] link \"External Reviews\"\n[2923] link \"\"\n[2929] link \"\"\n[2932] link \"\"\n[2934] link \"Feature: Restrict CSS url() referrer-policy() modifier by the base referrer poli…\"\n[3508] button \"Overview\" expanded\n  text \"Restricts the CSS url() referrer-policy() request URL modifier so that it can on…\"\n  heading \"Motivation\"\n  text \"CSS URL request modifiers (\"\n[3520] link \"https://chromestatus.com/feature/5111997147512832\"\n  text \"shipped in Chrome 150) allow CSS url() functions to specify a referrer-policy() …\"\n[3522] link \"icon #14872 [css-values-5] referrer-poli...referrer policy\"\n  image \"icon\"\n[3548] link \"https://issues.chromium.org/issues/513521611\"\n  text \"Restricting referrer-policy() up to the base referrer policy ensures that CSS ca…\"\n  heading \"Specification\"\n[3550] link \"icon Spec: CSS Values and Units Module Level 5\"\n  image \"icon\"\n  text \"Spec status: Specification currently under development in a Working Group\"\n  heading \"Status in Chromium\"\n[755] link \"Help\"\n[756] link \"Discuss\"\n[757] link \"File an issue\"\n[758] link \"Privacy\"\n  frame \"Sign In - Google Accounts\"\n[10000000] button \"Sign in with Google. Opens in new tab\""
+      },
+      {
+        "step": 5,
+        "tool": "navigate",
+        "tokens": 543,
+        "ms": 1122,
+        "error": false,
+        "view": true,
+        "text": "session_id: yXdwmpH689gGHbQb\nurl: https://chromestatus.com/features\ntitle: Chrome Platform Status\n\n[5219] button \"\"\n[5222] link \"Chrome Platform Status\"\n  heading \"Chrome Platform Status\"\n  dialog \"Menu\"\n[5245] link \"Roadmap\"\n[5247] link \"Release notes\"\n[5263] link \"All features\"\n[5265] link \"Shipping 2026\"\n[5267] link \"Shipping 2027\"\n  text \"Stats\"\n[5271] link \"CSS\"\n[5273] link \"CSS Animation\"\n[5275] link \"JS/HTML\"\n[5277] link \"Web Features\"\n  text \"Reports\"\n[5281] link \"Spec Mentors\"\n[5283] link \"External Reviews\"\n  heading \"Features\"\n[5321] button \"\"\n[5144] textbox \"\"\n[5327] button \"\"\n  text \"1 100 of 3625\"\n[5164] button \"\" disabled\n[5339] link \"\"\n[5344] link \"Restrict CSS url() referrer-policy() modifier by the base referrer policy\"\n[5347] link \"Support SVG and MathML <template for> patch targets\"\n[5350] link \"SVG image sizing with preserveAspectRatio=\"none\"\"\n[5353] link \"SVG: <mpath> can reference basic shapes\"\n[5356] link \"Voice search UI on Chrome for Android (Google App Voice Plate)\"\n[5359] link \"AsyncContext\"\n[5362] link \"Required RTCSessionDescriptionInit.type\"\n[5365] link \"Deprecate and Remove RTCError.httpRequestStatusCode\"\n[5368] link \"AudioContext async state transitions\"\n[5371] link \"Dedicated workers in shared workers\"\n[5374] link \"Navigation URLs for web notifications\"\n[5377] link \"Global Privacy Control in Chrome\"\n[5380] link \"Updated Voice Search UI on Chrome for Android (Google App Voice Plate)\"\n[5383] link \"Convert RTCIceCandidatePair from dictionary to interface\"\n[5386] link \"Chrome Extensions - Click-to-script phase 2b fluid site access\"\n[5389] link \"Image Preview for HTML Images\"\n[5392] link \"Make timeline names global by default\"\n[5892] link \"Help\"\n[5893] link \"Discuss\"\n[5894] link \"File an issue\"\n[5895] link \"Privacy\"\n  frame \"Sign In - Google Accounts\"\n[10000001] button \"Sign in with Google. Opens in new tab\""
+      },
+      {
+        "step": 6,
+        "tool": "type",
+        "tokens": 525,
+        "ms": 1887,
+        "error": false,
+        "view": true,
+        "text": "session_id: yXdwmpH689gGHbQb\nurl: https://chromestatus.com/features?q=webgpu\ntitle: Chrome Platform Status\n\n[5219] button \"\"\n[5222] link \"Chrome Platform Status\"\n  heading \"Chrome Platform Status\"\n  dialog \"Menu\"\n[5245] link \"Roadmap\"\n[5247] link \"Release notes\"\n[5263] link \"All features\"\n[5265] link \"Shipping 2026\"\n[5267] link \"Shipping 2027\"\n  text \"Stats\"\n[5271] link \"CSS\"\n[5273] link \"CSS Animation\"\n[5275] link \"JS/HTML\"\n[5277] link \"Web Features\"\n  text \"Reports\"\n[5281] link \"Spec Mentors\"\n[5283] link \"External Reviews\"\n  heading \"Features\"\n[5321] button \"\"\n[5144] textbox \"\" value=\"webgpu\" focused\n[5327] button \"\"\n  text \"1 71 of\"\n[5164] button \"\" disabled\n[6845] button \"\" disabled\n[5344] link \"Decisions API\"\n[5347] link \"WebGPU: atomic-vec2u-min-max\"\n[5350] link \"WebGPU: Texture Compression Unaligned\"\n[5353] link \"WebGPU HDR texture import\"\n[5356] link \"WebGL drawingBufferToneMapping\"\n[5359] link \"WebGPU: WGSL Swizzle Assignment\"\n[5362] link \"WebGPU: WGSL Fragment Depth\"\n[5365] link \"Language Detector API on Android\"\n[5368] link \"WebGPU: Subgroup Size Control\"\n[5371] link \"WebGPU: `buffer_view` feature\"\n[5374] link \"Embedding API\"\n[5377] link \"WebGPU: Immediates\"\n[5380] link \"WebGPU: `linear_indexing` feature\"\n[5383] link \"WebGPU: Transient attachments\"\n[5386] link \"WebGPU: Texture and Sampler Lets\"\n[5389] link \"WebGPU: `subgroup_uniformity` feature\"\n[5392] link \"WebGPU: `subgroup_id` feature\"\n[5892] link \"Help\"\n[5893] link \"Discuss\"\n[5894] link \"File an issue\"\n[5895] link \"Privacy\"\n  frame \"Sign In - Google Accounts\"\n[10000001] button \"Sign in with Google. Opens in new tab\""
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 462,
+        "ms": 15328,
+        "error": false,
+        "view": true,
+        "text": "session_id: yXdwmpH689gGHbQb\nurl: https://chromestatus.com/feature/4882016087703552\ntitle: WebGPU: atomic-vec2u-min-max - Chrome Platform Status\n\n[5219] button \"\"\n[5222] link \"Chrome Platform Status\"\n  heading \"Chrome Platform Status\"\n  dialog \"Menu\"\n[5245] link \"Roadmap\"\n[5247] link \"Release notes\"\n[5263] link \"All features\"\n[5265] link \"Shipping 2026\"\n[5267] link \"Shipping 2027\"\n  text \"Stats\"\n[5271] link \"CSS\"\n[5273] link \"CSS Animation\"\n[5275] link \"JS/HTML\"\n[5277] link \"Web Features\"\n  text \"Reports\"\n[5281] link \"Spec Mentors\"\n[5283] link \"External Reviews\"\n[9257] link \"\"\n[9263] link \"\"\n[9266] link \"\"\n[9268] link \"Feature: WebGPU: atomic-vec2u-min-max\"\n  text \"This feature hasn't been verified as accurate since 3 months ago , but it claims to have shipped 2 months ago\"\n[9826] button \"Overview\" expanded\n  text \"Allows the use of 64-bit atomic minimum and maximum operations on `atomic<vec2u>…\"\n  heading \"Motivation\"\n  text \"This provides WebGPU shader authors with a way to implement certain algorithms t…\"\n  heading \"Specification\"\n[9838] link \"icon Spec: WebGPU\"\n  image \"icon\"\n  text \"Spec status: Final published standard: Recommendation, Living Standard, Candidate Recommendat…\"\n  heading \"Status in Chromium\"\n[9850] link \"tracking bug\"\n  text \"Estimated milestones:\"\n  text \"Desktop Dev Trial: 155\"\n  text \"Shipping: 157\"\n  text \"Android\"\n[5892] link \"Help\"\n[5893] link \"Discuss\"\n[5894] link \"File an issue\"\n[5895] link \"Privacy\"\n  frame \"Sign In - Google Accounts\"\n[10000001] button \"Sign in with Google. Opens in new tab\""
+      }
+    ]
+  }
+}

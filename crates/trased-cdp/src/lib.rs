@@ -9,7 +9,7 @@ use std::time::Duration;
 
 use futures_util::{SinkExt, StreamExt};
 use serde_json::{Value, json};
-use tokio::sync::{Mutex, broadcast, mpsc, oneshot};
+use tokio::sync::{broadcast, mpsc, oneshot};
 use tokio_tungstenite::tungstenite::Message;
 use tokio_tungstenite::tungstenite::client::IntoClientRequest;
 use tokio_tungstenite::tungstenite::protocol::WebSocketConfig;
@@ -30,7 +30,24 @@ pub struct Event {
     pub session_id: Option<String>,
 }
 
-type Pending = Arc<Mutex<HashMap<u64, oneshot::Sender<Result<Value, String>>>>>;
+type Pending = Arc<std::sync::Mutex<HashMap<u64, oneshot::Sender<Result<Value, String>>>>>;
+
+fn lock(pending: &Pending) -> std::sync::MutexGuard<'_, HashMap<u64, oneshot::Sender<Result<Value, String>>>> {
+    pending.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+/// A call whose reply is awaited. However the wait ends (a reply, a timeout, or the caller
+/// giving up and dropping it), the call's entry goes with it.
+struct Waiting<'a> {
+    pending: &'a Pending,
+    id: u64,
+}
+
+impl Drop for Waiting<'_> {
+    fn drop(&mut self) {
+        lock(self.pending).remove(&self.id);
+    }
+}
 
 pub struct Cdp {
     next_id: AtomicU64,
@@ -53,7 +70,7 @@ impl Cdp {
         let (ws, _) = tokio_tungstenite::connect_async_with_config(request, Some(ws_config()), false).await?;
         let (mut sink, mut stream) = ws.split();
         let (out, mut out_rx) = mpsc::unbounded_channel::<Message>();
-        let pending: Pending = Arc::new(Mutex::new(HashMap::new()));
+        let pending: Pending = Arc::new(std::sync::Mutex::new(HashMap::new()));
         let (events, _) = broadcast::channel(1024);
 
         tokio::spawn(async move {
@@ -72,7 +89,7 @@ impl Cdp {
                 let Message::Text(text) = msg else { continue };
                 let Ok(mut v) = serde_json::from_str::<Value>(text.as_str()) else { continue };
                 if let Some(id) = v.get("id").and_then(Value::as_u64) {
-                    let Some(reply) = reader_pending.lock().await.remove(&id) else { continue };
+                    let Some(reply) = lock(&reader_pending).remove(&id) else { continue };
                     let result = match v.get("error") {
                         Some(e) => Err(e.get("message").and_then(Value::as_str).unwrap_or("CDP error").to_string()),
                         None => Ok(v.get_mut("result").map(Value::take).unwrap_or(Value::Null)),
@@ -87,7 +104,7 @@ impl Cdp {
                 }
             }
             // The browser went away: nobody waiting will ever get a reply.
-            for (_, reply) in reader_pending.lock().await.drain() {
+            for (_, reply) in lock(&reader_pending).drain() {
                 let _ = reply.send(Err("browser connection closed".into()));
             }
         });
@@ -97,26 +114,33 @@ impl Cdp {
 
     /// Calls `method`. `session` is the flat-mode session id of a target; `None` talks to the browser itself.
     pub async fn call(&self, method: &str, params: Value, session: Option<&str>) -> anyhow::Result<Value> {
+        self.send(method, params, session).await?.await
+    }
+
+    /// Sends a call and returns its reply to wait for later, so several go out in order without
+    /// each waiting on the last: a target held at start answers some only once it runs.
+    pub async fn send(&self, method: &str, params: Value, session: Option<&str>) -> anyhow::Result<impl Future<Output = anyhow::Result<Value>> + use<'_>> {
         let id = self.next_id.fetch_add(1, Ordering::Relaxed);
         let mut msg = json!({ "id": id, "method": method, "params": params });
         if let Some(s) = session {
             msg["sessionId"] = Value::String(s.to_string());
         }
         let (tx, rx) = oneshot::channel();
-        self.pending.lock().await.insert(id, tx);
+        lock(&self.pending).insert(id, tx);
+        let waiting = Waiting { pending: &self.pending, id };
         if self.out.send(Message::Text(msg.to_string().into())).is_err() {
-            self.pending.lock().await.remove(&id);
             anyhow::bail!("{method}: browser connection closed");
         }
-        match tokio::time::timeout(CALL_TIMEOUT, rx).await {
-            Ok(Ok(Ok(value))) => Ok(value),
-            Ok(Ok(Err(e))) => anyhow::bail!("{method}: {e}"),
-            Ok(Err(_)) => anyhow::bail!("{method}: browser connection closed"),
-            Err(_) => {
-                self.pending.lock().await.remove(&id);
-                anyhow::bail!("{method}: no reply in {}s", CALL_TIMEOUT.as_secs())
+        let method = method.to_string();
+        Ok(async move {
+            let _waiting = waiting;
+            match tokio::time::timeout(CALL_TIMEOUT, rx).await {
+                Ok(Ok(Ok(value))) => Ok(value),
+                Ok(Ok(Err(e))) => anyhow::bail!("{method}: {e}"),
+                Ok(Err(_)) => anyhow::bail!("{method}: browser connection closed"),
+                Err(_) => anyhow::bail!("{method}: no reply in {}s", CALL_TIMEOUT.as_secs()),
             }
-        }
+        })
     }
 
     pub fn subscribe(&self) -> broadcast::Receiver<Event> {
@@ -126,5 +150,30 @@ impl Cdp {
     /// Whether the socket's writer is still alive.
     pub fn is_open(&self) -> bool {
         !self.out.is_closed()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// However a wait for a reply ends, nothing is left waiting behind it.
+    #[tokio::test]
+    async fn a_call_given_up_on_leaves_nothing_behind() {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        // A browser that takes calls and never answers.
+        tokio::spawn(async move {
+            let (tcp, _) = listener.accept().await.unwrap();
+            let mut ws = tokio_tungstenite::accept_async(tcp).await.unwrap();
+            while ws.next().await.is_some() {}
+        });
+        let cdp = Cdp::connect(&format!("ws://{addr}")).await.unwrap();
+        let reply = cdp.send("Page.enable", json!({}), None).await.unwrap();
+        assert_eq!(lock(&cdp.pending).len(), 1);
+        drop(reply);
+        assert!(lock(&cdp.pending).is_empty());
+        let _ = tokio::time::timeout(Duration::from_millis(50), cdp.call("Page.enable", json!({}), None)).await;
+        assert!(lock(&cdp.pending).is_empty());
     }
 }

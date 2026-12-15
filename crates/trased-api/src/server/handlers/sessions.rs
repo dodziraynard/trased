@@ -17,6 +17,7 @@ use super::super::state::AppState;
 use base64::Engine;
 
 use crate::browser::session::{self, OpenError, OpenOptions, Refused};
+use crate::browser::view::{self, Narrow};
 use crate::browser::{Session, net, page, snapshot};
 
 fn error(status: StatusCode, message: impl Into<String>) -> Response {
@@ -142,14 +143,32 @@ pub async fn navigate(State(state): State<Arc<AppState>>, headers: HeaderMap, Pa
     }
 }
 
+#[derive(Debug, Default, Deserialize)]
+pub struct LookQuery {
+    /// Say where each link goes.
+    #[serde(default)]
+    pub urls: bool,
+    /// Only the lines with a control on them.
+    #[serde(default)]
+    pub controls: bool,
+    /// Words from a heading: the part of the page under it, on screen or not.
+    pub section: Option<String>,
+    /// Words to find: the lines anywhere on the page that have all of them.
+    pub find: Option<String>,
+}
+
 /// GET /v1/sessions/{id}/look
-pub async fn look(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(id): Path<String>) -> Response {
+pub async fn look(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(id): Path<String>, Query(q): Query<LookQuery>) -> Response {
     let s = match owned(&state, &headers, &id).await {
         Ok(s) => s,
         Err(r) => return r,
     };
     let _turn = s.turn.lock().await;
-    match page::look(&s).await {
+    let result = match q.find.as_deref().filter(|f| !f.trim().is_empty()) {
+        Some(words) => view::find(&s, words).await,
+        None => view::look(&s, &Narrow { urls: q.urls, controls: q.controls, section: q.section }).await,
+    };
+    match result {
         Ok(v) => Json(v).into_response(),
         Err(e) => browser_error(e),
     }
@@ -157,14 +176,26 @@ pub async fn look(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(i
 
 #[derive(Debug, Deserialize)]
 pub struct ActRequest {
-    /// "click", "type" or "press".
+    /// "click", "hover", "drag", "type", "select", "upload", "press", "scroll" or "tab".
     pub action: String,
-    /// The element's id from `look`. Not needed for "press".
+    /// The element's id from `look`. Not needed for "press", "scroll" or "tab".
     pub id: Option<i64>,
     /// What to type.
     pub text: Option<String>,
     /// Which key to press: Enter, Tab or Escape.
     pub key: Option<String>,
+    /// Which way to scroll: "down" (the default) or "up".
+    pub direction: Option<String>,
+    /// For "drag": the id of the control to drop it on.
+    pub to: Option<i64>,
+    /// For "drag": or words shown where to drop it.
+    pub to_text: Option<String>,
+    /// For "select": the option, as the dropdown shows it.
+    pub option: Option<String>,
+    /// For "upload": an http or https address of the file.
+    pub url: Option<String>,
+    /// For "tab": the number of the tab to switch to. Left out, the tabs are listed.
+    pub tab: Option<usize>,
 }
 
 /// POST /v1/sessions/{id}/act
@@ -176,12 +207,40 @@ pub async fn act(State(state): State<Arc<AppState>>, headers: HeaderMap, Path(id
     let _turn = s.turn.lock().await;
     let result = match (body.action.as_str(), body.id, body.text.as_deref(), body.key.as_deref()) {
         ("click", Some(el), _, _) => page::click(&s, el).await,
+        ("hover", Some(el), _, _) => page::hover(&s, el).await,
+        ("drag", Some(el), _, _) => {
+            let to = match (body.to, body.to_text.as_deref().filter(|w| !w.trim().is_empty())) {
+                (Some(to), _) => page::Onto::Id(to),
+                (None, Some(words)) => page::Onto::Words(words),
+                (None, None) => return error(StatusCode::BAD_REQUEST, "drag needs where to drop it: the id of a control (to) or words shown there (to_text)"),
+            };
+            page::drag(&s, el, to).await
+        }
         ("type", Some(el), Some(text), _) => page::type_text(&s, el, text).await,
+        ("select", Some(el), _, _) => {
+            let Some(option) = body.option.as_deref() else { return error(StatusCode::BAD_REQUEST, "select needs the id of a dropdown and the option") };
+            page::select(&s, el, option).await
+        }
+        ("upload", Some(el), _, _) => {
+            let Some(raw) = body.url.as_deref() else { return error(StatusCode::BAD_REQUEST, "upload needs the id of a file field and the file's url") };
+            match net::check_url(raw, state.browser.allow_private).await {
+                Ok(url) => page::upload(&s, el, url.as_str(), state.browser.allow_private).await,
+                Err(why) => return error(StatusCode::BAD_REQUEST, why),
+            }
+        }
         ("press", _, _, Some(key)) => page::press(&s, key).await,
-        ("click", None, _, _) => return error(StatusCode::BAD_REQUEST, "click needs an id from look"),
+        ("scroll", _, _, _) => view::scroll(&s, body.direction.as_deref() != Some("up")).await,
+        ("tab", _, _, _) => match body.tab {
+            None => Ok(json!({ "ok": true, "tabs": session::tabs(&s).await })),
+            Some(n) => match session::switch_tab(&s, n).await {
+                Ok(()) => page::info(&s).await.map(|p| json!({ "ok": true, "url": p["url"], "title": p["title"] })),
+                Err(why) => Ok(json!({ "ok": false, "error": why })),
+            },
+        },
+        ("click" | "hover" | "drag" | "select" | "upload", None, _, _) => return error(StatusCode::BAD_REQUEST, format!("{} needs an id from look", body.action)),
         ("type", _, _, _) => return error(StatusCode::BAD_REQUEST, "type needs an id from look and the text to type"),
         ("press", _, _, None) => return error(StatusCode::BAD_REQUEST, "press needs a key: Enter, Tab or Escape"),
-        _ => return error(StatusCode::BAD_REQUEST, "action must be click, type or press"),
+        _ => return error(StatusCode::BAD_REQUEST, "action must be click, hover, drag, type, select, upload, press, scroll or tab"),
     };
     match result {
         Ok(v) => Json(v).into_response(),

@@ -1,0 +1,124 @@
+{
+  "url": "https://the-internet.herokuapp.com/checkboxes",
+  "order": [
+    "trased-before",
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools",
+    "trased"
+  ],
+  "before": {
+    "facts": [
+      "Checkboxes"
+    ],
+    "controls": [
+      {
+        "role": "checkbox"
+      },
+      {
+        "role": "checkbox",
+        "nth": 1
+      },
+      {
+        "name": "Elemental Selenium"
+      }
+    ],
+    "values": {},
+    "url": "https://the-internet.herokuapp.com/checkboxes",
+    "title": "The Internet"
+  },
+  "after": {
+    "facts": [
+      "Checkboxes"
+    ],
+    "controls": [
+      {
+        "role": "checkbox"
+      },
+      {
+        "role": "checkbox",
+        "nth": 1
+      },
+      {
+        "name": "Elemental Selenium"
+      }
+    ],
+    "values": {},
+    "url": "https://the-internet.herokuapp.com/checkboxes",
+    "title": "The Internet"
+  },
+  "agreed": {
+    "facts": [
+      "Checkboxes"
+    ],
+    "controls": [
+      {
+        "role": "checkbox"
+      },
+      {
+        "role": "checkbox",
+        "nth": 1
+      },
+      {
+        "name": "Elemental Selenium"
+      }
+    ],
+    "values": {},
+    "stable": true
+  },
+  "steps": [
+    {
+      "state": {
+        "role": "checkbox"
+      },
+      "has": "/^(?![\\s\\S]*\\bchecked\\b(?!=false))/"
+    },
+    {
+      "state": {
+        "role": "checkbox",
+        "nth": 1
+      },
+      "has": "/\\bchecked\\b(?!=false)/"
+    },
+    {
+      "click": {
+        "role": "checkbox"
+      }
+    },
+    {
+      "state": {
+        "role": "checkbox"
+      },
+      "has": "/\\bchecked\\b(?!=false)/"
+    },
+    {
+      "click": {
+        "role": "checkbox",
+        "nth": 1
+      }
+    },
+    {
+      "state": {
+        "role": "checkbox",
+        "nth": 1
+      },
+      "has": "/^(?![\\s\\S]*\\bchecked\\b(?!=false))/"
+    },
+    {
+      "navigate": "https://the-internet.herokuapp.com/dropdown"
+    },
+    {
+      "state": {
+        "role": "combobox"
+      },
+      "has": "/Please select an option/"
+    },
+    {
+      "click": {
+        "name": "Elemental Selenium"
+      }
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "coverage": {
+    "firstLook": 200,
+    "served": [
+      {
+        "url": "https://the-internet.herokuapp.com/login",
+        "title": "The Internet"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Login Page",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Skip to content"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The Internet: home"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Login"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Elemental Selenium"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Sauce Labs"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 200,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 13,
+        "ms": 1760,
+        "error": false,
+        "view": false,
+        "text": "✓ The Internet\n  https://the-internet.herokuapp.com/login"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 187,
+        "ms": 25,
+        "error": false,
+        "view": true,
+        "text": "- link \"Skip to content\" [ref=e1]\n- link \"The Internet: home\" [ref=e2]\n- region \"Messages\" [ref=e3]\n- heading \"Login Page\" [level=2, ref=e4]\n- heading \"This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\" [level=4, ref=e5]\n- LabelText \"Username\" [ref=e7] clickable [cursor:pointer]\n- textbox \"Username\" [ref=e8]\n- LabelText \"Password\" [ref=e9] clickable [cursor:pointer]\n- textbox \"Password\" [ref=e10]\n- button \" Login\" [ref=e6]\n- link \"Elemental Selenium\" [ref=e11]\n- link \"Sauce Labs\" [ref=e12]"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 189
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 192
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 203
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 289
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 200
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 202
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 206
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 468
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://the-internet.herokuapp.com/login"
+    ],
+    "tokens": 1964,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 13,
+        "ms": 1749,
+        "error": false,
+        "view": false,
+        "text": "✓ The Internet\n  https://the-internet.herokuapp.com/login"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 187,
+        "ms": 23,
+        "error": false,
+        "view": true,
+        "text": "- link \"Skip to content\" [ref=e1]\n- link \"The Internet: home\" [ref=e2]\n- region \"Messages\" [ref=e3]\n- heading \"Login Page\" [level=2, ref=e4]\n- heading \"This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\" [level=4, ref=e5]\n- LabelText \"Username\" [ref=e7] clickable [cursor:pointer]\n- textbox \"Username\" [ref=e8]\n- LabelText \"Password\" [ref=e9] clickable [cursor:pointer]\n- textbox \"Password\" [ref=e10]\n- button \" Login\" [ref=e6]\n- link \"Elemental Selenium\" [ref=e11]\n- link \"Sauce Labs\" [ref=e12]"
+      },
+      {
+        "step": 1,
+        "tool": "type",
+        "tokens": 2,
+        "ms": 13,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 2,
+        "tool": "observe",
+        "tokens": 190,
+        "ms": 16,
+        "error": false,
+        "view": true,
+        "text": "- link \"Skip to content\" [ref=e1]\n- link \"The Internet: home\" [ref=e2]\n- region \"Messages\" [ref=e3]\n- heading \"Login Page\" [level=2, ref=e4]\n- heading \"This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\" [level=4, ref=e5]\n- LabelText \"Username\" [ref=e7] clickable [cursor:pointer]\n- textbox \"Username\" [ref=e8]: tomsmith\n- LabelText \"Password\" [ref=e9] clickable [cursor:pointer]\n- textbox \"Password\" [ref=e10]\n- button \" Login\" [ref=e6]\n- link \"Elemental Selenium\" [ref=e11]\n- link \"Sauce Labs\" [ref=e12]"
+      },
+      {
+        "step": 2,
+        "tool": "type",
+        "tokens": 2,
+        "ms": 12,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 3,
+        "tool": "observe",
+        "tokens": 201,
+        "ms": 16,
+        "error": false,
+        "view": true,
+        "text": "- link \"Skip to content\" [ref=e1]\n- link \"The Internet: home\" [ref=e2]\n- region \"Messages\" [ref=e3]\n- heading \"Login Page\" [level=2, ref=e4]\n- heading \"This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\" [level=4, ref=e5]\n- LabelText \"Username\" [ref=e7] clickable [cursor:pointer]\n- textbox \"Username\" [ref=e8]: tomsmith\n- LabelText \"Password\" [ref=e9] clickable [cursor:pointer]\n- textbox \"Password\" [ref=e10]: ••••••••••••••••••••\n- button \" Login\" [ref=e6]\n- link \"Elemental Selenium\" [ref=e11]\n- link \"Sauce Labs\" [ref=e12]"
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 37,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 121,
+        "ms": 235,
+        "error": false,
+        "view": true,
+        "text": "- link \"Skip to content\" [ref=e13]\n- link \"The Internet: home\" [ref=e14]\n- region \"Messages\" [ref=e15]\n  - link \"Close\" [ref=e19]\n- heading \"Secure Area\" [level=2, ref=e16]\n- heading \"Welcome to the Secure Area. When you are done click logout below.\" [level=4, ref=e17]\n- link \"Logout\" [ref=e18]\n- link \"Elemental Selenium\" [ref=e20]\n- link \"Sauce Labs\" [ref=e21]"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 121,
+        "ms": 16,
+        "error": false,
+        "view": true,
+        "text": "- link \"Skip to content\" [ref=e13]\n- link \"The Internet: home\" [ref=e14]\n- region \"Messages\" [ref=e15]\n  - link \"Close\" [ref=e19]\n- heading \"Secure Area\" [level=2, ref=e16]\n- heading \"Welcome to the Secure Area. When you are done click logout below.\" [level=4, ref=e17]\n- link \"Logout\" [ref=e18]\n- link \"Elemental Selenium\" [ref=e20]\n- link \"Sauce Labs\" [ref=e21]"
+      },
+      {
+        "step": 4,
+        "tool": "read",
+        "tokens": 47,
+        "ms": 8,
+        "error": false,
+        "view": true,
+        "text": "Skip to content\n\nYou logged into a secure area!\n×\n\n## Secure Area\n\n#### Welcome to the Secure Area. When you are done click logout below.\n\nLogged in as tomsmith\n\nLogout\n\nPowered by Elemental Selenium and Sauce Labs"
+      },
+      {
+        "step": 5,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 19,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 6,
+        "tool": "observe",
+        "tokens": 198,
+        "ms": 211,
+        "error": false,
+        "view": true,
+        "text": "- link \"Skip to content\" [ref=e22]\n- link \"The Internet: home\" [ref=e23]\n- region \"Messages\" [ref=e24]\n  - link \"Close\" [ref=e27]\n- heading \"Login Page\" [level=2, ref=e25]\n- heading \"This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\" [level=4, ref=e26]\n- LabelText \"Username\" [ref=e29] clickable [cursor:pointer]\n- textbox \"Username\" [ref=e30]\n- LabelText \"Password\" [ref=e31] clickable [cursor:pointer]\n- textbox \"Password\" [ref=e32]\n- button \" Login\" [ref=e28]\n- link \"Elemental Selenium\" [ref=e33]\n- link \"Sauce Labs\" [ref=e34]"
+      },
+      {
+        "step": 6,
+        "tool": "type",
+        "tokens": 2,
+        "ms": 18,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 7,
+        "tool": "observe",
+        "tokens": 200,
+        "ms": 14,
+        "error": false,
+        "view": true,
+        "text": "- link \"Skip to content\" [ref=e22]\n- link \"The Internet: home\" [ref=e23]\n- region \"Messages\" [ref=e24]\n  - link \"Close\" [ref=e27]\n- heading \"Login Page\" [level=2, ref=e25]\n- heading \"This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\" [level=4, ref=e26]\n- LabelText \"Username\" [ref=e29] clickable [cursor:pointer]\n- textbox \"Username\" [ref=e30]: nobody\n- LabelText \"Password\" [ref=e31] clickable [cursor:pointer]\n- textbox \"Password\" [ref=e32]\n- button \" Login\" [ref=e28]\n- link \"Elemental Selenium\" [ref=e33]\n- link \"Sauce Labs\" [ref=e34]"
+      },
+      {
+        "step": 7,
+        "tool": "type",
+        "tokens": 2,
+        "ms": 9,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 8,
+        "tool": "observe",
+        "tokens": 204,
+        "ms": 9,
+        "error": false,
+        "view": true,
+        "text": "- link \"Skip to content\" [ref=e22]\n- link \"The Internet: home\" [ref=e23]\n- region \"Messages\" [ref=e24]\n  - link \"Close\" [ref=e27]\n- heading \"Login Page\" [level=2, ref=e25]\n- heading \"This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\" [level=4, ref=e26]\n- LabelText \"Username\" [ref=e29] clickable [cursor:pointer]\n- textbox \"Username\" [ref=e30]: nobody\n- LabelText \"Password\" [ref=e31] clickable [cursor:pointer]\n- textbox \"Password\" [ref=e32]: •••••\n- button \" Login\" [ref=e28]\n- link \"Elemental Selenium\" [ref=e33]\n- link \"Sauce Labs\" [ref=e34]"
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 21,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 9,
+        "tool": "observe",
+        "tokens": 204,
+        "ms": 10,
+        "error": false,
+        "view": true,
+        "text": "- link \"Skip to content\" [ref=e22]\n- link \"The Internet: home\" [ref=e23]\n- region \"Messages\" [ref=e24]\n  - link \"Close\" [ref=e27]\n- heading \"Login Page\" [level=2, ref=e25]\n- heading \"This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\" [level=4, ref=e26]\n- LabelText \"Username\" [ref=e29] clickable [cursor:pointer]\n- textbox \"Username\" [ref=e30]: nobody\n- LabelText \"Password\" [ref=e31] clickable [cursor:pointer]\n- textbox \"Password\" [ref=e32]: •••••\n- button \" Login\" [ref=e28]\n- link \"Elemental Selenium\" [ref=e33]\n- link \"Sauce Labs\" [ref=e34]"
+      },
+      {
+        "step": 9,
+        "tool": "observe",
+        "tokens": 198,
+        "ms": 224,
+        "error": false,
+        "view": true,
+        "text": "- link \"Skip to content\" [ref=e35]\n- link \"The Internet: home\" [ref=e36]\n- region \"Messages\" [ref=e37]\n  - link \"Close\" [ref=e40]\n- heading \"Login Page\" [level=2, ref=e38]\n- heading \"This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\" [level=4, ref=e39]\n- LabelText \"Username\" [ref=e42] clickable [cursor:pointer]\n- textbox \"Username\" [ref=e43]\n- LabelText \"Password\" [ref=e44] clickable [cursor:pointer]\n- textbox \"Password\" [ref=e45]\n- button \" Login\" [ref=e41]\n- link \"Elemental Selenium\" [ref=e46]\n- link \"Sauce Labs\" [ref=e47]"
+      },
+      {
+        "step": 9,
+        "tool": "read",
+        "tokens": 66,
+        "ms": 11,
+        "error": false,
+        "view": true,
+        "text": "Skip to content\n\nYour username is invalid!\n×\n\n## Login Page\n\n#### This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\n\nUsername\n\nPassword\n\nLogin\n\nPowered by Elemental Selenium and Sauce Labs"
+      }
+    ]
+  }
+}

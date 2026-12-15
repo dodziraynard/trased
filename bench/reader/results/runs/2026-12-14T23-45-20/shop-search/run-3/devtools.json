@@ -1,0 +1,452 @@
+{
+  "coverage": {
+    "firstLook": 3511,
+    "served": [
+      {
+        "url": "https://www.ikea.com/gb/en/search/?q=desk",
+        "title": "Search for &quot;desk&quot; - IKEA UK"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "262 items for \"desk\"",
+        "found": false
+      },
+      {
+        "fact": "Availability",
+        "found": false
+      },
+      {
+        "fact": "Front",
+        "found": false
+      },
+      {
+        "fact": "MICKE Desk, white, 73x50 cm",
+        "found": false
+      },
+      {
+        "fact": "MITTZON Desk, walnut veneer/black, 160x80 cm",
+        "found": false
+      },
+      {
+        "fact": "TONSTAD Desk, oak veneer, 120x47 cm",
+        "found": false
+      },
+      {
+        "fact": "KALLAX / LINNMON Desk combination, white, 147x139x147 cm",
+        "found": false
+      },
+      {
+        "fact": "LAGKAPTEN / ALEX Desk, grey/wood effect, 140x60 cm",
+        "found": false
+      },
+      {
+        "fact": "LAGKAPTEN / ALEX Desk, white stained oak/white, 200x60 cm",
+        "found": false
+      },
+      {
+        "fact": "Design your own desk",
+        "found": false
+      },
+      {
+        "fact": "Mix & match tables, desks and other items",
+        "found": false
+      },
+      {
+        "fact": "Showing 24 of 264 results",
+        "found": false
+      },
+      {
+        "fact": "We have lowered the prices on more everyday",
+        "found": false
+      },
+      {
+        "fact": "Build Your Own Desk Planner",
+        "found": false
+      },
+      {
+        "fact": "Build Your Own Desk Chair Planner",
+        "found": false
+      },
+      {
+        "fact": "Design your own office space",
+        "found": false
+      },
+      {
+        "fact": "Desks & computer desks",
+        "found": false
+      },
+      {
+        "fact": "Desk organisers & accessories",
+        "found": false
+      },
+      {
+        "fact": "Desk and chair sets",
+        "found": false
+      },
+      {
+        "fact": "Desk & office plants",
+        "found": false
+      },
+      {
+        "fact": "Artificial desk & office plants",
+        "found": false
+      },
+      {
+        "fact": "Children's desk organisers & study accessories",
+        "found": false
+      },
+      {
+        "fact": "£165 £ 165 £135 Price £ 135",
+        "found": false
+      },
+      {
+        "fact": "£50 £ 50 £40 Price £ 40",
+        "found": false
+      },
+      {
+        "fact": "£119 Price £ 119",
+        "found": false
+      },
+      {
+        "fact": "£150 Price £ 150",
+        "found": false
+      },
+      {
+        "fact": "£90 Price £ 90",
+        "found": false
+      },
+      {
+        "fact": "£75 Price £ 75",
+        "found": false
+      },
+      {
+        "fact": "£169 £ 169 £139 Price £ 139",
+        "found": false
+      },
+      {
+        "fact": "£219 Previous price £ 219",
+        "found": false
+      },
+      {
+        "fact": "£179 £ 179 £149 Price £ 149",
+        "found": false
+      },
+      {
+        "fact": "£160 Previous price £ 160",
+        "found": false
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Design your own desk Get started"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Front"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: LAGKAPTEN / ALEX, Desk, grey/wood"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: LAGKAPTEN / ALEX, Desk, grey/wood"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: KALLAX, Desk, white stained/oak effect,"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: MICKE, Desk, black-brown, 105x50 cm"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Save \"MALM Dressing table\" to shopping"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: MALM, Dressing table, white high-gloss,"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "LINNMON white desk - modern, rectangular"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: LINNMON / ADILS, Table, white/black,"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Save \"TORALD Desk\" to shopping list"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Review: 4.5 out of 5 stars."
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Save \"MITTZON Desk\" to shopping list"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: MITTZON, Desk, oak veneer/black, 160x80"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "LAGKAPTEN / ADILS, Desk, white, 120x60"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "+3 more options are available."
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "KALLAX / LOBERGET, Desk and chair,"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Save \"TONSTAD Desk\" to shopping list"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Save \"UTESPELARE Gaming desk\" to shopping"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Add \"ALEX Desk\" to cart"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Add \"LÄNGDHOPP Pull-out desk\" to cart"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Light wood KALLAX desk unit with"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Save \"KALLAX / LAGKAPTEN Desk combination\""
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Review: 4.8 out of 5 stars."
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "LAGKAPTEN / ALEX, Desk, grey/wood effect,"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Black ikea KALLAX desk, rectangular with"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Black desk, white chair. Rectangular desk"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Category Desk organisers & accessories"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "chair(239)"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "White LAGKAPTEN desk with two 5-drawer"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: KALLAX, Desk, white, 111x39 cm"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: MALM, Dressing table, white, 120x41x78"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: LINNMON / ADILS, Desk, white"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "LAGKAPTEN / ALEX, Desk, white, 140x60"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "A LAGKAPTEN desk, white, rectangular with"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: KALLAX / LOBERGET, Desk and"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "LÄNGDHOPP, Pull-out desk, white, 90x39/71 cm"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "KALLAX / LAGKAPTEN, Desk combination, white/white"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "KALLAX / LAGKAPTEN, Desk combination, white,"
+        },
+        "found": false
+      }
+    ],
+    "tokens": 3511,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 82,
+        "ms": 1147,
+        "error": false,
+        "view": false,
+        "text": "Successfully navigated to https://www.ikea.com/gb/en/search/?q=desk.\n## Pages\n1: Search - IKEA (https://www.ikea.com/gb/en/search/?q=desk) [selected]\n## Console errors during this call\nmsgid=2 [error] Error: [expt-store] exptSDK.init did not return a client (1 args)"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 3429,
+        "ms": 25,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Search - IKEA\" url=\"https://www.ikea.com/gb/en/search/?q=desk\"\n  uid=1_1 link \"Skip to main content\" url=\"https://www.ikea.com/gb/en/search/?q=desk#hnf-content\"\n  uid=1_3 banner\n    uid=1_4 button \"EN GB English, Change language or country/region, current language is English\" haspopup=\"dialog\"\n    uid=1_5 region \"Quick updates on offers, promotions and more from IKEA.\"\n      uid=1_6 link \"Skip updates\" url=\"https://www.ikea.com/gb/en/search/?q=desk#hnf-carousel__skip-btn-hnf-vp-carousel-desktop\"\n      uid=1_8 list \"Quick updates on offers, promotions and more from IKEA.\"\n        uid=1_9 link \"Delivery services available\" url=\"https://www.ikea.com/gb/en/customer-service/services/delivery/#18fc4067-0a57-11ec-912c-d5190c7baa2c\"\n        uid=1_11 link \"Discover the new IKEA Family credit card\" url=\"https://www.ikea.com/gb/en/customer-service/services/finance-options/ikea-family-credit-card-pub67b81a60/\"\n        uid=1_13 link \"Want your order before Christmas? Book delivery by 17 December to get it befo...\" url=\"https://www.ikea.com/gb/en/customer-service/services/delivery/\"\n        uid=1_15 link \"Book assembly via Taskrabbit, in store and online\" url=\"https://www.ikea.com/gb/en/customer-service/services/assembly/?itm_content=Prop&itm_element=Banner&itm_campaign=prop_banner_assembly\"\n        uid=1_17 link \"Free planning appointments, online and in store\" url=\"https://www.ikea.com/gb/en/customer-service/services/planning-consultation/?itm_content=Prop&itm_element=Banner&itm_campaign=prop_banner_planningservices\"\n      uid=1_19 status atomic live=\"polite\" relevant=\"additions text\"\n      uid=1_20 generic\n    uid=1_21 button \"Enter postcode\" haspopup=\"dialog\"\n    uid=1_22 button \"Select store\" haspopup=\"dialog\"\n    uid=1_23 link \"IKEA Home\" url=\"https://www.ikea.com/gb/en/\"\n    uid=1_24 navigation \"Open the navigation menu\"\n      uid=1_25 button \"Products\" expandable haspopup=\"menu\"\n      uid=1_26 button \"Rooms\" expandable haspopup=\"menu\"\n      uid=1_27 button \"Offers & deals\" expandable haspopup=\"menu\"\n      uid=1_28 button \"Design\" expandable haspopup=\"menu\"\n      uid=1_29 button \"Services\" expandable haspopup=\"menu\"\n    uid=1_30 search\n      uid=1_31 combobox \"Search for products, inspiration or new arrivals\" autocomplete=\"list\" expandable haspopup=\"listbox\" value=\"desk\"\n      uid=1_32 button \"Clear the search input field\"\n      uid=1_33 button \"Search\"\n    uid=1_34 generic atomic live=\"polite\" relevant=\"additions text\"\n    uid=1_35 navigation \"Shopping links\"\n      uid=1_36 link \"Hej! Log in\" url=\"https://www.ikea.com/gb/en/profile/login/\"\n      uid=1_39 link \"Wish list\" url=\"https://www.ikea.com/gb/en/favourites/\"\n      uid=1_41 link \"Shopping bag\" url=\"https://www.ikea.com/gb/en/shoppingcart/\"\n    uid=1_43 generic\n    uid=1_44 generic\n  uid=1_45 generic\n  uid=1_46 complementary \"Floating action buttons\"\n  uid=1_47 generic\n  uid=1_48 main\n    uid=1_49 status atomic live=\"polite\" relevant=\"additions text\"\n    uid=1_50 generic live=\"polite\" relevant=\"additions text\"\n      uid=1_51 \"Loading search results\"\n  uid=1_52 contentinfo\n    uid=1_53 heading \"Footer\" level=\"2\"\n    uid=1_54 heading \"Download the IKEA app\" level=\"3\"\n    uid=1_55 \"Get inspired, explore personalised deals and offers, visualise your dream space, and use other great features like scanning as you shop in-store.\"\n    uid=1_56 link \"Download now\" description=\"Download the IKEA app\" url=\"https://www.ikea.com/gb/en/ikea-app/\"\n    uid=1_58 heading \"Join IKEA Family\" level=\"3\"\n    uid=1_59 \"Collect points, earn rewards and get instant benefits by joining our IKEA Family club for free today.\"\n    uid=1_60 link \"Learn more\" description=\"Join IKEA Family\" url=\"https://www.ikea.com/gb/en/ikea-family/\"\n    uid=1_62 link \"Sign up for free\" description=\"Join IKEA Family\" url=\"https://www.ikea.com/gb/en/profile/signup/\"\n    uid=1_64 heading \"Services\" level=\"3\"\n    uid=1_65 link \"Delivery\" url=\"https://www.ikea.com/gb/en/customer-service/services/delivery/\"\n    uid=1_67 link \"Click and collect\" url=\"https://www.ikea.com/gb/en/customer-service/services/click-collect/\"\n    uid=1_69 link \"Van hire\" url=\"https://www.ikea.com/gb/en/customer-service/services/van-rental-pubfae74391/\"\n    uid=1_71 link \"Assembly\" url=\"https://www.ikea.com/gb/en/customer-service/services/assembly/\"\n    uid=1_73 link \"Financial services\" url=\"https://www.ikea.com/gb/en/customer-service/services/finance-options/\"\n    uid=1_75 link \"Planning appointments and tools\" url=\"https://www.ikea.com/gb/en/customer-service/services/#f5a50fd0-7fce-11ee-9f42-8dcdce84585f\"\n    uid=1_77 link \"Kitchen planning & installation\" url=\"https://www.ikea.com/gb/en/customer-service/services/ikea-kitchen-services-pub3d872a81/\"\n    uid=1_79 link \"Buy and sell pre-loved furniture\" url=\"https://www.ikea.com/gb/en/second-hand/#a04ec930-4318-11f1-80f6-cb2efef8aeab\"\n    uid=1_81 link \"Removal & recycling services\" url=\"https://www.ikea.com/gb/en/customer-service/services/#83c6dd70-7fcf-11ee-9f42-8dcdce84585f\"\n    uid=1_83 link \"See all services\" url=\"https://www.ikea.com/gb/en/customer-service/services/\"\n    uid=1_85 heading \"Help\" level=\"3\"\n    uid=1_86 link \"Customer services\" url=\"https://www.ikea.com/gb/en/customer-service/\"\n    uid=1_88 link \"Contact us\" url=\"https://www.ikea.com/gb/en/customer-service/contact-us/\"\n    uid=1_90 link \"Track my order\" url=\"https://www.ikea.com/gb/en/purchases/lookup/\"\n    uid=1_92 link \"Returns\" url=\"https://www.ikea.com/gb/en/customer-service/returns-claims/returns/\"\n    uid=1_94 link \"FAQs\" url=\"https://www.ikea.com/gb/en/customer-service/faq/\"\n    uid=1_96 link \"Order by phone or chat\" url=\"https://www.ikea.com/gb/en/customer-service/shopping-at-ikea/remote-shopping/\"\n    uid=1_98 link \"Product recalls\" url=\"https://www.ikea.com/gb/en/customer-service/product-support/recalls/\"\n    uid=1_100 link \"Report a product safety issue\" url=\"https://www.ikea.com/gb/en/customer-service/contact-us/#4fcbf040-d028-11f0-b0fe-9549700c5591\"\n    uid=1_102 link \"Store locator\" url=\"https://www.ikea.com/gb/en/stores/\"\n    uid=1_104 link \"Prepare for your visit\" url=\"https://www.ikea.com/gb/en/customer-service/prepare-for-your-visit-pub1e6151b1/\"\n    uid=1_106 heading \"About IKEA\" level=\"3\"\n    uid=1_107 link \"About us\" url=\"https://www.ikea.com/gb/en/this-is-ikea/about-us/\"\n    uid=1_109 link \"Careers with IKEA\" url=\"https://www.ikea.com/gb/en/this-is-ikea/work-with-us/\"\n    uid=1_111 link \"IKEA Foundation\" url=\"https://www.ikeafoundation.org/\"\n    uid=1_113 link \"IKEA UK Newsroom\" url=\"https://www.ikea.com/gb/en/newsroom/\"\n    uid=1_115 link \"IKEA for Business\" url=\"https://www.ikea.com/gb/en/ikea-business/\"\n    uid=1_117 link \"Swedish Restaurant & Food\" url=\"https://www.ikea.com/gb/en/food/\"\n    uid=1_119 link \"Product guarantees\" url=\"https://www.ikea.com/gb/en/customer-service/returns-claims/guarantee/\"\n    uid=1_121 link \"Digital Accessibility Statement\" url=\"https://www.ikea.com/gb/en/customer-service/accessibility/\"\n    uid=1_123 heading \"IKEA Family\" level=\"3\"\n    uid=1_124 link \"Welcome to IKEA Family\" url=\"https://www.ikea.com/gb/en/ikea-family/\"\n    uid=1_126 link \"Earn rewards\" url=\"https://www.ikea.com/gb/en/ikea-family/benefits/rewards/\"\n    uid=1_128 link \"Offers\" url=\"https://www.ikea.com/gb/en/offers/?itm_campaign=footer\"\n    uid=1_130 link \"In-store events\" url=\"https://www.ikea.com/gb/en/stores/ikea-store-events-pub92d571d0/\"\n    uid=1_132 link \"Benefits\" url=\"https://www.ikea.com/gb/en/ikea-family/benefits/\"\n    uid=1_134 link \"Become a member\" url=\"https://www.ikea.com/gb/en/profile/signup/family/\"\n    uid=1_136 link \"Follow IKEA on Facebook\" url=\"https://www.facebook.com/IKEAUK/\"\n    uid=1_137 link \"Follow IKEA on X\" url=\"https://x.com/ikeauk/\"\n    uid=1_138 link \"Follow IKEA on Pinterest\" url=\"https://pinterest.com/IKEAUK/\"\n    uid=1_139 link \"Follow IKEA on Instagram\" url=\"https://www.instagram.com/ikeauk/\"\n    uid=1_140 link \"Follow IKEA on Youtube\" url=\"https://www.youtube.com/user/ikeauk\"\n    uid=1_141 link \"Visa\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_142 image \"Visa\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/visa.svg\"\n    uid=1_143 link \"MasterCard\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_144 image \"MasterCard\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/master-card.svg\"\n    uid=1_145 link \"American Express\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_146 image \"American Express\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/american-express.svg\"\n    uid=1_147 link \"PayPal\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_148 image \"PayPal\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/paypal.svg\"\n    uid=1_149 link \"ApplePay\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_150 image \"ApplePay\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/apple-pay.svg\"\n    uid=1_151 link \"Google Pay\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_152 image \"Google Pay\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/google-pay.svg\"\n    uid=1_153 link \"IKEA Gift Card\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_154 image \"IKEA Gift Card\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/ikea-gift-card.svg\"\n    uid=1_155 link \"IKEA Finance\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_156 image \"IKEA Finance\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/ikea-financing.svg\"\n    uid=1_157 link \"IKEA Family Credit Card\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_158 image \"IKEA Family Credit Card\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/ikea-family-credit-card.svg\"\n    uid=1_159 link \"Pay by bank via our partner Trustly\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_160 image \"Pay by bank via our partner Trustly\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/trustly.svg\"\n    uid=1_161 button \"Cookie settings\"\n    uid=1_162 button \"EN GB English, Change language or country/region, current language is English\" haspopup=\"dialog\"\n    uid=1_163 \"IKEA United Kingdom - 1 Bow Churchyard, London, EC4M 9DQ © Inter IKEA Systems B.V 1999-2026\"\n    uid=1_164 link \"Privacy policy\" url=\"https://www.ikea.com/gb/en/customer-service/privacy-policy/\"\n    uid=1_166 link \"Cookie policy\" url=\"https://www.ikea.com/gb/en/customer-service/cookie-policy/\"\n    uid=1_168 link \"Terms & Conditions\" url=\"https://www.ikea.com/gb/en/customer-service/terms-conditions/\"\n    uid=1_170 link \"Responsible Disclosure policy\" url=\"https://www.ikea.com/gb/en/customer-service/responsible-disclosure/\"\n    uid=1_172 link \"Accessibility\" url=\"https://www.ikea.com/gb/en/customer-service/accessibility/\"\n    uid=1_174 link \"Right of withdrawal\" url=\"https://www.ikea.com/gb/en/purchases/withdrawal/\"\n  uid=1_176 generic\n  uid=1_177 generic\n  uid=1_178 generic\n  uid=1_179 generic\n  uid=1_180 generic\n  uid=1_181 generic\n  uid=1_182 generic\n  uid=1_183 status atomic live=\"polite\" relevant=\"additions text\"\n"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "consent",
+        "ok": true,
+        "note": "",
+        "tokens": 3429
+      },
+      {
+        "step": "read",
+        "ok": false,
+        "note": "",
+        "tokens": 3429
+      }
+    ],
+    "success": false,
+    "finalUrls": [
+      "https://www.ikea.com/gb/en/search/?q=desk"
+    ],
+    "tokens": 6940,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 82,
+        "ms": 1008,
+        "error": false,
+        "view": false,
+        "text": "Successfully navigated to https://www.ikea.com/gb/en/search/?q=desk.\n## Pages\n1: Search - IKEA (https://www.ikea.com/gb/en/search/?q=desk) [selected]\n## Console errors during this call\nmsgid=2 [error] Error: [expt-store] exptSDK.init did not return a client (1 args)"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 3429,
+        "ms": 23,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Search - IKEA\" url=\"https://www.ikea.com/gb/en/search/?q=desk\"\n  uid=1_1 link \"Skip to main content\" url=\"https://www.ikea.com/gb/en/search/?q=desk#hnf-content\"\n  uid=1_3 banner\n    uid=1_4 button \"EN GB English, Change language or country/region, current language is English\" haspopup=\"dialog\"\n    uid=1_5 region \"Quick updates on offers, promotions and more from IKEA.\"\n      uid=1_6 link \"Skip updates\" url=\"https://www.ikea.com/gb/en/search/?q=desk#hnf-carousel__skip-btn-hnf-vp-carousel-desktop\"\n      uid=1_8 list \"Quick updates on offers, promotions and more from IKEA.\"\n        uid=1_9 link \"Delivery services available\" url=\"https://www.ikea.com/gb/en/customer-service/services/delivery/#18fc4067-0a57-11ec-912c-d5190c7baa2c\"\n        uid=1_11 link \"Discover the new IKEA Family credit card\" url=\"https://www.ikea.com/gb/en/customer-service/services/finance-options/ikea-family-credit-card-pub67b81a60/\"\n        uid=1_13 link \"Want your order before Christmas? Book delivery by 17 December to get it befo...\" url=\"https://www.ikea.com/gb/en/customer-service/services/delivery/\"\n        uid=1_15 link \"Book assembly via Taskrabbit, in store and online\" url=\"https://www.ikea.com/gb/en/customer-service/services/assembly/?itm_content=Prop&itm_element=Banner&itm_campaign=prop_banner_assembly\"\n        uid=1_17 link \"Free planning appointments, online and in store\" url=\"https://www.ikea.com/gb/en/customer-service/services/planning-consultation/?itm_content=Prop&itm_element=Banner&itm_campaign=prop_banner_planningservices\"\n      uid=1_19 status atomic live=\"polite\" relevant=\"additions text\"\n      uid=1_20 generic\n    uid=1_21 button \"Enter postcode\" haspopup=\"dialog\"\n    uid=1_22 button \"Select store\" haspopup=\"dialog\"\n    uid=1_23 link \"IKEA Home\" url=\"https://www.ikea.com/gb/en/\"\n    uid=1_24 navigation \"Open the navigation menu\"\n      uid=1_25 button \"Products\" expandable haspopup=\"menu\"\n      uid=1_26 button \"Rooms\" expandable haspopup=\"menu\"\n      uid=1_27 button \"Offers & deals\" expandable haspopup=\"menu\"\n      uid=1_28 button \"Design\" expandable haspopup=\"menu\"\n      uid=1_29 button \"Services\" expandable haspopup=\"menu\"\n    uid=1_30 search\n      uid=1_31 combobox \"Search for products, inspiration or new arrivals\" autocomplete=\"list\" expandable haspopup=\"listbox\" value=\"desk\"\n      uid=1_32 button \"Clear the search input field\"\n      uid=1_33 button \"Search\"\n    uid=1_34 generic atomic live=\"polite\" relevant=\"additions text\"\n    uid=1_35 navigation \"Shopping links\"\n      uid=1_36 link \"Hej! Log in\" url=\"https://www.ikea.com/gb/en/profile/login/\"\n      uid=1_39 link \"Wish list\" url=\"https://www.ikea.com/gb/en/favourites/\"\n      uid=1_41 link \"Shopping bag\" url=\"https://www.ikea.com/gb/en/shoppingcart/\"\n    uid=1_43 generic\n    uid=1_44 generic\n  uid=1_45 generic\n  uid=1_46 complementary \"Floating action buttons\"\n  uid=1_47 generic\n  uid=1_48 main\n    uid=1_49 status atomic live=\"polite\" relevant=\"additions text\"\n    uid=1_50 generic live=\"polite\" relevant=\"additions text\"\n      uid=1_51 \"Loading search results\"\n  uid=1_52 contentinfo\n    uid=1_53 heading \"Footer\" level=\"2\"\n    uid=1_54 heading \"Download the IKEA app\" level=\"3\"\n    uid=1_55 \"Get inspired, explore personalised deals and offers, visualise your dream space, and use other great features like scanning as you shop in-store.\"\n    uid=1_56 link \"Download now\" description=\"Download the IKEA app\" url=\"https://www.ikea.com/gb/en/ikea-app/\"\n    uid=1_58 heading \"Join IKEA Family\" level=\"3\"\n    uid=1_59 \"Collect points, earn rewards and get instant benefits by joining our IKEA Family club for free today.\"\n    uid=1_60 link \"Learn more\" description=\"Join IKEA Family\" url=\"https://www.ikea.com/gb/en/ikea-family/\"\n    uid=1_62 link \"Sign up for free\" description=\"Join IKEA Family\" url=\"https://www.ikea.com/gb/en/profile/signup/\"\n    uid=1_64 heading \"Services\" level=\"3\"\n    uid=1_65 link \"Delivery\" url=\"https://www.ikea.com/gb/en/customer-service/services/delivery/\"\n    uid=1_67 link \"Click and collect\" url=\"https://www.ikea.com/gb/en/customer-service/services/click-collect/\"\n    uid=1_69 link \"Van hire\" url=\"https://www.ikea.com/gb/en/customer-service/services/van-rental-pubfae74391/\"\n    uid=1_71 link \"Assembly\" url=\"https://www.ikea.com/gb/en/customer-service/services/assembly/\"\n    uid=1_73 link \"Financial services\" url=\"https://www.ikea.com/gb/en/customer-service/services/finance-options/\"\n    uid=1_75 link \"Planning appointments and tools\" url=\"https://www.ikea.com/gb/en/customer-service/services/#f5a50fd0-7fce-11ee-9f42-8dcdce84585f\"\n    uid=1_77 link \"Kitchen planning & installation\" url=\"https://www.ikea.com/gb/en/customer-service/services/ikea-kitchen-services-pub3d872a81/\"\n    uid=1_79 link \"Buy and sell pre-loved furniture\" url=\"https://www.ikea.com/gb/en/second-hand/#a04ec930-4318-11f1-80f6-cb2efef8aeab\"\n    uid=1_81 link \"Removal & recycling services\" url=\"https://www.ikea.com/gb/en/customer-service/services/#83c6dd70-7fcf-11ee-9f42-8dcdce84585f\"\n    uid=1_83 link \"See all services\" url=\"https://www.ikea.com/gb/en/customer-service/services/\"\n    uid=1_85 heading \"Help\" level=\"3\"\n    uid=1_86 link \"Customer services\" url=\"https://www.ikea.com/gb/en/customer-service/\"\n    uid=1_88 link \"Contact us\" url=\"https://www.ikea.com/gb/en/customer-service/contact-us/\"\n    uid=1_90 link \"Track my order\" url=\"https://www.ikea.com/gb/en/purchases/lookup/\"\n    uid=1_92 link \"Returns\" url=\"https://www.ikea.com/gb/en/customer-service/returns-claims/returns/\"\n    uid=1_94 link \"FAQs\" url=\"https://www.ikea.com/gb/en/customer-service/faq/\"\n    uid=1_96 link \"Order by phone or chat\" url=\"https://www.ikea.com/gb/en/customer-service/shopping-at-ikea/remote-shopping/\"\n    uid=1_98 link \"Product recalls\" url=\"https://www.ikea.com/gb/en/customer-service/product-support/recalls/\"\n    uid=1_100 link \"Report a product safety issue\" url=\"https://www.ikea.com/gb/en/customer-service/contact-us/#4fcbf040-d028-11f0-b0fe-9549700c5591\"\n    uid=1_102 link \"Store locator\" url=\"https://www.ikea.com/gb/en/stores/\"\n    uid=1_104 link \"Prepare for your visit\" url=\"https://www.ikea.com/gb/en/customer-service/prepare-for-your-visit-pub1e6151b1/\"\n    uid=1_106 heading \"About IKEA\" level=\"3\"\n    uid=1_107 link \"About us\" url=\"https://www.ikea.com/gb/en/this-is-ikea/about-us/\"\n    uid=1_109 link \"Careers with IKEA\" url=\"https://www.ikea.com/gb/en/this-is-ikea/work-with-us/\"\n    uid=1_111 link \"IKEA Foundation\" url=\"https://www.ikeafoundation.org/\"\n    uid=1_113 link \"IKEA UK Newsroom\" url=\"https://www.ikea.com/gb/en/newsroom/\"\n    uid=1_115 link \"IKEA for Business\" url=\"https://www.ikea.com/gb/en/ikea-business/\"\n    uid=1_117 link \"Swedish Restaurant & Food\" url=\"https://www.ikea.com/gb/en/food/\"\n    uid=1_119 link \"Product guarantees\" url=\"https://www.ikea.com/gb/en/customer-service/returns-claims/guarantee/\"\n    uid=1_121 link \"Digital Accessibility Statement\" url=\"https://www.ikea.com/gb/en/customer-service/accessibility/\"\n    uid=1_123 heading \"IKEA Family\" level=\"3\"\n    uid=1_124 link \"Welcome to IKEA Family\" url=\"https://www.ikea.com/gb/en/ikea-family/\"\n    uid=1_126 link \"Earn rewards\" url=\"https://www.ikea.com/gb/en/ikea-family/benefits/rewards/\"\n    uid=1_128 link \"Offers\" url=\"https://www.ikea.com/gb/en/offers/?itm_campaign=footer\"\n    uid=1_130 link \"In-store events\" url=\"https://www.ikea.com/gb/en/stores/ikea-store-events-pub92d571d0/\"\n    uid=1_132 link \"Benefits\" url=\"https://www.ikea.com/gb/en/ikea-family/benefits/\"\n    uid=1_134 link \"Become a member\" url=\"https://www.ikea.com/gb/en/profile/signup/family/\"\n    uid=1_136 link \"Follow IKEA on Facebook\" url=\"https://www.facebook.com/IKEAUK/\"\n    uid=1_137 link \"Follow IKEA on X\" url=\"https://x.com/ikeauk/\"\n    uid=1_138 link \"Follow IKEA on Pinterest\" url=\"https://pinterest.com/IKEAUK/\"\n    uid=1_139 link \"Follow IKEA on Instagram\" url=\"https://www.instagram.com/ikeauk/\"\n    uid=1_140 link \"Follow IKEA on Youtube\" url=\"https://www.youtube.com/user/ikeauk\"\n    uid=1_141 link \"Visa\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_142 image \"Visa\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/visa.svg\"\n    uid=1_143 link \"MasterCard\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_144 image \"MasterCard\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/master-card.svg\"\n    uid=1_145 link \"American Express\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_146 image \"American Express\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/american-express.svg\"\n    uid=1_147 link \"PayPal\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_148 image \"PayPal\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/paypal.svg\"\n    uid=1_149 link \"ApplePay\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_150 image \"ApplePay\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/apple-pay.svg\"\n    uid=1_151 link \"Google Pay\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_152 image \"Google Pay\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/google-pay.svg\"\n    uid=1_153 link \"IKEA Gift Card\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_154 image \"IKEA Gift Card\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/ikea-gift-card.svg\"\n    uid=1_155 link \"IKEA Finance\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_156 image \"IKEA Finance\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/ikea-financing.svg\"\n    uid=1_157 link \"IKEA Family Credit Card\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_158 image \"IKEA Family Credit Card\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/ikea-family-credit-card.svg\"\n    uid=1_159 link \"Pay by bank via our partner Trustly\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_160 image \"Pay by bank via our partner Trustly\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/trustly.svg\"\n    uid=1_161 button \"Cookie settings\"\n    uid=1_162 button \"EN GB English, Change language or country/region, current language is English\" haspopup=\"dialog\"\n    uid=1_163 \"IKEA United Kingdom - 1 Bow Churchyard, London, EC4M 9DQ © Inter IKEA Systems B.V 1999-2026\"\n    uid=1_164 link \"Privacy policy\" url=\"https://www.ikea.com/gb/en/customer-service/privacy-policy/\"\n    uid=1_166 link \"Cookie policy\" url=\"https://www.ikea.com/gb/en/customer-service/cookie-policy/\"\n    uid=1_168 link \"Terms & Conditions\" url=\"https://www.ikea.com/gb/en/customer-service/terms-conditions/\"\n    uid=1_170 link \"Responsible Disclosure policy\" url=\"https://www.ikea.com/gb/en/customer-service/responsible-disclosure/\"\n    uid=1_172 link \"Accessibility\" url=\"https://www.ikea.com/gb/en/customer-service/accessibility/\"\n    uid=1_174 link \"Right of withdrawal\" url=\"https://www.ikea.com/gb/en/purchases/withdrawal/\"\n  uid=1_176 generic\n  uid=1_177 generic\n  uid=1_178 generic\n  uid=1_179 generic\n  uid=1_180 generic\n  uid=1_181 generic\n  uid=1_182 generic\n  uid=1_183 status atomic live=\"polite\" relevant=\"additions text\"\n"
+      },
+      {
+        "step": 2,
+        "tool": "observe",
+        "tokens": 3429,
+        "ms": 14,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Search - IKEA\" url=\"https://www.ikea.com/gb/en/search/?q=desk\"\n  uid=1_1 link \"Skip to main content\" url=\"https://www.ikea.com/gb/en/search/?q=desk#hnf-content\"\n  uid=1_3 banner\n    uid=1_4 button \"EN GB English, Change language or country/region, current language is English\" haspopup=\"dialog\"\n    uid=1_5 region \"Quick updates on offers, promotions and more from IKEA.\"\n      uid=1_6 link \"Skip updates\" url=\"https://www.ikea.com/gb/en/search/?q=desk#hnf-carousel__skip-btn-hnf-vp-carousel-desktop\"\n      uid=1_8 list \"Quick updates on offers, promotions and more from IKEA.\"\n        uid=1_9 link \"Delivery services available\" url=\"https://www.ikea.com/gb/en/customer-service/services/delivery/#18fc4067-0a57-11ec-912c-d5190c7baa2c\"\n        uid=1_11 link \"Discover the new IKEA Family credit card\" url=\"https://www.ikea.com/gb/en/customer-service/services/finance-options/ikea-family-credit-card-pub67b81a60/\"\n        uid=1_13 link \"Want your order before Christmas? Book delivery by 17 December to get it befo...\" url=\"https://www.ikea.com/gb/en/customer-service/services/delivery/\"\n        uid=1_15 link \"Book assembly via Taskrabbit, in store and online\" url=\"https://www.ikea.com/gb/en/customer-service/services/assembly/?itm_content=Prop&itm_element=Banner&itm_campaign=prop_banner_assembly\"\n        uid=1_17 link \"Free planning appointments, online and in store\" url=\"https://www.ikea.com/gb/en/customer-service/services/planning-consultation/?itm_content=Prop&itm_element=Banner&itm_campaign=prop_banner_planningservices\"\n      uid=1_19 status atomic live=\"polite\" relevant=\"additions text\"\n      uid=1_20 generic\n    uid=1_21 button \"Enter postcode\" haspopup=\"dialog\"\n    uid=1_22 button \"Select store\" haspopup=\"dialog\"\n    uid=1_23 link \"IKEA Home\" url=\"https://www.ikea.com/gb/en/\"\n    uid=1_24 navigation \"Open the navigation menu\"\n      uid=1_25 button \"Products\" expandable haspopup=\"menu\"\n      uid=1_26 button \"Rooms\" expandable haspopup=\"menu\"\n      uid=1_27 button \"Offers & deals\" expandable haspopup=\"menu\"\n      uid=1_28 button \"Design\" expandable haspopup=\"menu\"\n      uid=1_29 button \"Services\" expandable haspopup=\"menu\"\n    uid=1_30 search\n      uid=1_31 combobox \"Search for products, inspiration or new arrivals\" autocomplete=\"list\" expandable haspopup=\"listbox\" value=\"desk\"\n      uid=1_32 button \"Clear the search input field\"\n      uid=1_33 button \"Search\"\n    uid=1_34 generic atomic live=\"polite\" relevant=\"additions text\"\n    uid=1_35 navigation \"Shopping links\"\n      uid=1_36 link \"Hej! Log in\" url=\"https://www.ikea.com/gb/en/profile/login/\"\n      uid=1_39 link \"Wish list\" url=\"https://www.ikea.com/gb/en/favourites/\"\n      uid=1_41 link \"Shopping bag\" url=\"https://www.ikea.com/gb/en/shoppingcart/\"\n    uid=1_43 generic\n    uid=1_44 generic\n  uid=1_45 generic\n  uid=1_46 complementary \"Floating action buttons\"\n  uid=1_47 generic\n  uid=1_48 main\n    uid=1_49 status atomic live=\"polite\" relevant=\"additions text\"\n    uid=1_50 generic live=\"polite\" relevant=\"additions text\"\n      uid=1_51 \"Loading search results\"\n  uid=1_52 contentinfo\n    uid=1_53 heading \"Footer\" level=\"2\"\n    uid=1_54 heading \"Download the IKEA app\" level=\"3\"\n    uid=1_55 \"Get inspired, explore personalised deals and offers, visualise your dream space, and use other great features like scanning as you shop in-store.\"\n    uid=1_56 link \"Download now\" description=\"Download the IKEA app\" url=\"https://www.ikea.com/gb/en/ikea-app/\"\n    uid=1_58 heading \"Join IKEA Family\" level=\"3\"\n    uid=1_59 \"Collect points, earn rewards and get instant benefits by joining our IKEA Family club for free today.\"\n    uid=1_60 link \"Learn more\" description=\"Join IKEA Family\" url=\"https://www.ikea.com/gb/en/ikea-family/\"\n    uid=1_62 link \"Sign up for free\" description=\"Join IKEA Family\" url=\"https://www.ikea.com/gb/en/profile/signup/\"\n    uid=1_64 heading \"Services\" level=\"3\"\n    uid=1_65 link \"Delivery\" url=\"https://www.ikea.com/gb/en/customer-service/services/delivery/\"\n    uid=1_67 link \"Click and collect\" url=\"https://www.ikea.com/gb/en/customer-service/services/click-collect/\"\n    uid=1_69 link \"Van hire\" url=\"https://www.ikea.com/gb/en/customer-service/services/van-rental-pubfae74391/\"\n    uid=1_71 link \"Assembly\" url=\"https://www.ikea.com/gb/en/customer-service/services/assembly/\"\n    uid=1_73 link \"Financial services\" url=\"https://www.ikea.com/gb/en/customer-service/services/finance-options/\"\n    uid=1_75 link \"Planning appointments and tools\" url=\"https://www.ikea.com/gb/en/customer-service/services/#f5a50fd0-7fce-11ee-9f42-8dcdce84585f\"\n    uid=1_77 link \"Kitchen planning & installation\" url=\"https://www.ikea.com/gb/en/customer-service/services/ikea-kitchen-services-pub3d872a81/\"\n    uid=1_79 link \"Buy and sell pre-loved furniture\" url=\"https://www.ikea.com/gb/en/second-hand/#a04ec930-4318-11f1-80f6-cb2efef8aeab\"\n    uid=1_81 link \"Removal & recycling services\" url=\"https://www.ikea.com/gb/en/customer-service/services/#83c6dd70-7fcf-11ee-9f42-8dcdce84585f\"\n    uid=1_83 link \"See all services\" url=\"https://www.ikea.com/gb/en/customer-service/services/\"\n    uid=1_85 heading \"Help\" level=\"3\"\n    uid=1_86 link \"Customer services\" url=\"https://www.ikea.com/gb/en/customer-service/\"\n    uid=1_88 link \"Contact us\" url=\"https://www.ikea.com/gb/en/customer-service/contact-us/\"\n    uid=1_90 link \"Track my order\" url=\"https://www.ikea.com/gb/en/purchases/lookup/\"\n    uid=1_92 link \"Returns\" url=\"https://www.ikea.com/gb/en/customer-service/returns-claims/returns/\"\n    uid=1_94 link \"FAQs\" url=\"https://www.ikea.com/gb/en/customer-service/faq/\"\n    uid=1_96 link \"Order by phone or chat\" url=\"https://www.ikea.com/gb/en/customer-service/shopping-at-ikea/remote-shopping/\"\n    uid=1_98 link \"Product recalls\" url=\"https://www.ikea.com/gb/en/customer-service/product-support/recalls/\"\n    uid=1_100 link \"Report a product safety issue\" url=\"https://www.ikea.com/gb/en/customer-service/contact-us/#4fcbf040-d028-11f0-b0fe-9549700c5591\"\n    uid=1_102 link \"Store locator\" url=\"https://www.ikea.com/gb/en/stores/\"\n    uid=1_104 link \"Prepare for your visit\" url=\"https://www.ikea.com/gb/en/customer-service/prepare-for-your-visit-pub1e6151b1/\"\n    uid=1_106 heading \"About IKEA\" level=\"3\"\n    uid=1_107 link \"About us\" url=\"https://www.ikea.com/gb/en/this-is-ikea/about-us/\"\n    uid=1_109 link \"Careers with IKEA\" url=\"https://www.ikea.com/gb/en/this-is-ikea/work-with-us/\"\n    uid=1_111 link \"IKEA Foundation\" url=\"https://www.ikeafoundation.org/\"\n    uid=1_113 link \"IKEA UK Newsroom\" url=\"https://www.ikea.com/gb/en/newsroom/\"\n    uid=1_115 link \"IKEA for Business\" url=\"https://www.ikea.com/gb/en/ikea-business/\"\n    uid=1_117 link \"Swedish Restaurant & Food\" url=\"https://www.ikea.com/gb/en/food/\"\n    uid=1_119 link \"Product guarantees\" url=\"https://www.ikea.com/gb/en/customer-service/returns-claims/guarantee/\"\n    uid=1_121 link \"Digital Accessibility Statement\" url=\"https://www.ikea.com/gb/en/customer-service/accessibility/\"\n    uid=1_123 heading \"IKEA Family\" level=\"3\"\n    uid=1_124 link \"Welcome to IKEA Family\" url=\"https://www.ikea.com/gb/en/ikea-family/\"\n    uid=1_126 link \"Earn rewards\" url=\"https://www.ikea.com/gb/en/ikea-family/benefits/rewards/\"\n    uid=1_128 link \"Offers\" url=\"https://www.ikea.com/gb/en/offers/?itm_campaign=footer\"\n    uid=1_130 link \"In-store events\" url=\"https://www.ikea.com/gb/en/stores/ikea-store-events-pub92d571d0/\"\n    uid=1_132 link \"Benefits\" url=\"https://www.ikea.com/gb/en/ikea-family/benefits/\"\n    uid=1_134 link \"Become a member\" url=\"https://www.ikea.com/gb/en/profile/signup/family/\"\n    uid=1_136 link \"Follow IKEA on Facebook\" url=\"https://www.facebook.com/IKEAUK/\"\n    uid=1_137 link \"Follow IKEA on X\" url=\"https://x.com/ikeauk/\"\n    uid=1_138 link \"Follow IKEA on Pinterest\" url=\"https://pinterest.com/IKEAUK/\"\n    uid=1_139 link \"Follow IKEA on Instagram\" url=\"https://www.instagram.com/ikeauk/\"\n    uid=1_140 link \"Follow IKEA on Youtube\" url=\"https://www.youtube.com/user/ikeauk\"\n    uid=1_141 link \"Visa\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_142 image \"Visa\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/visa.svg\"\n    uid=1_143 link \"MasterCard\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_144 image \"MasterCard\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/master-card.svg\"\n    uid=1_145 link \"American Express\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_146 image \"American Express\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/american-express.svg\"\n    uid=1_147 link \"PayPal\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_148 image \"PayPal\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/paypal.svg\"\n    uid=1_149 link \"ApplePay\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_150 image \"ApplePay\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/apple-pay.svg\"\n    uid=1_151 link \"Google Pay\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_152 image \"Google Pay\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/google-pay.svg\"\n    uid=1_153 link \"IKEA Gift Card\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_154 image \"IKEA Gift Card\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/ikea-gift-card.svg\"\n    uid=1_155 link \"IKEA Finance\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_156 image \"IKEA Finance\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/ikea-financing.svg\"\n    uid=1_157 link \"IKEA Family Credit Card\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_158 image \"IKEA Family Credit Card\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/ikea-family-credit-card.svg\"\n    uid=1_159 link \"Pay by bank via our partner Trustly\" url=\"https://www.ikea.com/gb/en/customer-service/payment-options/\"\n      uid=1_160 image \"Pay by bank via our partner Trustly\" url=\"https://www.ikea.com/global/assets/logos/external-payment-providers/trustly.svg\"\n    uid=1_161 button \"Cookie settings\"\n    uid=1_162 button \"EN GB English, Change language or country/region, current language is English\" haspopup=\"dialog\"\n    uid=1_163 \"IKEA United Kingdom - 1 Bow Churchyard, London, EC4M 9DQ © Inter IKEA Systems B.V 1999-2026\"\n    uid=1_164 link \"Privacy policy\" url=\"https://www.ikea.com/gb/en/customer-service/privacy-policy/\"\n    uid=1_166 link \"Cookie policy\" url=\"https://www.ikea.com/gb/en/customer-service/cookie-policy/\"\n    uid=1_168 link \"Terms & Conditions\" url=\"https://www.ikea.com/gb/en/customer-service/terms-conditions/\"\n    uid=1_170 link \"Responsible Disclosure policy\" url=\"https://www.ikea.com/gb/en/customer-service/responsible-disclosure/\"\n    uid=1_172 link \"Accessibility\" url=\"https://www.ikea.com/gb/en/customer-service/accessibility/\"\n    uid=1_174 link \"Right of withdrawal\" url=\"https://www.ikea.com/gb/en/purchases/withdrawal/\"\n  uid=1_176 generic\n  uid=1_177 generic\n  uid=1_178 generic\n  uid=1_179 generic\n  uid=1_180 generic\n  uid=1_181 generic\n  uid=1_182 generic\n  uid=1_183 status atomic live=\"polite\" relevant=\"additions text\"\n"
+      }
+    ]
+  }
+}

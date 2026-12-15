@@ -83,7 +83,7 @@ export const landingPages: LandingPage[] = [
 					{ title: "Open a session", body: "POST a URL to /v1/sessions. A new Chrome loads the page and you get a session id back." },
 					{
 						title: "Look",
-						body: "GET /look returns what is on screen in reading order: headings, text, and each control with an id in brackets."
+						body: "GET /look returns what is on screen in reading order: headings, text, rows on one line, and each control with a short id in brackets."
 					},
 					{
 						title: "Act",
@@ -100,7 +100,7 @@ export const landingPages: LandingPage[] = [
 				body: ["A page comes back as text an agent can act on. A sign-in form looks like this:"],
 				code: {
 					label: "GET /v1/sessions/{id}/look",
-					text: `  heading "Sign in"\n[3] textbox "Email"\n[4] textbox "Password"\n[6] button "Sign in"`
+					text: `# Sign in\n[3 textbox Email]\n[4 textbox Password]\n[6 button Sign in] [7 Forgot your password?]`
 				}
 			},
 			{
@@ -165,7 +165,7 @@ export const landingPages: LandingPage[] = [
 						["Where the browser runs", "Your machine", "Trased's cloud"],
 						["Setup", "Node.js, npx and a browser download", "One URL"],
 						["Works from Claude on the web or a phone", "No, it needs a local process", "Yes"],
-						["Tools", "25+ across several capability groups", "9: open, look, read, click, type, press, navigate, screenshot, close"],
+						["Tools", "25+ across several capability groups", "19: open, look, scroll, find, read, click, hover, drag, type, select, upload, press, navigate, tab, screenshot, login, handoff, handoff_wait, close"],
 						["Cookie banners", "The agent clicks them away", "Accepted for the agent"],
 						["Price", "Free and open source", "Free for 100 minutes a month, then from $19"]
 					],
@@ -244,7 +244,7 @@ export const landingPages: LandingPage[] = [
 				],
 				code: {
 					label: "GET /v1/sessions/{id}/look",
-					text: `  heading "Reports"\n[24] button "Export CSV"\n  row "Churn by plan"\n[96] button "Delete"`
+					text: `# Reports\n[5 button Export CSV]\nChurn by plan | 4.2% | [7 button Delete]`
 				}
 			},
 			{

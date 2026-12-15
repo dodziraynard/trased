@@ -20,7 +20,7 @@ use tokio::sync::{Mutex, watch};
 use trased_cdp::Cdp;
 
 use super::session::{self, Handoff, OpenOptions, Parts, Session};
-use super::{Browser, page, profile};
+use super::Browser;
 use crate::db;
 use crate::db::live_sessions::{self, Claim, Row, Taken};
 
@@ -347,10 +347,8 @@ impl Keeper {
             1 => session.notes.lock().await.push("While Trased was restarting the page showed a message box; it was accepted for you.".into()),
             n => session.notes.lock().await.push(format!("While Trased was restarting the page showed {n} message boxes; they were accepted for you.")),
         }
-        session::watch_frames(&session);
         // Everything a connection sets on a page goes with the connection: the window's size, what the browser calls itself, the blocked hosts.
-        page::prepare(&session).await?;
-        profile::rearm(&session).await;
+        session::carry_on(&session).await?;
 
         if let Some((id, reason, made, opened, guest_for)) = live_sessions::open_handoff(&self.db, &row.id).await? {
             let (ended, _) = watch::channel(None);

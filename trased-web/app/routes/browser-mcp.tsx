@@ -15,9 +15,14 @@ const TOOLS = [
 	["look", "What is on screen now: headings, text and the controls you can act on."],
 	["read", "The whole page as markdown, below the fold included."],
 	["click", "A real mouse click on a control, by id. Refused with a reason if something covers it."],
+	["hover", "Move the mouse over a control, to open a menu or show hidden actions."],
+	["drag", "Drag a control onto another, for sortable lists and boards."],
 	["type", "Replace a field's contents, optionally pressing Enter after."],
+	["select", "Choose an option in a dropdown by the words it shows."],
+	["upload", "Give a file field a file from a URL."],
 	["press", "Enter, Tab or Escape."],
 	["navigate", "Go to another URL in the same session, keeping its cookies."],
+	["tab", "List the tabs a link or sign-in popup opened, or switch to one."],
 	["screenshot", "A PNG of the screen, or of the whole page."],
 	["close", "End the session. The browser and everything in it is destroyed."]
 ] as const;

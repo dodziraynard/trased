@@ -1,0 +1,528 @@
+{
+  "url": "https://paulgraham.com/greatwork.html",
+  "order": [
+    "trased",
+    "trased-before",
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools"
+  ],
+  "before": {
+    "facts": [
+      "If you collected lists of techniques for doing",
+      "There's a kind of excited curiosity that's both",
+      "The three most powerful motives are curiosity, delight,",
+      "When in doubt, optimize for interestingness. Fields change",
+      "Following your interests may sound like a rather",
+      "It will probably be harder to start working",
+      "The way to beat it is to stop",
+      "You have to be working hard in the",
+      "Affectation is in effect to pretend that someone",
+      "There may be some jobs where it's an",
+      "Whereas some of the very best work will",
+      "ability — and yet not have much of",
+      "Be professionally curious about a few topics and",
+      "Few understand the degree of rule-breaking required, because",
+      "One way to do that is to ask",
+      "Working on an unfashionable problem can be very",
+      "This is one of the places where actual",
+      "It's particularly useful to make successive versions when",
+      "Even a project that fails can be valuable.",
+      "But what you don't know is only half",
+      "There's a good way to copy and a",
+      "One of the most powerful kinds of copying",
+      "How do you know when you have sufficiently",
+      "Doing great work is a depth-first search whose",
+      "People who do great work are not necessarily",
+      "Curiosity is the key to all four steps",
+      "The discoveries are out there, waiting to be",
+      ", which I recommend to anyone ambitious to",
+      "] Obviously you don't have to be working",
+      "] Attacking a project as a \"toy\" is"
+    ],
+    "controls": [
+      {
+        "hint": "index.html"
+      },
+      {
+        "name": "1"
+      },
+      {
+        "name": "2"
+      },
+      {
+        "name": "3"
+      },
+      {
+        "name": "4"
+      },
+      {
+        "name": "5"
+      },
+      {
+        "name": "6"
+      },
+      {
+        "name": "7"
+      },
+      {
+        "name": "8"
+      },
+      {
+        "name": "9"
+      },
+      {
+        "name": "10"
+      },
+      {
+        "name": "11"
+      },
+      {
+        "name": "12"
+      },
+      {
+        "name": "13"
+      },
+      {
+        "name": "14"
+      },
+      {
+        "name": "15"
+      },
+      {
+        "name": "16"
+      },
+      {
+        "name": "17"
+      },
+      {
+        "name": "18"
+      },
+      {
+        "name": "19"
+      },
+      {
+        "name": "20"
+      },
+      {
+        "name": "21"
+      },
+      {
+        "name": "22"
+      },
+      {
+        "name": "23"
+      },
+      {
+        "name": "24"
+      },
+      {
+        "name": "25"
+      },
+      {
+        "name": "26"
+      },
+      {
+        "name": "27"
+      },
+      {
+        "name": "28"
+      },
+      {
+        "name": "29"
+      }
+    ],
+    "values": {
+      "texts": [
+        "If you collected lists of techniques for doing",
+        "There's a kind of excited curiosity that's both",
+        "The three most powerful motives are curiosity, delight,",
+        "When in doubt, optimize for interestingness. Fields change",
+        "Following your interests may sound like a rather",
+        "It will probably be harder to start working",
+        "The way to beat it is to stop",
+        "You have to be working hard in the",
+        "Affectation is in effect to pretend that someone",
+        "There may be some jobs where it's an",
+        "Whereas some of the very best work will",
+        "ability — and yet not have much of",
+        "Be professionally curious about a few topics and",
+        "Few understand the degree of rule-breaking required, because",
+        "One way to do that is to ask",
+        "Working on an unfashionable problem can be very",
+        "This is one of the places where actual",
+        "It's particularly useful to make successive versions when",
+        "Even a project that fails can be valuable.",
+        "But what you don't know is only half",
+        "There's a good way to copy and a",
+        "One of the most powerful kinds of copying",
+        "How do you know when you have sufficiently",
+        "Doing great work is a depth-first search whose",
+        "People who do great work are not necessarily",
+        "Curiosity is the key to all four steps",
+        "The discoveries are out there, waiting to be",
+        ", which I recommend to anyone ambitious to",
+        "] Obviously you don't have to be working",
+        "] Attacking a project as a \"toy\" is"
+      ]
+    },
+    "url": "https://paulgraham.com/greatwork.html",
+    "title": "How to Do Great Work"
+  },
+  "after": {
+    "facts": [
+      "If you collected lists of techniques for doing",
+      "There's a kind of excited curiosity that's both",
+      "The three most powerful motives are curiosity, delight,",
+      "When in doubt, optimize for interestingness. Fields change",
+      "Following your interests may sound like a rather",
+      "It will probably be harder to start working",
+      "The way to beat it is to stop",
+      "You have to be working hard in the",
+      "Affectation is in effect to pretend that someone",
+      "There may be some jobs where it's an",
+      "Whereas some of the very best work will",
+      "ability — and yet not have much of",
+      "Be professionally curious about a few topics and",
+      "Few understand the degree of rule-breaking required, because",
+      "One way to do that is to ask",
+      "Working on an unfashionable problem can be very",
+      "This is one of the places where actual",
+      "It's particularly useful to make successive versions when",
+      "Even a project that fails can be valuable.",
+      "But what you don't know is only half",
+      "There's a good way to copy and a",
+      "One of the most powerful kinds of copying",
+      "How do you know when you have sufficiently",
+      "Doing great work is a depth-first search whose",
+      "People who do great work are not necessarily",
+      "Curiosity is the key to all four steps",
+      "The discoveries are out there, waiting to be",
+      ", which I recommend to anyone ambitious to",
+      "] Obviously you don't have to be working",
+      "] Attacking a project as a \"toy\" is"
+    ],
+    "controls": [
+      {
+        "hint": "index.html"
+      },
+      {
+        "name": "1"
+      },
+      {
+        "name": "2"
+      },
+      {
+        "name": "3"
+      },
+      {
+        "name": "4"
+      },
+      {
+        "name": "5"
+      },
+      {
+        "name": "6"
+      },
+      {
+        "name": "7"
+      },
+      {
+        "name": "8"
+      },
+      {
+        "name": "9"
+      },
+      {
+        "name": "10"
+      },
+      {
+        "name": "11"
+      },
+      {
+        "name": "12"
+      },
+      {
+        "name": "13"
+      },
+      {
+        "name": "14"
+      },
+      {
+        "name": "15"
+      },
+      {
+        "name": "16"
+      },
+      {
+        "name": "17"
+      },
+      {
+        "name": "18"
+      },
+      {
+        "name": "19"
+      },
+      {
+        "name": "20"
+      },
+      {
+        "name": "21"
+      },
+      {
+        "name": "22"
+      },
+      {
+        "name": "23"
+      },
+      {
+        "name": "24"
+      },
+      {
+        "name": "25"
+      },
+      {
+        "name": "26"
+      },
+      {
+        "name": "27"
+      },
+      {
+        "name": "28"
+      },
+      {
+        "name": "29"
+      }
+    ],
+    "values": {
+      "texts": [
+        "If you collected lists of techniques for doing",
+        "There's a kind of excited curiosity that's both",
+        "The three most powerful motives are curiosity, delight,",
+        "When in doubt, optimize for interestingness. Fields change",
+        "Following your interests may sound like a rather",
+        "It will probably be harder to start working",
+        "The way to beat it is to stop",
+        "You have to be working hard in the",
+        "Affectation is in effect to pretend that someone",
+        "There may be some jobs where it's an",
+        "Whereas some of the very best work will",
+        "ability — and yet not have much of",
+        "Be professionally curious about a few topics and",
+        "Few understand the degree of rule-breaking required, because",
+        "One way to do that is to ask",
+        "Working on an unfashionable problem can be very",
+        "This is one of the places where actual",
+        "It's particularly useful to make successive versions when",
+        "Even a project that fails can be valuable.",
+        "But what you don't know is only half",
+        "There's a good way to copy and a",
+        "One of the most powerful kinds of copying",
+        "How do you know when you have sufficiently",
+        "Doing great work is a depth-first search whose",
+        "People who do great work are not necessarily",
+        "Curiosity is the key to all four steps",
+        "The discoveries are out there, waiting to be",
+        ", which I recommend to anyone ambitious to",
+        "] Obviously you don't have to be working",
+        "] Attacking a project as a \"toy\" is"
+      ]
+    },
+    "url": "https://paulgraham.com/greatwork.html",
+    "title": "How to Do Great Work"
+  },
+  "agreed": {
+    "facts": [
+      "If you collected lists of techniques for doing",
+      "There's a kind of excited curiosity that's both",
+      "The three most powerful motives are curiosity, delight,",
+      "When in doubt, optimize for interestingness. Fields change",
+      "Following your interests may sound like a rather",
+      "It will probably be harder to start working",
+      "The way to beat it is to stop",
+      "You have to be working hard in the",
+      "Affectation is in effect to pretend that someone",
+      "There may be some jobs where it's an",
+      "Whereas some of the very best work will",
+      "ability — and yet not have much of",
+      "Be professionally curious about a few topics and",
+      "Few understand the degree of rule-breaking required, because",
+      "One way to do that is to ask",
+      "Working on an unfashionable problem can be very",
+      "This is one of the places where actual",
+      "It's particularly useful to make successive versions when",
+      "Even a project that fails can be valuable.",
+      "But what you don't know is only half",
+      "There's a good way to copy and a",
+      "One of the most powerful kinds of copying",
+      "How do you know when you have sufficiently",
+      "Doing great work is a depth-first search whose",
+      "People who do great work are not necessarily",
+      "Curiosity is the key to all four steps",
+      "The discoveries are out there, waiting to be",
+      ", which I recommend to anyone ambitious to",
+      "] Obviously you don't have to be working",
+      "] Attacking a project as a \"toy\" is"
+    ],
+    "controls": [
+      {
+        "hint": "index.html"
+      },
+      {
+        "name": "1"
+      },
+      {
+        "name": "2"
+      },
+      {
+        "name": "3"
+      },
+      {
+        "name": "4"
+      },
+      {
+        "name": "5"
+      },
+      {
+        "name": "6"
+      },
+      {
+        "name": "7"
+      },
+      {
+        "name": "8"
+      },
+      {
+        "name": "9"
+      },
+      {
+        "name": "10"
+      },
+      {
+        "name": "11"
+      },
+      {
+        "name": "12"
+      },
+      {
+        "name": "13"
+      },
+      {
+        "name": "14"
+      },
+      {
+        "name": "15"
+      },
+      {
+        "name": "16"
+      },
+      {
+        "name": "17"
+      },
+      {
+        "name": "18"
+      },
+      {
+        "name": "19"
+      },
+      {
+        "name": "20"
+      },
+      {
+        "name": "21"
+      },
+      {
+        "name": "22"
+      },
+      {
+        "name": "23"
+      },
+      {
+        "name": "24"
+      },
+      {
+        "name": "25"
+      },
+      {
+        "name": "26"
+      },
+      {
+        "name": "27"
+      },
+      {
+        "name": "28"
+      },
+      {
+        "name": "29"
+      }
+    ],
+    "values": {
+      "texts": [
+        "If you collected lists of techniques for doing",
+        "There's a kind of excited curiosity that's both",
+        "The three most powerful motives are curiosity, delight,",
+        "When in doubt, optimize for interestingness. Fields change",
+        "Following your interests may sound like a rather",
+        "It will probably be harder to start working",
+        "The way to beat it is to stop",
+        "You have to be working hard in the",
+        "Affectation is in effect to pretend that someone",
+        "There may be some jobs where it's an",
+        "Whereas some of the very best work will",
+        "ability — and yet not have much of",
+        "Be professionally curious about a few topics and",
+        "Few understand the degree of rule-breaking required, because",
+        "One way to do that is to ask",
+        "Working on an unfashionable problem can be very",
+        "This is one of the places where actual",
+        "It's particularly useful to make successive versions when",
+        "Even a project that fails can be valuable.",
+        "But what you don't know is only half",
+        "There's a good way to copy and a",
+        "One of the most powerful kinds of copying",
+        "How do you know when you have sufficiently",
+        "Doing great work is a depth-first search whose",
+        "People who do great work are not necessarily",
+        "Curiosity is the key to all four steps",
+        "The discoveries are out there, waiting to be",
+        ", which I recommend to anyone ambitious to",
+        "] Obviously you don't have to be working",
+        "] Attacking a project as a \"toy\" is"
+      ]
+    },
+    "stable": true
+  },
+  "steps": [
+    {
+      "read": "There's a kind of excited curiosity that's both"
+    },
+    {
+      "read": "Whereas some of the very best work will"
+    },
+    {
+      "read": "There's a good way to copy and a"
+    },
+    {
+      "read": "] Attacking a project as a \"toy\" is"
+    },
+    {
+      "navigate": "https://paulgraham.com/articles.html"
+    },
+    {
+      "read": "How to Do Great Work"
+    },
+    {
+      "click": {
+        "name": "How to Do Great Work"
+      }
+    },
+    {
+      "read": "If you collected lists of techniques for doing"
+    },
+    {
+      "read": "Working on an unfashionable problem can be very"
+    }
+  ]
+}

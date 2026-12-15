@@ -1,0 +1,527 @@
+{
+  "coverage": {
+    "firstLook": 2268,
+    "served": [
+      {
+        "url": "https://chromestatus.com/features",
+        "title": "Chrome Platform Status"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Chrome Platform Status",
+        "found": true
+      },
+      {
+        "fact": "Features",
+        "found": true
+      },
+      {
+        "fact": "Restrict CSS url() referrer-policy() modifier by the base",
+        "found": true
+      },
+      {
+        "fact": "SVG: <mpath> can reference basic shapes",
+        "found": true
+      },
+      {
+        "fact": "Dedicated workers in shared workers",
+        "found": true
+      },
+      {
+        "fact": "Updated Voice Search UI on Chrome for Android",
+        "found": true
+      },
+      {
+        "fact": "Make timeline names global by default",
+        "found": true
+      },
+      {
+        "fact": "Change default install state of site permissions for",
+        "found": true
+      },
+      {
+        "fact": "Agentic extensions for WebDriver BiDi",
+        "found": true
+      },
+      {
+        "fact": "WebRTC Encoded Transform: generateKeyFrame",
+        "found": true
+      },
+      {
+        "fact": "WebAppLaunch: user activation on focus-existing launch delivery",
+        "found": true
+      },
+      {
+        "fact": "CSS prefers-bold-text media query",
+        "found": true
+      },
+      {
+        "fact": "The `::interest-button` pseudo element",
+        "found": true
+      },
+      {
+        "fact": "Mute media and defer media events in skipped",
+        "found": true
+      },
+      {
+        "fact": "Support WebHID in Extension Service Workers on Android",
+        "found": true
+      },
+      {
+        "fact": "Opening links in a split tab",
+        "found": true
+      },
+      {
+        "fact": "WebTransport anticipated concurrent incoming streams",
+        "found": true
+      },
+      {
+        "fact": "Expose ProgressEvent in service workers",
+        "found": true
+      },
+      {
+        "fact": "object-fit and object-position apply to SVG documents in",
+        "found": true
+      },
+      {
+        "fact": "Host and screenshot restrictions for chrome.debugger API",
+        "found": true
+      },
+      {
+        "fact": "Ask-before-HTTP warning on by default",
+        "found": true
+      },
+      {
+        "fact": "Background layer count independence",
+        "found": true
+      },
+      {
+        "fact": "Restrict CSS url() referrer-policy() modifier by",
+        "found": true
+      },
+      {
+        "fact": "Navigation URLs for web notifications",
+        "found": true
+      },
+      {
+        "fact": "Change default install state of site",
+        "found": true
+      },
+      {
+        "fact": "PaymentHandlerAppError interface",
+        "found": true
+      },
+      {
+        "fact": "Custom Highlight API Extensions",
+        "found": true
+      },
+      {
+        "fact": "Mute media and defer media events",
+        "found": true
+      },
+      {
+        "fact": "Wasm Wide Arithmetic",
+        "found": true
+      },
+      {
+        "fact": "Focusable interface and sequential focus navigation",
+        "found": true
+      },
+      {
+        "fact": "WebGPU: Texture Compression Unaligned",
+        "found": true
+      },
+      {
+        "fact": "Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Chrome Platform Status"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Shipping 2026"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "JS/HTML"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "hint": "https://chromestatus.com/features?start=100"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "SVG: <mpath> can reference basic shapes"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Deprecate and Remove RTCError.httpRequestStatusCode"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Global Privacy Control in Chrome"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Image Preview for HTML Images"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Implement CSS random-item() function"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Agentic extensions for WebDriver BiDi"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Long Animation Frames: PerformanceScriptTiming.stackTrace"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "WebAppLaunch: user activation on focus-existing launch"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "SharedWorkerConnectEventEmptyStringData"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Custom Highlight API Extensions"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "AV2 Decoder"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "document.advanceFocus() and beforefocus"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "WebTransport connection statistics"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Responsive Image Fine-Tuning Knobs"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Opening links in a split tab"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Decisions API"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "WebTransportWriter: atomic writes and reliable stream"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Ship anchor-visible and anchor-valid, and deprecate"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Capability Elements Icon-only mode"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Compression dictionary transport Updates"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Host and screenshot restrictions for chrome.debugger"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Avoid caching module failures"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "scroll-snap-stop: before"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "WebTransport reliability attributes"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "hint": "https://chromestatus.com/features?start=200"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "100"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Restrict CSS url() referrer-policy() modifier by"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Navigation URLs for web notifications"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Change default install state of site"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "PaymentHandlerAppError interface"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Custom Highlight API Extensions"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Mute media and defer media events"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Wasm Wide Arithmetic"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Focusable interface and sequential focus navigation"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "WebGPU: Texture Compression Unaligned"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 2268,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 12,
+        "ms": 1358,
+        "error": false,
+        "view": false,
+        "text": "✓ Chrome Platform Status\n  https://chromestatus.com/features"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 2256,
+        "ms": 62,
+        "error": false,
+        "view": true,
+        "text": "- button [ref=e25]\n- link \"Chrome Platform Status\" [ref=e26]\n  - heading \"Chrome Platform Status\" [level=1, ref=e29]\n- Iframe \"Sign in with Google Button\" [ref=e30]\n  - button \"Sign in with Google. Opens in new tab\" [ref=e146]\n- dialog \"Menu\" [ref=e27] focusable [tabindex]\n  - link \"Roadmap\" [ref=e31]\n  - link \"Release notes\" [ref=e32]\n  - link \"All features\" [ref=e33]\n  - link \"Shipping 2026\" [ref=e34]\n  - link \"Shipping 2027\" [ref=e35]\n  - link \"CSS\" [ref=e36]\n  - link \"CSS Animation\" [ref=e37]\n  - link \"JS/HTML\" [ref=e38]\n  - link \"Web Features\" [ref=e39]\n  - link \"Spec Mentors\" [ref=e40]\n  - link \"External Reviews\" [ref=e41]\n- heading \"Features\" [level=2, ref=e2]\n- button [ref=e144]\n- textbox [ref=e143] hint=\"id:input\"\n- button [ref=e145]\n- button [disabled, ref=e15]\n- link [ref=e16]\n- link \"Restrict CSS url() referrer-policy() modifier by the base referrer policy\" [ref=e42]\n- link \"Support SVG and MathML <template for> patch targets\" [ref=e43]\n- link \"SVG image sizing with preserveAspectRatio=\\\"none\\\"\" [ref=e44]\n- link \"SVG: <mpath> can reference basic shapes\" [ref=e45]\n- link \"Voice search UI on Chrome for Android (Google App Voice Plate)\" [ref=e46]\n- link \"AsyncContext\" [ref=e47]\n- link \"Required RTCSessionDescriptionInit.type\" [ref=e48]\n- link \"Deprecate and Remove RTCError.httpRequestStatusCode\" [ref=e49]\n- link \"AudioContext async state transitions\" [ref=e50]\n- link \"Dedicated workers in shared workers\" [ref=e51]\n- link \"Navigation URLs for web notifications\" [ref=e52]\n- link \"Global Privacy Control in Chrome\" [ref=e53]\n- link \"Updated Voice Search UI on Chrome for Android (Google App Voice Plate)\" [ref=e54]\n- link \"Convert RTCIceCandidatePair from dictionary to interface\" [ref=e55]\n- link \"Chrome Extensions - Click-to-script phase 2b fluid site access\" [ref=e56]\n- link \"Image Preview for HTML Images\" [ref=e57]\n- link \"Make timeline names global by default\" [ref=e58]\n- link \"Tree-scope animation timeline names\" [ref=e59]\n- link \"Local only external protocols\" [ref=e60]\n- link \"Implement CSS random-item() function\" [ref=e61]\n- link \"Change default install state of site permissions for newly installed extensions from All Sites to On-Click\" [ref=e62]\n- link \"Selectedcontent in select multiple\" [ref=e63]\n- link \"SVG Arc Path: flag interpolation threshold\" [ref=e64]\n- link \"Agentic extensions for WebDriver BiDi\" [ref=e65]\n- link \"View Transitions: shadowRoots option in startViewTransition()\" [ref=e66]\n- link \"Allow input in select in HTML parser\" [ref=e67]\n- link \"Long Animation Frames: Configurable durationThreshold\" [ref=e68]\n- link \"WebRTC Encoded Transform: generateKeyFrame\" [ref=e69]\n- link \"Long Animation Frames: PerformanceScriptTiming.stackTrace\" [ref=e70]\n- link \"PaymentHandlerAppError interface\" [ref=e71]\n- link \"CSS color-mix() with one or more colors\" [ref=e72]\n- link \"ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests\" [ref=e73]\n- link \"WebAppLaunch: user activation on focus-existing launch delivery\" [ref=e74]\n- link \"performance.now() in AudioWorkletGlobalScope\" [ref=e75]\n- link \"IdP Privacy Policy & Terms of Service in FedCM UIs\" [ref=e76]\n- link \"<input type=\\\"checkbox\\\" defaultindeterminate>\" [ref=e77]\n- link \"SharedWorkerConnectEventEmptyStringData\" [ref=e78]\n- link \"Server Side Gemini Powered Scam Checks for Desktop\" [ref=e79]\n- link \"CSS prefers-bold-text media query\" [ref=e80]\n- link \"MutationObserver reflection for <template for>\" [ref=e81]\n- link \"Custom Highlight API Extensions\" [ref=e82]\n- link \"Implement MediaStreamTrackHandle\" [ref=e83]\n- link \"Disallow adding new private fields to non-extensible objects\" [ref=e84]\n- link \"The `::interest-button` pseudo element\" [ref=e85]\n- link \"AV2 Decoder\" [ref=e86]\n- link \"Wasm Acquire-Release Atomics\" [ref=e87]\n- link \"WebTransportError API alignment and serialization\" [ref=e88]\n- link \"MediaSession: Return Promise<undefined> from setMicrophoneActive() and setCameraActive()\" [ref=e89]\n- link \"document.advanceFocus() and beforefocus\" [ref=e90]\n- link \"CSS border side radius shorthands\" [ref=e91]\n- link \"Mute media and defer media events in skipped content-visibility subtrees\" [ref=e92]\n- link \"Web Smart Card API: Allow developers to release a SmartCardContext explicitly\" [ref=e93]\n- link \"WebTransport connection statistics\" [ref=e94]\n- link \"Wasm Compact Import Section\" [ref=e95]\n- link \"Support WebHID in Extension Service Workers on Android\" [ref=e96]\n- link \"No-Vary-Search: Deprecate and remove old syntax\" [ref=e97]\n- link \"Responsive Image Fine-Tuning Knobs\" [ref=e98]\n- link \"The focusreset event\" [ref=e99]\n- link \"Add javascriptURLs option to SanitizerConfig and Sanitizer\" [ref=e100]\n- link \"Wasm Wide Arithmetic\" [ref=e101]\n- link \"Opening links in a split tab\" [ref=e102]\n- link \"WebTransport send groups and send-stream prioritization\" [ref=e103]\n- link \"WebTransport congestion control\" [ref=e104]\n- link \"WebTransport receive stream\" [ref=e105]\n- link \"Decisions API\" [ref=e106]\n- link \"CSSPseudoElement.selectorText\" [ref=e107]\n- link \"Updated UA styles for customizable select\" [ref=e108]\n- link \"Resource timing: get encoded/decoded body size with CORS instead of TAO\" [ref=e109]\n- link \"WebTransport anticipated concurrent incoming streams\" [ref=e110]\n- link \"WebTransportWriter: atomic writes and reliable stream reset\" [ref=e111]\n- link \"Focusable interface and sequential focus navigation\" [ref=e112]\n- link \"Expose ProgressEvent in service workers\" [ref=e113]\n- link \"CSS position-visibility:anchor{s}-valid\" [ref=e114]\n- link \"Ship anchor-visible and anchor-valid, and deprecate the plural versions\" [ref=e115]\n- link \"Prompt API Thinking Mode\" [ref=e116]\n- link \"RemoveTreatAsPublicAddress\" [ref=e117]\n- link \"WebTransport draining\" [ref=e118]\n- link \"Capability Elements Icon-only mode\" [ref=e119]\n- link \"WebGPU: atomic-vec2u-min-max\" [ref=e120]\n- link \"object-fit and object-position apply to SVG documents in <object> and <embed>\" [ref=e121]\n- link \"WebGPU: Texture Compression Unaligned\" [ref=e122]\n- link \"Compression dictionary transport Updates\" [ref=e123]\n- link \"<rangegroup> element\" [ref=e124]\n- link \"MediaTrackConstraintSet.cursor for getDisplayMedia\" [ref=e125]\n- link \"Permissions Policy for workers\" [ref=e126]\n- link \"Host and screenshot restrictions for chrome.debugger API\" [ref=e127]\n- link \"CSS scroll-driven animations: tree-scoped timeline names\" [ref=e128]\n- link \"WebTransport Datagram readable stream type\" [ref=e129]\n- link \"Ask-before-HTTP warning on by default\" [ref=e130]\n- link \"Avoid caching module failures\" [ref=e131]\n- link \"Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget\" [ref=e132]\n- link \"WebGPU HDR texture import\" [ref=e133]\n- link \"WebRTC Encoded Source\" [ref=e134]\n- link \"scroll-snap-stop: before\" [ref=e135]\n- link \"Background layer count independence\" [ref=e136]\n- link \"WebTransport keying material export\" [ref=e137]\n- link \"WebGL drawingBufferToneMapping\" [ref=e138]\n- link \"WebTransport reliability attributes\" [ref=e139]\n- link \"Trusted Types support in CSP Embedded Enforcement\" [ref=e140]\n- link \"Deprecate and remove WebRTC peer connection method\" [ref=e141]\n- generic \"Previous\" [ref=e3] clickable [cursor:pointer]\n  - button \"Previous\" [disabled, ref=e17]\n- generic \"1\" [ref=e4] clickable [cursor:pointer]\n  - link \"1\" [ref=e18]\n- generic \"2\" [ref=e5] clickable [cursor:pointer]\n  - link \"2\" [ref=e19]\n- generic \"3\" [ref=e6] clickable [cursor:pointer]\n  - link \"3\" [ref=e20]\n- generic \"4\" [ref=e7] clickable [cursor:pointer]\n  - link \"4\" [ref=e21]\n- generic \"5\" [ref=e8] clickable [cursor:pointer]\n  - link \"5\" [ref=e22]\n- generic \"37\" [ref=e9] clickable [cursor:pointer]\n  - link \"37\" [ref=e23]\n- generic \"Next\" [ref=e10] clickable [cursor:pointer]\n  - link \"Next\" [ref=e24]\n- generic [ref=e28] clickable [cursor:pointer]\n  - combobox [expanded=false, ref=e142]: 100\n- link \"Help\" [ref=e11]\n- link \"Discuss\" [ref=e12]\n- link \"File an issue\" [ref=e13]\n- link \"Privacy\" [ref=e14]\n- link [ref=e1] hint=\"id:action\""
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 2256
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 2258
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 278
+      },
+      {
+        "step": "navigate",
+        "ok": true,
+        "note": "",
+        "tokens": 12
+      },
+      {
+        "step": "type",
+        "ok": false,
+        "note": "not found",
+        "tokens": 26
+      }
+    ],
+    "success": false,
+    "finalUrls": [
+      "https://chromestatus.com/features"
+    ],
+    "tokens": 4842,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 12,
+        "ms": 1228,
+        "error": false,
+        "view": false,
+        "text": "✓ Chrome Platform Status\n  https://chromestatus.com/features"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 2256,
+        "ms": 64,
+        "error": false,
+        "view": true,
+        "text": "- button [ref=e25]\n- link \"Chrome Platform Status\" [ref=e26]\n  - heading \"Chrome Platform Status\" [level=1, ref=e29]\n- Iframe \"Sign in with Google Button\" [ref=e30]\n  - button \"Sign in with Google. Opens in new tab\" [ref=e146]\n- dialog \"Menu\" [ref=e27] focusable [tabindex]\n  - link \"Roadmap\" [ref=e31]\n  - link \"Release notes\" [ref=e32]\n  - link \"All features\" [ref=e33]\n  - link \"Shipping 2026\" [ref=e34]\n  - link \"Shipping 2027\" [ref=e35]\n  - link \"CSS\" [ref=e36]\n  - link \"CSS Animation\" [ref=e37]\n  - link \"JS/HTML\" [ref=e38]\n  - link \"Web Features\" [ref=e39]\n  - link \"Spec Mentors\" [ref=e40]\n  - link \"External Reviews\" [ref=e41]\n- heading \"Features\" [level=2, ref=e2]\n- button [ref=e144]\n- textbox [ref=e143] hint=\"id:input\"\n- button [ref=e145]\n- button [disabled, ref=e15]\n- link [ref=e16]\n- link \"Restrict CSS url() referrer-policy() modifier by the base referrer policy\" [ref=e42]\n- link \"Support SVG and MathML <template for> patch targets\" [ref=e43]\n- link \"SVG image sizing with preserveAspectRatio=\\\"none\\\"\" [ref=e44]\n- link \"SVG: <mpath> can reference basic shapes\" [ref=e45]\n- link \"Voice search UI on Chrome for Android (Google App Voice Plate)\" [ref=e46]\n- link \"AsyncContext\" [ref=e47]\n- link \"Required RTCSessionDescriptionInit.type\" [ref=e48]\n- link \"Deprecate and Remove RTCError.httpRequestStatusCode\" [ref=e49]\n- link \"AudioContext async state transitions\" [ref=e50]\n- link \"Dedicated workers in shared workers\" [ref=e51]\n- link \"Navigation URLs for web notifications\" [ref=e52]\n- link \"Global Privacy Control in Chrome\" [ref=e53]\n- link \"Updated Voice Search UI on Chrome for Android (Google App Voice Plate)\" [ref=e54]\n- link \"Convert RTCIceCandidatePair from dictionary to interface\" [ref=e55]\n- link \"Chrome Extensions - Click-to-script phase 2b fluid site access\" [ref=e56]\n- link \"Image Preview for HTML Images\" [ref=e57]\n- link \"Make timeline names global by default\" [ref=e58]\n- link \"Tree-scope animation timeline names\" [ref=e59]\n- link \"Local only external protocols\" [ref=e60]\n- link \"Implement CSS random-item() function\" [ref=e61]\n- link \"Change default install state of site permissions for newly installed extensions from All Sites to On-Click\" [ref=e62]\n- link \"Selectedcontent in select multiple\" [ref=e63]\n- link \"SVG Arc Path: flag interpolation threshold\" [ref=e64]\n- link \"Agentic extensions for WebDriver BiDi\" [ref=e65]\n- link \"View Transitions: shadowRoots option in startViewTransition()\" [ref=e66]\n- link \"Allow input in select in HTML parser\" [ref=e67]\n- link \"Long Animation Frames: Configurable durationThreshold\" [ref=e68]\n- link \"WebRTC Encoded Transform: generateKeyFrame\" [ref=e69]\n- link \"Long Animation Frames: PerformanceScriptTiming.stackTrace\" [ref=e70]\n- link \"PaymentHandlerAppError interface\" [ref=e71]\n- link \"CSS color-mix() with one or more colors\" [ref=e72]\n- link \"ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests\" [ref=e73]\n- link \"WebAppLaunch: user activation on focus-existing launch delivery\" [ref=e74]\n- link \"performance.now() in AudioWorkletGlobalScope\" [ref=e75]\n- link \"IdP Privacy Policy & Terms of Service in FedCM UIs\" [ref=e76]\n- link \"<input type=\\\"checkbox\\\" defaultindeterminate>\" [ref=e77]\n- link \"SharedWorkerConnectEventEmptyStringData\" [ref=e78]\n- link \"Server Side Gemini Powered Scam Checks for Desktop\" [ref=e79]\n- link \"CSS prefers-bold-text media query\" [ref=e80]\n- link \"MutationObserver reflection for <template for>\" [ref=e81]\n- link \"Custom Highlight API Extensions\" [ref=e82]\n- link \"Implement MediaStreamTrackHandle\" [ref=e83]\n- link \"Disallow adding new private fields to non-extensible objects\" [ref=e84]\n- link \"The `::interest-button` pseudo element\" [ref=e85]\n- link \"AV2 Decoder\" [ref=e86]\n- link \"Wasm Acquire-Release Atomics\" [ref=e87]\n- link \"WebTransportError API alignment and serialization\" [ref=e88]\n- link \"MediaSession: Return Promise<undefined> from setMicrophoneActive() and setCameraActive()\" [ref=e89]\n- link \"document.advanceFocus() and beforefocus\" [ref=e90]\n- link \"CSS border side radius shorthands\" [ref=e91]\n- link \"Mute media and defer media events in skipped content-visibility subtrees\" [ref=e92]\n- link \"Web Smart Card API: Allow developers to release a SmartCardContext explicitly\" [ref=e93]\n- link \"WebTransport connection statistics\" [ref=e94]\n- link \"Wasm Compact Import Section\" [ref=e95]\n- link \"Support WebHID in Extension Service Workers on Android\" [ref=e96]\n- link \"No-Vary-Search: Deprecate and remove old syntax\" [ref=e97]\n- link \"Responsive Image Fine-Tuning Knobs\" [ref=e98]\n- link \"The focusreset event\" [ref=e99]\n- link \"Add javascriptURLs option to SanitizerConfig and Sanitizer\" [ref=e100]\n- link \"Wasm Wide Arithmetic\" [ref=e101]\n- link \"Opening links in a split tab\" [ref=e102]\n- link \"WebTransport send groups and send-stream prioritization\" [ref=e103]\n- link \"WebTransport congestion control\" [ref=e104]\n- link \"WebTransport receive stream\" [ref=e105]\n- link \"Decisions API\" [ref=e106]\n- link \"CSSPseudoElement.selectorText\" [ref=e107]\n- link \"Updated UA styles for customizable select\" [ref=e108]\n- link \"Resource timing: get encoded/decoded body size with CORS instead of TAO\" [ref=e109]\n- link \"WebTransport anticipated concurrent incoming streams\" [ref=e110]\n- link \"WebTransportWriter: atomic writes and reliable stream reset\" [ref=e111]\n- link \"Focusable interface and sequential focus navigation\" [ref=e112]\n- link \"Expose ProgressEvent in service workers\" [ref=e113]\n- link \"CSS position-visibility:anchor{s}-valid\" [ref=e114]\n- link \"Ship anchor-visible and anchor-valid, and deprecate the plural versions\" [ref=e115]\n- link \"Prompt API Thinking Mode\" [ref=e116]\n- link \"RemoveTreatAsPublicAddress\" [ref=e117]\n- link \"WebTransport draining\" [ref=e118]\n- link \"Capability Elements Icon-only mode\" [ref=e119]\n- link \"WebGPU: atomic-vec2u-min-max\" [ref=e120]\n- link \"object-fit and object-position apply to SVG documents in <object> and <embed>\" [ref=e121]\n- link \"WebGPU: Texture Compression Unaligned\" [ref=e122]\n- link \"Compression dictionary transport Updates\" [ref=e123]\n- link \"<rangegroup> element\" [ref=e124]\n- link \"MediaTrackConstraintSet.cursor for getDisplayMedia\" [ref=e125]\n- link \"Permissions Policy for workers\" [ref=e126]\n- link \"Host and screenshot restrictions for chrome.debugger API\" [ref=e127]\n- link \"CSS scroll-driven animations: tree-scoped timeline names\" [ref=e128]\n- link \"WebTransport Datagram readable stream type\" [ref=e129]\n- link \"Ask-before-HTTP warning on by default\" [ref=e130]\n- link \"Avoid caching module failures\" [ref=e131]\n- link \"Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget\" [ref=e132]\n- link \"WebGPU HDR texture import\" [ref=e133]\n- link \"WebRTC Encoded Source\" [ref=e134]\n- link \"scroll-snap-stop: before\" [ref=e135]\n- link \"Background layer count independence\" [ref=e136]\n- link \"WebTransport keying material export\" [ref=e137]\n- link \"WebGL drawingBufferToneMapping\" [ref=e138]\n- link \"WebTransport reliability attributes\" [ref=e139]\n- link \"Trusted Types support in CSP Embedded Enforcement\" [ref=e140]\n- link \"Deprecate and remove WebRTC peer connection method\" [ref=e141]\n- generic \"Previous\" [ref=e3] clickable [cursor:pointer]\n  - button \"Previous\" [disabled, ref=e17]\n- generic \"1\" [ref=e4] clickable [cursor:pointer]\n  - link \"1\" [ref=e18]\n- generic \"2\" [ref=e5] clickable [cursor:pointer]\n  - link \"2\" [ref=e19]\n- generic \"3\" [ref=e6] clickable [cursor:pointer]\n  - link \"3\" [ref=e20]\n- generic \"4\" [ref=e7] clickable [cursor:pointer]\n  - link \"4\" [ref=e21]\n- generic \"5\" [ref=e8] clickable [cursor:pointer]\n  - link \"5\" [ref=e22]\n- generic \"37\" [ref=e9] clickable [cursor:pointer]\n  - link \"37\" [ref=e23]\n- generic \"Next\" [ref=e10] clickable [cursor:pointer]\n  - link \"Next\" [ref=e24]\n- generic [ref=e28] clickable [cursor:pointer]\n  - combobox [expanded=false, ref=e142]: 100\n- link \"Help\" [ref=e11]\n- link \"Discuss\" [ref=e12]\n- link \"File an issue\" [ref=e13]\n- link \"Privacy\" [ref=e14]\n- link [ref=e1] hint=\"id:action\""
+      },
+      {
+        "step": 3,
+        "tool": "observe",
+        "tokens": 2256,
+        "ms": 31,
+        "error": false,
+        "view": true,
+        "text": "- button [ref=e25]\n- link \"Chrome Platform Status\" [ref=e26]\n  - heading \"Chrome Platform Status\" [level=1, ref=e29]\n- Iframe \"Sign in with Google Button\" [ref=e30]\n  - button \"Sign in with Google. Opens in new tab\" [ref=e146]\n- dialog \"Menu\" [ref=e27] focusable [tabindex]\n  - link \"Roadmap\" [ref=e31]\n  - link \"Release notes\" [ref=e32]\n  - link \"All features\" [ref=e33]\n  - link \"Shipping 2026\" [ref=e34]\n  - link \"Shipping 2027\" [ref=e35]\n  - link \"CSS\" [ref=e36]\n  - link \"CSS Animation\" [ref=e37]\n  - link \"JS/HTML\" [ref=e38]\n  - link \"Web Features\" [ref=e39]\n  - link \"Spec Mentors\" [ref=e40]\n  - link \"External Reviews\" [ref=e41]\n- heading \"Features\" [level=2, ref=e2]\n- button [ref=e144]\n- textbox [ref=e143] hint=\"id:input\"\n- button [ref=e145]\n- button [disabled, ref=e15]\n- link [ref=e16]\n- link \"Restrict CSS url() referrer-policy() modifier by the base referrer policy\" [ref=e42]\n- link \"Support SVG and MathML <template for> patch targets\" [ref=e43]\n- link \"SVG image sizing with preserveAspectRatio=\\\"none\\\"\" [ref=e44]\n- link \"SVG: <mpath> can reference basic shapes\" [ref=e45]\n- link \"Voice search UI on Chrome for Android (Google App Voice Plate)\" [ref=e46]\n- link \"AsyncContext\" [ref=e47]\n- link \"Required RTCSessionDescriptionInit.type\" [ref=e48]\n- link \"Deprecate and Remove RTCError.httpRequestStatusCode\" [ref=e49]\n- link \"AudioContext async state transitions\" [ref=e50]\n- link \"Dedicated workers in shared workers\" [ref=e51]\n- link \"Navigation URLs for web notifications\" [ref=e52]\n- link \"Global Privacy Control in Chrome\" [ref=e53]\n- link \"Updated Voice Search UI on Chrome for Android (Google App Voice Plate)\" [ref=e54]\n- link \"Convert RTCIceCandidatePair from dictionary to interface\" [ref=e55]\n- link \"Chrome Extensions - Click-to-script phase 2b fluid site access\" [ref=e56]\n- link \"Image Preview for HTML Images\" [ref=e57]\n- link \"Make timeline names global by default\" [ref=e58]\n- link \"Tree-scope animation timeline names\" [ref=e59]\n- link \"Local only external protocols\" [ref=e60]\n- link \"Implement CSS random-item() function\" [ref=e61]\n- link \"Change default install state of site permissions for newly installed extensions from All Sites to On-Click\" [ref=e62]\n- link \"Selectedcontent in select multiple\" [ref=e63]\n- link \"SVG Arc Path: flag interpolation threshold\" [ref=e64]\n- link \"Agentic extensions for WebDriver BiDi\" [ref=e65]\n- link \"View Transitions: shadowRoots option in startViewTransition()\" [ref=e66]\n- link \"Allow input in select in HTML parser\" [ref=e67]\n- link \"Long Animation Frames: Configurable durationThreshold\" [ref=e68]\n- link \"WebRTC Encoded Transform: generateKeyFrame\" [ref=e69]\n- link \"Long Animation Frames: PerformanceScriptTiming.stackTrace\" [ref=e70]\n- link \"PaymentHandlerAppError interface\" [ref=e71]\n- link \"CSS color-mix() with one or more colors\" [ref=e72]\n- link \"ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests\" [ref=e73]\n- link \"WebAppLaunch: user activation on focus-existing launch delivery\" [ref=e74]\n- link \"performance.now() in AudioWorkletGlobalScope\" [ref=e75]\n- link \"IdP Privacy Policy & Terms of Service in FedCM UIs\" [ref=e76]\n- link \"<input type=\\\"checkbox\\\" defaultindeterminate>\" [ref=e77]\n- link \"SharedWorkerConnectEventEmptyStringData\" [ref=e78]\n- link \"Server Side Gemini Powered Scam Checks for Desktop\" [ref=e79]\n- link \"CSS prefers-bold-text media query\" [ref=e80]\n- link \"MutationObserver reflection for <template for>\" [ref=e81]\n- link \"Custom Highlight API Extensions\" [ref=e82]\n- link \"Implement MediaStreamTrackHandle\" [ref=e83]\n- link \"Disallow adding new private fields to non-extensible objects\" [ref=e84]\n- link \"The `::interest-button` pseudo element\" [ref=e85]\n- link \"AV2 Decoder\" [ref=e86]\n- link \"Wasm Acquire-Release Atomics\" [ref=e87]\n- link \"WebTransportError API alignment and serialization\" [ref=e88]\n- link \"MediaSession: Return Promise<undefined> from setMicrophoneActive() and setCameraActive()\" [ref=e89]\n- link \"document.advanceFocus() and beforefocus\" [ref=e90]\n- link \"CSS border side radius shorthands\" [ref=e91]\n- link \"Mute media and defer media events in skipped content-visibility subtrees\" [ref=e92]\n- link \"Web Smart Card API: Allow developers to release a SmartCardContext explicitly\" [ref=e93]\n- link \"WebTransport connection statistics\" [ref=e94]\n- link \"Wasm Compact Import Section\" [ref=e95]\n- link \"Support WebHID in Extension Service Workers on Android\" [ref=e96]\n- link \"No-Vary-Search: Deprecate and remove old syntax\" [ref=e97]\n- link \"Responsive Image Fine-Tuning Knobs\" [ref=e98]\n- link \"The focusreset event\" [ref=e99]\n- link \"Add javascriptURLs option to SanitizerConfig and Sanitizer\" [ref=e100]\n- link \"Wasm Wide Arithmetic\" [ref=e101]\n- link \"Opening links in a split tab\" [ref=e102]\n- link \"WebTransport send groups and send-stream prioritization\" [ref=e103]\n- link \"WebTransport congestion control\" [ref=e104]\n- link \"WebTransport receive stream\" [ref=e105]\n- link \"Decisions API\" [ref=e106]\n- link \"CSSPseudoElement.selectorText\" [ref=e107]\n- link \"Updated UA styles for customizable select\" [ref=e108]\n- link \"Resource timing: get encoded/decoded body size with CORS instead of TAO\" [ref=e109]\n- link \"WebTransport anticipated concurrent incoming streams\" [ref=e110]\n- link \"WebTransportWriter: atomic writes and reliable stream reset\" [ref=e111]\n- link \"Focusable interface and sequential focus navigation\" [ref=e112]\n- link \"Expose ProgressEvent in service workers\" [ref=e113]\n- link \"CSS position-visibility:anchor{s}-valid\" [ref=e114]\n- link \"Ship anchor-visible and anchor-valid, and deprecate the plural versions\" [ref=e115]\n- link \"Prompt API Thinking Mode\" [ref=e116]\n- link \"RemoveTreatAsPublicAddress\" [ref=e117]\n- link \"WebTransport draining\" [ref=e118]\n- link \"Capability Elements Icon-only mode\" [ref=e119]\n- link \"WebGPU: atomic-vec2u-min-max\" [ref=e120]\n- link \"object-fit and object-position apply to SVG documents in <object> and <embed>\" [ref=e121]\n- link \"WebGPU: Texture Compression Unaligned\" [ref=e122]\n- link \"Compression dictionary transport Updates\" [ref=e123]\n- link \"<rangegroup> element\" [ref=e124]\n- link \"MediaTrackConstraintSet.cursor for getDisplayMedia\" [ref=e125]\n- link \"Permissions Policy for workers\" [ref=e126]\n- link \"Host and screenshot restrictions for chrome.debugger API\" [ref=e127]\n- link \"CSS scroll-driven animations: tree-scoped timeline names\" [ref=e128]\n- link \"WebTransport Datagram readable stream type\" [ref=e129]\n- link \"Ask-before-HTTP warning on by default\" [ref=e130]\n- link \"Avoid caching module failures\" [ref=e131]\n- link \"Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget\" [ref=e132]\n- link \"WebGPU HDR texture import\" [ref=e133]\n- link \"WebRTC Encoded Source\" [ref=e134]\n- link \"scroll-snap-stop: before\" [ref=e135]\n- link \"Background layer count independence\" [ref=e136]\n- link \"WebTransport keying material export\" [ref=e137]\n- link \"WebGL drawingBufferToneMapping\" [ref=e138]\n- link \"WebTransport reliability attributes\" [ref=e139]\n- link \"Trusted Types support in CSP Embedded Enforcement\" [ref=e140]\n- link \"Deprecate and remove WebRTC peer connection method\" [ref=e141]\n- generic \"Previous\" [ref=e3] clickable [cursor:pointer]\n  - button \"Previous\" [disabled, ref=e17]\n- generic \"1\" [ref=e4] clickable [cursor:pointer]\n  - link \"1\" [ref=e18]\n- generic \"2\" [ref=e5] clickable [cursor:pointer]\n  - link \"2\" [ref=e19]\n- generic \"3\" [ref=e6] clickable [cursor:pointer]\n  - link \"3\" [ref=e20]\n- generic \"4\" [ref=e7] clickable [cursor:pointer]\n  - link \"4\" [ref=e21]\n- generic \"5\" [ref=e8] clickable [cursor:pointer]\n  - link \"5\" [ref=e22]\n- generic \"37\" [ref=e9] clickable [cursor:pointer]\n  - link \"37\" [ref=e23]\n- generic \"Next\" [ref=e10] clickable [cursor:pointer]\n  - link \"Next\" [ref=e24]\n- generic [ref=e28] clickable [cursor:pointer]\n  - combobox [expanded=false, ref=e142]: 100\n- link \"Help\" [ref=e11]\n- link \"Discuss\" [ref=e12]\n- link \"File an issue\" [ref=e13]\n- link \"Privacy\" [ref=e14]\n- link [ref=e1] hint=\"id:action\""
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 17,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 278,
+        "ms": 21,
+        "error": false,
+        "view": true,
+        "text": "- button [ref=e25]\n- link \"Chrome Platform Status\" [ref=e26]\n  - heading \"Chrome Platform Status\" [level=1, ref=e29]\n- Iframe \"Sign in with Google Button\" [ref=e30]\n  - button \"Sign in with Google. Opens in new tab\" [ref=e146]\n- dialog \"Menu\" [ref=e27] focusable [tabindex]\n  - link \"Roadmap\" [ref=e31]\n  - link \"Release notes\" [ref=e32]\n  - link \"All features\" [ref=e33]\n  - link \"Shipping 2026\" [ref=e34]\n  - link \"Shipping 2027\" [ref=e35]\n  - link \"CSS\" [ref=e36]\n  - link \"CSS Animation\" [ref=e37]\n  - link \"JS/HTML\" [ref=e38]\n  - link \"Web Features\" [ref=e39]\n  - link \"Spec Mentors\" [ref=e40]\n  - link \"External Reviews\" [ref=e41]\n- link \"Help\" [ref=e11]\n- link \"Discuss\" [ref=e12]\n- link \"File an issue\" [ref=e13]\n- link \"Privacy\" [ref=e14]\n- link [ref=e1] hint=\"id:action\""
+      },
+      {
+        "step": 5,
+        "tool": "navigate",
+        "tokens": 12,
+        "ms": 316,
+        "error": false,
+        "view": false,
+        "text": "✓ Chrome Platform Status\n  https://chromestatus.com/features"
+      },
+      {
+        "step": 6,
+        "tool": "observe",
+        "tokens": 13,
+        "ms": 18,
+        "error": false,
+        "view": true,
+        "text": "- link [ref=e147] hint=\"id:action\""
+      },
+      {
+        "step": 6,
+        "tool": "observe",
+        "tokens": 13,
+        "ms": 12,
+        "error": false,
+        "view": true,
+        "text": "- link [ref=e147] hint=\"id:action\""
+      }
+    ]
+  }
+}

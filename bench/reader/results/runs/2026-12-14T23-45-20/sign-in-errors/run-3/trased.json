@@ -1,0 +1,216 @@
+{
+  "coverage": {
+    "firstLook": 110,
+    "served": [
+      {
+        "url": "https://the-internet.herokuapp.com/login",
+        "title": "The Internet"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Login Page",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Skip to content"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "The Internet: home"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Login"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Elemental Selenium"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Sauce Labs"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 114,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 110,
+        "ms": 1338,
+        "error": false,
+        "view": true,
+        "text": "session_id: UPKUMtQcnWYV3Tg7\nurl: https://the-internet.herokuapp.com/login\ntitle: The Internet\n[2 The Internet: home]\n## Login Page\n#### This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\n[3 textbox Username]\n[4 textbox Password]\n[5 button Login]\nPowered by [6 Elemental Selenium] and [7 Sauce Labs]"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 442,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 12
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 12
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 78
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 106
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 12
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 12
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 103
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://the-internet.herokuapp.com/login",
+      "about:blank"
+    ],
+    "tokens": 446,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 111,
+        "ms": 1313,
+        "error": false,
+        "view": true,
+        "text": "session_id: 3LVoAChOEe2hQvxN\nurl: https://the-internet.herokuapp.com/login\ntitle: The Internet\n[2 The Internet: home]\n## Login Page\n#### This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\n[3 textbox Username]\n[4 textbox Password]\n[5 button Login]\nPowered by [6 Elemental Selenium] and [7 Sauce Labs]"
+      },
+      {
+        "step": 1,
+        "tool": "type",
+        "tokens": 12,
+        "ms": 19,
+        "error": false,
+        "view": true,
+        "text": "[3 textbox Username (focused) = \"tomsmith\"]"
+      },
+      {
+        "step": 2,
+        "tool": "type",
+        "tokens": 12,
+        "ms": 15,
+        "error": false,
+        "view": true,
+        "text": "[4 textbox Password (focused) = \"••••\"]"
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 78,
+        "ms": 537,
+        "error": false,
+        "view": true,
+        "text": "url: https://the-internet.herokuapp.com/secure\ntitle: The Internet\n[2 The Internet: home]\nYou logged into a secure area!\n[3 Close]\n## Secure Area\n#### Welcome to the Secure Area. When you are done click logout below.\nLogged in as tomsmith\n[4 Logout]\nPowered by [5 Elemental Selenium] and [6 Sauce Labs]"
+      },
+      {
+        "step": 5,
+        "tool": "click",
+        "tokens": 106,
+        "ms": 511,
+        "error": false,
+        "view": true,
+        "text": "url: https://the-internet.herokuapp.com/login\ntitle: The Internet\n[2 The Internet: home]\nYou logged out of the secure area!\n[3 Close]\n## Login Page\n#### This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\n[4 textbox Username]\n[5 textbox Password]\n[6 button Login]\nPowered by [7 Elemental Selenium] and [8 Sauce Labs]"
+      },
+      {
+        "step": 6,
+        "tool": "type",
+        "tokens": 12,
+        "ms": 16,
+        "error": false,
+        "view": true,
+        "text": "[4 textbox Username (focused) = \"nobody\"]"
+      },
+      {
+        "step": 7,
+        "tool": "type",
+        "tokens": 12,
+        "ms": 11,
+        "error": false,
+        "view": true,
+        "text": "[5 textbox Password (focused) = \"••••\"]"
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 103,
+        "ms": 536,
+        "error": false,
+        "view": true,
+        "text": "url: https://the-internet.herokuapp.com/login\ntitle: The Internet\n[2 The Internet: home]\nYour username is invalid!\n[3 Close]\n## Login Page\n#### This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\n[4 textbox Username]\n[5 textbox Password]\n[6 button Login]\nPowered by [7 Elemental Selenium] and [8 Sauce Labs]"
+      }
+    ]
+  }
+}

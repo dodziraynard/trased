@@ -568,7 +568,7 @@ async fn run(
                     Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
                     Err(_) => return None,
                 };
-                if event.session_id.as_deref() != Some(s.target.as_str()) {
+                if event.session_id.as_deref() != Some(s.target().as_str()) {
                     continue;
                 }
                 match event.method.as_str() {

@@ -96,7 +96,11 @@ impl Daemon {
         self.release().await;
         let n = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_nanos();
         let profile = self.profiles.join(format!("p{n}"));
-        tokio::fs::create_dir_all(&profile).await?;
+        tokio::fs::create_dir_all(profile.join("Default")).await?;
+        // Chrome's password manager opens a dialog over the tab after a sign-in (a save prompt or a
+        // data-breach warning), and while it is open no click reaches the page.
+        let prefs = json!({ "credentials_enable_service": false, "profile": { "password_manager_enabled": false, "password_manager_leak_detection": false } });
+        tokio::fs::write(profile.join("Default/Preferences"), prefs.to_string()).await?;
 
         let mut cmd = Command::new(&self.chrome_bin);
         if self.mode == "headless" {

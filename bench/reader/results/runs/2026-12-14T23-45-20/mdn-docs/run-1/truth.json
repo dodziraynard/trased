@@ -1,0 +1,456 @@
+{
+  "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details",
+  "order": [
+    "trased",
+    "trased-before",
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools"
+  ],
+  "before": {
+    "facts": [
+      "<details> HTML details disclosure element",
+      "Try it",
+      "OUTPUT",
+      "Usage notes",
+      "Events",
+      "Result",
+      "Multiple named disclosure boxes",
+      "HTML",
+      "Technical summary",
+      "Browser compatibility",
+      "This feature is well established and works across",
+      "* Some parts of this feature may have",
+      "A disclosure widget is typically presented onscreen using",
+      "This element includes the",
+      "You have to remove this attribute entirely to",
+      "attribute specifies a group name — give multiple",
+      "elements don't have to be adjacent to one",
+      "When the user clicks on the widget or",
+      "You can programmatically open and close the widget",
+      "element is automatically given a",
+      "In addition to the usual events supported by",
+      "You can use an event listener for the",
+      "box in its open state, add the Boolean",
+      "boxes, all with the same name so only",
+      "This example uses CSS to customize the appearance",
+      "In browsers that don't support the",
+      "example of customizing the disclosure widget",
+      "None, both the starting and ending tag are",
+      "Any element that accepts",
+      "Has more compatibility info."
+    ],
+    "controls": [
+      {
+        "name": "Baseline WIDELY AVAILABLE *"
+      },
+      {
+        "name": "HTML"
+      },
+      {
+        "name": "accessible description"
+      },
+      {
+        "name": "Usage notes"
+      },
+      {
+        "name": "Technical summary"
+      },
+      {
+        "name": "See also"
+      },
+      {
+        "name": "AD"
+      },
+      {
+        "name": "global attributes"
+      },
+      {
+        "name": "name"
+      },
+      {
+        "name": "Styling the <details> element"
+      },
+      {
+        "name": "list-style-type"
+      },
+      {
+        "name": "::marker"
+      },
+      {
+        "name": "Events"
+      },
+      {
+        "name": "A basic disclosure example"
+      },
+      {
+        "hint": "https://developer.mozilla.org/en-US/play?uuid=9e6054cb53c627da9dfa8903c3720b292cb87d7d&state=TZDBasNADER%2FZdA5te%2FBBPoLbY%2B5LF7F3naldVfaFFP678VOQnsaxMw8GH3T7JLpSENkDykbysJ6OiswWBMJdT29ruYseOHPlioLq9vQP8w9ueyCR8QQMBZZmnNFbapJJwTd0DX4dtiO7PA2819SmjnmcGVYEb4RhaXUFUEjUuSQ87qb%2BEgaUS7IRacn5yowLzVM3OFZkXRpjsjXNDKC4YtzvvGC3fqXUmXrl%2Bb%2FoslQeSwirJFjt2%2Frt3FDf3%2FP6ax0oNGMjkQHer%2BrzyxMR8ppmp1%2BfgE%3D&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F"
+      },
+      {
+        "hint": "https://developer.mozilla.org/en-US/play?uuid=2290bee577f24928e4689df44ddc2eddeb2d7148&state=rVLBjhMxDP0VK%2Bdsy4FTVVZCHEAr9kL32IubeGdMkzjYmVYD4t%2FRpK3YC4dKnJ6jPD%2F7PfmXG1tObuO2kRpyMiiY6cPeKf2YWClTabZ3j%2FsCsLUpZ9T58bNinLCxFPj2hrZd3widXTvAjWLw%2Fh0EpcjNPHAJaYpcBkCoaLZUg2Ik4AIjYWqjh4FkUKzj7C9KI1sTnT1QkCKZg3nAEuEsEsFGqas%2BeL1M3q6vhpb6Dm%2B72Rrlu3whBMl1aqSgUyndVAGppNiWh3XJFbyM9JeZJ2sw4onAJNNFMVMWnbsljoQpzf0TjlwiyCskKcNDI82w5IADreBjAS51ahDpxIEADc6U0kUP7dL%2FKpqXfpnaGyobKAXJmUqk%2BB%2Bie5LDXbkdi5wTxYGW3b68PH%2F18Gm38%2FCEJ9wF5do8YAhkxgdO3GYPZzpAJV0MYQl0vYuqfMIwezAKk3Ziz7A00tLvFBP%2F7IW%2FJbQgQmRLfFwWuCgdVEKQxP9Iw3kXzNzGOe%2B%2BX7GNlMltXOJhbO73Hw%3D%3D&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F"
+      },
+      {
+        "hint": "https://developer.mozilla.org/en-US/play?uuid=f7f618f79c8383e780f35ff74b0d8c9cac183ded&state=jVHBbtswDP0VQrvGidNtOahBgGEfMGDd0RdFom0tEqWJUuOg6L8PlpO22HqoAEkg%2Bfj4SD6JMXsnpNgbzMo6PnQEsOfivUqXw8OFM3r4iX%2BKTeiRMu83t2BFxvrBDcKgQAcfS8YEqRBZGkARhIhJ5dngSrmGXyO%2BIn3hDKN6RODgcWH06EO6gCID1qBy7lKDcLJkIPTgAg1NxuSBc0hqwDV8I7AUSwaDj1YjKIYzOrfwKV7y%2B5D8nB9KfgO1DAl18B7JoFnX3jZzc%2FvN62TESmhmIcXVBU8zrg%2BU5VJju4sTdOJHRIIHRdyJ1RLoxHfl7DHZFw8r4oYx2f5%2BdpytyaOE3V0bp%2FuOnjvq6FblANeRL%2FWiMsbSIOEuTrCr8Jf87Vf01T4qfRpSKGQaHVxIEj6ZepZoSAaTBAqEV8fU8KhMOEv4HKd6v8QJjk7pU0XoknimicFSxvS%2FxrioW6ibpIwtLKGFFrZtnOrzAWXvNudVGixJaD%2Bk9a0uGeZV%2FDPAdxRorXXfL8liJX7PSxYrkUf0KKRwdhizeP4L&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F"
+      },
+      {
+        "name": "Content categories"
+      },
+      {
+        "name": "group"
+      },
+      {
+        "name": "Report problems with this compatibility data"
+      },
+      {
+        "name": "12"
+      },
+      {
+        "name": "15"
+      },
+      {
+        "name": "18"
+      },
+      {
+        "name": "1"
+      },
+      {
+        "name": "130"
+      },
+      {
+        "name": "17.2"
+      },
+      {
+        "name": "49"
+      },
+      {
+        "name": "148 more"
+      },
+      {
+        "name": "68"
+      },
+      {
+        "name": "MDN contributors"
+      }
+    ],
+    "values": {
+      "first": "<details> HTML details disclosure element",
+      "deep": "Has more compatibility info.",
+      "exFact": "This example shows a basic"
+    },
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details",
+    "title": "<details> HTML details disclosure element - HTML | MDN"
+  },
+  "after": {
+    "facts": [
+      "<details> HTML details disclosure element",
+      "Try it",
+      "OUTPUT",
+      "Usage notes",
+      "Events",
+      "Result",
+      "Multiple named disclosure boxes",
+      "HTML",
+      "Technical summary",
+      "Browser compatibility",
+      "This feature is well established and works across",
+      "* Some parts of this feature may have",
+      "A disclosure widget is typically presented onscreen using",
+      "This element includes the",
+      "You have to remove this attribute entirely to",
+      "attribute specifies a group name — give multiple",
+      "elements don't have to be adjacent to one",
+      "When the user clicks on the widget or",
+      "You can programmatically open and close the widget",
+      "element is automatically given a",
+      "In addition to the usual events supported by",
+      "You can use an event listener for the",
+      "box in its open state, add the Boolean",
+      "boxes, all with the same name so only",
+      "This example uses CSS to customize the appearance",
+      "In browsers that don't support the",
+      "example of customizing the disclosure widget",
+      "None, both the starting and ending tag are",
+      "Any element that accepts",
+      "Has more compatibility info."
+    ],
+    "controls": [
+      {
+        "name": "Baseline WIDELY AVAILABLE *"
+      },
+      {
+        "name": "HTML"
+      },
+      {
+        "name": "accessible description"
+      },
+      {
+        "name": "Usage notes"
+      },
+      {
+        "name": "Technical summary"
+      },
+      {
+        "name": "See also"
+      },
+      {
+        "name": "AD"
+      },
+      {
+        "name": "global attributes"
+      },
+      {
+        "name": "name"
+      },
+      {
+        "name": "Styling the <details> element"
+      },
+      {
+        "name": "list-style-type"
+      },
+      {
+        "name": "::marker"
+      },
+      {
+        "name": "Events"
+      },
+      {
+        "name": "A basic disclosure example"
+      },
+      {
+        "hint": "https://developer.mozilla.org/en-US/play?uuid=9e6054cb53c627da9dfa8903c3720b292cb87d7d&state=TZDBasNADER%2FZdA5te%2FBBPoLbY%2B5LF7F3naldVfaFFP678VOQnsaxMw8GH3T7JLpSENkDykbysJ6OiswWBMJdT29ruYseOHPlioLq9vQP8w9ueyCR8QQMBZZmnNFbapJJwTd0DX4dtiO7PA2819SmjnmcGVYEb4RhaXUFUEjUuSQ87qb%2BEgaUS7IRacn5yowLzVM3OFZkXRpjsjXNDKC4YtzvvGC3fqXUmXrl%2Bb%2FoslQeSwirJFjt2%2Frt3FDf3%2FP6ax0oNGMjkQHer%2BrzyxMR8ppmp1%2BfgE%3D&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F"
+      },
+      {
+        "hint": "https://developer.mozilla.org/en-US/play?uuid=2290bee577f24928e4689df44ddc2eddeb2d7148&state=rVLBjhMxDP0VK%2Bdsy4FTVVZCHEAr9kL32IubeGdMkzjYmVYD4t%2FRpK3YC4dKnJ6jPD%2F7PfmXG1tObuO2kRpyMiiY6cPeKf2YWClTabZ3j%2FsCsLUpZ9T58bNinLCxFPj2hrZd3widXTvAjWLw%2Fh0EpcjNPHAJaYpcBkCoaLZUg2Ik4AIjYWqjh4FkUKzj7C9KI1sTnT1QkCKZg3nAEuEsEsFGqas%2BeL1M3q6vhpb6Dm%2B72Rrlu3whBMl1aqSgUyndVAGppNiWh3XJFbyM9JeZJ2sw4onAJNNFMVMWnbsljoQpzf0TjlwiyCskKcNDI82w5IADreBjAS51ahDpxIEADc6U0kUP7dL%2FKpqXfpnaGyobKAXJmUqk%2BB%2Bie5LDXbkdi5wTxYGW3b68PH%2F18Gm38%2FCEJ9wF5do8YAhkxgdO3GYPZzpAJV0MYQl0vYuqfMIwezAKk3Ziz7A00tLvFBP%2F7IW%2FJbQgQmRLfFwWuCgdVEKQxP9Iw3kXzNzGOe%2B%2BX7GNlMltXOJhbO73Hw%3D%3D&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F"
+      },
+      {
+        "hint": "https://developer.mozilla.org/en-US/play?uuid=f7f618f79c8383e780f35ff74b0d8c9cac183ded&state=jVHBbtswDP0VQrvGidNtOahBgGEfMGDd0RdFom0tEqWJUuOg6L8PlpO22HqoAEkg%2Bfj4SD6JMXsnpNgbzMo6PnQEsOfivUqXw8OFM3r4iX%2BKTeiRMu83t2BFxvrBDcKgQAcfS8YEqRBZGkARhIhJ5dngSrmGXyO%2BIn3hDKN6RODgcWH06EO6gCID1qBy7lKDcLJkIPTgAg1NxuSBc0hqwDV8I7AUSwaDj1YjKIYzOrfwKV7y%2B5D8nB9KfgO1DAl18B7JoFnX3jZzc%2FvN62TESmhmIcXVBU8zrg%2BU5VJju4sTdOJHRIIHRdyJ1RLoxHfl7DHZFw8r4oYx2f5%2BdpytyaOE3V0bp%2FuOnjvq6FblANeRL%2FWiMsbSIOEuTrCr8Jf87Vf01T4qfRpSKGQaHVxIEj6ZepZoSAaTBAqEV8fU8KhMOEv4HKd6v8QJjk7pU0XoknimicFSxvS%2FxrioW6ibpIwtLKGFFrZtnOrzAWXvNudVGixJaD%2Bk9a0uGeZV%2FDPAdxRorXXfL8liJX7PSxYrkUf0KKRwdhizeP4L&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F"
+      },
+      {
+        "name": "Content categories"
+      },
+      {
+        "name": "group"
+      },
+      {
+        "name": "Report problems with this compatibility data"
+      },
+      {
+        "name": "12"
+      },
+      {
+        "name": "15"
+      },
+      {
+        "name": "18"
+      },
+      {
+        "name": "1"
+      },
+      {
+        "name": "130"
+      },
+      {
+        "name": "17.2"
+      },
+      {
+        "name": "49"
+      },
+      {
+        "name": "148 more"
+      },
+      {
+        "name": "68"
+      },
+      {
+        "name": "MDN contributors"
+      }
+    ],
+    "values": {
+      "first": "<details> HTML details disclosure element",
+      "deep": "Has more compatibility info.",
+      "exFact": "This example shows a basic"
+    },
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details",
+    "title": "<details> HTML details disclosure element - HTML | MDN"
+  },
+  "agreed": {
+    "facts": [
+      "<details> HTML details disclosure element",
+      "Try it",
+      "OUTPUT",
+      "Usage notes",
+      "Events",
+      "Result",
+      "Multiple named disclosure boxes",
+      "HTML",
+      "Technical summary",
+      "Browser compatibility",
+      "This feature is well established and works across",
+      "* Some parts of this feature may have",
+      "A disclosure widget is typically presented onscreen using",
+      "This element includes the",
+      "You have to remove this attribute entirely to",
+      "attribute specifies a group name — give multiple",
+      "elements don't have to be adjacent to one",
+      "When the user clicks on the widget or",
+      "You can programmatically open and close the widget",
+      "element is automatically given a",
+      "In addition to the usual events supported by",
+      "You can use an event listener for the",
+      "box in its open state, add the Boolean",
+      "boxes, all with the same name so only",
+      "This example uses CSS to customize the appearance",
+      "In browsers that don't support the",
+      "example of customizing the disclosure widget",
+      "None, both the starting and ending tag are",
+      "Any element that accepts",
+      "Has more compatibility info."
+    ],
+    "controls": [
+      {
+        "name": "Baseline WIDELY AVAILABLE *"
+      },
+      {
+        "name": "HTML"
+      },
+      {
+        "name": "accessible description"
+      },
+      {
+        "name": "Usage notes"
+      },
+      {
+        "name": "Technical summary"
+      },
+      {
+        "name": "See also"
+      },
+      {
+        "name": "AD"
+      },
+      {
+        "name": "global attributes"
+      },
+      {
+        "name": "name"
+      },
+      {
+        "name": "Styling the <details> element"
+      },
+      {
+        "name": "list-style-type"
+      },
+      {
+        "name": "::marker"
+      },
+      {
+        "name": "Events"
+      },
+      {
+        "name": "A basic disclosure example"
+      },
+      {
+        "hint": "https://developer.mozilla.org/en-US/play?uuid=9e6054cb53c627da9dfa8903c3720b292cb87d7d&state=TZDBasNADER%2FZdA5te%2FBBPoLbY%2B5LF7F3naldVfaFFP678VOQnsaxMw8GH3T7JLpSENkDykbysJ6OiswWBMJdT29ruYseOHPlioLq9vQP8w9ueyCR8QQMBZZmnNFbapJJwTd0DX4dtiO7PA2819SmjnmcGVYEb4RhaXUFUEjUuSQ87qb%2BEgaUS7IRacn5yowLzVM3OFZkXRpjsjXNDKC4YtzvvGC3fqXUmXrl%2Bb%2FoslQeSwirJFjt2%2Frt3FDf3%2FP6ax0oNGMjkQHer%2BrzyxMR8ppmp1%2BfgE%3D&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F"
+      },
+      {
+        "hint": "https://developer.mozilla.org/en-US/play?uuid=2290bee577f24928e4689df44ddc2eddeb2d7148&state=rVLBjhMxDP0VK%2Bdsy4FTVVZCHEAr9kL32IubeGdMkzjYmVYD4t%2FRpK3YC4dKnJ6jPD%2F7PfmXG1tObuO2kRpyMiiY6cPeKf2YWClTabZ3j%2FsCsLUpZ9T58bNinLCxFPj2hrZd3widXTvAjWLw%2Fh0EpcjNPHAJaYpcBkCoaLZUg2Ik4AIjYWqjh4FkUKzj7C9KI1sTnT1QkCKZg3nAEuEsEsFGqas%2BeL1M3q6vhpb6Dm%2B72Rrlu3whBMl1aqSgUyndVAGppNiWh3XJFbyM9JeZJ2sw4onAJNNFMVMWnbsljoQpzf0TjlwiyCskKcNDI82w5IADreBjAS51ahDpxIEADc6U0kUP7dL%2FKpqXfpnaGyobKAXJmUqk%2BB%2Bie5LDXbkdi5wTxYGW3b68PH%2F18Gm38%2FCEJ9wF5do8YAhkxgdO3GYPZzpAJV0MYQl0vYuqfMIwezAKk3Ziz7A00tLvFBP%2F7IW%2FJbQgQmRLfFwWuCgdVEKQxP9Iw3kXzNzGOe%2B%2BX7GNlMltXOJhbO73Hw%3D%3D&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F"
+      },
+      {
+        "hint": "https://developer.mozilla.org/en-US/play?uuid=f7f618f79c8383e780f35ff74b0d8c9cac183ded&state=jVHBbtswDP0VQrvGidNtOahBgGEfMGDd0RdFom0tEqWJUuOg6L8PlpO22HqoAEkg%2Bfj4SD6JMXsnpNgbzMo6PnQEsOfivUqXw8OFM3r4iX%2BKTeiRMu83t2BFxvrBDcKgQAcfS8YEqRBZGkARhIhJ5dngSrmGXyO%2BIn3hDKN6RODgcWH06EO6gCID1qBy7lKDcLJkIPTgAg1NxuSBc0hqwDV8I7AUSwaDj1YjKIYzOrfwKV7y%2B5D8nB9KfgO1DAl18B7JoFnX3jZzc%2FvN62TESmhmIcXVBU8zrg%2BU5VJju4sTdOJHRIIHRdyJ1RLoxHfl7DHZFw8r4oYx2f5%2BdpytyaOE3V0bp%2FuOnjvq6FblANeRL%2FWiMsbSIOEuTrCr8Jf87Vf01T4qfRpSKGQaHVxIEj6ZepZoSAaTBAqEV8fU8KhMOEv4HKd6v8QJjk7pU0XoknimicFSxvS%2FxrioW6ibpIwtLKGFFrZtnOrzAWXvNudVGixJaD%2Bk9a0uGeZV%2FDPAdxRorXXfL8liJX7PSxYrkUf0KKRwdhizeP4L&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F"
+      },
+      {
+        "name": "Content categories"
+      },
+      {
+        "name": "group"
+      },
+      {
+        "name": "Report problems with this compatibility data"
+      },
+      {
+        "name": "12"
+      },
+      {
+        "name": "15"
+      },
+      {
+        "name": "18"
+      },
+      {
+        "name": "1"
+      },
+      {
+        "name": "130"
+      },
+      {
+        "name": "17.2"
+      },
+      {
+        "name": "49"
+      },
+      {
+        "name": "148 more"
+      },
+      {
+        "name": "68"
+      },
+      {
+        "name": "MDN contributors"
+      }
+    ],
+    "values": {
+      "first": "<details> HTML details disclosure element",
+      "deep": "Has more compatibility info.",
+      "exFact": "This example shows a basic"
+    },
+    "stable": true
+  },
+  "steps": [
+    {
+      "read": "<details> HTML details disclosure element"
+    },
+    {
+      "read": "Has more compatibility info.",
+      "anchor": "Has more compatibility info."
+    },
+    {
+      "click": {
+        "name": "Examples"
+      }
+    },
+    {
+      "read": "This example shows a basic",
+      "anchor": "Examples"
+    },
+    {
+      "click": {
+        "name": "/^search the site$/i"
+      }
+    },
+    {
+      "type": {
+        "role": [
+          "searchbox",
+          "combobox",
+          "textbox"
+        ],
+        "name": "/search/i"
+      },
+      "text": "summary element",
+      "submit": true
+    },
+    {
+      "read": "/summary/i"
+    },
+    {
+      "click": {
+        "name": "/<summary>/"
+      }
+    },
+    {
+      "read": "/disclosure/i"
+    }
+  ]
+}

@@ -1,0 +1,452 @@
+{
+  "url": "https://en.wikipedia.org/wiki/Alan_Turing",
+  "order": [
+    "trased",
+    "trased-before",
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools"
+  ],
+  "before": {
+    "facts": [
+      "Early life and education",
+      "Christopher Morcom",
+      "Bombe",
+      "Turingery",
+      "Ratio Club and other cybernetics contacts",
+      "Chess",
+      "Indecency conviction",
+      "Legacy and reception",
+      "Articles",
+      "Works cited",
+      "Cryptanalysis of the Enigma",
+      "Turing (seated second from left) in",
+      "During the Second World War, Turing was a",
+      "By late 1941, Turing and his fellow cryptanalysts",
+      "In 1948, Turing, working with his former undergraduate",
+      "Turing's openness and refusal to recant were regarded",
+      "We ask the HM Government to grant a",
+      "Turing's Vision: The Birth of Computer Science",
+      "(originally published in 1959 by W. Heffer &",
+      "Ultra Goes to War: The Secret Story",
+      "'Alan Turing law': Thousands of gay men to",
+      "Caryl, Christian (19 December 2014).",
+      "\"Alan Turing and the Origins of Complexity\"",
+      "Kottke, Jason (17 April 2018).",
+      "\"A History of Computing in the Twentieth Century:",
+      "Murray, James D. (2007). \"Chapter 6\".",
+      "Peralta, René (23 June 2022).",
+      "\"TURING, Ethel Sara (1881–1976, mother of Alan Turing).",
+      "Pearse, Damian (13 December 2012).",
+      "Sheridan, Danielle (19 July 2023)."
+    ],
+    "controls": [
+      {
+        "name": "Alan Turing (sculpture)"
+      },
+      {
+        "name": "[4]"
+      },
+      {
+        "name": "gross indecency"
+      },
+      {
+        "name": "[24]"
+      },
+      {
+        "name": "[37]"
+      },
+      {
+        "name": "[58]"
+      },
+      {
+        "name": "[73]"
+      },
+      {
+        "name": "Hanslope Park"
+      },
+      {
+        "hint": "https://en.wikipedia.org/wiki/File:Bombe-rebuild.jpg"
+      },
+      {
+        "name": "Bell Labs"
+      },
+      {
+        "name": "[143]"
+      },
+      {
+        "name": "[156]"
+      },
+      {
+        "name": "[note 2]"
+      },
+      {
+        "name": "Manchester Royal Infirmary"
+      },
+      {
+        "name": "[209]"
+      },
+      {
+        "name": "[227]"
+      },
+      {
+        "name": "[245]"
+      },
+      {
+        "name": "UK public library membership"
+      },
+      {
+        "name": "Chandler, Alfred"
+      },
+      {
+        "name": "Hodges, Andrew"
+      },
+      {
+        "name": "978-0-7538-2200-5"
+      },
+      {
+        "name": "\"Alan Mathison Turing. 1912–1954\""
+      },
+      {
+        "name": "Hofstadter, Douglas R."
+      },
+      {
+        "name": "\"Turing Machines\""
+      },
+      {
+        "name": "Graham-Cumming, John"
+      },
+      {
+        "name": "\"Did Alan Turing interrogate Konrad Zuse"
+      },
+      {
+        "name": "2012Sci...338.1406V"
+      },
+      {
+        "name": "978-1-4742-5530-1"
+      },
+      {
+        "name": "\"Government rejects a pardon for computer"
+      },
+      {
+        "name": "New Scientist"
+      }
+    ],
+    "values": {
+      "section": "Early life and education",
+      "sectionFact": "Turing was born in"
+    },
+    "url": "https://en.wikipedia.org/wiki/Alan_Turing",
+    "title": "Alan Turing - Wikipedia"
+  },
+  "after": {
+    "facts": [
+      "Early life and education",
+      "Christopher Morcom",
+      "Bombe",
+      "Turingery",
+      "Ratio Club and other cybernetics contacts",
+      "Chess",
+      "Indecency conviction",
+      "Legacy and reception",
+      "Articles",
+      "Works cited",
+      "Cryptanalysis of the Enigma",
+      "Turing (seated second from left) in",
+      "During the Second World War, Turing was a",
+      "By late 1941, Turing and his fellow cryptanalysts",
+      "In 1948, Turing, working with his former undergraduate",
+      "Turing's openness and refusal to recant were regarded",
+      "We ask the HM Government to grant a",
+      "Turing's Vision: The Birth of Computer Science",
+      "(originally published in 1959 by W. Heffer &",
+      "Ultra Goes to War: The Secret Story",
+      "'Alan Turing law': Thousands of gay men to",
+      "Caryl, Christian (19 December 2014).",
+      "\"Alan Turing and the Origins of Complexity\"",
+      "Kottke, Jason (17 April 2018).",
+      "\"A History of Computing in the Twentieth Century:",
+      "Murray, James D. (2007). \"Chapter 6\".",
+      "Peralta, René (23 June 2022).",
+      "\"TURING, Ethel Sara (1881–1976, mother of Alan Turing).",
+      "Pearse, Damian (13 December 2012).",
+      "Sheridan, Danielle (19 July 2023)."
+    ],
+    "controls": [
+      {
+        "name": "Alan Turing (sculpture)"
+      },
+      {
+        "name": "[4]"
+      },
+      {
+        "name": "gross indecency"
+      },
+      {
+        "name": "[24]"
+      },
+      {
+        "name": "[37]"
+      },
+      {
+        "name": "[58]"
+      },
+      {
+        "name": "[73]"
+      },
+      {
+        "name": "Hanslope Park"
+      },
+      {
+        "hint": "https://en.wikipedia.org/wiki/File:Bombe-rebuild.jpg"
+      },
+      {
+        "name": "Bell Labs"
+      },
+      {
+        "name": "[143]"
+      },
+      {
+        "name": "[156]"
+      },
+      {
+        "name": "[note 2]"
+      },
+      {
+        "name": "Manchester Royal Infirmary"
+      },
+      {
+        "name": "[209]"
+      },
+      {
+        "name": "[227]"
+      },
+      {
+        "name": "[245]"
+      },
+      {
+        "name": "UK public library membership"
+      },
+      {
+        "name": "Chandler, Alfred"
+      },
+      {
+        "name": "Hodges, Andrew"
+      },
+      {
+        "name": "978-0-7538-2200-5"
+      },
+      {
+        "name": "\"Alan Mathison Turing. 1912–1954\""
+      },
+      {
+        "name": "Hofstadter, Douglas R."
+      },
+      {
+        "name": "\"Turing Machines\""
+      },
+      {
+        "name": "Graham-Cumming, John"
+      },
+      {
+        "name": "\"Did Alan Turing interrogate Konrad Zuse"
+      },
+      {
+        "name": "2012Sci...338.1406V"
+      },
+      {
+        "name": "978-1-4742-5530-1"
+      },
+      {
+        "name": "\"Government rejects a pardon for computer"
+      },
+      {
+        "name": "New Scientist"
+      }
+    ],
+    "values": {
+      "section": "Early life and education",
+      "sectionFact": "Turing was born in"
+    },
+    "url": "https://en.wikipedia.org/wiki/Alan_Turing",
+    "title": "Alan Turing - Wikipedia"
+  },
+  "agreed": {
+    "facts": [
+      "Early life and education",
+      "Christopher Morcom",
+      "Bombe",
+      "Turingery",
+      "Ratio Club and other cybernetics contacts",
+      "Chess",
+      "Indecency conviction",
+      "Legacy and reception",
+      "Articles",
+      "Works cited",
+      "Cryptanalysis of the Enigma",
+      "Turing (seated second from left) in",
+      "During the Second World War, Turing was a",
+      "By late 1941, Turing and his fellow cryptanalysts",
+      "In 1948, Turing, working with his former undergraduate",
+      "Turing's openness and refusal to recant were regarded",
+      "We ask the HM Government to grant a",
+      "Turing's Vision: The Birth of Computer Science",
+      "(originally published in 1959 by W. Heffer &",
+      "Ultra Goes to War: The Secret Story",
+      "'Alan Turing law': Thousands of gay men to",
+      "Caryl, Christian (19 December 2014).",
+      "\"Alan Turing and the Origins of Complexity\"",
+      "Kottke, Jason (17 April 2018).",
+      "\"A History of Computing in the Twentieth Century:",
+      "Murray, James D. (2007). \"Chapter 6\".",
+      "Peralta, René (23 June 2022).",
+      "\"TURING, Ethel Sara (1881–1976, mother of Alan Turing).",
+      "Pearse, Damian (13 December 2012).",
+      "Sheridan, Danielle (19 July 2023)."
+    ],
+    "controls": [
+      {
+        "name": "Alan Turing (sculpture)"
+      },
+      {
+        "name": "[4]"
+      },
+      {
+        "name": "gross indecency"
+      },
+      {
+        "name": "[24]"
+      },
+      {
+        "name": "[37]"
+      },
+      {
+        "name": "[58]"
+      },
+      {
+        "name": "[73]"
+      },
+      {
+        "name": "Hanslope Park"
+      },
+      {
+        "hint": "https://en.wikipedia.org/wiki/File:Bombe-rebuild.jpg"
+      },
+      {
+        "name": "Bell Labs"
+      },
+      {
+        "name": "[143]"
+      },
+      {
+        "name": "[156]"
+      },
+      {
+        "name": "[note 2]"
+      },
+      {
+        "name": "Manchester Royal Infirmary"
+      },
+      {
+        "name": "[209]"
+      },
+      {
+        "name": "[227]"
+      },
+      {
+        "name": "[245]"
+      },
+      {
+        "name": "UK public library membership"
+      },
+      {
+        "name": "Chandler, Alfred"
+      },
+      {
+        "name": "Hodges, Andrew"
+      },
+      {
+        "name": "978-0-7538-2200-5"
+      },
+      {
+        "name": "\"Alan Mathison Turing. 1912–1954\""
+      },
+      {
+        "name": "Hofstadter, Douglas R."
+      },
+      {
+        "name": "\"Turing Machines\""
+      },
+      {
+        "name": "Graham-Cumming, John"
+      },
+      {
+        "name": "\"Did Alan Turing interrogate Konrad Zuse"
+      },
+      {
+        "name": "2012Sci...338.1406V"
+      },
+      {
+        "name": "978-1-4742-5530-1"
+      },
+      {
+        "name": "\"Government rejects a pardon for computer"
+      },
+      {
+        "name": "New Scientist"
+      }
+    ],
+    "values": {
+      "section": "Early life and education",
+      "sectionFact": "Turing was born in"
+    },
+    "stable": true
+  },
+  "steps": [
+    {
+      "read": "/23 June 1912/"
+    },
+    {
+      "click": {
+        "name": "Early life and education"
+      }
+    },
+    {
+      "read": "Turing was born in",
+      "anchor": "Early life and education"
+    },
+    {
+      "type": {
+        "role": [
+          "searchbox",
+          "combobox",
+          "textbox"
+        ],
+        "name": "/search/i"
+      },
+      "text": "Enigma machine",
+      "submit": true
+    },
+    {
+      "read": "/cipher device/i"
+    },
+    {
+      "click": {
+        "name": "/^Talk$/"
+      }
+    },
+    {
+      "read": "/Talk:Enigma machine/"
+    },
+    {
+      "click": {
+        "name": "/^Article$/"
+      }
+    },
+    {
+      "read": "/cipher device/i"
+    }
+  ]
+}

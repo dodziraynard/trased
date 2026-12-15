@@ -1,0 +1,134 @@
+{
+  "url": "https://the-internet.herokuapp.com/login",
+  "order": [
+    "trased-before",
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools",
+    "trased"
+  ],
+  "before": {
+    "facts": [
+      "Login Page"
+    ],
+    "controls": [
+      {
+        "name": "Skip to content"
+      },
+      {
+        "name": "The Internet: home"
+      },
+      {
+        "name": "Login"
+      },
+      {
+        "name": "Elemental Selenium"
+      },
+      {
+        "name": "Sauce Labs"
+      }
+    ],
+    "url": "https://the-internet.herokuapp.com/login",
+    "title": "The Internet"
+  },
+  "after": {
+    "facts": [
+      "Login Page"
+    ],
+    "controls": [
+      {
+        "name": "Skip to content"
+      },
+      {
+        "name": "The Internet: home"
+      },
+      {
+        "name": "Login"
+      },
+      {
+        "name": "Elemental Selenium"
+      },
+      {
+        "name": "Sauce Labs"
+      }
+    ],
+    "url": "https://the-internet.herokuapp.com/login",
+    "title": "The Internet"
+  },
+  "agreed": {
+    "facts": [
+      "Login Page"
+    ],
+    "controls": [
+      {
+        "name": "Skip to content"
+      },
+      {
+        "name": "The Internet: home"
+      },
+      {
+        "name": "Login"
+      },
+      {
+        "name": "Elemental Selenium"
+      },
+      {
+        "name": "Sauce Labs"
+      }
+    ],
+    "stable": true
+  },
+  "steps": [
+    {
+      "type": {
+        "role": "textbox",
+        "name": "/username/i"
+      },
+      "text": "tomsmith"
+    },
+    {
+      "type": {
+        "role": "textbox",
+        "name": "/password/i"
+      },
+      "text": "SuperSecretPassword!"
+    },
+    {
+      "click": {
+        "name": "/Login/"
+      }
+    },
+    {
+      "read": "/You logged into a secure area!/"
+    },
+    {
+      "click": {
+        "name": "/Logout/"
+      }
+    },
+    {
+      "type": {
+        "role": "textbox",
+        "name": "/username/i"
+      },
+      "text": "nobody"
+    },
+    {
+      "type": {
+        "role": "textbox",
+        "name": "/password/i"
+      },
+      "text": "wrong"
+    },
+    {
+      "click": {
+        "name": "/Login/"
+      }
+    },
+    {
+      "read": "/Your username is invalid!/"
+    }
+  ]
+}

@@ -62,13 +62,12 @@ pub async fn restore(s: &Session, state: &Value) -> anyhow::Result<()> {
     Ok(())
 }
 
-/// Puts the storage script back for a session picked up after a restart: scripts added for new
-/// documents go when the connection that added them does.
-pub async fn rearm(s: &Session) {
+/// The script that gives a tab the local storage the profile has, as the first tab got it: a tab a
+/// page opened, or the session's tab when it is picked up after a restart.
+pub async fn tab_script(s: &Session) -> Option<String> {
+    s.profile.as_ref()?;
     let storage: serde_json::Map<String, Value> = s.storage.lock().await.iter().map(|(origin, items)| (origin.clone(), Value::Object(items.clone()))).collect();
-    if !storage.is_empty() {
-        let _ = s.call("Page.addScriptToEvaluateOnNewDocument", json!({ "source": restore_script(&Value::Object(storage)) })).await;
-    }
+    (!storage.is_empty()).then(|| restore_script(&Value::Object(storage)))
 }
 
 /// Notes the local storage of the page the session is on, so it is not lost

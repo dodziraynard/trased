@@ -1,0 +1,157 @@
+{
+  "coverage": {
+    "firstLook": 97,
+    "served": [
+      {
+        "url": "http://127.0.0.1:46601/checkout.html",
+        "title": "Checkout"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Order total: £42.50",
+        "found": false
+      },
+      {
+        "fact": "Payments are handled by Example Pay.",
+        "found": false
+      },
+      {
+        "fact": "Card number",
+        "found": true
+      },
+      {
+        "fact": "Name on card",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Card number"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Name on card"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Pay £42.50"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Back to basket"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 97,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 19,
+        "ms": 711,
+        "error": false,
+        "view": false,
+        "text": "✓ Checkout\n  http://127.0.0.1:46601/checkout.html"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 78,
+        "ms": 15,
+        "error": false,
+        "view": true,
+        "text": "- heading \"Checkout\" [level=1, ref=e1]\n- Iframe \"Example Pay\" [ref=e2]\n  - textbox \"Card number \" [ref=e5]\n  - textbox \"Name on card \" [ref=e6]\n  - button \"Pay £42.50\" [ref=e4]\n- link \"Back to basket\" [ref=e3]"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 170
+      },
+      {
+        "step": "read",
+        "ok": false,
+        "note": "",
+        "tokens": 92
+      }
+    ],
+    "success": false,
+    "finalUrls": [
+      "http://127.0.0.1:46601/checkout.html"
+    ],
+    "tokens": 281,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 19,
+        "ms": 699,
+        "error": false,
+        "view": false,
+        "text": "✓ Checkout\n  http://127.0.0.1:46601/checkout.html"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 78,
+        "ms": 26,
+        "error": false,
+        "view": true,
+        "text": "- heading \"Checkout\" [level=1, ref=e1]\n- Iframe \"Example Pay\" [ref=e2]\n  - textbox \"Card number \" [ref=e5]\n  - textbox \"Name on card \" [ref=e6]\n  - button \"Pay £42.50\" [ref=e4]\n- link \"Back to basket\" [ref=e3]"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 78,
+        "ms": 20,
+        "error": false,
+        "view": true,
+        "text": "- heading \"Checkout\" [level=1, ref=e1]\n- Iframe \"Example Pay\" [ref=e2]\n  - textbox \"Card number \" [ref=e5]\n  - textbox \"Name on card \" [ref=e6]\n  - button \"Pay £42.50\" [ref=e4]\n- link \"Back to basket\" [ref=e3]"
+      },
+      {
+        "step": 1,
+        "tool": "read",
+        "tokens": 14,
+        "ms": 8,
+        "error": false,
+        "view": true,
+        "text": "# Checkout\n\nOrder total: £42.50\n\nBack to basket"
+      },
+      {
+        "step": 2,
+        "tool": "observe",
+        "tokens": 78,
+        "ms": 18,
+        "error": false,
+        "view": true,
+        "text": "- heading \"Checkout\" [level=1, ref=e1]\n- Iframe \"Example Pay\" [ref=e2]\n  - textbox \"Card number \" [ref=e5]\n  - textbox \"Name on card \" [ref=e6]\n  - button \"Pay £42.50\" [ref=e4]\n- link \"Back to basket\" [ref=e3]"
+      },
+      {
+        "step": 2,
+        "tool": "read",
+        "tokens": 14,
+        "ms": 6,
+        "error": false,
+        "view": true,
+        "text": "# Checkout\n\nOrder total: £42.50\n\nBack to basket"
+      }
+    ]
+  }
+}

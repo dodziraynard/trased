@@ -1,0 +1,210 @@
+{
+  "coverage": {
+    "firstLook": 362,
+    "served": [
+      {
+        "url": "https://the-internet.herokuapp.com/checkboxes",
+        "title": "The Internet"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Checkboxes",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "role": "checkbox"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "role": "checkbox",
+          "nth": 1
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Elemental Selenium"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 362,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 94,
+        "ms": 1310,
+        "error": false,
+        "view": false,
+        "text": "Successfully navigated to https://the-internet.herokuapp.com/checkboxes.\n## Pages\n1: The Internet (https://the-internet.herokuapp.com/checkboxes) [selected]\n## Console errors during this call\nmsgid=1 [error] Failed to load resource: net::ERR_NAME_NOT_RESOLVED (0 args)\nmsgid=2 [error] Failed to load resource: the server responded with a status of 404 () (0 args)"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 268,
+        "ms": 10,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"The Internet\" url=\"https://the-internet.herokuapp.com/checkboxes\"\n  \" \"\n  uid=1_1 link \"Skip to content\" url=\"https://the-internet.herokuapp.com/checkboxes#content\"\n  uid=1_3 link \"The Internet: home\" url=\"https://the-internet.herokuapp.com/\"\n    \"The Internet\"\n    \"powered by Sauce Labs\"\n  uid=1_4 region \"Messages\" live=\"polite\" relevant=\"additions text\"\n  uid=1_5 main\n    uid=1_6 heading \"Checkboxes\" level=\"3\"\n    uid=1_7 form\n      uid=1_8 checkbox\n      uid=1_9 \" checkbox 1\"\n      uid=1_10 LineBreak \"\n\"\n      uid=1_11 checkbox checked\n      uid=1_12 \" checkbox 2\"\n  uid=1_13 contentinfo\n    uid=1_14 \"Powered by \"\n    uid=1_15 link \"Elemental Selenium\" url=\"https://elementalselenium.com/\"\n    uid=1_17 \" and \"\n    uid=1_18 link \"Sauce Labs\" url=\"https://saucelabs.com/\"\n"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 268
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 37
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 272
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 5
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 271
+      },
+      {
+        "step": "navigate",
+        "ok": true,
+        "note": "",
+        "tokens": 70
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 254
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 57
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://elementalselenium.com/",
+      "https://the-internet.herokuapp.com/dropdown"
+    ],
+    "tokens": 1328,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 94,
+        "ms": 1289,
+        "error": false,
+        "view": false,
+        "text": "Successfully navigated to https://the-internet.herokuapp.com/checkboxes.\n## Pages\n1: The Internet (https://the-internet.herokuapp.com/checkboxes) [selected]\n## Console errors during this call\nmsgid=1 [error] Failed to load resource: net::ERR_NAME_NOT_RESOLVED (0 args)\nmsgid=2 [error] Failed to load resource: the server responded with a status of 404 () (0 args)"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 268,
+        "ms": 15,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"The Internet\" url=\"https://the-internet.herokuapp.com/checkboxes\"\n  \" \"\n  uid=1_1 link \"Skip to content\" url=\"https://the-internet.herokuapp.com/checkboxes#content\"\n  uid=1_3 link \"The Internet: home\" url=\"https://the-internet.herokuapp.com/\"\n    \"The Internet\"\n    \"powered by Sauce Labs\"\n  uid=1_4 region \"Messages\" live=\"polite\" relevant=\"additions text\"\n  uid=1_5 main\n    uid=1_6 heading \"Checkboxes\" level=\"3\"\n    uid=1_7 form\n      uid=1_8 checkbox\n      uid=1_9 \" checkbox 1\"\n      uid=1_10 LineBreak \"\n\"\n      uid=1_11 checkbox checked\n      uid=1_12 \" checkbox 2\"\n  uid=1_13 contentinfo\n    uid=1_14 \"Powered by \"\n    uid=1_15 link \"Elemental Selenium\" url=\"https://elementalselenium.com/\"\n    uid=1_17 \" and \"\n    uid=1_18 link \"Sauce Labs\" url=\"https://saucelabs.com/\"\n"
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 37,
+        "ms": 246,
+        "error": false,
+        "view": false,
+        "text": "Successfully clicked on the element\n## Console errors during this call\nmsgid=3 [error] Failed to load resource: net::ERR_NAME_NOT_RESOLVED (0 args)"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 272,
+        "ms": 7,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"The Internet\" url=\"https://the-internet.herokuapp.com/checkboxes\"\n  \" \"\n  uid=1_1 link \"Skip to content\" url=\"https://the-internet.herokuapp.com/checkboxes#content\"\n  uid=1_3 link \"The Internet: home\" url=\"https://the-internet.herokuapp.com/\"\n    \"The Internet\"\n    \"powered by Sauce Labs\"\n  uid=1_4 region \"Messages\" live=\"polite\" relevant=\"additions text\"\n  uid=1_5 main\n    uid=1_6 heading \"Checkboxes\" level=\"3\"\n    uid=1_7 form\n      uid=1_8 checkbox checked focusable focused\n      uid=1_9 \" checkbox 1\"\n      uid=1_10 LineBreak \"\n\"\n      uid=1_11 checkbox checked\n      uid=1_12 \" checkbox 2\"\n  uid=1_13 contentinfo\n    uid=1_14 \"Powered by \"\n    uid=1_15 link \"Elemental Selenium\" url=\"https://elementalselenium.com/\"\n    uid=1_17 \" and \"\n    uid=1_18 link \"Sauce Labs\" url=\"https://saucelabs.com/\"\n"
+      },
+      {
+        "step": 5,
+        "tool": "click",
+        "tokens": 5,
+        "ms": 246,
+        "error": false,
+        "view": false,
+        "text": "Successfully clicked on the element"
+      },
+      {
+        "step": 6,
+        "tool": "observe",
+        "tokens": 271,
+        "ms": 10,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"The Internet\" url=\"https://the-internet.herokuapp.com/checkboxes\"\n  \" \"\n  uid=1_1 link \"Skip to content\" url=\"https://the-internet.herokuapp.com/checkboxes#content\"\n  uid=1_3 link \"The Internet: home\" url=\"https://the-internet.herokuapp.com/\"\n    \"The Internet\"\n    \"powered by Sauce Labs\"\n  uid=1_4 region \"Messages\" live=\"polite\" relevant=\"additions text\"\n  uid=1_5 main\n    uid=1_6 heading \"Checkboxes\" level=\"3\"\n    uid=1_7 form\n      uid=1_8 checkbox checked\n      uid=1_9 \" checkbox 1\"\n      uid=1_10 LineBreak \"\n\"\n      uid=1_11 checkbox focusable focused\n      uid=1_12 \" checkbox 2\"\n  uid=1_13 contentinfo\n    uid=1_14 \"Powered by \"\n    uid=1_15 link \"Elemental Selenium\" url=\"https://elementalselenium.com/\"\n    uid=1_17 \" and \"\n    uid=1_18 link \"Sauce Labs\" url=\"https://saucelabs.com/\"\n"
+      },
+      {
+        "step": 7,
+        "tool": "navigate",
+        "tokens": 70,
+        "ms": 250,
+        "error": false,
+        "view": false,
+        "text": "Successfully navigated to https://the-internet.herokuapp.com/dropdown.\n## Pages\n1: The Internet (https://the-internet.herokuapp.com/dropdown) [selected]\n## Console errors during this call\nmsgid=4 [error] Failed to load resource: net::ERR_NAME_NOT_RESOLVED (0 args) [3 times]"
+      },
+      {
+        "step": 8,
+        "tool": "observe",
+        "tokens": 254,
+        "ms": 5,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=4_0 RootWebArea \"The Internet\" url=\"https://the-internet.herokuapp.com/dropdown\"\n  \" \"\n  uid=4_1 link \"Skip to content\" url=\"https://the-internet.herokuapp.com/dropdown#content\"\n  uid=4_3 link \"The Internet: home\" url=\"https://the-internet.herokuapp.com/\"\n    \"The Internet\"\n    \"powered by Sauce Labs\"\n  uid=4_4 region \"Messages\" live=\"polite\" relevant=\"additions text\"\n  uid=4_5 main\n    uid=4_6 heading \"Dropdown List\" level=\"3\"\n    uid=4_7 combobox expandable haspopup=\"menu\" value=\"Please select an option\"\n      uid=4_8 option \"Option 1\"\n      uid=4_9 option \"Option 2\"\n  uid=4_10 contentinfo\n    uid=4_11 \"Powered by \"\n    uid=4_12 link \"Elemental Selenium\" url=\"https://elementalselenium.com/\"\n    uid=4_14 \" and \"\n    uid=4_15 link \"Sauce Labs\" url=\"https://saucelabs.com/\"\n"
+      },
+      {
+        "step": 9,
+        "tool": "click",
+        "tokens": 57,
+        "ms": 255,
+        "error": false,
+        "view": false,
+        "text": "Successfully clicked on the element\n## Opened pages\n2: Home | Elemental Selenium (https://elementalselenium.com/)\n## Console errors during this call\nmsgid=7 [error] Failed to load resource: net::ERR_NAME_NOT_RESOLVED (0 args)"
+      }
+    ]
+  }
+}

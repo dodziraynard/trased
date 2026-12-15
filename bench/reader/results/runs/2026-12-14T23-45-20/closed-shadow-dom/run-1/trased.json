@@ -1,0 +1,176 @@
+{
+  "coverage": {
+    "firstLook": 82,
+    "served": [
+      {
+        "url": "http://127.0.0.1:46601/parcel.html",
+        "title": "Your delivery"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Order #4471",
+        "found": true
+      },
+      {
+        "fact": "Arriving Tuesday 16 December",
+        "found": true
+      },
+      {
+        "fact": "Delivered by Example Post",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Track parcel"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Change address"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Leave with a neighbour"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 86,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 82,
+        "ms": 304,
+        "error": false,
+        "view": true,
+        "text": "session_id: bj1EbFRPZFPoTR7Z\nurl: http://127.0.0.1:46601/parcel.html\ntitle: Your delivery\n# Your delivery\n## Order #4471\nArriving Tuesday 16 December\nDelivered by Example Post\n[1 button Track parcel]\nDelivery options\n[2 checkbox Leave with a neighbour]\n[3 Change address]"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 450,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 6
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 12
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 39
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "http://127.0.0.1:46601/address.html",
+      "about:blank"
+    ],
+    "tokens": 137,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 80,
+        "ms": 308,
+        "error": false,
+        "view": true,
+        "text": "session_id: wcjNWZjWfgOo2082\nurl: http://127.0.0.1:46601/parcel.html\ntitle: Your delivery\n# Your delivery\n## Order #4471\nArriving Tuesday 16 December\nDelivered by Example Post\n[1 button Track parcel]\nDelivery options\n[2 checkbox Leave with a neighbour]\n[3 Change address]"
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 6,
+        "ms": 715,
+        "error": false,
+        "view": true,
+        "text": "Your parcel is at the depot"
+      },
+      {
+        "step": 6,
+        "tool": "click",
+        "tokens": 12,
+        "ms": 722,
+        "error": false,
+        "view": true,
+        "text": "[2 checkbox Leave with a neighbour (focused, checked)]"
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 39,
+        "ms": 349,
+        "error": false,
+        "view": true,
+        "text": "url: http://127.0.0.1:46601/address.html\ntitle: Change address\n# Change address\nEnter your new address\n[1 textbox Address line 1]"
+      }
+    ]
+  }
+}

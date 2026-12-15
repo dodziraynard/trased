@@ -1,0 +1,484 @@
+{
+  "coverage": {
+    "firstLook": 2681,
+    "served": [
+      {
+        "url": "https://books.toscrape.com/",
+        "title": "All products | Books to Scrape - Sandbox"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "£51.77",
+        "found": true
+      },
+      {
+        "fact": "£53.74",
+        "found": true
+      },
+      {
+        "fact": "£50.10",
+        "found": true
+      },
+      {
+        "fact": "£47.82",
+        "found": true
+      },
+      {
+        "fact": "£54.23",
+        "found": true
+      },
+      {
+        "fact": "£22.65",
+        "found": true
+      },
+      {
+        "fact": "£33.34",
+        "found": true
+      },
+      {
+        "fact": "£17.93",
+        "found": true
+      },
+      {
+        "fact": "£22.60",
+        "found": true
+      },
+      {
+        "fact": "£52.15",
+        "found": true
+      },
+      {
+        "fact": "£13.99",
+        "found": true
+      },
+      {
+        "fact": "£20.66",
+        "found": true
+      },
+      {
+        "fact": "£17.46",
+        "found": true
+      },
+      {
+        "fact": "£52.29",
+        "found": true
+      },
+      {
+        "fact": "£35.02",
+        "found": true
+      },
+      {
+        "fact": "£57.25",
+        "found": true
+      },
+      {
+        "fact": "£23.88",
+        "found": true
+      },
+      {
+        "fact": "£37.59",
+        "found": true
+      },
+      {
+        "fact": "£51.33",
+        "found": true
+      },
+      {
+        "fact": "£45.17",
+        "found": true
+      },
+      {
+        "fact": "A Light in the ...",
+        "found": true
+      },
+      {
+        "fact": "Soumission",
+        "found": true
+      },
+      {
+        "fact": "Sapiens: A Brief History ...",
+        "found": true
+      },
+      {
+        "fact": "The Dirty Little Secrets ...",
+        "found": true
+      },
+      {
+        "fact": "The Boys in the ...",
+        "found": true
+      },
+      {
+        "fact": "Starving Hearts (Triangular Trade ...",
+        "found": true
+      },
+      {
+        "fact": "Set Me Free",
+        "found": true
+      },
+      {
+        "fact": "Rip it Up and ...",
+        "found": true
+      },
+      {
+        "fact": "Olio",
+        "found": true
+      },
+      {
+        "fact": "Libertarianism for Beginners",
+        "found": true
+      },
+      {
+        "fact": "Page 1 of 50",
+        "found": false
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "A Light in the ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Tipping the Velvet"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Soumission"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Sharp Objects"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Sapiens: A Brief History ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The Requiem Red"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The Dirty Little Secrets ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The Coming Woman: A ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The Boys in the ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The Black Maria"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Starving Hearts (Triangular Trade ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Shakespeare's Sonnets"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Set Me Free"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Scott Pilgrim's Precious Little ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Rip it Up and ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Our Band Could Be ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Olio"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Mesaerion: The Best Science ..."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Libertarianism for Beginners"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "It's Only the Himalayas"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "next"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Travel"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Add to basket"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 2681,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 21,
+        "ms": 1536,
+        "error": false,
+        "view": false,
+        "text": "✓ All products | Books to Scrape - Sandbox\n  https://books.toscrape.com/"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 2660,
+        "ms": 49,
+        "error": false,
+        "view": true,
+        "text": "- link \"Books to Scrape\" [ref=e2]\n- link \"Home\" [ref=e3]\n- link \"Books\" [ref=e4]\n- link \"Travel\" [ref=e6]\n- link \"Mystery\" [ref=e7]\n- link \"Historical Fiction\" [ref=e8]\n- link \"Sequential Art\" [ref=e9]\n- link \"Classics\" [ref=e10]\n- link \"Philosophy\" [ref=e11]\n- link \"Romance\" [ref=e12]\n- link \"Womens Fiction\" [ref=e13]\n- link \"Fiction\" [ref=e14]\n- link \"Childrens\" [ref=e15]\n- link \"Religion\" [ref=e16]\n- link \"Nonfiction\" [ref=e17]\n- link \"Music\" [ref=e18]\n- link \"Default\" [ref=e19]\n- link \"Science Fiction\" [ref=e20]\n- link \"Sports and Games\" [ref=e21]\n- link \"Add a comment\" [ref=e22]\n- link \"Fantasy\" [ref=e23]\n- link \"New Adult\" [ref=e24]\n- link \"Young Adult\" [ref=e25]\n- link \"Science\" [ref=e26]\n- link \"Poetry\" [ref=e27]\n- link \"Paranormal\" [ref=e28]\n- link \"Art\" [ref=e29]\n- link \"Psychology\" [ref=e30]\n- link \"Autobiography\" [ref=e31]\n- link \"Parenting\" [ref=e32]\n- link \"Adult Fiction\" [ref=e33]\n- link \"Humor\" [ref=e34]\n- link \"Horror\" [ref=e35]\n- link \"History\" [ref=e36]\n- link \"Food and Drink\" [ref=e37]\n- link \"Christian Fiction\" [ref=e38]\n- link \"Business\" [ref=e39]\n- link \"Biography\" [ref=e40]\n- link \"Thriller\" [ref=e41]\n- link \"Contemporary\" [ref=e42]\n- link \"Spirituality\" [ref=e43]\n- link \"Academic\" [ref=e44]\n- link \"Self Help\" [ref=e45]\n- link \"Historical\" [ref=e46]\n- link \"Christian\" [ref=e47]\n- link \"Suspense\" [ref=e48]\n- link \"Short Stories\" [ref=e49]\n- link \"Novels\" [ref=e50]\n- link \"Health\" [ref=e51]\n- link \"Politics\" [ref=e52]\n- link \"Cultural\" [ref=e53]\n- link \"Erotica\" [ref=e54]\n- link \"Crime\" [ref=e55]\n- heading \"All products\" [level=1, ref=e1]\n- link \"A Light in the Attic\" [ref=e76]\n- heading \"A Light in the ...\" [level=3, ref=e56]\n  - link \"A Light in the ...\" [ref=e77]\n- button \"Add to basket\" [ref=e116] hint=\"in:A Light in the ... £51.77 In stock\"\n- link \"Tipping the Velvet\" [ref=e78] hint=\"img:260c6ae16bce31c8f8c95daddd9f4a1c; in:Tipping the Velvet £53.74 In stock Add to bas\"\n- heading \"Tipping the Velvet\" [level=3, ref=e57]\n  - link \"Tipping the Velvet\" [ref=e79] hint=\"in:£53.74 In stock Add to basket\"\n- button \"Add to basket\" [ref=e117] hint=\"in:Tipping the Velvet £53.74 In stock\"\n- link \"Soumission\" [ref=e80] hint=\"img:3eef99c9d9adef34639f510662022830; in:Soumission £50.10 In stock Add to basket\"\n- heading \"Soumission\" [level=3, ref=e58]\n  - link \"Soumission\" [ref=e81] hint=\"in:£50.10 In stock Add to basket\"\n- button \"Add to basket\" [ref=e118] hint=\"in:Soumission £50.10 In stock\"\n- link \"Sharp Objects\" [ref=e82] hint=\"img:3251cf3a3412f53f339e42cac2134093; in:Sharp Objects £47.82 In stock Add to basket\"\n- heading \"Sharp Objects\" [level=3, ref=e59]\n  - link \"Sharp Objects\" [ref=e83] hint=\"in:£47.82 In stock Add to basket\"\n- button \"Add to basket\" [ref=e119] hint=\"in:Sharp Objects £47.82 In stock\"\n- link \"Sapiens: A Brief History of Humankind\" [ref=e84]\n- heading \"Sapiens: A Brief History ...\" [level=3, ref=e60]\n  - link \"Sapiens: A Brief History ...\" [ref=e85]\n- button \"Add to basket\" [ref=e120] hint=\"in:Sapiens: A Brief History ... £54.23 In stock\"\n- link \"The Requiem Red\" [ref=e86] hint=\"img:68339b4c9bc034267e1da611ab3b34f8; in:The Requiem Red £22.65 In stock Add to basket\"\n- heading \"The Requiem Red\" [level=3, ref=e61]\n  - link \"The Requiem Red\" [ref=e87] hint=\"in:£22.65 In stock Add to basket\"\n- button \"Add to basket\" [ref=e121] hint=\"in:The Requiem Red £22.65 In stock\"\n- link \"The Dirty Little Secrets of Getting Your Dream Job\" [ref=e88]\n- heading \"The Dirty Little Secrets ...\" [level=3, ref=e62]\n  - link \"The Dirty Little Secrets ...\" [ref=e89]\n- button \"Add to basket\" [ref=e122] hint=\"in:The Dirty Little Secrets ... £33.34 In stock\"\n- link \"The Coming Woman: A Novel Based on the Life of the Infamous Feminist, Victoria Woodhull\" [ref=e90]\n- heading \"The Coming Woman: A ...\" [level=3, ref=e63]\n  - link \"The Coming Woman: A ...\" [ref=e91]\n- button \"Add to basket\" [ref=e123] hint=\"in:The Coming Woman: A ... £17.93 In stock\"\n- link \"The Boys in the Boat: Nine Americans and Their Epic Quest for Gold at the 1936 Berlin Olympics\" [ref=e92]\n- heading \"The Boys in the ...\" [level=3, ref=e64]\n  - link \"The Boys in the ...\" [ref=e93]\n- button \"Add to basket\" [ref=e124] hint=\"in:The Boys in the ... £22.60 In stock\"\n- link \"The Black Maria\" [ref=e94] hint=\"img:5846057e28022268153beff6d352b06c; in:The Black Maria £52.15 In stock Add to basket\"\n- heading \"The Black Maria\" [level=3, ref=e65]\n  - link \"The Black Maria\" [ref=e95] hint=\"in:£52.15 In stock Add to basket\"\n- button \"Add to basket\" [ref=e125] hint=\"in:The Black Maria £52.15 In stock\"\n- link \"Starving Hearts (Triangular Trade Trilogy, #1)\" [ref=e96]\n- heading \"Starving Hearts (Triangular Trade ...\" [level=3, ref=e66]\n  - link \"Starving Hearts (Triangular Trade ...\" [ref=e97]\n- button \"Add to basket\" [ref=e126] hint=\"in:Starving Hearts (Triangular Trade ... £13.99 \"\n- link \"Shakespeare's Sonnets\" [ref=e98] hint=\"img:1048f63d3b5061cd2f424d20b3f9b666; in:Shakespeare's Sonnets £20.66 In stock Add to \"\n- heading \"Shakespeare's Sonnets\" [level=3, ref=e67]\n  - link \"Shakespeare's Sonnets\" [ref=e99] hint=\"in:£20.66 In stock Add to basket\"\n- button \"Add to basket\" [ref=e127] hint=\"in:Shakespeare's Sonnets £20.66 In stock\"\n- link \"Set Me Free\" [ref=e100] hint=\"img:5b88c52633f53cacf162c15f4f823153; in:Set Me Free £17.46 In stock Add to basket\"\n- heading \"Set Me Free\" [level=3, ref=e68]\n  - link \"Set Me Free\" [ref=e101] hint=\"in:£17.46 In stock Add to basket\"\n- button \"Add to basket\" [ref=e128] hint=\"in:Set Me Free £17.46 In stock\"\n- link \"Scott Pilgrim's Precious Little Life (Scott Pilgrim #1)\" [ref=e102]\n- heading \"Scott Pilgrim's Precious Little ...\" [level=3, ref=e69]\n  - link \"Scott Pilgrim's Precious Little ...\" [ref=e103]\n- button \"Add to basket\" [ref=e129] hint=\"in:Scott Pilgrim's Precious Little ... £52.29 In\"\n- link \"Rip it Up and Start Again\" [ref=e104]\n- heading \"Rip it Up and ...\" [level=3, ref=e70]\n  - link \"Rip it Up and ...\" [ref=e105]\n- button \"Add to basket\" [ref=e130] hint=\"in:Rip it Up and ... £35.02 In stock\"\n- link \"Our Band Could Be Your Life: Scenes from the American Indie Underground, 1981-1991\" [ref=e106]\n- heading \"Our Band Could Be ...\" [level=3, ref=e71]\n  - link \"Our Band Could Be ...\" [ref=e107]\n- button \"Add to basket\" [ref=e131] hint=\"in:Our Band Could Be ... £57.25 In stock\"\n- link \"Olio\" [ref=e108] hint=\"img:553310a7162dfbc2c6d19a84da0df9e1; in:Olio £23.88 In stock Add to basket\"\n- heading \"Olio\" [level=3, ref=e72]\n  - link \"Olio\" [ref=e109] hint=\"in:£23.88 In stock Add to basket\"\n- button \"Add to basket\" [ref=e132] hint=\"in:Olio £23.88 In stock\"\n- link \"Mesaerion: The Best Science Fiction Stories 1800-1849\" [ref=e110]\n- heading \"Mesaerion: The Best Science ...\" [level=3, ref=e73]\n  - link \"Mesaerion: The Best Science ...\" [ref=e111]\n- button \"Add to basket\" [ref=e133] hint=\"in:Mesaerion: The Best Science ... £37.59 In sto\"\n- link \"Libertarianism for Beginners\" [ref=e112] hint=\"img:0bbcd0a6f4bcd81ccb1049a52736406e; in:Libertarianism for Beginners £51.33 In stock \"\n- heading \"Libertarianism for Beginners\" [level=3, ref=e74]\n  - link \"Libertarianism for Beginners\" [ref=e113] hint=\"in:£51.33 In stock Add to basket\"\n- button \"Add to basket\" [ref=e134] hint=\"in:Libertarianism for Beginners £51.33 In stock\"\n- link \"It's Only the Himalayas\" [ref=e114] hint=\"img:27a53d0bb95bdd88288eaf66c9230d7e; in:It's Only the Himalayas £45.17 In stock Add t\"\n- heading \"It's Only the Himalayas\" [level=3, ref=e75]\n  - link \"It's Only the Himalayas\" [ref=e115] hint=\"in:£45.17 In stock Add to basket\"\n- button \"Add to basket\" [ref=e135] hint=\"in:It's Only the Himalayas £45.17 In stock\"\n- link \"next\" [ref=e5]"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 2660
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 5889
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 3899
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 875
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://books.toscrape.com/index.html"
+    ],
+    "tokens": 13352,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 21,
+        "ms": 1910,
+        "error": false,
+        "view": false,
+        "text": "✓ All products | Books to Scrape - Sandbox\n  https://books.toscrape.com/"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 2660,
+        "ms": 40,
+        "error": false,
+        "view": true,
+        "text": "- link \"Books to Scrape\" [ref=e2]\n- link \"Home\" [ref=e3]\n- link \"Books\" [ref=e4]\n- link \"Travel\" [ref=e6]\n- link \"Mystery\" [ref=e7]\n- link \"Historical Fiction\" [ref=e8]\n- link \"Sequential Art\" [ref=e9]\n- link \"Classics\" [ref=e10]\n- link \"Philosophy\" [ref=e11]\n- link \"Romance\" [ref=e12]\n- link \"Womens Fiction\" [ref=e13]\n- link \"Fiction\" [ref=e14]\n- link \"Childrens\" [ref=e15]\n- link \"Religion\" [ref=e16]\n- link \"Nonfiction\" [ref=e17]\n- link \"Music\" [ref=e18]\n- link \"Default\" [ref=e19]\n- link \"Science Fiction\" [ref=e20]\n- link \"Sports and Games\" [ref=e21]\n- link \"Add a comment\" [ref=e22]\n- link \"Fantasy\" [ref=e23]\n- link \"New Adult\" [ref=e24]\n- link \"Young Adult\" [ref=e25]\n- link \"Science\" [ref=e26]\n- link \"Poetry\" [ref=e27]\n- link \"Paranormal\" [ref=e28]\n- link \"Art\" [ref=e29]\n- link \"Psychology\" [ref=e30]\n- link \"Autobiography\" [ref=e31]\n- link \"Parenting\" [ref=e32]\n- link \"Adult Fiction\" [ref=e33]\n- link \"Humor\" [ref=e34]\n- link \"Horror\" [ref=e35]\n- link \"History\" [ref=e36]\n- link \"Food and Drink\" [ref=e37]\n- link \"Christian Fiction\" [ref=e38]\n- link \"Business\" [ref=e39]\n- link \"Biography\" [ref=e40]\n- link \"Thriller\" [ref=e41]\n- link \"Contemporary\" [ref=e42]\n- link \"Spirituality\" [ref=e43]\n- link \"Academic\" [ref=e44]\n- link \"Self Help\" [ref=e45]\n- link \"Historical\" [ref=e46]\n- link \"Christian\" [ref=e47]\n- link \"Suspense\" [ref=e48]\n- link \"Short Stories\" [ref=e49]\n- link \"Novels\" [ref=e50]\n- link \"Health\" [ref=e51]\n- link \"Politics\" [ref=e52]\n- link \"Cultural\" [ref=e53]\n- link \"Erotica\" [ref=e54]\n- link \"Crime\" [ref=e55]\n- heading \"All products\" [level=1, ref=e1]\n- link \"A Light in the Attic\" [ref=e76]\n- heading \"A Light in the ...\" [level=3, ref=e56]\n  - link \"A Light in the ...\" [ref=e77]\n- button \"Add to basket\" [ref=e116] hint=\"in:A Light in the ... £51.77 In stock\"\n- link \"Tipping the Velvet\" [ref=e78] hint=\"img:260c6ae16bce31c8f8c95daddd9f4a1c; in:Tipping the Velvet £53.74 In stock Add to bas\"\n- heading \"Tipping the Velvet\" [level=3, ref=e57]\n  - link \"Tipping the Velvet\" [ref=e79] hint=\"in:£53.74 In stock Add to basket\"\n- button \"Add to basket\" [ref=e117] hint=\"in:Tipping the Velvet £53.74 In stock\"\n- link \"Soumission\" [ref=e80] hint=\"img:3eef99c9d9adef34639f510662022830; in:Soumission £50.10 In stock Add to basket\"\n- heading \"Soumission\" [level=3, ref=e58]\n  - link \"Soumission\" [ref=e81] hint=\"in:£50.10 In stock Add to basket\"\n- button \"Add to basket\" [ref=e118] hint=\"in:Soumission £50.10 In stock\"\n- link \"Sharp Objects\" [ref=e82] hint=\"img:3251cf3a3412f53f339e42cac2134093; in:Sharp Objects £47.82 In stock Add to basket\"\n- heading \"Sharp Objects\" [level=3, ref=e59]\n  - link \"Sharp Objects\" [ref=e83] hint=\"in:£47.82 In stock Add to basket\"\n- button \"Add to basket\" [ref=e119] hint=\"in:Sharp Objects £47.82 In stock\"\n- link \"Sapiens: A Brief History of Humankind\" [ref=e84]\n- heading \"Sapiens: A Brief History ...\" [level=3, ref=e60]\n  - link \"Sapiens: A Brief History ...\" [ref=e85]\n- button \"Add to basket\" [ref=e120] hint=\"in:Sapiens: A Brief History ... £54.23 In stock\"\n- link \"The Requiem Red\" [ref=e86] hint=\"img:68339b4c9bc034267e1da611ab3b34f8; in:The Requiem Red £22.65 In stock Add to basket\"\n- heading \"The Requiem Red\" [level=3, ref=e61]\n  - link \"The Requiem Red\" [ref=e87] hint=\"in:£22.65 In stock Add to basket\"\n- button \"Add to basket\" [ref=e121] hint=\"in:The Requiem Red £22.65 In stock\"\n- link \"The Dirty Little Secrets of Getting Your Dream Job\" [ref=e88]\n- heading \"The Dirty Little Secrets ...\" [level=3, ref=e62]\n  - link \"The Dirty Little Secrets ...\" [ref=e89]\n- button \"Add to basket\" [ref=e122] hint=\"in:The Dirty Little Secrets ... £33.34 In stock\"\n- link \"The Coming Woman: A Novel Based on the Life of the Infamous Feminist, Victoria Woodhull\" [ref=e90]\n- heading \"The Coming Woman: A ...\" [level=3, ref=e63]\n  - link \"The Coming Woman: A ...\" [ref=e91]\n- button \"Add to basket\" [ref=e123] hint=\"in:The Coming Woman: A ... £17.93 In stock\"\n- link \"The Boys in the Boat: Nine Americans and Their Epic Quest for Gold at the 1936 Berlin Olympics\" [ref=e92]\n- heading \"The Boys in the ...\" [level=3, ref=e64]\n  - link \"The Boys in the ...\" [ref=e93]\n- button \"Add to basket\" [ref=e124] hint=\"in:The Boys in the ... £22.60 In stock\"\n- link \"The Black Maria\" [ref=e94] hint=\"img:5846057e28022268153beff6d352b06c; in:The Black Maria £52.15 In stock Add to basket\"\n- heading \"The Black Maria\" [level=3, ref=e65]\n  - link \"The Black Maria\" [ref=e95] hint=\"in:£52.15 In stock Add to basket\"\n- button \"Add to basket\" [ref=e125] hint=\"in:The Black Maria £52.15 In stock\"\n- link \"Starving Hearts (Triangular Trade Trilogy, #1)\" [ref=e96]\n- heading \"Starving Hearts (Triangular Trade ...\" [level=3, ref=e66]\n  - link \"Starving Hearts (Triangular Trade ...\" [ref=e97]\n- button \"Add to basket\" [ref=e126] hint=\"in:Starving Hearts (Triangular Trade ... £13.99 \"\n- link \"Shakespeare's Sonnets\" [ref=e98] hint=\"img:1048f63d3b5061cd2f424d20b3f9b666; in:Shakespeare's Sonnets £20.66 In stock Add to \"\n- heading \"Shakespeare's Sonnets\" [level=3, ref=e67]\n  - link \"Shakespeare's Sonnets\" [ref=e99] hint=\"in:£20.66 In stock Add to basket\"\n- button \"Add to basket\" [ref=e127] hint=\"in:Shakespeare's Sonnets £20.66 In stock\"\n- link \"Set Me Free\" [ref=e100] hint=\"img:5b88c52633f53cacf162c15f4f823153; in:Set Me Free £17.46 In stock Add to basket\"\n- heading \"Set Me Free\" [level=3, ref=e68]\n  - link \"Set Me Free\" [ref=e101] hint=\"in:£17.46 In stock Add to basket\"\n- button \"Add to basket\" [ref=e128] hint=\"in:Set Me Free £17.46 In stock\"\n- link \"Scott Pilgrim's Precious Little Life (Scott Pilgrim #1)\" [ref=e102]\n- heading \"Scott Pilgrim's Precious Little ...\" [level=3, ref=e69]\n  - link \"Scott Pilgrim's Precious Little ...\" [ref=e103]\n- button \"Add to basket\" [ref=e129] hint=\"in:Scott Pilgrim's Precious Little ... £52.29 In\"\n- link \"Rip it Up and Start Again\" [ref=e104]\n- heading \"Rip it Up and ...\" [level=3, ref=e70]\n  - link \"Rip it Up and ...\" [ref=e105]\n- button \"Add to basket\" [ref=e130] hint=\"in:Rip it Up and ... £35.02 In stock\"\n- link \"Our Band Could Be Your Life: Scenes from the American Indie Underground, 1981-1991\" [ref=e106]\n- heading \"Our Band Could Be ...\" [level=3, ref=e71]\n  - link \"Our Band Could Be ...\" [ref=e107]\n- button \"Add to basket\" [ref=e131] hint=\"in:Our Band Could Be ... £57.25 In stock\"\n- link \"Olio\" [ref=e108] hint=\"img:553310a7162dfbc2c6d19a84da0df9e1; in:Olio £23.88 In stock Add to basket\"\n- heading \"Olio\" [level=3, ref=e72]\n  - link \"Olio\" [ref=e109] hint=\"in:£23.88 In stock Add to basket\"\n- button \"Add to basket\" [ref=e132] hint=\"in:Olio £23.88 In stock\"\n- link \"Mesaerion: The Best Science Fiction Stories 1800-1849\" [ref=e110]\n- heading \"Mesaerion: The Best Science ...\" [level=3, ref=e73]\n  - link \"Mesaerion: The Best Science ...\" [ref=e111]\n- button \"Add to basket\" [ref=e133] hint=\"in:Mesaerion: The Best Science ... £37.59 In sto\"\n- link \"Libertarianism for Beginners\" [ref=e112] hint=\"img:0bbcd0a6f4bcd81ccb1049a52736406e; in:Libertarianism for Beginners £51.33 In stock \"\n- heading \"Libertarianism for Beginners\" [level=3, ref=e74]\n  - link \"Libertarianism for Beginners\" [ref=e113] hint=\"in:£51.33 In stock Add to basket\"\n- button \"Add to basket\" [ref=e134] hint=\"in:Libertarianism for Beginners £51.33 In stock\"\n- link \"It's Only the Himalayas\" [ref=e114] hint=\"img:27a53d0bb95bdd88288eaf66c9230d7e; in:It's Only the Himalayas £45.17 In stock Add t\"\n- heading \"It's Only the Himalayas\" [level=3, ref=e75]\n  - link \"It's Only the Himalayas\" [ref=e115] hint=\"in:£45.17 In stock Add to basket\"\n- button \"Add to basket\" [ref=e135] hint=\"in:It's Only the Himalayas £45.17 In stock\"\n- link \"next\" [ref=e5]"
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 40,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 2615,
+        "ms": 153,
+        "error": false,
+        "view": true,
+        "text": "- link \"Books to Scrape\" [ref=e137]\n- link \"Home\" [ref=e138]\n- link \"Books\" [ref=e139]\n- link \"Travel\" [ref=e142]\n- link \"Mystery\" [ref=e143]\n- link \"Historical Fiction\" [ref=e144]\n- link \"Sequential Art\" [ref=e145]\n- link \"Classics\" [ref=e146]\n- link \"Philosophy\" [ref=e147]\n- link \"Romance\" [ref=e148]\n- link \"Womens Fiction\" [ref=e149]\n- link \"Fiction\" [ref=e150]\n- link \"Childrens\" [ref=e151]\n- link \"Religion\" [ref=e152]\n- link \"Nonfiction\" [ref=e153]\n- link \"Music\" [ref=e154]\n- link \"Default\" [ref=e155]\n- link \"Science Fiction\" [ref=e156]\n- link \"Sports and Games\" [ref=e157]\n- link \"Add a comment\" [ref=e158]\n- link \"Fantasy\" [ref=e159]\n- link \"New Adult\" [ref=e160]\n- link \"Young Adult\" [ref=e161]\n- link \"Science\" [ref=e162]\n- link \"Poetry\" [ref=e163]\n- link \"Paranormal\" [ref=e164]\n- link \"Art\" [ref=e165]\n- link \"Psychology\" [ref=e166]\n- link \"Autobiography\" [ref=e167]\n- link \"Parenting\" [ref=e168]\n- link \"Adult Fiction\" [ref=e169]\n- link \"Humor\" [ref=e170]\n- link \"Horror\" [ref=e171]\n- link \"History\" [ref=e172]\n- link \"Food and Drink\" [ref=e173]\n- link \"Christian Fiction\" [ref=e174]\n- link \"Business\" [ref=e175]\n- link \"Biography\" [ref=e176]\n- link \"Thriller\" [ref=e177]\n- link \"Contemporary\" [ref=e178]\n- link \"Spirituality\" [ref=e179]\n- link \"Academic\" [ref=e180]\n- link \"Self Help\" [ref=e181]\n- link \"Historical\" [ref=e182]\n- link \"Christian\" [ref=e183]\n- link \"Suspense\" [ref=e184]\n- link \"Short Stories\" [ref=e185]\n- link \"Novels\" [ref=e186]\n- link \"Health\" [ref=e187]\n- link \"Politics\" [ref=e188]\n- link \"Cultural\" [ref=e189]\n- link \"Erotica\" [ref=e190]\n- link \"Crime\" [ref=e191]\n- heading \"All products\" [level=1, ref=e136]\n- link \"In Her Wake\" [ref=e212] hint=\"img:5d72709c6a7a9584a4d1cf07648bfce1; in:In Her Wake £12.84 In stock Add to basket\"\n- heading \"In Her Wake\" [level=3, ref=e192]\n  - link \"In Her Wake\" [ref=e213] hint=\"in:£12.84 In stock Add to basket\"\n- button \"Add to basket\" [ref=e252] hint=\"in:In Her Wake £12.84 In stock\"\n- link \"How Music Works\" [ref=e214] hint=\"img:5cc8e107246cb478960d4f0aba1e1c8e; in:How Music Works £37.32 In stock Add to basket\"\n- heading \"How Music Works\" [level=3, ref=e193]\n  - link \"How Music Works\" [ref=e215] hint=\"in:£37.32 In stock Add to basket\"\n- button \"Add to basket\" [ref=e253] hint=\"in:How Music Works £37.32 In stock\"\n- link \"Foolproof Preserving: A Guide to Small Batch Jams, Jellies, Pickles, Condiments, and More: A Foolproof Guide to Making Small Batch Jams, Jellies, Pickles, Condiments, and More\" [ref=e216]\n- heading \"Foolproof Preserving: A Guide ...\" [level=3, ref=e194]\n  - link \"Foolproof Preserving: A Guide ...\" [ref=e217]\n- button \"Add to basket\" [ref=e254] hint=\"in:Foolproof Preserving: A Guide ... £30.52 In s\"\n- link \"Chase Me (Paris Nights #2)\" [ref=e218]\n- heading \"Chase Me (Paris Nights ...\" [level=3, ref=e195]\n  - link \"Chase Me (Paris Nights ...\" [ref=e219]\n- button \"Add to basket\" [ref=e255] hint=\"in:Chase Me (Paris Nights ... £25.27 In stock\"\n- link \"Black Dust\" [ref=e220] hint=\"img:44ccc99c8f82c33d4f9d2afa4ef25787; in:Black Dust £34.53 In stock Add to basket\"\n- heading \"Black Dust\" [level=3, ref=e196]\n  - link \"Black Dust\" [ref=e221] hint=\"in:£34.53 In stock Add to basket\"\n- button \"Add to basket\" [ref=e256] hint=\"in:Black Dust £34.53 In stock\"\n- link \"Birdsong: A Story in Pictures\" [ref=e222]\n- heading \"Birdsong: A Story in ...\" [level=3, ref=e197]\n  - link \"Birdsong: A Story in ...\" [ref=e223]\n- button \"Add to basket\" [ref=e257] hint=\"in:Birdsong: A Story in ... £54.64 In stock\"\n- link \"America's Cradle of Quarterbacks: Western Pennsylvania's Football Factory from Johnny Unitas to Joe Montana\" [ref=e224]\n- heading \"America's Cradle of Quarterbacks: ...\" [level=3, ref=e198]\n  - link \"America's Cradle of Quarterbacks: ...\" [ref=e225]\n- button \"Add to basket\" [ref=e258] hint=\"in:America's Cradle of Quarterbacks: ... £22.50 \"\n- link \"Aladdin and His Wonderful Lamp\" [ref=e226]\n- heading \"Aladdin and His Wonderful ...\" [level=3, ref=e199]\n  - link \"Aladdin and His Wonderful ...\" [ref=e227]\n- button \"Add to basket\" [ref=e259] hint=\"in:Aladdin and His Wonderful ... £53.13 In stock\"\n- link \"Worlds Elsewhere: Journeys Around Shakespeare’s Globe\" [ref=e228]\n- heading \"Worlds Elsewhere: Journeys Around ...\" [level=3, ref=e200]\n  - link \"Worlds Elsewhere: Journeys Around ...\" [ref=e229]\n- button \"Add to basket\" [ref=e260] hint=\"in:Worlds Elsewhere: Journeys Around ... £40.30 \"\n- link \"Wall and Piece\" [ref=e230] hint=\"img:a5416b9646aaa7287baa287ec2590270; in:Wall and Piece £44.18 In stock Add to basket\"\n- heading \"Wall and Piece\" [level=3, ref=e201]\n  - link \"Wall and Piece\" [ref=e231] hint=\"in:£44.18 In stock Add to basket\"\n- button \"Add to basket\" [ref=e261] hint=\"in:Wall and Piece £44.18 In stock\"\n- link \"The Four Agreements: A Practical Guide to Personal Freedom\" [ref=e232]\n- heading \"The Four Agreements: A ...\" [level=3, ref=e202]\n  - link \"The Four Agreements: A ...\" [ref=e233]\n- button \"Add to basket\" [ref=e262] hint=\"in:The Four Agreements: A ... £17.66 In stock\"\n- link \"The Five Love Languages: How to Express Heartfelt Commitment to Your Mate\" [ref=e234]\n- heading \"The Five Love Languages: ...\" [level=3, ref=e203]\n  - link \"The Five Love Languages: ...\" [ref=e235]\n- button \"Add to basket\" [ref=e263] hint=\"in:The Five Love Languages: ... £31.05 In stock\"\n- link \"The Elephant Tree\" [ref=e236] hint=\"img:5d7ecde8e81513eba8a64c9fe000744b; in:The Elephant Tree £23.82 In stock Add to bask\"\n- heading \"The Elephant Tree\" [level=3, ref=e204]\n  - link \"The Elephant Tree\" [ref=e237] hint=\"in:£23.82 In stock Add to basket\"\n- button \"Add to basket\" [ref=e264] hint=\"in:The Elephant Tree £23.82 In stock\"\n- link \"The Bear and the Piano\" [ref=e238]\n- heading \"The Bear and the ...\" [level=3, ref=e205]\n  - link \"The Bear and the ...\" [ref=e239]\n- button \"Add to basket\" [ref=e265] hint=\"in:The Bear and the ... £36.89 In stock\"\n- link \"Sophie's World\" [ref=e240] hint=\"img:6571919836ec51ed54f0050c31d8a0cd; in:Sophie's World £15.94 In stock Add to basket\"\n- heading \"Sophie's World\" [level=3, ref=e206]\n  - link \"Sophie's World\" [ref=e241] hint=\"in:£15.94 In stock Add to basket\"\n- button \"Add to basket\" [ref=e266] hint=\"in:Sophie's World £15.94 In stock\"\n- link \"Penny Maybe\" [ref=e242] hint=\"img:1253c21c5ef3c6d075c5fa3f5fecee6a; in:Penny Maybe £33.29 In stock Add to basket\"\n- heading \"Penny Maybe\" [level=3, ref=e207]\n  - link \"Penny Maybe\" [ref=e243] hint=\"in:£33.29 In stock Add to basket\"\n- button \"Add to basket\" [ref=e267] hint=\"in:Penny Maybe £33.29 In stock\"\n- link \"Maude (1883-1993):She Grew Up with the country\" [ref=e244]\n- heading \"Maude (1883-1993):She Grew Up ...\" [level=3, ref=e208]\n  - link \"Maude (1883-1993):She Grew Up ...\" [ref=e245]\n- button \"Add to basket\" [ref=e268] hint=\"in:Maude (1883-1993):She Grew Up ... £18.02 In s\"\n- link \"In a Dark, Dark Wood\" [ref=e246]\n- heading \"In a Dark, Dark ...\" [level=3, ref=e209]\n  - link \"In a Dark, Dark ...\" [ref=e247]\n- button \"Add to basket\" [ref=e269] hint=\"in:In a Dark, Dark ... £19.63 In stock\"\n- link \"Behind Closed Doors\" [ref=e248] hint=\"img:e15c289ba58cea38519e1281e859f0c1; in:Behind Closed Doors £52.22 In stock Add to ba\"\n- heading \"Behind Closed Doors\" [level=3, ref=e210]\n  - link \"Behind Closed Doors\" [ref=e249] hint=\"in:£52.22 In stock Add to basket\"\n- button \"Add to basket\" [ref=e270] hint=\"in:Behind Closed Doors £52.22 In stock\"\n- link \"You can't bury them all: Poems\" [ref=e250]\n- heading \"You can't bury them ...\" [level=3, ref=e211]\n  - link \"You can't bury them ...\" [ref=e251]\n- button \"Add to basket\" [ref=e271] hint=\"in:You can't bury them ... £33.63 In stock\"\n- link \"previous\" [ref=e140]\n- link \"next\" [ref=e141]"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 2615,
+        "ms": 36,
+        "error": false,
+        "view": true,
+        "text": "- link \"Books to Scrape\" [ref=e137]\n- link \"Home\" [ref=e138]\n- link \"Books\" [ref=e139]\n- link \"Travel\" [ref=e142]\n- link \"Mystery\" [ref=e143]\n- link \"Historical Fiction\" [ref=e144]\n- link \"Sequential Art\" [ref=e145]\n- link \"Classics\" [ref=e146]\n- link \"Philosophy\" [ref=e147]\n- link \"Romance\" [ref=e148]\n- link \"Womens Fiction\" [ref=e149]\n- link \"Fiction\" [ref=e150]\n- link \"Childrens\" [ref=e151]\n- link \"Religion\" [ref=e152]\n- link \"Nonfiction\" [ref=e153]\n- link \"Music\" [ref=e154]\n- link \"Default\" [ref=e155]\n- link \"Science Fiction\" [ref=e156]\n- link \"Sports and Games\" [ref=e157]\n- link \"Add a comment\" [ref=e158]\n- link \"Fantasy\" [ref=e159]\n- link \"New Adult\" [ref=e160]\n- link \"Young Adult\" [ref=e161]\n- link \"Science\" [ref=e162]\n- link \"Poetry\" [ref=e163]\n- link \"Paranormal\" [ref=e164]\n- link \"Art\" [ref=e165]\n- link \"Psychology\" [ref=e166]\n- link \"Autobiography\" [ref=e167]\n- link \"Parenting\" [ref=e168]\n- link \"Adult Fiction\" [ref=e169]\n- link \"Humor\" [ref=e170]\n- link \"Horror\" [ref=e171]\n- link \"History\" [ref=e172]\n- link \"Food and Drink\" [ref=e173]\n- link \"Christian Fiction\" [ref=e174]\n- link \"Business\" [ref=e175]\n- link \"Biography\" [ref=e176]\n- link \"Thriller\" [ref=e177]\n- link \"Contemporary\" [ref=e178]\n- link \"Spirituality\" [ref=e179]\n- link \"Academic\" [ref=e180]\n- link \"Self Help\" [ref=e181]\n- link \"Historical\" [ref=e182]\n- link \"Christian\" [ref=e183]\n- link \"Suspense\" [ref=e184]\n- link \"Short Stories\" [ref=e185]\n- link \"Novels\" [ref=e186]\n- link \"Health\" [ref=e187]\n- link \"Politics\" [ref=e188]\n- link \"Cultural\" [ref=e189]\n- link \"Erotica\" [ref=e190]\n- link \"Crime\" [ref=e191]\n- heading \"All products\" [level=1, ref=e136]\n- link \"In Her Wake\" [ref=e212] hint=\"img:5d72709c6a7a9584a4d1cf07648bfce1; in:In Her Wake £12.84 In stock Add to basket\"\n- heading \"In Her Wake\" [level=3, ref=e192]\n  - link \"In Her Wake\" [ref=e213] hint=\"in:£12.84 In stock Add to basket\"\n- button \"Add to basket\" [ref=e252] hint=\"in:In Her Wake £12.84 In stock\"\n- link \"How Music Works\" [ref=e214] hint=\"img:5cc8e107246cb478960d4f0aba1e1c8e; in:How Music Works £37.32 In stock Add to basket\"\n- heading \"How Music Works\" [level=3, ref=e193]\n  - link \"How Music Works\" [ref=e215] hint=\"in:£37.32 In stock Add to basket\"\n- button \"Add to basket\" [ref=e253] hint=\"in:How Music Works £37.32 In stock\"\n- link \"Foolproof Preserving: A Guide to Small Batch Jams, Jellies, Pickles, Condiments, and More: A Foolproof Guide to Making Small Batch Jams, Jellies, Pickles, Condiments, and More\" [ref=e216]\n- heading \"Foolproof Preserving: A Guide ...\" [level=3, ref=e194]\n  - link \"Foolproof Preserving: A Guide ...\" [ref=e217]\n- button \"Add to basket\" [ref=e254] hint=\"in:Foolproof Preserving: A Guide ... £30.52 In s\"\n- link \"Chase Me (Paris Nights #2)\" [ref=e218]\n- heading \"Chase Me (Paris Nights ...\" [level=3, ref=e195]\n  - link \"Chase Me (Paris Nights ...\" [ref=e219]\n- button \"Add to basket\" [ref=e255] hint=\"in:Chase Me (Paris Nights ... £25.27 In stock\"\n- link \"Black Dust\" [ref=e220] hint=\"img:44ccc99c8f82c33d4f9d2afa4ef25787; in:Black Dust £34.53 In stock Add to basket\"\n- heading \"Black Dust\" [level=3, ref=e196]\n  - link \"Black Dust\" [ref=e221] hint=\"in:£34.53 In stock Add to basket\"\n- button \"Add to basket\" [ref=e256] hint=\"in:Black Dust £34.53 In stock\"\n- link \"Birdsong: A Story in Pictures\" [ref=e222]\n- heading \"Birdsong: A Story in ...\" [level=3, ref=e197]\n  - link \"Birdsong: A Story in ...\" [ref=e223]\n- button \"Add to basket\" [ref=e257] hint=\"in:Birdsong: A Story in ... £54.64 In stock\"\n- link \"America's Cradle of Quarterbacks: Western Pennsylvania's Football Factory from Johnny Unitas to Joe Montana\" [ref=e224]\n- heading \"America's Cradle of Quarterbacks: ...\" [level=3, ref=e198]\n  - link \"America's Cradle of Quarterbacks: ...\" [ref=e225]\n- button \"Add to basket\" [ref=e258] hint=\"in:America's Cradle of Quarterbacks: ... £22.50 \"\n- link \"Aladdin and His Wonderful Lamp\" [ref=e226]\n- heading \"Aladdin and His Wonderful ...\" [level=3, ref=e199]\n  - link \"Aladdin and His Wonderful ...\" [ref=e227]\n- button \"Add to basket\" [ref=e259] hint=\"in:Aladdin and His Wonderful ... £53.13 In stock\"\n- link \"Worlds Elsewhere: Journeys Around Shakespeare’s Globe\" [ref=e228]\n- heading \"Worlds Elsewhere: Journeys Around ...\" [level=3, ref=e200]\n  - link \"Worlds Elsewhere: Journeys Around ...\" [ref=e229]\n- button \"Add to basket\" [ref=e260] hint=\"in:Worlds Elsewhere: Journeys Around ... £40.30 \"\n- link \"Wall and Piece\" [ref=e230] hint=\"img:a5416b9646aaa7287baa287ec2590270; in:Wall and Piece £44.18 In stock Add to basket\"\n- heading \"Wall and Piece\" [level=3, ref=e201]\n  - link \"Wall and Piece\" [ref=e231] hint=\"in:£44.18 In stock Add to basket\"\n- button \"Add to basket\" [ref=e261] hint=\"in:Wall and Piece £44.18 In stock\"\n- link \"The Four Agreements: A Practical Guide to Personal Freedom\" [ref=e232]\n- heading \"The Four Agreements: A ...\" [level=3, ref=e202]\n  - link \"The Four Agreements: A ...\" [ref=e233]\n- button \"Add to basket\" [ref=e262] hint=\"in:The Four Agreements: A ... £17.66 In stock\"\n- link \"The Five Love Languages: How to Express Heartfelt Commitment to Your Mate\" [ref=e234]\n- heading \"The Five Love Languages: ...\" [level=3, ref=e203]\n  - link \"The Five Love Languages: ...\" [ref=e235]\n- button \"Add to basket\" [ref=e263] hint=\"in:The Five Love Languages: ... £31.05 In stock\"\n- link \"The Elephant Tree\" [ref=e236] hint=\"img:5d7ecde8e81513eba8a64c9fe000744b; in:The Elephant Tree £23.82 In stock Add to bask\"\n- heading \"The Elephant Tree\" [level=3, ref=e204]\n  - link \"The Elephant Tree\" [ref=e237] hint=\"in:£23.82 In stock Add to basket\"\n- button \"Add to basket\" [ref=e264] hint=\"in:The Elephant Tree £23.82 In stock\"\n- link \"The Bear and the Piano\" [ref=e238]\n- heading \"The Bear and the ...\" [level=3, ref=e205]\n  - link \"The Bear and the ...\" [ref=e239]\n- button \"Add to basket\" [ref=e265] hint=\"in:The Bear and the ... £36.89 In stock\"\n- link \"Sophie's World\" [ref=e240] hint=\"img:6571919836ec51ed54f0050c31d8a0cd; in:Sophie's World £15.94 In stock Add to basket\"\n- heading \"Sophie's World\" [level=3, ref=e206]\n  - link \"Sophie's World\" [ref=e241] hint=\"in:£15.94 In stock Add to basket\"\n- button \"Add to basket\" [ref=e266] hint=\"in:Sophie's World £15.94 In stock\"\n- link \"Penny Maybe\" [ref=e242] hint=\"img:1253c21c5ef3c6d075c5fa3f5fecee6a; in:Penny Maybe £33.29 In stock Add to basket\"\n- heading \"Penny Maybe\" [level=3, ref=e207]\n  - link \"Penny Maybe\" [ref=e243] hint=\"in:£33.29 In stock Add to basket\"\n- button \"Add to basket\" [ref=e267] hint=\"in:Penny Maybe £33.29 In stock\"\n- link \"Maude (1883-1993):She Grew Up with the country\" [ref=e244]\n- heading \"Maude (1883-1993):She Grew Up ...\" [level=3, ref=e208]\n  - link \"Maude (1883-1993):She Grew Up ...\" [ref=e245]\n- button \"Add to basket\" [ref=e268] hint=\"in:Maude (1883-1993):She Grew Up ... £18.02 In s\"\n- link \"In a Dark, Dark Wood\" [ref=e246]\n- heading \"In a Dark, Dark ...\" [level=3, ref=e209]\n  - link \"In a Dark, Dark ...\" [ref=e247]\n- button \"Add to basket\" [ref=e269] hint=\"in:In a Dark, Dark ... £19.63 In stock\"\n- link \"Behind Closed Doors\" [ref=e248] hint=\"img:e15c289ba58cea38519e1281e859f0c1; in:Behind Closed Doors £52.22 In stock Add to ba\"\n- heading \"Behind Closed Doors\" [level=3, ref=e210]\n  - link \"Behind Closed Doors\" [ref=e249] hint=\"in:£52.22 In stock Add to basket\"\n- button \"Add to basket\" [ref=e270] hint=\"in:Behind Closed Doors £52.22 In stock\"\n- link \"You can't bury them all: Poems\" [ref=e250]\n- heading \"You can't bury them ...\" [level=3, ref=e211]\n  - link \"You can't bury them ...\" [ref=e251]\n- button \"Add to basket\" [ref=e271] hint=\"in:You can't bury them ... £33.63 In stock\"\n- link \"previous\" [ref=e140]\n- link \"next\" [ref=e141]"
+      },
+      {
+        "step": 4,
+        "tool": "read",
+        "tokens": 659,
+        "ms": 12,
+        "error": false,
+        "view": true,
+        "text": "Books to Scrape We love being scraped!\n\n-\nHome\n\n- All products\n\n-\n\nBooks\n\n-\n\nTravel\n\n-\n\nMystery\n\n-\n\nHistorical Fiction\n\n-\n\nSequential Art\n\n-\n\nClassics\n\n-\n\nPhilosophy\n\n-\n\nRomance\n\n-\n\nWomens Fiction\n\n-\n\nFiction\n\n-\n\nChildrens\n\n-\n\nReligion\n\n-\n\nNonfiction\n\n-\n\nMusic\n\n-\n\nDefault\n\n-\n\nScience Fiction\n\n-\n\nSports and Games\n\n-\n\nAdd a comment\n\n-\n\nFantasy\n\n-\n\nNew Adult\n\n-\n\nYoung Adult\n\n-\n\nScience\n\n-\n\nPoetry\n\n-\n\nParanormal\n\n-\n\nArt\n\n-\n\nPsychology\n\n-\n\nAutobiography\n\n-\n\nParenting\n\n-\n\nAdult Fiction\n\n-\n\nHumor\n\n-\n\nHorror\n\n-\n\nHistory\n\n-\n\nFood and Drink\n\n-\n\nChristian Fiction\n\n-\n\nBusiness\n\n-\n\nBiography\n\n-\n\nThriller\n\n-\n\nContemporary\n\n-\n\nSpirituality\n\n-\n\nAcademic\n\n-\n\nSelf Help\n\n-\n\nHistorical\n\n-\n\nChristian\n\n-\n\nSuspense\n\n-\n\nShort Stories\n\n-\n\nNovels\n\n-\n\nHealth\n\n-\n\nPolitics\n\n-\n\nCultural\n\n-\n\nErotica\n\n-\n\nCrime\n\n# All products\n\n1000 results - showing 21 to 40.\n\nWarning! This is a demo website for web scraping purposes. Prices and ratings here were randomly assigned and have no real meaning.\n\n-\n\n### In Her Wake\n\n£12.84\n\nIn stock\n\nAdd to basket\n\n-\n\n### How Music Works\n\n£37.32\n\nIn stock\n\nAdd to basket\n\n-\n\n### Foolproof Preserving: A Guide ...\n\n£30.52\n\nIn stock\n\nAdd to basket\n\n-\n\n### Chase Me (Paris Nights ...\n\n£25.27\n\nIn stock\n\nAdd to basket\n\n-\n\n### Black Dust\n\n£34.53\n\nIn stock\n\nAdd to basket\n\n-\n\n### Birdsong: A Story in ...\n\n£54.64\n\nIn stock\n\nAdd to basket\n\n-\n\n### America's Cradle of Quarterbacks: ...\n\n£22.50\n\nIn stock\n\nAdd to basket\n\n-\n\n### Aladdin and His Wonderful ...\n\n£53.13\n\nIn stock\n\nAdd to basket\n\n-\n\n### Worlds Elsewhere: Journeys Around ...\n\n£40.30\n\nIn stock\n\nAdd to basket\n\n-\n\n### Wall and Piece\n\n£44.18\n\nIn stock\n\nAdd to basket\n\n-\n\n### The Four Agreements: A ...\n\n£17.66\n\nIn stock\n\nAdd to basket\n\n-\n\n### The Five Love Languages: ...\n\n£31.05\n\nIn stock\n\nAdd to basket\n\n-\n\n### The Elephant Tree\n\n£23.82\n\nIn stock\n\nAdd to basket\n\n-\n\n### The Bear and the ...\n\n£36.89\n\nIn stock\n\nAdd to basket\n\n-\n\n### Sophie's World\n\n£15.94\n\nIn stock\n\nAdd to basket\n\n-\n\n### Penny Maybe\n\n£33.29\n\nIn stock\n\nAdd to basket\n\n-\n\n### Maude (1883-1993):She Grew Up ...\n\n£18.02\n\nIn stock\n\nAdd to basket\n\n-\n\n### In a Dark, Dark ...\n\n£19.63\n\nIn stock\n\nAdd to basket\n\n-\n\n### Behind Closed Doors\n\n£52.22\n\nIn stock\n\nAdd to basket\n\n-\n\n### You can't bury them ...\n\n£33.63\n\nIn stock\n\nAdd to basket\n\n- previous\n\n-\n\nPage 2 of 50\n\n- next"
+      },
+      {
+        "step": 5,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 10,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 6,
+        "tool": "observe",
+        "tokens": 1717,
+        "ms": 225,
+        "error": false,
+        "view": true,
+        "text": "- link \"Books to Scrape\" [ref=e273]\n- link \"Home\" [ref=e274]\n- link \"Books\" [ref=e275]\n- link \"Books\" [ref=e276] hint=\"in:Travel Mystery Historical Fiction Sequential \"\n- link \"Travel\" [ref=e277]\n- link \"Mystery\" [ref=e278]\n- link \"Historical Fiction\" [ref=e279]\n- link \"Sequential Art\" [ref=e280]\n- link \"Classics\" [ref=e281]\n- link \"Philosophy\" [ref=e282]\n- link \"Romance\" [ref=e283]\n- link \"Womens Fiction\" [ref=e284]\n- link \"Fiction\" [ref=e285]\n- link \"Childrens\" [ref=e286]\n- link \"Religion\" [ref=e287]\n- link \"Nonfiction\" [ref=e288]\n- link \"Music\" [ref=e289]\n- link \"Default\" [ref=e290]\n- link \"Science Fiction\" [ref=e291]\n- link \"Sports and Games\" [ref=e292]\n- link \"Add a comment\" [ref=e293]\n- link \"Fantasy\" [ref=e294]\n- link \"New Adult\" [ref=e295]\n- link \"Young Adult\" [ref=e296]\n- link \"Science\" [ref=e297]\n- link \"Poetry\" [ref=e298]\n- link \"Paranormal\" [ref=e299]\n- link \"Art\" [ref=e300]\n- link \"Psychology\" [ref=e301]\n- link \"Autobiography\" [ref=e302]\n- link \"Parenting\" [ref=e303]\n- link \"Adult Fiction\" [ref=e304]\n- link \"Humor\" [ref=e305]\n- link \"Horror\" [ref=e306]\n- link \"History\" [ref=e307]\n- link \"Food and Drink\" [ref=e308]\n- link \"Christian Fiction\" [ref=e309]\n- link \"Business\" [ref=e310]\n- link \"Biography\" [ref=e311]\n- link \"Thriller\" [ref=e312]\n- link \"Contemporary\" [ref=e313]\n- link \"Spirituality\" [ref=e314]\n- link \"Academic\" [ref=e315]\n- link \"Self Help\" [ref=e316]\n- link \"Historical\" [ref=e317]\n- link \"Christian\" [ref=e318]\n- link \"Suspense\" [ref=e319]\n- link \"Short Stories\" [ref=e320]\n- link \"Novels\" [ref=e321]\n- link \"Health\" [ref=e322]\n- link \"Politics\" [ref=e323]\n- link \"Cultural\" [ref=e324]\n- link \"Erotica\" [ref=e325]\n- link \"Crime\" [ref=e326]\n- heading \"Travel\" [level=1, ref=e272]\n- link \"It's Only the Himalayas\" [ref=e338] hint=\"img:27a53d0bb95bdd88288eaf66c9230d7e; in:It's Only the Himalayas £45.17 In stock Add t\"\n- heading \"It's Only the Himalayas\" [level=3, ref=e327]\n  - link \"It's Only the Himalayas\" [ref=e339] hint=\"in:£45.17 In stock Add to basket\"\n- button \"Add to basket\" [ref=e360] hint=\"in:It's Only the Himalayas £45.17 In stock\"\n- link \"Full Moon over Noah’s Ark: An Odyssey to Mount Ararat and Beyond\" [ref=e340]\n- heading \"Full Moon over Noah’s ...\" [level=3, ref=e328]\n  - link \"Full Moon over Noah’s ...\" [ref=e341]\n- button \"Add to basket\" [ref=e361] hint=\"in:Full Moon over Noah’s ... £49.43 In stock\"\n- link \"See America: A Celebration of Our National Parks & Treasured Sites\" [ref=e342]\n- heading \"See America: A Celebration ...\" [level=3, ref=e329]\n  - link \"See America: A Celebration ...\" [ref=e343]\n- button \"Add to basket\" [ref=e362] hint=\"in:See America: A Celebration ... £48.87 In stoc\"\n- link \"Vagabonding: An Uncommon Guide to the Art of Long-Term World Travel\" [ref=e344]\n- heading \"Vagabonding: An Uncommon Guide ...\" [level=3, ref=e330]\n  - link \"Vagabonding: An Uncommon Guide ...\" [ref=e345]\n- button \"Add to basket\" [ref=e363] hint=\"in:Vagabonding: An Uncommon Guide ... £36.94 In \"\n- link \"Under the Tuscan Sun\" [ref=e346] hint=\"img:98c2e95c5fd1a4e7cd5f2b63c52826cb; in:Under the Tuscan Sun £37.33 In stock Add to b\"\n- heading \"Under the Tuscan Sun\" [level=3, ref=e331]\n  - link \"Under the Tuscan Sun\" [ref=e347] hint=\"in:£37.33 In stock Add to basket\"\n- button \"Add to basket\" [ref=e364] hint=\"in:Under the Tuscan Sun £37.33 In stock\"\n- link \"A Summer In Europe\" [ref=e348] hint=\"img:4e15150388702ebca2c5a523ac270539; in:A Summer In Europe £44.34 In stock Add to bas\"\n- heading \"A Summer In Europe\" [level=3, ref=e332]\n  - link \"A Summer In Europe\" [ref=e349] hint=\"in:£44.34 In stock Add to basket\"\n- button \"Add to basket\" [ref=e365] hint=\"in:A Summer In Europe £44.34 In stock\"\n- link \"The Great Railway Bazaar\" [ref=e350] hint=\"img:76de41867f323d7f1f4fbe2fdfc1b2ba; in:The Great Railway Bazaar £30.54 In stock Add \"\n- heading \"The Great Railway Bazaar\" [level=3, ref=e333]\n  - link \"The Great Railway Bazaar\" [ref=e351] hint=\"in:£30.54 In stock Add to basket\"\n- button \"Add to basket\" [ref=e366] hint=\"in:The Great Railway Bazaar £30.54 In stock\"\n- link \"A Year in Provence (Provence #1)\" [ref=e352]\n- heading \"A Year in Provence ...\" [level=3, ref=e334]\n  - link \"A Year in Provence ...\" [ref=e353]\n- button \"Add to basket\" [ref=e367] hint=\"in:A Year in Provence ... £56.88 In stock\"\n- link \"The Road to Little Dribbling: Adventures of an American in Britain (Notes From a Small Island #2)\" [ref=e354]\n- heading \"The Road to Little ...\" [level=3, ref=e335]\n  - link \"The Road to Little ...\" [ref=e355]\n- button \"Add to basket\" [ref=e368] hint=\"in:The Road to Little ... £23.21 In stock\"\n- link \"Neither Here nor There: Travels in Europe\" [ref=e356]\n- heading \"Neither Here nor There: ...\" [level=3, ref=e336]\n  - link \"Neither Here nor There: ...\" [ref=e357]\n- button \"Add to basket\" [ref=e369] hint=\"in:Neither Here nor There: ... £38.95 In stock\"\n- link \"1,000 Places to See Before You Die\" [ref=e358]\n- heading \"1,000 Places to See ...\" [level=3, ref=e337]\n  - link \"1,000 Places to See ...\" [ref=e359]\n- button \"Add to basket\" [ref=e370] hint=\"in:1,000 Places to See ... £26.08 In stock\""
+      },
+      {
+        "step": 6,
+        "tool": "observe",
+        "tokens": 1717,
+        "ms": 32,
+        "error": false,
+        "view": true,
+        "text": "- link \"Books to Scrape\" [ref=e273]\n- link \"Home\" [ref=e274]\n- link \"Books\" [ref=e275]\n- link \"Books\" [ref=e276] hint=\"in:Travel Mystery Historical Fiction Sequential \"\n- link \"Travel\" [ref=e277]\n- link \"Mystery\" [ref=e278]\n- link \"Historical Fiction\" [ref=e279]\n- link \"Sequential Art\" [ref=e280]\n- link \"Classics\" [ref=e281]\n- link \"Philosophy\" [ref=e282]\n- link \"Romance\" [ref=e283]\n- link \"Womens Fiction\" [ref=e284]\n- link \"Fiction\" [ref=e285]\n- link \"Childrens\" [ref=e286]\n- link \"Religion\" [ref=e287]\n- link \"Nonfiction\" [ref=e288]\n- link \"Music\" [ref=e289]\n- link \"Default\" [ref=e290]\n- link \"Science Fiction\" [ref=e291]\n- link \"Sports and Games\" [ref=e292]\n- link \"Add a comment\" [ref=e293]\n- link \"Fantasy\" [ref=e294]\n- link \"New Adult\" [ref=e295]\n- link \"Young Adult\" [ref=e296]\n- link \"Science\" [ref=e297]\n- link \"Poetry\" [ref=e298]\n- link \"Paranormal\" [ref=e299]\n- link \"Art\" [ref=e300]\n- link \"Psychology\" [ref=e301]\n- link \"Autobiography\" [ref=e302]\n- link \"Parenting\" [ref=e303]\n- link \"Adult Fiction\" [ref=e304]\n- link \"Humor\" [ref=e305]\n- link \"Horror\" [ref=e306]\n- link \"History\" [ref=e307]\n- link \"Food and Drink\" [ref=e308]\n- link \"Christian Fiction\" [ref=e309]\n- link \"Business\" [ref=e310]\n- link \"Biography\" [ref=e311]\n- link \"Thriller\" [ref=e312]\n- link \"Contemporary\" [ref=e313]\n- link \"Spirituality\" [ref=e314]\n- link \"Academic\" [ref=e315]\n- link \"Self Help\" [ref=e316]\n- link \"Historical\" [ref=e317]\n- link \"Christian\" [ref=e318]\n- link \"Suspense\" [ref=e319]\n- link \"Short Stories\" [ref=e320]\n- link \"Novels\" [ref=e321]\n- link \"Health\" [ref=e322]\n- link \"Politics\" [ref=e323]\n- link \"Cultural\" [ref=e324]\n- link \"Erotica\" [ref=e325]\n- link \"Crime\" [ref=e326]\n- heading \"Travel\" [level=1, ref=e272]\n- link \"It's Only the Himalayas\" [ref=e338] hint=\"img:27a53d0bb95bdd88288eaf66c9230d7e; in:It's Only the Himalayas £45.17 In stock Add t\"\n- heading \"It's Only the Himalayas\" [level=3, ref=e327]\n  - link \"It's Only the Himalayas\" [ref=e339] hint=\"in:£45.17 In stock Add to basket\"\n- button \"Add to basket\" [ref=e360] hint=\"in:It's Only the Himalayas £45.17 In stock\"\n- link \"Full Moon over Noah’s Ark: An Odyssey to Mount Ararat and Beyond\" [ref=e340]\n- heading \"Full Moon over Noah’s ...\" [level=3, ref=e328]\n  - link \"Full Moon over Noah’s ...\" [ref=e341]\n- button \"Add to basket\" [ref=e361] hint=\"in:Full Moon over Noah’s ... £49.43 In stock\"\n- link \"See America: A Celebration of Our National Parks & Treasured Sites\" [ref=e342]\n- heading \"See America: A Celebration ...\" [level=3, ref=e329]\n  - link \"See America: A Celebration ...\" [ref=e343]\n- button \"Add to basket\" [ref=e362] hint=\"in:See America: A Celebration ... £48.87 In stoc\"\n- link \"Vagabonding: An Uncommon Guide to the Art of Long-Term World Travel\" [ref=e344]\n- heading \"Vagabonding: An Uncommon Guide ...\" [level=3, ref=e330]\n  - link \"Vagabonding: An Uncommon Guide ...\" [ref=e345]\n- button \"Add to basket\" [ref=e363] hint=\"in:Vagabonding: An Uncommon Guide ... £36.94 In \"\n- link \"Under the Tuscan Sun\" [ref=e346] hint=\"img:98c2e95c5fd1a4e7cd5f2b63c52826cb; in:Under the Tuscan Sun £37.33 In stock Add to b\"\n- heading \"Under the Tuscan Sun\" [level=3, ref=e331]\n  - link \"Under the Tuscan Sun\" [ref=e347] hint=\"in:£37.33 In stock Add to basket\"\n- button \"Add to basket\" [ref=e364] hint=\"in:Under the Tuscan Sun £37.33 In stock\"\n- link \"A Summer In Europe\" [ref=e348] hint=\"img:4e15150388702ebca2c5a523ac270539; in:A Summer In Europe £44.34 In stock Add to bas\"\n- heading \"A Summer In Europe\" [level=3, ref=e332]\n  - link \"A Summer In Europe\" [ref=e349] hint=\"in:£44.34 In stock Add to basket\"\n- button \"Add to basket\" [ref=e365] hint=\"in:A Summer In Europe £44.34 In stock\"\n- link \"The Great Railway Bazaar\" [ref=e350] hint=\"img:76de41867f323d7f1f4fbe2fdfc1b2ba; in:The Great Railway Bazaar £30.54 In stock Add \"\n- heading \"The Great Railway Bazaar\" [level=3, ref=e333]\n  - link \"The Great Railway Bazaar\" [ref=e351] hint=\"in:£30.54 In stock Add to basket\"\n- button \"Add to basket\" [ref=e366] hint=\"in:The Great Railway Bazaar £30.54 In stock\"\n- link \"A Year in Provence (Provence #1)\" [ref=e352]\n- heading \"A Year in Provence ...\" [level=3, ref=e334]\n  - link \"A Year in Provence ...\" [ref=e353]\n- button \"Add to basket\" [ref=e367] hint=\"in:A Year in Provence ... £56.88 In stock\"\n- link \"The Road to Little Dribbling: Adventures of an American in Britain (Notes From a Small Island #2)\" [ref=e354]\n- heading \"The Road to Little ...\" [level=3, ref=e335]\n  - link \"The Road to Little ...\" [ref=e355]\n- button \"Add to basket\" [ref=e368] hint=\"in:The Road to Little ... £23.21 In stock\"\n- link \"Neither Here nor There: Travels in Europe\" [ref=e356]\n- heading \"Neither Here nor There: ...\" [level=3, ref=e336]\n  - link \"Neither Here nor There: ...\" [ref=e357]\n- button \"Add to basket\" [ref=e369] hint=\"in:Neither Here nor There: ... £38.95 In stock\"\n- link \"1,000 Places to See Before You Die\" [ref=e358]\n- heading \"1,000 Places to See ...\" [level=3, ref=e337]\n  - link \"1,000 Places to See ...\" [ref=e359]\n- button \"Add to basket\" [ref=e370] hint=\"in:1,000 Places to See ... £26.08 In stock\""
+      },
+      {
+        "step": 6,
+        "tool": "read",
+        "tokens": 465,
+        "ms": 12,
+        "error": false,
+        "view": true,
+        "text": "Books to Scrape We love being scraped!\n\n-\nHome\n\n-\nBooks\n\n- Travel\n\n-\n\nBooks\n\n-\n\nTravel\n\n-\n\nMystery\n\n-\n\nHistorical Fiction\n\n-\n\nSequential Art\n\n-\n\nClassics\n\n-\n\nPhilosophy\n\n-\n\nRomance\n\n-\n\nWomens Fiction\n\n-\n\nFiction\n\n-\n\nChildrens\n\n-\n\nReligion\n\n-\n\nNonfiction\n\n-\n\nMusic\n\n-\n\nDefault\n\n-\n\nScience Fiction\n\n-\n\nSports and Games\n\n-\n\nAdd a comment\n\n-\n\nFantasy\n\n-\n\nNew Adult\n\n-\n\nYoung Adult\n\n-\n\nScience\n\n-\n\nPoetry\n\n-\n\nParanormal\n\n-\n\nArt\n\n-\n\nPsychology\n\n-\n\nAutobiography\n\n-\n\nParenting\n\n-\n\nAdult Fiction\n\n-\n\nHumor\n\n-\n\nHorror\n\n-\n\nHistory\n\n-\n\nFood and Drink\n\n-\n\nChristian Fiction\n\n-\n\nBusiness\n\n-\n\nBiography\n\n-\n\nThriller\n\n-\n\nContemporary\n\n-\n\nSpirituality\n\n-\n\nAcademic\n\n-\n\nSelf Help\n\n-\n\nHistorical\n\n-\n\nChristian\n\n-\n\nSuspense\n\n-\n\nShort Stories\n\n-\n\nNovels\n\n-\n\nHealth\n\n-\n\nPolitics\n\n-\n\nCultural\n\n-\n\nErotica\n\n-\n\nCrime\n\n# Travel\n\n11 results.\n\nWarning! This is a demo website for web scraping purposes. Prices and ratings here were randomly assigned and have no real meaning.\n\n-\n\n### It's Only the Himalayas\n\n£45.17\n\nIn stock\n\nAdd to basket\n\n-\n\n### Full Moon over Noah’s ...\n\n£49.43\n\nIn stock\n\nAdd to basket\n\n-\n\n### See America: A Celebration ...\n\n£48.87\n\nIn stock\n\nAdd to basket\n\n-\n\n### Vagabonding: An Uncommon Guide ...\n\n£36.94\n\nIn stock\n\nAdd to basket\n\n-\n\n### Under the Tuscan Sun\n\n£37.33\n\nIn stock\n\nAdd to basket\n\n-\n\n### A Summer In Europe\n\n£44.34\n\nIn stock\n\nAdd to basket\n\n-\n\n### The Great Railway Bazaar\n\n£30.54\n\nIn stock\n\nAdd to basket\n\n-\n\n### A Year in Provence ...\n\n£56.88\n\nIn stock\n\nAdd to basket\n\n-\n\n### The Road to Little ...\n\n£23.21\n\nIn stock\n\nAdd to basket\n\n-\n\n### Neither Here nor There: ...\n\n£38.95\n\nIn stock\n\nAdd to basket\n\n-\n\n### 1,000 Places to See ...\n\n£26.08\n\nIn stock\n\nAdd to basket"
+      },
+      {
+        "step": 7,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 21,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 8,
+        "tool": "observe",
+        "tokens": 875,
+        "ms": 133,
+        "error": false,
+        "view": true,
+        "text": "- link \"Books to Scrape\" [ref=e371]\n- link \"Home\" [ref=e372]\n- link \"Books\" [ref=e373]\n- link \"Travel\" [ref=e374]\n- heading \"It's Only the Himalayas\" [level=1, ref=e377]\n- heading \"Product Description\" [level=2, ref=e378]\n- heading \"Product Information\" [level=2, ref=e375]\n- rowheader \"UPC\" [ref=e379]\n- cell \"a22124811bfa8350\" [ref=e380]\n- rowheader \"Product Type\" [ref=e381]\n- cell \"Books\" [ref=e382]\n- rowheader \"Price (excl. tax)\" [ref=e383]\n- cell \"£45.17\" [ref=e384]\n- rowheader \"Price (incl. tax)\" [ref=e385]\n- cell \"£45.17\" [ref=e386]\n- rowheader \"Tax\" [ref=e387]\n- cell \"£0.00\" [ref=e388]\n- rowheader \"Availability\" [ref=e389]\n- cell \"In stock (19 available)\" [ref=e390]\n- rowheader \"Number of reviews\" [ref=e391]\n- cell \"0\" [ref=e392]\n- heading \"Products you recently viewed\" [level=2, ref=e376]\n- link \"Libertarianism for Beginners\" [ref=e399] hint=\"img:0bbcd0a6f4bcd81ccb1049a52736406e; in:Libertarianism for Beginners £51.33 In stock \"\n- heading \"Libertarianism for Beginners\" [level=3, ref=e393]\n  - link \"Libertarianism for Beginners\" [ref=e400] hint=\"in:£51.33 In stock Add to basket\"\n- button \"Add to basket\" [ref=e411] hint=\"in:Libertarianism for Beginners £51.33 In stock\"\n- link \"Mesaerion: The Best Science Fiction Stories 1800-1849\" [ref=e401]\n- heading \"Mesaerion: The Best Science ...\" [level=3, ref=e394]\n  - link \"Mesaerion: The Best Science ...\" [ref=e402]\n- button \"Add to basket\" [ref=e412] hint=\"in:Mesaerion: The Best Science ... £37.59 In sto\"\n- link \"Olio\" [ref=e403] hint=\"img:553310a7162dfbc2c6d19a84da0df9e1; in:Olio £23.88 In stock Add to basket\"\n- heading \"Olio\" [level=3, ref=e395]\n  - link \"Olio\" [ref=e404] hint=\"in:£23.88 In stock Add to basket\"\n- button \"Add to basket\" [ref=e413] hint=\"in:Olio £23.88 In stock\"\n- link \"Our Band Could Be Your Life: Scenes from the American Indie Underground, 1981-1991\" [ref=e405]\n- heading \"Our Band Could Be ...\" [level=3, ref=e396]\n  - link \"Our Band Could Be ...\" [ref=e406]\n- button \"Add to basket\" [ref=e414] hint=\"in:Our Band Could Be ... £57.25 In stock\"\n- link \"Rip it Up and Start Again\" [ref=e407]\n- heading \"Rip it Up and ...\" [level=3, ref=e397]\n  - link \"Rip it Up and ...\" [ref=e408]\n- button \"Add to basket\" [ref=e415] hint=\"in:Rip it Up and ... £35.02 In stock\"\n- link \"Scott Pilgrim's Precious Little Life (Scott Pilgrim #1)\" [ref=e409]\n- heading \"Scott Pilgrim's Precious Little ...\" [level=3, ref=e398]\n  - link \"Scott Pilgrim's Precious Little ...\" [ref=e410]\n- button \"Add to basket\" [ref=e416] hint=\"in:Scott Pilgrim's Precious Little ... £52.29 In\""
+      },
+      {
+        "step": 9,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 18,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      }
+    ]
+  }
+}

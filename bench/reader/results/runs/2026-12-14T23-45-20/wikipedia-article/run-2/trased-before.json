@@ -1,0 +1,398 @@
+{
+  "coverage": {
+    "firstLook": 875,
+    "served": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Alan_Turing",
+        "title": "Alan Turing - Wikipedia"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Early life and education",
+        "found": true
+      },
+      {
+        "fact": "Christopher Morcom",
+        "found": false
+      },
+      {
+        "fact": "Bombe",
+        "found": false
+      },
+      {
+        "fact": "Turingery",
+        "found": false
+      },
+      {
+        "fact": "Ratio Club and other cybernetics contacts",
+        "found": false
+      },
+      {
+        "fact": "Chess",
+        "found": false
+      },
+      {
+        "fact": "Indecency conviction",
+        "found": false
+      },
+      {
+        "fact": "Legacy and reception",
+        "found": true
+      },
+      {
+        "fact": "Articles",
+        "found": false
+      },
+      {
+        "fact": "Works cited",
+        "found": false
+      },
+      {
+        "fact": "Cryptanalysis of the Enigma",
+        "found": false
+      },
+      {
+        "fact": "Turing (seated second from left) in",
+        "found": false
+      },
+      {
+        "fact": "During the Second World War, Turing was a",
+        "found": false
+      },
+      {
+        "fact": "By late 1941, Turing and his fellow cryptanalysts",
+        "found": false
+      },
+      {
+        "fact": "In 1948, Turing, working with his former undergraduate",
+        "found": false
+      },
+      {
+        "fact": "Turing's openness and refusal to recant were regarded",
+        "found": false
+      },
+      {
+        "fact": "We ask the HM Government to grant a",
+        "found": false
+      },
+      {
+        "fact": "Turing's Vision: The Birth of Computer Science",
+        "found": false
+      },
+      {
+        "fact": "(originally published in 1959 by W. Heffer &",
+        "found": false
+      },
+      {
+        "fact": "Ultra Goes to War: The Secret Story",
+        "found": false
+      },
+      {
+        "fact": "'Alan Turing law': Thousands of gay men to",
+        "found": false
+      },
+      {
+        "fact": "Caryl, Christian (19 December 2014).",
+        "found": false
+      },
+      {
+        "fact": "\"Alan Turing and the Origins of Complexity\"",
+        "found": false
+      },
+      {
+        "fact": "Kottke, Jason (17 April 2018).",
+        "found": false
+      },
+      {
+        "fact": "\"A History of Computing in the Twentieth Century:",
+        "found": false
+      },
+      {
+        "fact": "Murray, James D. (2007). \"Chapter 6\".",
+        "found": false
+      },
+      {
+        "fact": "Peralta, René (23 June 2022).",
+        "found": false
+      },
+      {
+        "fact": "\"TURING, Ethel Sara (1881–1976, mother of Alan Turing).",
+        "found": false
+      },
+      {
+        "fact": "Pearse, Damian (13 December 2012).",
+        "found": false
+      },
+      {
+        "fact": "Sheridan, Danielle (19 July 2023).",
+        "found": false
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Alan Turing (sculpture)"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "[4]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "gross indecency"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "[24]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "[37]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "[58]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "[73]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Hanslope Park"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "hint": "https://en.wikipedia.org/wiki/File:Bombe-rebuild.jpg"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Bell Labs"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "[143]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "[156]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "[note 2]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Manchester Royal Infirmary"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "[209]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "[227]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "[245]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "UK public library membership"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Chandler, Alfred"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Hodges, Andrew"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "978-0-7538-2200-5"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "\"Alan Mathison Turing. 1912–1954\""
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Hofstadter, Douglas R."
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "\"Turing Machines\""
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Graham-Cumming, John"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "\"Did Alan Turing interrogate Konrad Zuse"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "2012Sci...338.1406V"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "978-1-4742-5530-1"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "\"Government rejects a pardon for computer"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "New Scientist"
+        },
+        "found": false
+      }
+    ],
+    "tokens": 875,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 875,
+        "ms": 6316,
+        "error": false,
+        "view": true,
+        "text": "session_id: ngozD7yVWK4TN8n2\nurl: https://en.wikipedia.org/wiki/Alan_Turing\ntitle: Alan Turing - Wikipedia\n\n[289] link \"Jump to content\"\n[67] button \"Main menu\"\n[349] link \"Wikipedia The Free Encyclopedia\"\n  image \"Wikipedia\"\n  image \"The Free Encyclopedia\"\n[66] searchbox \"Search Wikipedia\"\n[370] button \"Search\"\n[393] link \"Donate\"\n[396] link \"Create account\"\n[399] link \"Log in\"\n[428] button \"Close\"\n  text \"The internet is changing. 15 December : An important update for readers in the UK\"\n  text \"Thank you for visiting Wikipedia this Tuesday . This year, because more people are relying on AI for answers, Wikipedia is see… Like public libraries and food banks, we exist to serve everyone, not profit fro… Wikipedia is free to use, but not free to provide. An unprecedented rise in hard…\"\n  image \"Wikimedia Foundation\"\n  text \"Proud host of Wikipedia and other free knowledge projects\"\n  text \"Please select an amount ( GBP The average donation in the UK is around £6 . Many first-time donors give less. If you've never given, all that matters is t…\"\n[465] button \"£3.25\"\n[467] button \"£15\"\n[469] button \"💝 £25\"\n[471] button \"£50\"\n[473] button \"£100\"\n[475] button \"£250\"\n[477] button \"£500\"\n[479] button \"Other\"\n[480] button \"Maybe later\"\n[706] link \"Problems donating?\"\n[707] link \"Frequently asked questions\"\n[708] link \"Where your donation goes\"\n[709] link \"Other ways to give\"\n[710] link \"I already donated\"\n  heading \"Contents\"\n[916] button \"Hide Contents\"\n[919] link \"(Top)\"\n[922] link \"Early life and education\"\n[926] button \"Toggle Early life and education subsection\"\n[954] link \"Career and research\"\n[958] button \"Toggle Career and research subsection\"\n[1016] link \"Personal life\"\n[1020] button \"Toggle Personal life subsection\"\n[1066] link \"Death\"\n[1072] link \"Legacy and reception\"\n  heading \"Alan Turing\"\n[71] button \"165 languages\"\n[120] link \"Article\"\n[122] link \"Talk\"\n[124] link \"Read\"\n[126] link \"View source\"\n[128] link \"View history\"\n[1688] link \"Save\"\n[73] button \"Tools\"\n  text \"Appearance\"\n[1798] button \"Hide Appearance\"\n  text \"Text\"\n[155] radio \"Small\"\n[156] radio \"Standard\" checked\n[157] radio \"Large\"\n  text \"Width\"\n[1837] link \"This is a good article. Click here for more information.\"\n  image \"This is a good article. Click here for more information.\"\n[1842] link \"Page semi-protected\"\n  image \"Page semi-protected\"\n  text \"From Wikipedia, the free encyclopedia\"\n  text \"For the Oregon artwork, see\"\n[1857] link \"Alan Turing (sculpture)\"\n  text \"\"Turing\" redirects here. For other uses, see\"\n[1862] link \"Turing (disambiguation)\"\n[45] link \"OBE\"\n[1888] link \"FRS\"\n  text \"Alan Mathison Turing\"\n[2066] link \"/ˈtjʊərɪŋ/\"\n  text \"; 23 June 1912 – 7 June 1954) was an English mathematician and\"\n[2074] link \"logician\"\n[2076] link \"[6]\"\n  text \"widely regarded as the father of\"\n[2080] link \"theoretical computer science\"\n[2082] link \"[7]\"\n  text \"He formalised the concepts of\"\n  text \"a\"\n  text \"b\"\n  text \"c\"\n  text \"d\"\n  text \"e\"\n  text \"f\"\n  text \"g\""
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 1342
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "type",
+        "ok": false,
+        "note": "not found",
+        "tokens": 1342
+      }
+    ],
+    "success": false,
+    "finalUrls": [
+      "https://en.wikipedia.org/wiki/Alan_Turing#Early_life_and_education",
+      "about:blank"
+    ],
+    "tokens": 3908,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 1224,
+        "ms": 5030,
+        "error": false,
+        "view": true,
+        "text": "session_id: n2DVwV8Zc3CweoE7\nurl: https://en.wikipedia.org/wiki/Alan_Turing\ntitle: Alan Turing - Wikipedia\n\n[247] link \"Jump to content\"\n[67] button \"Main menu\"\n[307] link \"Wikipedia The Free Encyclopedia\"\n  image \"Wikipedia\"\n  image \"The Free Encyclopedia\"\n[66] searchbox \"Search Wikipedia\"\n[328] button \"Search\"\n[351] link \"Donate\"\n[354] link \"Create account\"\n[357] link \"Log in\"\n  heading \"Contents\"\n[396] button \"Hide Contents\"\n[399] link \"(Top)\"\n[402] link \"Early life and education\"\n[406] button \"Toggle Early life and education subsection\"\n[434] link \"Career and research\"\n[438] button \"Toggle Career and research subsection\"\n[496] link \"Personal life\"\n[500] button \"Toggle Personal life subsection\"\n[546] link \"Death\"\n[552] link \"Legacy and reception\"\n[556] button \"Toggle Legacy and reception subsection\"\n[572] link \"Further reading\"\n[576] button \"Toggle Further reading subsection\"\n[592] link \"See also\"\n[596] button \"Toggle See also subsection\"\n[606] link \"Notes\"\n[612] link \"References\"\n[618] link \"External links\"\n  heading \"Alan Turing\"\n[71] button \"165 languages\"\n[1149] link \"Article\"\n[1152] link \"Talk\"\n[1167] link \"Read\"\n[1170] link \"View source\"\n[1173] link \"View history\"\n[1176] link \"Save\"\n[73] button \"Tools\"\n  text \"Appearance\"\n[1287] button \"Hide Appearance\"\n  text \"Text\"\n[115] radio \"Small\"\n[116] radio \"Standard\" checked\n[117] radio \"Large\"\n  text \"Width\"\n[118] radio \"Standard\" checked\n[119] radio \"Wide\"\n  text \"Color\"\n[120] radio \"Automatic\"\n[121] radio \"Light\" checked\n[122] radio \"Dark\"\n[1327] link \"This is a good article. Click here for more information.\"\n  image \"This is a good article. Click here for more information.\"\n[1332] link \"Page semi-protected\"\n  image \"Page semi-protected\"\n  text \"From Wikipedia, the free encyclopedia\"\n  text \"For the Oregon artwork, see\"\n[1347] link \"Alan Turing (sculpture)\"\n  text \"\"Turing\" redirects here. For other uses, see\"\n[1352] link \"Turing (disambiguation)\"\n[49] link \"OBE\"\n[1378] link \"FRS\"\n[1382] link \"\"\n  text \"Turing in 1951\"\n  text \"Born Alan Mathison Turing 23 June 1912\"\n[1393] link \"Maida Vale\"\n  text \", London, England\"\n  text \"Died 7 June 1954 (aged 41)\"\n[1403] link \"Wilmslow\"\n  text \", Cheshire, England\"\n[1557] link \"/ˈtjʊərɪŋ/\"\n  text \"; 23 June 1912 – 7 June 1954) was an English mathematician and\"\n[1565] link \"logician\"\n[1567] link \"[6]\"\n  text \"widely regarded as the father of\"\n[1571] link \"theoretical computer science\"\n[1573] link \"[7]\"\n  text \"He formalised the concepts of\"\n[1577] link \"algorithm\"\n  text \"and\"\n[1578] link \"computation\"\n  text \"with the\"\n[1579] link \"Turing machine\"\n  text \", a model of a general-purpose computer,\"\n[1581] link \"[8]\"\n[1586] link \"[9]\"\n[1591] link \"[10]\"\n  text \"and his contributions to\"\n[1595] link \"cryptanalysis\"\n  text \"helped the\"\n[1596] link \"Allies of World War II\"\n  text \"decipher messages encrypted by the German\"\n[1597] link \"Enigma machine\"\n  text \". He also contributed the\"\n[1598] link \"Turing test\"\n  text \"to\"\n[1599] link \"philosophy of artificial intelligence\"\n  text \"and the\"\n[1600] link \"Turing pattern\"\n  text \"concept to\"\n[1601] link \"mathematical and theoretical biology\"\n  text \"Born in London and raised in\"\n[1602] link \"southern England\"\n  text \", Turing graduated from\"\n[1603] link \"King's College, Cambridge\"\n  text \", and earned a doctorate from\"\n[1604] link \"Princeton University\"\n  text \"in 1938. During\"\n[1605] link \"World War II\"\n  text \", he worked at the\"\n[1606] link \"Government Code and Cypher School\"\n  text \"at\"\n[1607] link \"Bletchley Park\"\n  text \", Britain's\"\n[1608] link \"codebreaking\"\n  text \"centre, and focused on decrypting German naval messages as the head of\"\n[1609] link \"Hut 8\"\n  text \". His techniques improved on the pre-war Polish\"\n[1610] link \"bomba\"\n  text \"method and hastened\"\n[1611] link \"cryptanalysis of the Enigma\"\n  text \"ciphering system. The resulting intelligence, known as\"\n[1612] link \"Ultra\"\n  text \", proved helpful in the\"\n  text \"a\"\n  text \"b\"\n  text \"c\"\n  text \"d\"\n  text \"e\"\n  text \"f\"\n  text \"g\""
+      },
+      {
+        "step": 2,
+        "tool": "click",
+        "tokens": 1342,
+        "ms": 19015,
+        "error": false,
+        "view": true,
+        "text": "session_id: n2DVwV8Zc3CweoE7\nurl: https://en.wikipedia.org/wiki/Alan_Turing#Early_life_and_education\ntitle: Alan Turing - Wikipedia\n\n  heading \"Contents\"\n[396] button \"Hide Contents\"\n[399] link \"(Top)\"\n[402] link \"Early life and education\"\n[406] button \"Toggle Early life and education subsection\" expanded\n[410] link \"Family\"\n[416] link \"School\"\n[422] link \"Christopher Morcom\"\n[428] link \"University and work on computability\"\n[434] link \"Career and research\"\n[438] button \"Toggle Career and research subsection\"\n[496] link \"Personal life\"\n[500] button \"Toggle Personal life subsection\"\n[546] link \"Death\"\n[552] link \"Legacy and reception\"\n[556] button \"Toggle Legacy and reception subsection\"\n[572] link \"Further reading\"\n[576] button \"Toggle Further reading subsection\"\n[592] link \"See also\"\n[596] button \"Toggle See also subsection\"\n[606] link \"Notes\"\n[612] link \"References\"\n[618] link \"External links\"\n  text \"Appearance\"\n[1287] button \"Hide Appearance\"\n  text \"Text\"\n[115] radio \"Small\"\n[116] radio \"Standard\" checked\n[117] radio \"Large\"\n  text \"Width\"\n[118] radio \"Standard\" checked\n[119] radio \"Wide\"\n  text \"Color\"\n[120] radio \"Automatic\"\n[121] radio \"Light\" checked\n[122] radio \"Dark\"\n  text \"refers to part of a 2017 UK law that retroactively pardoned men cautioned or con…\"\n[1666] link \"[16]\"\n  heading \"Early life and education\"\n  heading \"Family\"\n[1681] link \"\"\n[1683] link \"English Heritage\"\n[1684] link \"blue plaque\"\n  text \"in\"\n[1685] link \"Maida Vale\"\n  text \", London, marking Turing's birthplace in 1912\"\n  text \"Turing was born in\"\n[1687] link \"Maida Vale\"\n  text \", London, while his father, Julius Mathison Turing, was on leave from his positi…\"\n[1688] link \"Indian Civil Service\"\n  text \"(ICS) of the\"\n[29] link \"British Raj government\"\n  text \"at\"\n[1689] link \"Chatrapur\"\n  text \", then in the\"\n[1690] link \"Madras Presidency\"\n  text \"and presently in\"\n[1691] link \"Odisha\"\n  text \"state, in India.\"\n[1693] link \"[17]\"\n[1698] link \"[18]\"\n  text \"Turing's father was the son of the clergyman Rev. John Robert Turing, from a Scottish family of merchants that had been based in t…\"\n[1703] link \"baronet\"\n  text \". Turing's mother, Julius's wife, was Ethel Sara Turing (née Stoney), daughter o…\"\n[1704] link \"Edward Waller Stoney\"\n  text \", chief engineer of the\"\n[1705] link \"Madras Railways\"\n  text \". The Stoneys were a\"\n[1706] link \"Protestant\"\n[1707] link \"Anglo-Irish\"\n[1708] link \"gentry\"\n  text \"family from both\"\n[1709] link \"County Tipperary\"\n  text \"and\"\n[1710] link \"County Longford\"\n  text \", while Ethel herself had spent much of her childhood in\"\n[1711] link \"County Clare\"\n[1713] link \"[19]\"\n  text \"Julius and Ethel married on 1 October 1907 at the Church of Ireland\"\n[1717] link \"St. Bartholomew's Church\"\n  text \"on\"\n[1718] link \"Clyde Road\"\n[1719] link \"Ballsbridge\"\n  text \", Dublin.\"\n[1721] link \"[20]\"\n  text \"Julius's work with the ICS brought the family to British India, where his grandf…\"\n[1726] link \"Bengal Army\"\n  text \". However, both Julius and Ethel wanted their children to be brought up in Brita…\"\n[1727] link \"Maida Vale\"\n[1729] link \"[21]\"\n  text \"London, where Alan Turing was born on 23 June 1912, as recorded by a\"\n[1733] link \"blue plaque\"\n  text \"on the outside of the nursing home where he was born,\"\n[1735] link \"[22]\"\n[1740] link \"[23]\"\n  text \"which later became the\"\n[1744] link \"Colonnade Hotel\"\n[1746] link \"[17]\"\n[1751] link \"[24]\"\n  text \"Turing had an elder brother, John Ferrier Turing, father of\"\n[1755] link \"Dermot Turing\"\n  text \", 12th Baronet of the\"\n[1756] link \"Turing baronets\"\n[1758] link \"[25]\"\n  text \"In 1922, he discovered Natural Wonders Every Child Should Know by\"\n[1763] link \"Edwin Tenney Brewster\"\n  text \". He credited it with opening his eyes to science.\"\n[1765] link \"[26]\"\n  text \"Turing's father's civil service commission was still active during Turing's chil…\"\n[1770] link \"Hastings\"\n  text \"in the United Kingdom\"\n[1772] link \"[27]\"\n  text \"and India, leaving their two sons to stay with a retired\"\n[1776] link \"Army\"\n  text \"couple. At Hastings, Turing stayed at\"\n[1777] link \"Baston Lodge\"\n  text \", Upper Maze Hill,\"\n[1778] link \"St Leonards-on-Sea\"\n  text \", now marked with a blue plaque.\"\n[1780] link \"[28]\"\n  text \"The plaque was unveiled on 23 June 2012, the centenary of Turing's birth.\"\n  text \"a\"\n  text \"b\"\n  text \"c\"\n  text \"d\"\n  text \"e\"\n  text \"f\"\n  text \"g\""
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 1342,
+        "ms": 5309,
+        "error": false,
+        "view": true,
+        "text": "session_id: n2DVwV8Zc3CweoE7\nurl: https://en.wikipedia.org/wiki/Alan_Turing#Early_life_and_education\ntitle: Alan Turing - Wikipedia\n\n  heading \"Contents\"\n[396] button \"Hide Contents\"\n[399] link \"(Top)\"\n[402] link \"Early life and education\"\n[406] button \"Toggle Early life and education subsection\" expanded\n[410] link \"Family\"\n[416] link \"School\"\n[422] link \"Christopher Morcom\"\n[428] link \"University and work on computability\"\n[434] link \"Career and research\"\n[438] button \"Toggle Career and research subsection\"\n[496] link \"Personal life\"\n[500] button \"Toggle Personal life subsection\"\n[546] link \"Death\"\n[552] link \"Legacy and reception\"\n[556] button \"Toggle Legacy and reception subsection\"\n[572] link \"Further reading\"\n[576] button \"Toggle Further reading subsection\"\n[592] link \"See also\"\n[596] button \"Toggle See also subsection\"\n[606] link \"Notes\"\n[612] link \"References\"\n[618] link \"External links\"\n  text \"Appearance\"\n[1287] button \"Hide Appearance\"\n  text \"Text\"\n[115] radio \"Small\"\n[116] radio \"Standard\" checked\n[117] radio \"Large\"\n  text \"Width\"\n[118] radio \"Standard\" checked\n[119] radio \"Wide\"\n  text \"Color\"\n[120] radio \"Automatic\"\n[121] radio \"Light\" checked\n[122] radio \"Dark\"\n  text \"refers to part of a 2017 UK law that retroactively pardoned men cautioned or con…\"\n[1666] link \"[16]\"\n  heading \"Early life and education\"\n  heading \"Family\"\n[1681] link \"\"\n[1683] link \"English Heritage\"\n[1684] link \"blue plaque\"\n  text \"in\"\n[1685] link \"Maida Vale\"\n  text \", London, marking Turing's birthplace in 1912\"\n  text \"Turing was born in\"\n[1687] link \"Maida Vale\"\n  text \", London, while his father, Julius Mathison Turing, was on leave from his positi…\"\n[1688] link \"Indian Civil Service\"\n  text \"(ICS) of the\"\n[29] link \"British Raj government\"\n  text \"at\"\n[1689] link \"Chatrapur\"\n  text \", then in the\"\n[1690] link \"Madras Presidency\"\n  text \"and presently in\"\n[1691] link \"Odisha\"\n  text \"state, in India.\"\n[1693] link \"[17]\"\n[1698] link \"[18]\"\n  text \"Turing's father was the son of the clergyman Rev. John Robert Turing, from a Scottish family of merchants that had been based in t…\"\n[1703] link \"baronet\"\n  text \". Turing's mother, Julius's wife, was Ethel Sara Turing (née Stoney), daughter o…\"\n[1704] link \"Edward Waller Stoney\"\n  text \", chief engineer of the\"\n[1705] link \"Madras Railways\"\n  text \". The Stoneys were a\"\n[1706] link \"Protestant\"\n[1707] link \"Anglo-Irish\"\n[1708] link \"gentry\"\n  text \"family from both\"\n[1709] link \"County Tipperary\"\n  text \"and\"\n[1710] link \"County Longford\"\n  text \", while Ethel herself had spent much of her childhood in\"\n[1711] link \"County Clare\"\n[1713] link \"[19]\"\n  text \"Julius and Ethel married on 1 October 1907 at the Church of Ireland\"\n[1717] link \"St. Bartholomew's Church\"\n  text \"on\"\n[1718] link \"Clyde Road\"\n[1719] link \"Ballsbridge\"\n  text \", Dublin.\"\n[1721] link \"[20]\"\n  text \"Julius's work with the ICS brought the family to British India, where his grandf…\"\n[1726] link \"Bengal Army\"\n  text \". However, both Julius and Ethel wanted their children to be brought up in Brita…\"\n[1727] link \"Maida Vale\"\n[1729] link \"[21]\"\n  text \"London, where Alan Turing was born on 23 June 1912, as recorded by a\"\n[1733] link \"blue plaque\"\n  text \"on the outside of the nursing home where he was born,\"\n[1735] link \"[22]\"\n[1740] link \"[23]\"\n  text \"which later became the\"\n[1744] link \"Colonnade Hotel\"\n[1746] link \"[17]\"\n[1751] link \"[24]\"\n  text \"Turing had an elder brother, John Ferrier Turing, father of\"\n[1755] link \"Dermot Turing\"\n  text \", 12th Baronet of the\"\n[1756] link \"Turing baronets\"\n[1758] link \"[25]\"\n  text \"In 1922, he discovered Natural Wonders Every Child Should Know by\"\n[1763] link \"Edwin Tenney Brewster\"\n  text \". He credited it with opening his eyes to science.\"\n[1765] link \"[26]\"\n  text \"Turing's father's civil service commission was still active during Turing's chil…\"\n[1770] link \"Hastings\"\n  text \"in the United Kingdom\"\n[1772] link \"[27]\"\n  text \"and India, leaving their two sons to stay with a retired\"\n[1776] link \"Army\"\n  text \"couple. At Hastings, Turing stayed at\"\n[1777] link \"Baston Lodge\"\n  text \", Upper Maze Hill,\"\n[1778] link \"St Leonards-on-Sea\"\n  text \", now marked with a blue plaque.\"\n[1780] link \"[28]\"\n  text \"The plaque was unveiled on 23 June 2012, the centenary of Turing's birth.\"\n  text \"a\"\n  text \"b\"\n  text \"c\"\n  text \"d\"\n  text \"e\"\n  text \"f\"\n  text \"g\""
+      }
+    ]
+  }
+}

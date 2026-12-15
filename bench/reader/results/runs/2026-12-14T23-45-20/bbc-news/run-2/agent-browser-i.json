@@ -1,0 +1,423 @@
+{
+  "coverage": {
+    "firstLook": 5238,
+    "served": [
+      {
+        "url": "https://www.bbc.co.uk/news",
+        "title": "Home - BBC News"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Some UK defence capabilities will soon be at lowest point, military chief warns",
+        "found": true
+      },
+      {
+        "fact": "Billionaire Warren Buffett leaves millions for longtime employees",
+        "found": true
+      },
+      {
+        "fact": "More to explore",
+        "found": true
+      },
+      {
+        "fact": "Tech Decoded newsletter",
+        "found": true
+      },
+      {
+        "fact": "Israel's new cabinet approves inquiry into 7 October 2023 attack",
+        "found": true
+      },
+      {
+        "fact": "BBC News app",
+        "found": true
+      },
+      {
+        "fact": "Panorama: High Street Heroes",
+        "found": true
+      },
+      {
+        "fact": "Actor Daisy May Cooper shares her Desert Island Discs",
+        "found": true
+      },
+      {
+        "fact": "Heart and Soul: The man who climbed Everest without legs",
+        "found": true
+      },
+      {
+        "fact": "De Zerbi's January dilemma as Tottenham striker problems laid bare",
+        "found": true
+      },
+      {
+        "fact": "'We've lived the same stories,' Gisèle Pelicot tells",
+        "found": true
+      },
+      {
+        "fact": "Putin tells G20 Ukraine war is not an",
+        "found": true
+      },
+      {
+        "fact": "Two men guilty of killing teenage girl in",
+        "found": true
+      },
+      {
+        "fact": "Equality body says it will not take action",
+        "found": true
+      },
+      {
+        "fact": "Russia confirms Christmas and New Year ceasefires in",
+        "found": true
+      },
+      {
+        "fact": "'Getting Cher is better than Elvis,' organisers say,",
+        "found": true
+      },
+      {
+        "fact": "Will the Nvidia scandal help rival chip makers?",
+        "found": true
+      },
+      {
+        "fact": "The Papers: 'Burnham challenges Putin' and 'New war",
+        "found": true
+      },
+      {
+        "fact": "Follow the world’s top tech stories and trends.",
+        "found": false
+      },
+      {
+        "fact": "Israel's new cabinet approves inquiry into 7 October",
+        "found": true
+      },
+      {
+        "fact": "Ukrainian man jailed for Islamophobic attacks on east",
+        "found": true
+      },
+      {
+        "fact": "'Burnham challenges Putin' and 'New war plan'",
+        "found": true
+      },
+      {
+        "fact": "Deadly Drinks: Who Killed Greta & Arno?",
+        "found": true
+      },
+      {
+        "fact": "Andy Burnham: My plan for 'taking back control'",
+        "found": true
+      },
+      {
+        "fact": "First look: It's beginning to look a lot",
+        "found": true
+      },
+      {
+        "fact": "A Richard Curtis rom-com played out in the",
+        "found": true
+      },
+      {
+        "fact": "An injured police captain, a sunken village and",
+        "found": true
+      },
+      {
+        "fact": "What's the story behind Britain's love of pantomime?",
+        "found": true
+      },
+      {
+        "fact": "De Zerbi's January dilemma as Tottenham striker problems",
+        "found": true
+      },
+      {
+        "fact": "Lack of response to Tarling death unbearable, says",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "'We've lived the same stories,' Gisèle"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Putin tells G20 Ukraine war is"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Health"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "West Yorkshire"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Politics"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Europe"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Next, 2 to 7 of 18"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "1:42 Joanne Young: 'I saw no"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "1:13 How has Russia responded to"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "0:43 Temperatures could hit 17C in"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "0:24 House lifts off with 609"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Sign in"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "'I got a £25 dessert for"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Northern Ireland"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "What a £100m rocket part gathering"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Watch: Eamonn Holmes funeral takes place"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Scores killed as earthquake strikes mountainous"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Israel's new cabinet approves inquiry into"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Teenager pleads not guilty to murder"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Download now"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Joanne Young On Why She 'Didn't"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Andy Burnham: My plan for 'taking"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "First look: It's beginning to look"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The godfather of all panel shows"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Sport"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "De Zerbi's January dilemma as Tottenham"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Fury does not need to fight"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "5"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Instagram"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 5238,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 15,
+        "ms": 1189,
+        "error": false,
+        "view": false,
+        "text": "✓ Home - BBC News\n  https://www.bbc.co.uk/news"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 5223,
+        "ms": 89,
+        "error": false,
+        "view": true,
+        "text": "- region \"Cookies on the BBC website\" [ref=e1]\n  - heading \"Cookies on the BBC website\" [level=2, ref=e12]\n  - link \"We use cookies\" [ref=e26]\n  - button \"Accept additional cookies\" [ref=e13]\n  - button \"Reject additional cookies\" [ref=e14]\n  - link \"Let me choose\" [ref=e15]\n- navigation \"BBC\" [ref=e2]\n  - link \"BBC Homepage\" [ref=e27]\n  - link \"Skip to content\" [ref=e185]\n  - link \"Accessibility Help\" [ref=e186]\n  - link \"Sign in\" [ref=e119]\n  - link \"Home\" [ref=e120]\n  - link \"News\" [ref=e121]\n  - link \"Sport\" [ref=e122]\n  - link \"Weather\" [ref=e123]\n  - link \"iPlayer\" [ref=e124]\n  - link \"Sounds\" [ref=e125]\n  - link \"Bitesize\" [ref=e126]\n  - button \"More menu\" [expanded=false, ref=e63]\n  - link \"Search BBC\" [ref=e64]\n- link \"BBC News\" [ref=e28]\n- navigation \"BBC News\" [ref=e16]\n  - link \"Home\" [ref=e187]\n  - link \"UK\" [ref=e188]\n  - link \"World\" [ref=e189]\n  - link \"Business\" [ref=e190]\n  - link \"Culture\" [ref=e191]\n  - link \"Politics\" [ref=e192]\n  - link \"Health\" [ref=e193]\n  - link \"Tech\" [ref=e194]\n  - link \"InDepth\" [ref=e195]\n  - link \"BBC Verify\" [ref=e196]\n  - link \"Climate\" [ref=e197]\n  - button \"More\" [expanded=false, ref=e65]\n  - link \"England\" [ref=e127]\n  - link \"N. Ireland\" [ref=e128]\n  - link \"Scotland\" [ref=e129]\n  - link \"Alba\" [ref=e130]\n  - link \"Wales\" [ref=e131]\n  - link \"Cymru\" [ref=e132]\n  - link \"Local News\" [ref=e133]\n  - link \"My News\" [ref=e134]\n- heading \"BBC News\" [level=1, ref=e17]\n- heading \"'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet for the first time\" [level=3, ref=e135]\n  - link \"'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet for the first time\" [ref=e198]\n- link \"UK\" [ref=e241] hint=\"in:Attribution\"\n- heading \"A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter. Video, 00:02:27\" [level=3, ref=e136]\n  - link \"A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter. Video, 00:02:27\" [ref=e199] hint=\"in:Attribution UK Posted 7 hours ago 7h 2:27\"\n- link \"UK\" [ref=e242] hint=\"in:Attribution\"\n- heading \"Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'\" [level=3, ref=e137]\n  - link \"Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'\" [ref=e200] hint=\"in:Attribution US & Canada Posted 30 minutes ago\"\n- link \"US & Canada\" [ref=e243] hint=\"in:Attribution\"\n- heading \"Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40\" [level=3, ref=e138]\n  - link \"Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40\" [ref=e201] hint=\"in:Attribution US & Canada Posted 3 hours ago 3h\"\n- link \"US & Canada\" [ref=e244] hint=\"in:Attribution\"\n- heading \"Social care failings in England enough to make blood boil, says government review\" [level=3, ref=e139]\n  - link \"Social care failings in England enough to make blood boil, says government review\" [ref=e202]\n- link \"Health\" [ref=e245] hint=\"in:Attribution\"\n- heading \"Some UK defence capabilities will soon be at lowest point, military chief warns\" [level=3, ref=e140]\n  - link \"Some UK defence capabilities will soon be at lowest point, military chief warns\" [ref=e203]\n- link \"UK\" [ref=e246] hint=\"in:Attribution\"\n- link \"1737\" [ref=e247]\n- heading \"Two men guilty of killing teenage girl in row over boy\" [level=3, ref=e141]\n  - link \"Two men guilty of killing teenage girl in row over boy\" [ref=e204]\n- link \"West Yorkshire\" [ref=e248]\n- heading \"Investment firm AJ Bell latest to be hit by suspected cyber-attack\" [level=3, ref=e142]\n  - link \"Investment firm AJ Bell latest to be hit by suspected cyber-attack\" [ref=e205]\n- link \"Business\" [ref=e249] hint=\"in:Attribution\"\n- heading \"UK electric vehicle sales target to be cut by government\" [level=3, ref=e143]\n  - link \"UK electric vehicle sales target to be cut by government\" [ref=e206] hint=\"in:Attribution Politics Posted 3 hours ago 3h\"\n- link \"Politics\" [ref=e250] hint=\"in:Attribution\"\n- heading \"Equality body says it will not take action against Greens over 'Zionism is racism' motion\" [level=3, ref=e144]\n  - link \"Equality body says it will not take action against Greens over 'Zionism is racism' motion\" [ref=e207]\n- heading \"Billionaire Warren Buffett leaves millions for longtime employees\" [level=3, ref=e145]\n  - link \"Billionaire Warren Buffett leaves millions for longtime employees\" [ref=e208] hint=\"in:Attribution US & Canada Posted 2 hours ago 2h\"\n- link \"US & Canada\" [ref=e251] hint=\"in:Attribution\"\n- heading \"Russia confirms Christmas and New Year ceasefires in Ukraine\" [level=3, ref=e146]\n  - link \"Russia confirms Christmas and New Year ceasefires in Ukraine\" [ref=e209]\n- link \"Europe\" [ref=e252]\n- link \"1176\" [ref=e253]\n- button \"Change my nation\" [expanded=false, ref=e18]\n- heading \"The video playlist\" [level=2, ref=e3]\n- button \"Previous\" [disabled, ref=e29]\n- button \"Next, 2 to 7 of 18\" [ref=e30]\n- listitem \"0:59What happened at G20? 00:00:59, play videoWhat happened at G20?\" [level=1, ref=e31] clickable [onclick]\n  - button \"What happened at G20? 00:00:59, play video Vladimir Putin\" [ref=e147]\n- listitem \"1:29Satellite images reveal scale of Serbia blast damage. 00:01:29, play videoSatellite images revea\" [level=1, ref=e32] clickable [onclick]\n  - button \"Satellite images reveal scale of Serbia blast damage. 00:01:29, play video The remains of the destroyed Prva Iskra explosives factory, in a BBC Verify branded border.\" [ref=e148]\n- listitem \"1:14How the rise in hybrid warfare is hitting the UK. 00:01:14, play videoHow the rise in hybrid war\" [level=1, ref=e33] clickable [onclick]\n  - button \"How the rise in hybrid warfare is hitting the UK. 00:01:14, play video An electricity pylon stands next to various residential apartment tower block buildings as a tipper truck passes along a London road.\" [ref=e149]\n- listitem \"1:42Joanne Young: 'I saw no red flags - this could happen to anybody' 00:01:42, play videoJoanne You\" [level=1, ref=e34] clickable [onclick]\n  - button \"Joanne Young: 'I saw no red flags - this could happen to anybody' 00:01:42, play video A woman with long, dark hair and a red top speaks to an interviewer off camera.\" [ref=e150]\n- listitem \"1:28Woman wins a shop rent-free for a year. 00:01:28, play videoWoman wins a shop rent-free for a ye\" [level=1, ref=e35] clickable [onclick]\n  - button \"Woman wins a shop rent-free for a year. 00:01:28, play video A brunette woman wearing a black t-shirt that says ‘personalised with Emily’, in one she wipes away a tear from her eye and in the second she’s smiling. \" [ref=e151]\n- listitem \"0:25Ed Miliband's awkward catch on US G20 trip. 00:00:25, play videoEd Miliband's awkward catch on U\" [level=1, ref=e36] clickable [onclick]\n  - button \"Ed Miliband's awkward catch on US G20 trip. 00:00:25, play video Ed Miliband catching an American football\" [ref=e152]\n- heading \"Want local stories right here?\" [level=2, ref=e37]\n- link \"Sign in\" [ref=e66]\n- link \"Register\" [ref=e67]\n- heading \"More to explore\" [level=2, ref=e4]\n- heading \"'Getting Cher is better than Elvis,' organisers say, as Glastonbury grows and stages move\" [level=3, ref=e68]\n  - link \"'Getting Cher is better than Elvis,' organisers say, as Glastonbury grows and stages move\" [ref=e153]\n- link \"Culture\" [ref=e215] hint=\"in:Attribution\"\n- heading \"'I got a £25 dessert for £2.87' - how to save on Christmas dinner with yellow sticker items\" [level=3, ref=e69]\n  - link \"'I got a £25 dessert for £2.87' - how to save on Christmas dinner with yellow sticker items\" [ref=e154]\n- link \"Business\" [ref=e216] hint=\"in:Attribution\"\n- heading \"Will the Nvidia scandal help rival chip makers?\" [level=3, ref=e70]\n  - link \"Will the Nvidia scandal help rival chip makers?\" [ref=e155]\n- link \"Technology\" [ref=e217]\n- heading \"'I felt cursed': How vocal struggles shaped SOAK's most personal record\" [level=3, ref=e71]\n  - link \"'I felt cursed': How vocal struggles shaped SOAK's most personal record\" [ref=e156]\n- link \"Northern Ireland\" [ref=e218]\n- heading \"The Papers: 'Burnham challenges Putin' and 'New war plan'\" [level=3, ref=e72]\n  - link \"The Papers: 'Burnham challenges Putin' and 'New war plan'\" [ref=e157]\n- heading \"A schoolboy killed a girl, then was declared insane. Her mum is suing for answers\" [level=3, ref=e73]\n  - link \"A schoolboy killed a girl, then was declared insane. Her mum is suing for answers\" [ref=e158]\n- link \"Asia\" [ref=e219] hint=\"in:Attribution\"\n- heading \"What a £100m rocket part gathering dust in Stevenage reveals about Europe's space dilemma\" [level=3, ref=e74]\n  - link \"What a £100m rocket part gathering dust in Stevenage reveals about Europe's space dilemma\" [ref=e159]\n- link \"BBC InDepth\" [ref=e220]\n- link \"224\" [ref=e221]\n- heading \"Tech Decoded newsletter\" [level=2, ref=e38]\n- link \"Sign up now\" [ref=e75]\n- heading \"Most watched\" [level=2, ref=e5]\n- link \"Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40\" [ref=e76] hint=\"in:1 1:40\"\n- link \"A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter. Video, 00:02:27\" [ref=e77] hint=\"in:2 2:27\"\n- link \"Watch: Eamonn Holmes funeral takes place in Belfast. Video, 00:01:21\" [ref=e78]\n- link \"Trade wars, real wars and the economics of the G20. Video, 00:03:33\" [ref=e79]\n- link \"Watch Joanne Young in BBC interview: 'I could have died' Video, 00:04:12\" [ref=e80]\n- heading \"Also in news\" [level=2, ref=e6]\n- heading \"Scores killed as earthquake strikes mountainous Chinese region. Video, 00:00:39\" [level=3, ref=e160]\n  - link \"Scores killed as earthquake strikes mountainous Chinese region. Video, 00:00:39\" [ref=e210]\n- link \"Asia\" [ref=e254] hint=\"in:Attribution\"\n- generic [ref=e255] clickable [cursor:pointer]\n- button \"Play Scores killed as earthquake strikes mountainous Chinese region\" [ref=e256]\n- heading \"Watch: Eamonn Holmes remembered as 'titan of broadcasting' at his funeral. Video, 00:01:21\" [level=3, ref=e81]\n  - link \"Watch: Eamonn Holmes remembered as 'titan of broadcasting' at his funeral. Video, 00:01:21\" [ref=e161]\n- link \"Culture\" [ref=e222] hint=\"in:Attribution\"\n- heading \"'No squeamishness' in grooming gangs inquiry, says chairwoman\" [level=3, ref=e82]\n  - link \"'No squeamishness' in grooming gangs inquiry, says chairwoman\" [ref=e162]\n- link \"UK\" [ref=e223] hint=\"in:Attribution\"\n- heading \"Israel's new cabinet approves inquiry into 7 October 2023 attack\" [level=3, ref=e83]\n  - link \"Israel's new cabinet approves inquiry into 7 October 2023 attack\" [ref=e163]\n- link \"Middle East\" [ref=e224]\n- heading \"BP agrees $3.6bn deal to exit North Sea after 60 years\" [level=3, ref=e84]\n  - link \"BP agrees $3.6bn deal to exit North Sea after 60 years\" [ref=e164]\n- link \"Business\" [ref=e225] hint=\"in:Attribution\"\n- link \"1652\" [ref=e226]\n- heading \"Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack\" [level=3, ref=e85]\n  - link \"Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack\" [ref=e165]\n- link \"US & Canada\" [ref=e227] hint=\"in:Attribution\"\n- heading \"Ukrainian man jailed for Islamophobic attacks on east London mosques\" [level=3, ref=e86]\n  - link \"Ukrainian man jailed for Islamophobic attacks on east London mosques\" [ref=e166]\n- link \"UK\" [ref=e228] hint=\"in:Attribution\"\n- heading \"Most read\" [level=2, ref=e7]\n- link \"Billionaire Warren Buffett leaves millions for longtime employees\" [ref=e87] hint=\"in:1\"\n- link \"Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'\" [ref=e88] hint=\"in:2\"\n- link \"Men guilty of killing girl stabbed by love rival\" [ref=e89]\n- link \"'Burnham challenges Putin' and 'New war plan'\" [ref=e90]\n- link \"UK electric vehicle sales target to be cut by government\" [ref=e91] hint=\"in:5\"\n- heading \"BBC News app\" [level=2, ref=e39]\n- link \"Download now\" [ref=e92]\n- heading \"BBC News on iPlayer and Sounds\" [level=2, ref=e8]\n  - link \"BBC News on iPlayer and Sounds\" [ref=e19]\n- heading \"Deadly Drinks: Who Killed Greta & Arno?\" [level=3, ref=e93]\n  - link \"Deadly Drinks: Who Killed Greta & Arno?\" [ref=e167]\n- button \"Watchlist Add Deadly Drinks: Who Killed Greta & Arno? to your Watchlist in iPlayer\" [expanded=false, ref=e211]\n- heading \"Joanne Young On Why She 'Didn't Want To Hide'\" [level=3, ref=e94]\n  - link \"Joanne Young On Why She 'Didn't Want To Hide'\" [ref=e168]\n- button \"Subscribe Add Newscast to My Sounds\" [expanded=false, ref=e212]\n- heading \"Panorama: High Street Heroes\" [level=3, ref=e95]\n  - link \"Panorama: High Street Heroes\" [ref=e169]\n- button \"Watchlist Add Panorama to your Watchlist in iPlayer\" [expanded=false, ref=e213]\n- heading \"Andy Burnham: My plan for 'taking back control'\" [level=3, ref=e96]\n  - link \"Andy Burnham: My plan for 'taking back control'\" [ref=e170]\n- button \"Subscribe Add Political Thinking with Nick Robinson to My Sounds\" [expanded=false, ref=e214]\n- link \"View more\" [ref=e20]\n- heading \"Elsewhere on the BBC\" [level=2, ref=e9]\n  - link \"Elsewhere on the BBC\" [ref=e21]\n- heading \"First look: It's beginning to look a lot like Traitors\" [level=3, ref=e97]\n  - link \"First look: It's beginning to look a lot like Traitors\" [ref=e171]\n- heading \"Actor Daisy May Cooper shares her Desert Island Discs\" [level=3, ref=e98]\n  - link \"Actor Daisy May Cooper shares her Desert Island Discs\" [ref=e172]\n- heading \"A Richard Curtis rom-com played out in the animal kingdom\" [level=3, ref=e99]\n  - link \"A Richard Curtis rom-com played out in the animal kingdom\" [ref=e173]\n- heading \"The godfather of all panel shows visits the New Wimbledon Theatre\" [level=3, ref=e100]\n  - link \"The godfather of all panel shows visits the New Wimbledon Theatre\" [ref=e174]\n- heading \"An injured police captain, a sunken village and a shocking find\" [level=3, ref=e101]\n  - link \"An injured police captain, a sunken village and a shocking find\" [ref=e175]\n- heading \"Heart and Soul: The man who climbed Everest without legs\" [level=3, ref=e102]\n  - link \"Heart and Soul: The man who climbed Everest without legs\" [ref=e176]\n- heading \"What's the story behind Britain's love of pantomime?\" [level=3, ref=e103]\n  - link \"What's the story behind Britain's love of pantomime?\" [ref=e177]\n- link \"View more\" [ref=e22]\n- heading \"Sport\" [level=2, ref=e10]\n  - link \"Sport\" [ref=e23]\n- heading \"A 'weird' and 'chaotic' Premier League - low quality or harder than ever?\" [level=3, ref=e104]\n  - link \"A 'weird' and 'chaotic' Premier League - low quality or harder than ever?\" [ref=e178]\n- link \"Premier League\" [ref=e229] hint=\"in:Attribution\"\n- link \"240\" [ref=e230]\n- heading \"De Zerbi's January dilemma as Tottenham striker problems laid bare\" [level=3, ref=e105]\n  - link \"De Zerbi's January dilemma as Tottenham striker problems laid bare\" [ref=e179]\n- link \"Tottenham\" [ref=e231]\n- link \"67\" [ref=e232]\n- heading \"Hull punish Spurs' early errors to extend unbeaten run. Video, 00:09:38\" [level=3, ref=e106]\n  - link \"Hull punish Spurs' early errors to extend unbeaten run. Video, 00:09:38\" [ref=e180]\n- link \"Premier League\" [ref=e233] hint=\"in:Attribution\"\n- heading \"Fury does not need to fight anymore - Warren\" [level=3, ref=e107]\n  - link \"Fury does not need to fight anymore - Warren\" [ref=e181]\n- link \"Boxing\" [ref=e234]\n- link \"638\" [ref=e235]\n- heading \"Former winners Smith and Cross progress to second round\" [level=3, ref=e108]\n  - link \"Former winners Smith and Cross progress to second round\" [ref=e182]\n- link \"Sport\" [ref=e236] hint=\"in:Attribution\"\n- link \"5\" [ref=e237]\n- heading \"Lack of response to Tarling death unbearable, says father\" [level=3, ref=e109]\n  - link \"Lack of response to Tarling death unbearable, says father\" [ref=e183]\n- link \"Cycling\" [ref=e238]\n- heading \"Who has made Troy's Premier League team of the week?\" [level=3, ref=e110]\n  - link \"Who has made Troy's Premier League team of the week?\" [ref=e184]\n- link \"Premier League\" [ref=e239] hint=\"in:Attribution\"\n- link \"71\" [ref=e240]\n- link \"View more\" [ref=e24]\n- link \"Report an issue\" [ref=e40]\n- link \"Send a story\" [ref=e41]\n- link \"Why you can trust BBC News\" [ref=e42]\n- link \"Instagram\" [ref=e111]\n- link \"TikTok\" [ref=e112]\n- link \"Facebook\" [ref=e113]\n- link \"X\" [ref=e114]\n- heading \"Best of BBC iPlayer\" [level=2, ref=e11]\n- link \"Bringing cherished places back to life in breathtaking miniature\" [ref=e115]\n- link \"A festive comedy featuring Jason Bateman, Olivia Munn and Jennifer Aniston\" [ref=e116]\n- link \"Go on a magical Christmas visit to Longleat Safari Park\" [ref=e117]\n- link \"Don't miss the live Strictly Come Dancing final!\" [ref=e118]\n- link \"Home\" [ref=e43]\n- link \"News\" [ref=e44]\n- link \"Sport\" [ref=e45]\n- link \"Weather\" [ref=e46]\n- link \"iPlayer\" [ref=e47]\n- link \"Sounds\" [ref=e48]\n- link \"Bitesize\" [ref=e49]\n- link \"CBBC\" [ref=e50]\n- link \"CBeebies\" [ref=e51]\n- link \"Food\" [ref=e52]\n- link \"Terms of Use\" [ref=e53]\n- link \"About the BBC\" [ref=e54]\n- link \"Privacy Policy\" [ref=e55]\n- link \"Cookies\" [ref=e56]\n- link \"Accessibility Help\" [ref=e57]\n- link \"Parental Guidance\" [ref=e58]\n- link \"Contact the BBC\" [ref=e59]\n- link \"Make a complaint\" [ref=e60]\n- link \"Careers\" [ref=e61]\n- link \"BBC emails for you\" [ref=e62]\n- link \"Read about our approach to external linking.\" [ref=e25]"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "consent",
+        "ok": true,
+        "note": "accepted Accept additional cookies",
+        "tokens": 5225
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 5138
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": false,
+        "note": "",
+        "tokens": 5189
+      }
+    ],
+    "success": false,
+    "finalUrls": [
+      "https://www.bbc.co.uk/news"
+    ],
+    "tokens": 15567,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 15,
+        "ms": 1186,
+        "error": false,
+        "view": false,
+        "text": "✓ Home - BBC News\n  https://www.bbc.co.uk/news"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 5223,
+        "ms": 96,
+        "error": false,
+        "view": true,
+        "text": "- region \"Cookies on the BBC website\" [ref=e1]\n  - heading \"Cookies on the BBC website\" [level=2, ref=e12]\n  - link \"We use cookies\" [ref=e26]\n  - button \"Accept additional cookies\" [ref=e13]\n  - button \"Reject additional cookies\" [ref=e14]\n  - link \"Let me choose\" [ref=e15]\n- navigation \"BBC\" [ref=e2]\n  - link \"BBC Homepage\" [ref=e27]\n  - link \"Skip to content\" [ref=e185]\n  - link \"Accessibility Help\" [ref=e186]\n  - link \"Sign in\" [ref=e119]\n  - link \"Home\" [ref=e120]\n  - link \"News\" [ref=e121]\n  - link \"Sport\" [ref=e122]\n  - link \"Weather\" [ref=e123]\n  - link \"iPlayer\" [ref=e124]\n  - link \"Sounds\" [ref=e125]\n  - link \"Bitesize\" [ref=e126]\n  - button \"More menu\" [expanded=false, ref=e63]\n  - link \"Search BBC\" [ref=e64]\n- link \"BBC News\" [ref=e28]\n- navigation \"BBC News\" [ref=e16]\n  - link \"Home\" [ref=e187]\n  - link \"UK\" [ref=e188]\n  - link \"World\" [ref=e189]\n  - link \"Business\" [ref=e190]\n  - link \"Culture\" [ref=e191]\n  - link \"Politics\" [ref=e192]\n  - link \"Health\" [ref=e193]\n  - link \"Tech\" [ref=e194]\n  - link \"InDepth\" [ref=e195]\n  - link \"BBC Verify\" [ref=e196]\n  - link \"Climate\" [ref=e197]\n  - button \"More\" [expanded=false, ref=e65]\n  - link \"England\" [ref=e127]\n  - link \"N. Ireland\" [ref=e128]\n  - link \"Scotland\" [ref=e129]\n  - link \"Alba\" [ref=e130]\n  - link \"Wales\" [ref=e131]\n  - link \"Cymru\" [ref=e132]\n  - link \"Local News\" [ref=e133]\n  - link \"My News\" [ref=e134]\n- heading \"BBC News\" [level=1, ref=e17]\n- heading \"'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet for the first time\" [level=3, ref=e135]\n  - link \"'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet for the first time\" [ref=e198]\n- link \"UK\" [ref=e241] hint=\"in:Attribution\"\n- heading \"A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter. Video, 00:02:27\" [level=3, ref=e136]\n  - link \"A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter. Video, 00:02:27\" [ref=e199] hint=\"in:Attribution UK Posted 7 hours ago 7h 2:27\"\n- link \"UK\" [ref=e242] hint=\"in:Attribution\"\n- heading \"Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'\" [level=3, ref=e137]\n  - link \"Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'\" [ref=e200] hint=\"in:Attribution US & Canada Posted 30 minutes ago\"\n- link \"US & Canada\" [ref=e243] hint=\"in:Attribution\"\n- heading \"Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40\" [level=3, ref=e138]\n  - link \"Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40\" [ref=e201] hint=\"in:Attribution US & Canada Posted 3 hours ago 3h\"\n- link \"US & Canada\" [ref=e244] hint=\"in:Attribution\"\n- heading \"Social care failings in England enough to make blood boil, says government review\" [level=3, ref=e139]\n  - link \"Social care failings in England enough to make blood boil, says government review\" [ref=e202]\n- link \"Health\" [ref=e245] hint=\"in:Attribution\"\n- heading \"Some UK defence capabilities will soon be at lowest point, military chief warns\" [level=3, ref=e140]\n  - link \"Some UK defence capabilities will soon be at lowest point, military chief warns\" [ref=e203]\n- link \"UK\" [ref=e246] hint=\"in:Attribution\"\n- link \"1737\" [ref=e247]\n- heading \"Two men guilty of killing teenage girl in row over boy\" [level=3, ref=e141]\n  - link \"Two men guilty of killing teenage girl in row over boy\" [ref=e204]\n- link \"West Yorkshire\" [ref=e248]\n- heading \"Investment firm AJ Bell latest to be hit by suspected cyber-attack\" [level=3, ref=e142]\n  - link \"Investment firm AJ Bell latest to be hit by suspected cyber-attack\" [ref=e205]\n- link \"Business\" [ref=e249] hint=\"in:Attribution\"\n- heading \"UK electric vehicle sales target to be cut by government\" [level=3, ref=e143]\n  - link \"UK electric vehicle sales target to be cut by government\" [ref=e206] hint=\"in:Attribution Politics Posted 3 hours ago 3h\"\n- link \"Politics\" [ref=e250] hint=\"in:Attribution\"\n- heading \"Equality body says it will not take action against Greens over 'Zionism is racism' motion\" [level=3, ref=e144]\n  - link \"Equality body says it will not take action against Greens over 'Zionism is racism' motion\" [ref=e207]\n- heading \"Billionaire Warren Buffett leaves millions for longtime employees\" [level=3, ref=e145]\n  - link \"Billionaire Warren Buffett leaves millions for longtime employees\" [ref=e208] hint=\"in:Attribution US & Canada Posted 2 hours ago 2h\"\n- link \"US & Canada\" [ref=e251] hint=\"in:Attribution\"\n- heading \"Russia confirms Christmas and New Year ceasefires in Ukraine\" [level=3, ref=e146]\n  - link \"Russia confirms Christmas and New Year ceasefires in Ukraine\" [ref=e209]\n- link \"Europe\" [ref=e252]\n- link \"1176\" [ref=e253]\n- button \"Change my nation\" [expanded=false, ref=e18]\n- heading \"The video playlist\" [level=2, ref=e3]\n- button \"Previous\" [disabled, ref=e29]\n- button \"Next, 2 to 7 of 18\" [ref=e30]\n- listitem \"0:59What happened at G20? 00:00:59, play videoWhat happened at G20?\" [level=1, ref=e31] clickable [onclick]\n  - button \"What happened at G20? 00:00:59, play video Vladimir Putin\" [ref=e147]\n- listitem \"1:29Satellite images reveal scale of Serbia blast damage. 00:01:29, play videoSatellite images revea\" [level=1, ref=e32] clickable [onclick]\n  - button \"Satellite images reveal scale of Serbia blast damage. 00:01:29, play video The remains of the destroyed Prva Iskra explosives factory, in a BBC Verify branded border.\" [ref=e148]\n- listitem \"1:14How the rise in hybrid warfare is hitting the UK. 00:01:14, play videoHow the rise in hybrid war\" [level=1, ref=e33] clickable [onclick]\n  - button \"How the rise in hybrid warfare is hitting the UK. 00:01:14, play video An electricity pylon stands next to various residential apartment tower block buildings as a tipper truck passes along a London road.\" [ref=e149]\n- listitem \"1:42Joanne Young: 'I saw no red flags - this could happen to anybody' 00:01:42, play videoJoanne You\" [level=1, ref=e34] clickable [onclick]\n  - button \"Joanne Young: 'I saw no red flags - this could happen to anybody' 00:01:42, play video A woman with long, dark hair and a red top speaks to an interviewer off camera.\" [ref=e150]\n- listitem \"1:28Woman wins a shop rent-free for a year. 00:01:28, play videoWoman wins a shop rent-free for a ye\" [level=1, ref=e35] clickable [onclick]\n  - button \"Woman wins a shop rent-free for a year. 00:01:28, play video A brunette woman wearing a black t-shirt that says ‘personalised with Emily’, in one she wipes away a tear from her eye and in the second she’s smiling. \" [ref=e151]\n- listitem \"0:25Ed Miliband's awkward catch on US G20 trip. 00:00:25, play videoEd Miliband's awkward catch on U\" [level=1, ref=e36] clickable [onclick]\n  - button \"Ed Miliband's awkward catch on US G20 trip. 00:00:25, play video Ed Miliband catching an American football\" [ref=e152]\n- heading \"Want local stories right here?\" [level=2, ref=e37]\n- link \"Sign in\" [ref=e66]\n- link \"Register\" [ref=e67]\n- heading \"More to explore\" [level=2, ref=e4]\n- heading \"'Getting Cher is better than Elvis,' organisers say, as Glastonbury grows and stages move\" [level=3, ref=e68]\n  - link \"'Getting Cher is better than Elvis,' organisers say, as Glastonbury grows and stages move\" [ref=e153]\n- link \"Culture\" [ref=e215] hint=\"in:Attribution\"\n- heading \"'I got a £25 dessert for £2.87' - how to save on Christmas dinner with yellow sticker items\" [level=3, ref=e69]\n  - link \"'I got a £25 dessert for £2.87' - how to save on Christmas dinner with yellow sticker items\" [ref=e154]\n- link \"Business\" [ref=e216] hint=\"in:Attribution\"\n- heading \"Will the Nvidia scandal help rival chip makers?\" [level=3, ref=e70]\n  - link \"Will the Nvidia scandal help rival chip makers?\" [ref=e155]\n- link \"Technology\" [ref=e217]\n- heading \"'I felt cursed': How vocal struggles shaped SOAK's most personal record\" [level=3, ref=e71]\n  - link \"'I felt cursed': How vocal struggles shaped SOAK's most personal record\" [ref=e156]\n- link \"Northern Ireland\" [ref=e218]\n- heading \"The Papers: 'Burnham challenges Putin' and 'New war plan'\" [level=3, ref=e72]\n  - link \"The Papers: 'Burnham challenges Putin' and 'New war plan'\" [ref=e157]\n- heading \"A schoolboy killed a girl, then was declared insane. Her mum is suing for answers\" [level=3, ref=e73]\n  - link \"A schoolboy killed a girl, then was declared insane. Her mum is suing for answers\" [ref=e158]\n- link \"Asia\" [ref=e219] hint=\"in:Attribution\"\n- heading \"What a £100m rocket part gathering dust in Stevenage reveals about Europe's space dilemma\" [level=3, ref=e74]\n  - link \"What a £100m rocket part gathering dust in Stevenage reveals about Europe's space dilemma\" [ref=e159]\n- link \"BBC InDepth\" [ref=e220]\n- link \"224\" [ref=e221]\n- heading \"Tech Decoded newsletter\" [level=2, ref=e38]\n- link \"Sign up now\" [ref=e75]\n- heading \"Most watched\" [level=2, ref=e5]\n- link \"Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40\" [ref=e76] hint=\"in:1 1:40\"\n- link \"A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter. Video, 00:02:27\" [ref=e77] hint=\"in:2 2:27\"\n- link \"Watch: Eamonn Holmes funeral takes place in Belfast. Video, 00:01:21\" [ref=e78]\n- link \"Trade wars, real wars and the economics of the G20. Video, 00:03:33\" [ref=e79]\n- link \"Watch Joanne Young in BBC interview: 'I could have died' Video, 00:04:12\" [ref=e80]\n- heading \"Also in news\" [level=2, ref=e6]\n- heading \"Scores killed as earthquake strikes mountainous Chinese region. Video, 00:00:39\" [level=3, ref=e160]\n  - link \"Scores killed as earthquake strikes mountainous Chinese region. Video, 00:00:39\" [ref=e210]\n- link \"Asia\" [ref=e254] hint=\"in:Attribution\"\n- generic [ref=e255] clickable [cursor:pointer]\n- button \"Play Scores killed as earthquake strikes mountainous Chinese region\" [ref=e256]\n- heading \"Watch: Eamonn Holmes remembered as 'titan of broadcasting' at his funeral. Video, 00:01:21\" [level=3, ref=e81]\n  - link \"Watch: Eamonn Holmes remembered as 'titan of broadcasting' at his funeral. Video, 00:01:21\" [ref=e161]\n- link \"Culture\" [ref=e222] hint=\"in:Attribution\"\n- heading \"'No squeamishness' in grooming gangs inquiry, says chairwoman\" [level=3, ref=e82]\n  - link \"'No squeamishness' in grooming gangs inquiry, says chairwoman\" [ref=e162]\n- link \"UK\" [ref=e223] hint=\"in:Attribution\"\n- heading \"Israel's new cabinet approves inquiry into 7 October 2023 attack\" [level=3, ref=e83]\n  - link \"Israel's new cabinet approves inquiry into 7 October 2023 attack\" [ref=e163]\n- link \"Middle East\" [ref=e224]\n- heading \"BP agrees $3.6bn deal to exit North Sea after 60 years\" [level=3, ref=e84]\n  - link \"BP agrees $3.6bn deal to exit North Sea after 60 years\" [ref=e164]\n- link \"Business\" [ref=e225] hint=\"in:Attribution\"\n- link \"1652\" [ref=e226]\n- heading \"Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack\" [level=3, ref=e85]\n  - link \"Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack\" [ref=e165]\n- link \"US & Canada\" [ref=e227] hint=\"in:Attribution\"\n- heading \"Ukrainian man jailed for Islamophobic attacks on east London mosques\" [level=3, ref=e86]\n  - link \"Ukrainian man jailed for Islamophobic attacks on east London mosques\" [ref=e166]\n- link \"UK\" [ref=e228] hint=\"in:Attribution\"\n- heading \"Most read\" [level=2, ref=e7]\n- link \"Billionaire Warren Buffett leaves millions for longtime employees\" [ref=e87] hint=\"in:1\"\n- link \"Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'\" [ref=e88] hint=\"in:2\"\n- link \"Men guilty of killing girl stabbed by love rival\" [ref=e89]\n- link \"'Burnham challenges Putin' and 'New war plan'\" [ref=e90]\n- link \"UK electric vehicle sales target to be cut by government\" [ref=e91] hint=\"in:5\"\n- heading \"BBC News app\" [level=2, ref=e39]\n- link \"Download now\" [ref=e92]\n- heading \"BBC News on iPlayer and Sounds\" [level=2, ref=e8]\n  - link \"BBC News on iPlayer and Sounds\" [ref=e19]\n- heading \"Deadly Drinks: Who Killed Greta & Arno?\" [level=3, ref=e93]\n  - link \"Deadly Drinks: Who Killed Greta & Arno?\" [ref=e167]\n- button \"Watchlist Add Deadly Drinks: Who Killed Greta & Arno? to your Watchlist in iPlayer\" [expanded=false, ref=e211]\n- heading \"Joanne Young On Why She 'Didn't Want To Hide'\" [level=3, ref=e94]\n  - link \"Joanne Young On Why She 'Didn't Want To Hide'\" [ref=e168]\n- button \"Subscribe Add Newscast to My Sounds\" [expanded=false, ref=e212]\n- heading \"Panorama: High Street Heroes\" [level=3, ref=e95]\n  - link \"Panorama: High Street Heroes\" [ref=e169]\n- button \"Watchlist Add Panorama to your Watchlist in iPlayer\" [expanded=false, ref=e213]\n- heading \"Andy Burnham: My plan for 'taking back control'\" [level=3, ref=e96]\n  - link \"Andy Burnham: My plan for 'taking back control'\" [ref=e170]\n- button \"Subscribe Add Political Thinking with Nick Robinson to My Sounds\" [expanded=false, ref=e214]\n- link \"View more\" [ref=e20]\n- heading \"Elsewhere on the BBC\" [level=2, ref=e9]\n  - link \"Elsewhere on the BBC\" [ref=e21]\n- heading \"First look: It's beginning to look a lot like Traitors\" [level=3, ref=e97]\n  - link \"First look: It's beginning to look a lot like Traitors\" [ref=e171]\n- heading \"Actor Daisy May Cooper shares her Desert Island Discs\" [level=3, ref=e98]\n  - link \"Actor Daisy May Cooper shares her Desert Island Discs\" [ref=e172]\n- heading \"A Richard Curtis rom-com played out in the animal kingdom\" [level=3, ref=e99]\n  - link \"A Richard Curtis rom-com played out in the animal kingdom\" [ref=e173]\n- heading \"The godfather of all panel shows visits the New Wimbledon Theatre\" [level=3, ref=e100]\n  - link \"The godfather of all panel shows visits the New Wimbledon Theatre\" [ref=e174]\n- heading \"An injured police captain, a sunken village and a shocking find\" [level=3, ref=e101]\n  - link \"An injured police captain, a sunken village and a shocking find\" [ref=e175]\n- heading \"Heart and Soul: The man who climbed Everest without legs\" [level=3, ref=e102]\n  - link \"Heart and Soul: The man who climbed Everest without legs\" [ref=e176]\n- heading \"What's the story behind Britain's love of pantomime?\" [level=3, ref=e103]\n  - link \"What's the story behind Britain's love of pantomime?\" [ref=e177]\n- link \"View more\" [ref=e22]\n- heading \"Sport\" [level=2, ref=e10]\n  - link \"Sport\" [ref=e23]\n- heading \"A 'weird' and 'chaotic' Premier League - low quality or harder than ever?\" [level=3, ref=e104]\n  - link \"A 'weird' and 'chaotic' Premier League - low quality or harder than ever?\" [ref=e178]\n- link \"Premier League\" [ref=e229] hint=\"in:Attribution\"\n- link \"240\" [ref=e230]\n- heading \"De Zerbi's January dilemma as Tottenham striker problems laid bare\" [level=3, ref=e105]\n  - link \"De Zerbi's January dilemma as Tottenham striker problems laid bare\" [ref=e179]\n- link \"Tottenham\" [ref=e231]\n- link \"67\" [ref=e232]\n- heading \"Hull punish Spurs' early errors to extend unbeaten run. Video, 00:09:38\" [level=3, ref=e106]\n  - link \"Hull punish Spurs' early errors to extend unbeaten run. Video, 00:09:38\" [ref=e180]\n- link \"Premier League\" [ref=e233] hint=\"in:Attribution\"\n- heading \"Fury does not need to fight anymore - Warren\" [level=3, ref=e107]\n  - link \"Fury does not need to fight anymore - Warren\" [ref=e181]\n- link \"Boxing\" [ref=e234]\n- link \"638\" [ref=e235]\n- heading \"Former winners Smith and Cross progress to second round\" [level=3, ref=e108]\n  - link \"Former winners Smith and Cross progress to second round\" [ref=e182]\n- link \"Sport\" [ref=e236] hint=\"in:Attribution\"\n- link \"5\" [ref=e237]\n- heading \"Lack of response to Tarling death unbearable, says father\" [level=3, ref=e109]\n  - link \"Lack of response to Tarling death unbearable, says father\" [ref=e183]\n- link \"Cycling\" [ref=e238]\n- heading \"Who has made Troy's Premier League team of the week?\" [level=3, ref=e110]\n  - link \"Who has made Troy's Premier League team of the week?\" [ref=e184]\n- link \"Premier League\" [ref=e239] hint=\"in:Attribution\"\n- link \"71\" [ref=e240]\n- link \"View more\" [ref=e24]\n- link \"Report an issue\" [ref=e40]\n- link \"Send a story\" [ref=e41]\n- link \"Why you can trust BBC News\" [ref=e42]\n- link \"Instagram\" [ref=e111]\n- link \"TikTok\" [ref=e112]\n- link \"Facebook\" [ref=e113]\n- link \"X\" [ref=e114]\n- heading \"Best of BBC iPlayer\" [level=2, ref=e11]\n- link \"Bringing cherished places back to life in breathtaking miniature\" [ref=e115]\n- link \"A festive comedy featuring Jason Bateman, Olivia Munn and Jennifer Aniston\" [ref=e116]\n- link \"Go on a magical Christmas visit to Longleat Safari Park\" [ref=e117]\n- link \"Don't miss the live Strictly Come Dancing final!\" [ref=e118]\n- link \"Home\" [ref=e43]\n- link \"News\" [ref=e44]\n- link \"Sport\" [ref=e45]\n- link \"Weather\" [ref=e46]\n- link \"iPlayer\" [ref=e47]\n- link \"Sounds\" [ref=e48]\n- link \"Bitesize\" [ref=e49]\n- link \"CBBC\" [ref=e50]\n- link \"CBeebies\" [ref=e51]\n- link \"Food\" [ref=e52]\n- link \"Terms of Use\" [ref=e53]\n- link \"About the BBC\" [ref=e54]\n- link \"Privacy Policy\" [ref=e55]\n- link \"Cookies\" [ref=e56]\n- link \"Accessibility Help\" [ref=e57]\n- link \"Parental Guidance\" [ref=e58]\n- link \"Contact the BBC\" [ref=e59]\n- link \"Make a complaint\" [ref=e60]\n- link \"Careers\" [ref=e61]\n- link \"BBC emails for you\" [ref=e62]\n- link \"Read about our approach to external linking.\" [ref=e25]"
+      },
+      {
+        "step": 1,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 42,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 2,
+        "tool": "observe",
+        "tokens": 5138,
+        "ms": 88,
+        "error": false,
+        "view": true,
+        "text": "- navigation \"BBC\" [ref=e2]\n  - link \"BBC Homepage\" [ref=e27]\n  - link \"Skip to content\" [ref=e185]\n  - link \"Accessibility Help\" [ref=e186]\n  - link \"Sign in\" [ref=e119]\n  - link \"Home\" [ref=e120]\n  - link \"News\" [ref=e121]\n  - link \"Sport\" [ref=e122]\n  - link \"Weather\" [ref=e123]\n  - link \"iPlayer\" [ref=e124]\n  - link \"Sounds\" [ref=e125]\n  - link \"Bitesize\" [ref=e126]\n  - button \"More menu\" [expanded=false, ref=e63]\n  - link \"Search BBC\" [ref=e64]\n- link \"BBC News\" [ref=e28]\n- navigation \"BBC News\" [ref=e16]\n  - link \"Home\" [ref=e187]\n  - link \"UK\" [ref=e188]\n  - link \"World\" [ref=e189]\n  - link \"Business\" [ref=e190]\n  - link \"Culture\" [ref=e191]\n  - link \"Politics\" [ref=e192]\n  - link \"Health\" [ref=e193]\n  - link \"Tech\" [ref=e194]\n  - link \"InDepth\" [ref=e195]\n  - link \"BBC Verify\" [ref=e196]\n  - link \"Climate\" [ref=e197]\n  - button \"More\" [expanded=false, ref=e65]\n  - link \"England\" [ref=e127]\n  - link \"N. Ireland\" [ref=e128]\n  - link \"Scotland\" [ref=e129]\n  - link \"Alba\" [ref=e130]\n  - link \"Wales\" [ref=e131]\n  - link \"Cymru\" [ref=e132]\n  - link \"Local News\" [ref=e133]\n  - link \"My News\" [ref=e134]\n- heading \"BBC News\" [level=1, ref=e17]\n- heading \"'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet for the first time\" [level=3, ref=e135]\n  - link \"'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet for the first time\" [ref=e198]\n- link \"UK\" [ref=e241] hint=\"in:Attribution\"\n- heading \"A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter. Video, 00:02:27\" [level=3, ref=e136]\n  - link \"A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter. Video, 00:02:27\" [ref=e199] hint=\"in:Attribution UK Posted 7 hours ago 7h 2:27\"\n- link \"UK\" [ref=e242] hint=\"in:Attribution\"\n- heading \"Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'\" [level=3, ref=e137]\n  - link \"Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'\" [ref=e200] hint=\"in:Attribution US & Canada Posted 30 minutes ago\"\n- link \"US & Canada\" [ref=e243] hint=\"in:Attribution\"\n- heading \"Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40\" [level=3, ref=e138]\n  - link \"Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40\" [ref=e201] hint=\"in:Attribution US & Canada Posted 3 hours ago 3h\"\n- link \"US & Canada\" [ref=e244] hint=\"in:Attribution\"\n- heading \"Social care failings in England enough to make blood boil, says government review\" [level=3, ref=e139]\n  - link \"Social care failings in England enough to make blood boil, says government review\" [ref=e202]\n- link \"Health\" [ref=e245] hint=\"in:Attribution\"\n- heading \"Some UK defence capabilities will soon be at lowest point, military chief warns\" [level=3, ref=e140]\n  - link \"Some UK defence capabilities will soon be at lowest point, military chief warns\" [ref=e203]\n- link \"UK\" [ref=e246] hint=\"in:Attribution\"\n- link \"1737\" [ref=e247]\n- heading \"Two men guilty of killing teenage girl in row over boy\" [level=3, ref=e141]\n  - link \"Two men guilty of killing teenage girl in row over boy\" [ref=e204]\n- link \"West Yorkshire\" [ref=e248]\n- heading \"Investment firm AJ Bell latest to be hit by suspected cyber-attack\" [level=3, ref=e142]\n  - link \"Investment firm AJ Bell latest to be hit by suspected cyber-attack\" [ref=e205]\n- link \"Business\" [ref=e249] hint=\"in:Attribution\"\n- heading \"UK electric vehicle sales target to be cut by government\" [level=3, ref=e143]\n  - link \"UK electric vehicle sales target to be cut by government\" [ref=e206] hint=\"in:Attribution Politics Posted 3 hours ago 3h\"\n- link \"Politics\" [ref=e250] hint=\"in:Attribution\"\n- heading \"Equality body says it will not take action against Greens over 'Zionism is racism' motion\" [level=3, ref=e144]\n  - link \"Equality body says it will not take action against Greens over 'Zionism is racism' motion\" [ref=e207]\n- heading \"Billionaire Warren Buffett leaves millions for longtime employees\" [level=3, ref=e145]\n  - link \"Billionaire Warren Buffett leaves millions for longtime employees\" [ref=e208] hint=\"in:Attribution US & Canada Posted 2 hours ago 2h\"\n- link \"US & Canada\" [ref=e251] hint=\"in:Attribution\"\n- heading \"Russia confirms Christmas and New Year ceasefires in Ukraine\" [level=3, ref=e146]\n  - link \"Russia confirms Christmas and New Year ceasefires in Ukraine\" [ref=e209]\n- link \"Europe\" [ref=e252]\n- link \"1176\" [ref=e253]\n- button \"Change my nation\" [expanded=false, ref=e18]\n- heading \"The video playlist\" [level=2, ref=e3]\n- button \"Previous\" [disabled, ref=e29]\n- button \"Next, 2 to 7 of 18\" [ref=e30]\n- listitem \"0:59What happened at G20? 00:00:59, play videoWhat happened at G20?\" [level=1, ref=e31] clickable [onclick]\n  - button \"What happened at G20? 00:00:59, play video Vladimir Putin\" [ref=e147]\n- listitem \"1:29Satellite images reveal scale of Serbia blast damage. 00:01:29, play videoSatellite images revea\" [level=1, ref=e32] clickable [onclick]\n  - button \"Satellite images reveal scale of Serbia blast damage. 00:01:29, play video The remains of the destroyed Prva Iskra explosives factory, in a BBC Verify branded border.\" [ref=e148]\n- listitem \"1:14How the rise in hybrid warfare is hitting the UK. 00:01:14, play videoHow the rise in hybrid war\" [level=1, ref=e33] clickable [onclick]\n  - button \"How the rise in hybrid warfare is hitting the UK. 00:01:14, play video An electricity pylon stands next to various residential apartment tower block buildings as a tipper truck passes along a London road.\" [ref=e149]\n- listitem \"1:42Joanne Young: 'I saw no red flags - this could happen to anybody' 00:01:42, play videoJoanne You\" [level=1, ref=e34] clickable [onclick]\n  - button \"Joanne Young: 'I saw no red flags - this could happen to anybody' 00:01:42, play video A woman with long, dark hair and a red top speaks to an interviewer off camera.\" [ref=e150]\n- listitem \"1:28Woman wins a shop rent-free for a year. 00:01:28, play videoWoman wins a shop rent-free for a ye\" [level=1, ref=e35] clickable [onclick]\n  - button \"Woman wins a shop rent-free for a year. 00:01:28, play video A brunette woman wearing a black t-shirt that says ‘personalised with Emily’, in one she wipes away a tear from her eye and in the second she’s smiling. \" [ref=e151]\n- listitem \"0:25Ed Miliband's awkward catch on US G20 trip. 00:00:25, play videoEd Miliband's awkward catch on U\" [level=1, ref=e36] clickable [onclick]\n  - button \"Ed Miliband's awkward catch on US G20 trip. 00:00:25, play video Ed Miliband catching an American football\" [ref=e152]\n- heading \"Want local stories right here?\" [level=2, ref=e37]\n- link \"Sign in\" [ref=e66]\n- link \"Register\" [ref=e67]\n- heading \"More to explore\" [level=2, ref=e4]\n- heading \"'Getting Cher is better than Elvis,' organisers say, as Glastonbury grows and stages move\" [level=3, ref=e68]\n  - link \"'Getting Cher is better than Elvis,' organisers say, as Glastonbury grows and stages move\" [ref=e153]\n- link \"Culture\" [ref=e215] hint=\"in:Attribution\"\n- heading \"'I got a £25 dessert for £2.87' - how to save on Christmas dinner with yellow sticker items\" [level=3, ref=e69]\n  - link \"'I got a £25 dessert for £2.87' - how to save on Christmas dinner with yellow sticker items\" [ref=e154]\n- link \"Business\" [ref=e216] hint=\"in:Attribution\"\n- heading \"Will the Nvidia scandal help rival chip makers?\" [level=3, ref=e70]\n  - link \"Will the Nvidia scandal help rival chip makers?\" [ref=e155]\n- link \"Technology\" [ref=e217]\n- heading \"'I felt cursed': How vocal struggles shaped SOAK's most personal record\" [level=3, ref=e71]\n  - link \"'I felt cursed': How vocal struggles shaped SOAK's most personal record\" [ref=e156]\n- link \"Northern Ireland\" [ref=e218]\n- heading \"The Papers: 'Burnham challenges Putin' and 'New war plan'\" [level=3, ref=e72]\n  - link \"The Papers: 'Burnham challenges Putin' and 'New war plan'\" [ref=e157]\n- heading \"A schoolboy killed a girl, then was declared insane. Her mum is suing for answers\" [level=3, ref=e73]\n  - link \"A schoolboy killed a girl, then was declared insane. Her mum is suing for answers\" [ref=e158]\n- link \"Asia\" [ref=e219] hint=\"in:Attribution\"\n- heading \"What a £100m rocket part gathering dust in Stevenage reveals about Europe's space dilemma\" [level=3, ref=e74]\n  - link \"What a £100m rocket part gathering dust in Stevenage reveals about Europe's space dilemma\" [ref=e159]\n- link \"BBC InDepth\" [ref=e220]\n- link \"224\" [ref=e221]\n- heading \"Tech Decoded newsletter\" [level=2, ref=e38]\n- link \"Sign up now\" [ref=e75]\n- heading \"Most watched\" [level=2, ref=e5]\n- link \"Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40\" [ref=e76] hint=\"in:1 1:40\"\n- link \"A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter. Video, 00:02:27\" [ref=e77] hint=\"in:2 2:27\"\n- link \"Watch: Eamonn Holmes funeral takes place in Belfast. Video, 00:01:21\" [ref=e78]\n- link \"Trade wars, real wars and the economics of the G20. Video, 00:03:33\" [ref=e79]\n- link \"Watch Joanne Young in BBC interview: 'I could have died' Video, 00:04:12\" [ref=e80]\n- heading \"Also in news\" [level=2, ref=e6]\n- heading \"Scores killed as earthquake strikes mountainous Chinese region. Video, 00:00:39\" [level=3, ref=e160]\n  - link \"Scores killed as earthquake strikes mountainous Chinese region. Video, 00:00:39\" [ref=e210]\n- link \"Asia\" [ref=e254] hint=\"in:Attribution\"\n- generic [ref=e255] clickable [cursor:pointer]\n- button \"Play Scores killed as earthquake strikes mountainous Chinese region\" [ref=e256]\n- heading \"Watch: Eamonn Holmes remembered as 'titan of broadcasting' at his funeral. Video, 00:01:21\" [level=3, ref=e81]\n  - link \"Watch: Eamonn Holmes remembered as 'titan of broadcasting' at his funeral. Video, 00:01:21\" [ref=e161]\n- link \"Culture\" [ref=e222] hint=\"in:Attribution\"\n- heading \"'No squeamishness' in grooming gangs inquiry, says chairwoman\" [level=3, ref=e82]\n  - link \"'No squeamishness' in grooming gangs inquiry, says chairwoman\" [ref=e162]\n- link \"UK\" [ref=e223] hint=\"in:Attribution\"\n- heading \"Israel's new cabinet approves inquiry into 7 October 2023 attack\" [level=3, ref=e83]\n  - link \"Israel's new cabinet approves inquiry into 7 October 2023 attack\" [ref=e163]\n- link \"Middle East\" [ref=e224]\n- heading \"BP agrees $3.6bn deal to exit North Sea after 60 years\" [level=3, ref=e84]\n  - link \"BP agrees $3.6bn deal to exit North Sea after 60 years\" [ref=e164]\n- link \"Business\" [ref=e225] hint=\"in:Attribution\"\n- link \"1652\" [ref=e226]\n- heading \"Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack\" [level=3, ref=e85]\n  - link \"Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack\" [ref=e165]\n- link \"US & Canada\" [ref=e227] hint=\"in:Attribution\"\n- heading \"Ukrainian man jailed for Islamophobic attacks on east London mosques\" [level=3, ref=e86]\n  - link \"Ukrainian man jailed for Islamophobic attacks on east London mosques\" [ref=e166]\n- link \"UK\" [ref=e228] hint=\"in:Attribution\"\n- heading \"Most read\" [level=2, ref=e7]\n- link \"Billionaire Warren Buffett leaves millions for longtime employees\" [ref=e87] hint=\"in:1\"\n- link \"Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'\" [ref=e88] hint=\"in:2\"\n- link \"Men guilty of killing girl stabbed by love rival\" [ref=e89]\n- link \"'Burnham challenges Putin' and 'New war plan'\" [ref=e90]\n- link \"UK electric vehicle sales target to be cut by government\" [ref=e91] hint=\"in:5\"\n- heading \"BBC News app\" [level=2, ref=e39]\n- link \"Download now\" [ref=e92]\n- heading \"BBC News on iPlayer and Sounds\" [level=2, ref=e8]\n  - link \"BBC News on iPlayer and Sounds\" [ref=e19]\n- heading \"Deadly Drinks: Who Killed Greta & Arno?\" [level=3, ref=e93]\n  - link \"Deadly Drinks: Who Killed Greta & Arno?\" [ref=e167]\n- button \"Watchlist Add Deadly Drinks: Who Killed Greta & Arno? to your Watchlist in iPlayer\" [expanded=false, ref=e211]\n- heading \"Joanne Young On Why She 'Didn't Want To Hide'\" [level=3, ref=e94]\n  - link \"Joanne Young On Why She 'Didn't Want To Hide'\" [ref=e168]\n- button \"Subscribe Add Newscast to My Sounds\" [expanded=false, ref=e212]\n- heading \"Panorama: High Street Heroes\" [level=3, ref=e95]\n  - link \"Panorama: High Street Heroes\" [ref=e169]\n- button \"Watchlist Add Panorama to your Watchlist in iPlayer\" [expanded=false, ref=e213]\n- heading \"Andy Burnham: My plan for 'taking back control'\" [level=3, ref=e96]\n  - link \"Andy Burnham: My plan for 'taking back control'\" [ref=e170]\n- button \"Subscribe Add Political Thinking with Nick Robinson to My Sounds\" [expanded=false, ref=e214]\n- link \"View more\" [ref=e20]\n- heading \"Elsewhere on the BBC\" [level=2, ref=e9]\n  - link \"Elsewhere on the BBC\" [ref=e21]\n- heading \"First look: It's beginning to look a lot like Traitors\" [level=3, ref=e97]\n  - link \"First look: It's beginning to look a lot like Traitors\" [ref=e171]\n- heading \"Actor Daisy May Cooper shares her Desert Island Discs\" [level=3, ref=e98]\n  - link \"Actor Daisy May Cooper shares her Desert Island Discs\" [ref=e172]\n- heading \"A Richard Curtis rom-com played out in the animal kingdom\" [level=3, ref=e99]\n  - link \"A Richard Curtis rom-com played out in the animal kingdom\" [ref=e173]\n- heading \"The godfather of all panel shows visits the New Wimbledon Theatre\" [level=3, ref=e100]\n  - link \"The godfather of all panel shows visits the New Wimbledon Theatre\" [ref=e174]\n- heading \"An injured police captain, a sunken village and a shocking find\" [level=3, ref=e101]\n  - link \"An injured police captain, a sunken village and a shocking find\" [ref=e175]\n- heading \"Heart and Soul: The man who climbed Everest without legs\" [level=3, ref=e102]\n  - link \"Heart and Soul: The man who climbed Everest without legs\" [ref=e176]\n- heading \"What's the story behind Britain's love of pantomime?\" [level=3, ref=e103]\n  - link \"What's the story behind Britain's love of pantomime?\" [ref=e177]\n- link \"View more\" [ref=e22]\n- heading \"Sport\" [level=2, ref=e10]\n  - link \"Sport\" [ref=e23]\n- heading \"A 'weird' and 'chaotic' Premier League - low quality or harder than ever?\" [level=3, ref=e104]\n  - link \"A 'weird' and 'chaotic' Premier League - low quality or harder than ever?\" [ref=e178]\n- link \"Premier League\" [ref=e229] hint=\"in:Attribution\"\n- link \"240\" [ref=e230]\n- heading \"De Zerbi's January dilemma as Tottenham striker problems laid bare\" [level=3, ref=e105]\n  - link \"De Zerbi's January dilemma as Tottenham striker problems laid bare\" [ref=e179]\n- link \"Tottenham\" [ref=e231]\n- link \"67\" [ref=e232]\n- heading \"Hull punish Spurs' early errors to extend unbeaten run. Video, 00:09:38\" [level=3, ref=e106]\n  - link \"Hull punish Spurs' early errors to extend unbeaten run. Video, 00:09:38\" [ref=e180]\n- link \"Premier League\" [ref=e233] hint=\"in:Attribution\"\n- heading \"Fury does not need to fight anymore - Warren\" [level=3, ref=e107]\n  - link \"Fury does not need to fight anymore - Warren\" [ref=e181]\n- link \"Boxing\" [ref=e234]\n- link \"638\" [ref=e235]\n- heading \"Former winners Smith and Cross progress to second round\" [level=3, ref=e108]\n  - link \"Former winners Smith and Cross progress to second round\" [ref=e182]\n- link \"Sport\" [ref=e236] hint=\"in:Attribution\"\n- link \"5\" [ref=e237]\n- heading \"Lack of response to Tarling death unbearable, says father\" [level=3, ref=e109]\n  - link \"Lack of response to Tarling death unbearable, says father\" [ref=e183]\n- link \"Cycling\" [ref=e238]\n- heading \"Who has made Troy's Premier League team of the week?\" [level=3, ref=e110]\n  - link \"Who has made Troy's Premier League team of the week?\" [ref=e184]\n- link \"Premier League\" [ref=e239] hint=\"in:Attribution\"\n- link \"71\" [ref=e240]\n- link \"View more\" [ref=e24]\n- link \"Report an issue\" [ref=e40]\n- link \"Send a story\" [ref=e41]\n- link \"Why you can trust BBC News\" [ref=e42]\n- link \"Instagram\" [ref=e111]\n- link \"TikTok\" [ref=e112]\n- link \"Facebook\" [ref=e113]\n- link \"X\" [ref=e114]\n- heading \"Best of BBC iPlayer\" [level=2, ref=e11]\n- link \"Bringing cherished places back to life in breathtaking miniature\" [ref=e115]\n- link \"A festive comedy featuring Jason Bateman, Olivia Munn and Jennifer Aniston\" [ref=e116]\n- link \"Go on a magical Christmas visit to Longleat Safari Park\" [ref=e117]\n- link \"Don't miss the live Strictly Come Dancing final!\" [ref=e118]\n- link \"Home\" [ref=e43]\n- link \"News\" [ref=e44]\n- link \"Sport\" [ref=e45]\n- link \"Weather\" [ref=e46]\n- link \"iPlayer\" [ref=e47]\n- link \"Sounds\" [ref=e48]\n- link \"Bitesize\" [ref=e49]\n- link \"CBBC\" [ref=e50]\n- link \"CBeebies\" [ref=e51]\n- link \"Food\" [ref=e52]\n- link \"Terms of Use\" [ref=e53]\n- link \"About the BBC\" [ref=e54]\n- link \"Privacy Policy\" [ref=e55]\n- link \"Cookies\" [ref=e56]\n- link \"Accessibility Help\" [ref=e57]\n- link \"Parental Guidance\" [ref=e58]\n- link \"Contact the BBC\" [ref=e59]\n- link \"Make a complaint\" [ref=e60]\n- link \"Careers\" [ref=e61]\n- link \"BBC emails for you\" [ref=e62]\n- link \"Read about our approach to external linking.\" [ref=e25]"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 5138,
+        "ms": 72,
+        "error": false,
+        "view": true,
+        "text": "- navigation \"BBC\" [ref=e2]\n  - link \"BBC Homepage\" [ref=e27]\n  - link \"Skip to content\" [ref=e185]\n  - link \"Accessibility Help\" [ref=e186]\n  - link \"Sign in\" [ref=e119]\n  - link \"Home\" [ref=e120]\n  - link \"News\" [ref=e121]\n  - link \"Sport\" [ref=e122]\n  - link \"Weather\" [ref=e123]\n  - link \"iPlayer\" [ref=e124]\n  - link \"Sounds\" [ref=e125]\n  - link \"Bitesize\" [ref=e126]\n  - button \"More menu\" [expanded=false, ref=e63]\n  - link \"Search BBC\" [ref=e64]\n- link \"BBC News\" [ref=e28]\n- navigation \"BBC News\" [ref=e16]\n  - link \"Home\" [ref=e187]\n  - link \"UK\" [ref=e188]\n  - link \"World\" [ref=e189]\n  - link \"Business\" [ref=e190]\n  - link \"Culture\" [ref=e191]\n  - link \"Politics\" [ref=e192]\n  - link \"Health\" [ref=e193]\n  - link \"Tech\" [ref=e194]\n  - link \"InDepth\" [ref=e195]\n  - link \"BBC Verify\" [ref=e196]\n  - link \"Climate\" [ref=e197]\n  - button \"More\" [expanded=false, ref=e65]\n  - link \"England\" [ref=e127]\n  - link \"N. Ireland\" [ref=e128]\n  - link \"Scotland\" [ref=e129]\n  - link \"Alba\" [ref=e130]\n  - link \"Wales\" [ref=e131]\n  - link \"Cymru\" [ref=e132]\n  - link \"Local News\" [ref=e133]\n  - link \"My News\" [ref=e134]\n- heading \"BBC News\" [level=1, ref=e17]\n- heading \"'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet for the first time\" [level=3, ref=e135]\n  - link \"'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet for the first time\" [ref=e198]\n- link \"UK\" [ref=e241] hint=\"in:Attribution\"\n- heading \"A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter. Video, 00:02:27\" [level=3, ref=e136]\n  - link \"A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter. Video, 00:02:27\" [ref=e199] hint=\"in:Attribution UK Posted 7 hours ago 7h 2:27\"\n- link \"UK\" [ref=e242] hint=\"in:Attribution\"\n- heading \"Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'\" [level=3, ref=e137]\n  - link \"Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'\" [ref=e200] hint=\"in:Attribution US & Canada Posted 30 minutes ago\"\n- link \"US & Canada\" [ref=e243] hint=\"in:Attribution\"\n- heading \"Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40\" [level=3, ref=e138]\n  - link \"Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40\" [ref=e201] hint=\"in:Attribution US & Canada Posted 3 hours ago 3h\"\n- link \"US & Canada\" [ref=e244] hint=\"in:Attribution\"\n- heading \"Social care failings in England enough to make blood boil, says government review\" [level=3, ref=e139]\n  - link \"Social care failings in England enough to make blood boil, says government review\" [ref=e202]\n- link \"Health\" [ref=e245] hint=\"in:Attribution\"\n- heading \"Some UK defence capabilities will soon be at lowest point, military chief warns\" [level=3, ref=e140]\n  - link \"Some UK defence capabilities will soon be at lowest point, military chief warns\" [ref=e203]\n- link \"UK\" [ref=e246] hint=\"in:Attribution\"\n- link \"1737\" [ref=e247]\n- heading \"Two men guilty of killing teenage girl in row over boy\" [level=3, ref=e141]\n  - link \"Two men guilty of killing teenage girl in row over boy\" [ref=e204]\n- link \"West Yorkshire\" [ref=e248]\n- heading \"Investment firm AJ Bell latest to be hit by suspected cyber-attack\" [level=3, ref=e142]\n  - link \"Investment firm AJ Bell latest to be hit by suspected cyber-attack\" [ref=e205]\n- link \"Business\" [ref=e249] hint=\"in:Attribution\"\n- heading \"UK electric vehicle sales target to be cut by government\" [level=3, ref=e143]\n  - link \"UK electric vehicle sales target to be cut by government\" [ref=e206] hint=\"in:Attribution Politics Posted 3 hours ago 3h\"\n- link \"Politics\" [ref=e250] hint=\"in:Attribution\"\n- heading \"Equality body says it will not take action against Greens over 'Zionism is racism' motion\" [level=3, ref=e144]\n  - link \"Equality body says it will not take action against Greens over 'Zionism is racism' motion\" [ref=e207]\n- heading \"Billionaire Warren Buffett leaves millions for longtime employees\" [level=3, ref=e145]\n  - link \"Billionaire Warren Buffett leaves millions for longtime employees\" [ref=e208] hint=\"in:Attribution US & Canada Posted 2 hours ago 2h\"\n- link \"US & Canada\" [ref=e251] hint=\"in:Attribution\"\n- heading \"Russia confirms Christmas and New Year ceasefires in Ukraine\" [level=3, ref=e146]\n  - link \"Russia confirms Christmas and New Year ceasefires in Ukraine\" [ref=e209]\n- link \"Europe\" [ref=e252]\n- link \"1176\" [ref=e253]\n- button \"Change my nation\" [expanded=false, ref=e18]\n- heading \"The video playlist\" [level=2, ref=e3]\n- button \"Previous\" [disabled, ref=e29]\n- button \"Next, 2 to 7 of 18\" [ref=e30]\n- listitem \"0:59What happened at G20? 00:00:59, play videoWhat happened at G20?\" [level=1, ref=e31] clickable [onclick]\n  - button \"What happened at G20? 00:00:59, play video Vladimir Putin\" [ref=e147]\n- listitem \"1:29Satellite images reveal scale of Serbia blast damage. 00:01:29, play videoSatellite images revea\" [level=1, ref=e32] clickable [onclick]\n  - button \"Satellite images reveal scale of Serbia blast damage. 00:01:29, play video The remains of the destroyed Prva Iskra explosives factory, in a BBC Verify branded border.\" [ref=e148]\n- listitem \"1:14How the rise in hybrid warfare is hitting the UK. 00:01:14, play videoHow the rise in hybrid war\" [level=1, ref=e33] clickable [onclick]\n  - button \"How the rise in hybrid warfare is hitting the UK. 00:01:14, play video An electricity pylon stands next to various residential apartment tower block buildings as a tipper truck passes along a London road.\" [ref=e149]\n- listitem \"1:42Joanne Young: 'I saw no red flags - this could happen to anybody' 00:01:42, play videoJoanne You\" [level=1, ref=e34] clickable [onclick]\n  - button \"Joanne Young: 'I saw no red flags - this could happen to anybody' 00:01:42, play video A woman with long, dark hair and a red top speaks to an interviewer off camera.\" [ref=e150]\n- listitem \"1:28Woman wins a shop rent-free for a year. 00:01:28, play videoWoman wins a shop rent-free for a ye\" [level=1, ref=e35] clickable [onclick]\n  - button \"Woman wins a shop rent-free for a year. 00:01:28, play video A brunette woman wearing a black t-shirt that says ‘personalised with Emily’, in one she wipes away a tear from her eye and in the second she’s smiling. \" [ref=e151]\n- listitem \"0:25Ed Miliband's awkward catch on US G20 trip. 00:00:25, play videoEd Miliband's awkward catch on U\" [level=1, ref=e36] clickable [onclick]\n  - button \"Ed Miliband's awkward catch on US G20 trip. 00:00:25, play video Ed Miliband catching an American football\" [ref=e152]\n- heading \"Want local stories right here?\" [level=2, ref=e37]\n- link \"Sign in\" [ref=e66]\n- link \"Register\" [ref=e67]\n- heading \"More to explore\" [level=2, ref=e4]\n- heading \"'Getting Cher is better than Elvis,' organisers say, as Glastonbury grows and stages move\" [level=3, ref=e68]\n  - link \"'Getting Cher is better than Elvis,' organisers say, as Glastonbury grows and stages move\" [ref=e153]\n- link \"Culture\" [ref=e215] hint=\"in:Attribution\"\n- heading \"'I got a £25 dessert for £2.87' - how to save on Christmas dinner with yellow sticker items\" [level=3, ref=e69]\n  - link \"'I got a £25 dessert for £2.87' - how to save on Christmas dinner with yellow sticker items\" [ref=e154]\n- link \"Business\" [ref=e216] hint=\"in:Attribution\"\n- heading \"Will the Nvidia scandal help rival chip makers?\" [level=3, ref=e70]\n  - link \"Will the Nvidia scandal help rival chip makers?\" [ref=e155]\n- link \"Technology\" [ref=e217]\n- heading \"'I felt cursed': How vocal struggles shaped SOAK's most personal record\" [level=3, ref=e71]\n  - link \"'I felt cursed': How vocal struggles shaped SOAK's most personal record\" [ref=e156]\n- link \"Northern Ireland\" [ref=e218]\n- heading \"The Papers: 'Burnham challenges Putin' and 'New war plan'\" [level=3, ref=e72]\n  - link \"The Papers: 'Burnham challenges Putin' and 'New war plan'\" [ref=e157]\n- heading \"A schoolboy killed a girl, then was declared insane. Her mum is suing for answers\" [level=3, ref=e73]\n  - link \"A schoolboy killed a girl, then was declared insane. Her mum is suing for answers\" [ref=e158]\n- link \"Asia\" [ref=e219] hint=\"in:Attribution\"\n- heading \"What a £100m rocket part gathering dust in Stevenage reveals about Europe's space dilemma\" [level=3, ref=e74]\n  - link \"What a £100m rocket part gathering dust in Stevenage reveals about Europe's space dilemma\" [ref=e159]\n- link \"BBC InDepth\" [ref=e220]\n- link \"224\" [ref=e221]\n- heading \"Tech Decoded newsletter\" [level=2, ref=e38]\n- link \"Sign up now\" [ref=e75]\n- heading \"Most watched\" [level=2, ref=e5]\n- link \"Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40\" [ref=e76] hint=\"in:1 1:40\"\n- link \"A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter. Video, 00:02:27\" [ref=e77] hint=\"in:2 2:27\"\n- link \"Watch: Eamonn Holmes funeral takes place in Belfast. Video, 00:01:21\" [ref=e78]\n- link \"Trade wars, real wars and the economics of the G20. Video, 00:03:33\" [ref=e79]\n- link \"Watch Joanne Young in BBC interview: 'I could have died' Video, 00:04:12\" [ref=e80]\n- heading \"Also in news\" [level=2, ref=e6]\n- heading \"Scores killed as earthquake strikes mountainous Chinese region. Video, 00:00:39\" [level=3, ref=e160]\n  - link \"Scores killed as earthquake strikes mountainous Chinese region. Video, 00:00:39\" [ref=e210]\n- link \"Asia\" [ref=e254] hint=\"in:Attribution\"\n- generic [ref=e255] clickable [cursor:pointer]\n- button \"Play Scores killed as earthquake strikes mountainous Chinese region\" [ref=e256]\n- heading \"Watch: Eamonn Holmes remembered as 'titan of broadcasting' at his funeral. Video, 00:01:21\" [level=3, ref=e81]\n  - link \"Watch: Eamonn Holmes remembered as 'titan of broadcasting' at his funeral. Video, 00:01:21\" [ref=e161]\n- link \"Culture\" [ref=e222] hint=\"in:Attribution\"\n- heading \"'No squeamishness' in grooming gangs inquiry, says chairwoman\" [level=3, ref=e82]\n  - link \"'No squeamishness' in grooming gangs inquiry, says chairwoman\" [ref=e162]\n- link \"UK\" [ref=e223] hint=\"in:Attribution\"\n- heading \"Israel's new cabinet approves inquiry into 7 October 2023 attack\" [level=3, ref=e83]\n  - link \"Israel's new cabinet approves inquiry into 7 October 2023 attack\" [ref=e163]\n- link \"Middle East\" [ref=e224]\n- heading \"BP agrees $3.6bn deal to exit North Sea after 60 years\" [level=3, ref=e84]\n  - link \"BP agrees $3.6bn deal to exit North Sea after 60 years\" [ref=e164]\n- link \"Business\" [ref=e225] hint=\"in:Attribution\"\n- link \"1652\" [ref=e226]\n- heading \"Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack\" [level=3, ref=e85]\n  - link \"Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack\" [ref=e165]\n- link \"US & Canada\" [ref=e227] hint=\"in:Attribution\"\n- heading \"Ukrainian man jailed for Islamophobic attacks on east London mosques\" [level=3, ref=e86]\n  - link \"Ukrainian man jailed for Islamophobic attacks on east London mosques\" [ref=e166]\n- link \"UK\" [ref=e228] hint=\"in:Attribution\"\n- heading \"Most read\" [level=2, ref=e7]\n- link \"Billionaire Warren Buffett leaves millions for longtime employees\" [ref=e87] hint=\"in:1\"\n- link \"Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'\" [ref=e88] hint=\"in:2\"\n- link \"Men guilty of killing girl stabbed by love rival\" [ref=e89]\n- link \"'Burnham challenges Putin' and 'New war plan'\" [ref=e90]\n- link \"UK electric vehicle sales target to be cut by government\" [ref=e91] hint=\"in:5\"\n- heading \"BBC News app\" [level=2, ref=e39]\n- link \"Download now\" [ref=e92]\n- heading \"BBC News on iPlayer and Sounds\" [level=2, ref=e8]\n  - link \"BBC News on iPlayer and Sounds\" [ref=e19]\n- heading \"Deadly Drinks: Who Killed Greta & Arno?\" [level=3, ref=e93]\n  - link \"Deadly Drinks: Who Killed Greta & Arno?\" [ref=e167]\n- button \"Watchlist Add Deadly Drinks: Who Killed Greta & Arno? to your Watchlist in iPlayer\" [expanded=false, ref=e211]\n- heading \"Joanne Young On Why She 'Didn't Want To Hide'\" [level=3, ref=e94]\n  - link \"Joanne Young On Why She 'Didn't Want To Hide'\" [ref=e168]\n- button \"Subscribe Add Newscast to My Sounds\" [expanded=false, ref=e212]\n- heading \"Panorama: High Street Heroes\" [level=3, ref=e95]\n  - link \"Panorama: High Street Heroes\" [ref=e169]\n- button \"Watchlist Add Panorama to your Watchlist in iPlayer\" [expanded=false, ref=e213]\n- heading \"Andy Burnham: My plan for 'taking back control'\" [level=3, ref=e96]\n  - link \"Andy Burnham: My plan for 'taking back control'\" [ref=e170]\n- button \"Subscribe Add Political Thinking with Nick Robinson to My Sounds\" [expanded=false, ref=e214]\n- link \"View more\" [ref=e20]\n- heading \"Elsewhere on the BBC\" [level=2, ref=e9]\n  - link \"Elsewhere on the BBC\" [ref=e21]\n- heading \"First look: It's beginning to look a lot like Traitors\" [level=3, ref=e97]\n  - link \"First look: It's beginning to look a lot like Traitors\" [ref=e171]\n- heading \"Actor Daisy May Cooper shares her Desert Island Discs\" [level=3, ref=e98]\n  - link \"Actor Daisy May Cooper shares her Desert Island Discs\" [ref=e172]\n- heading \"A Richard Curtis rom-com played out in the animal kingdom\" [level=3, ref=e99]\n  - link \"A Richard Curtis rom-com played out in the animal kingdom\" [ref=e173]\n- heading \"The godfather of all panel shows visits the New Wimbledon Theatre\" [level=3, ref=e100]\n  - link \"The godfather of all panel shows visits the New Wimbledon Theatre\" [ref=e174]\n- heading \"An injured police captain, a sunken village and a shocking find\" [level=3, ref=e101]\n  - link \"An injured police captain, a sunken village and a shocking find\" [ref=e175]\n- heading \"Heart and Soul: The man who climbed Everest without legs\" [level=3, ref=e102]\n  - link \"Heart and Soul: The man who climbed Everest without legs\" [ref=e176]\n- heading \"What's the story behind Britain's love of pantomime?\" [level=3, ref=e103]\n  - link \"What's the story behind Britain's love of pantomime?\" [ref=e177]\n- link \"View more\" [ref=e22]\n- heading \"Sport\" [level=2, ref=e10]\n  - link \"Sport\" [ref=e23]\n- heading \"A 'weird' and 'chaotic' Premier League - low quality or harder than ever?\" [level=3, ref=e104]\n  - link \"A 'weird' and 'chaotic' Premier League - low quality or harder than ever?\" [ref=e178]\n- link \"Premier League\" [ref=e229] hint=\"in:Attribution\"\n- link \"240\" [ref=e230]\n- heading \"De Zerbi's January dilemma as Tottenham striker problems laid bare\" [level=3, ref=e105]\n  - link \"De Zerbi's January dilemma as Tottenham striker problems laid bare\" [ref=e179]\n- link \"Tottenham\" [ref=e231]\n- link \"67\" [ref=e232]\n- heading \"Hull punish Spurs' early errors to extend unbeaten run. Video, 00:09:38\" [level=3, ref=e106]\n  - link \"Hull punish Spurs' early errors to extend unbeaten run. Video, 00:09:38\" [ref=e180]\n- link \"Premier League\" [ref=e233] hint=\"in:Attribution\"\n- heading \"Fury does not need to fight anymore - Warren\" [level=3, ref=e107]\n  - link \"Fury does not need to fight anymore - Warren\" [ref=e181]\n- link \"Boxing\" [ref=e234]\n- link \"638\" [ref=e235]\n- heading \"Former winners Smith and Cross progress to second round\" [level=3, ref=e108]\n  - link \"Former winners Smith and Cross progress to second round\" [ref=e182]\n- link \"Sport\" [ref=e236] hint=\"in:Attribution\"\n- link \"5\" [ref=e237]\n- heading \"Lack of response to Tarling death unbearable, says father\" [level=3, ref=e109]\n  - link \"Lack of response to Tarling death unbearable, says father\" [ref=e183]\n- link \"Cycling\" [ref=e238]\n- heading \"Who has made Troy's Premier League team of the week?\" [level=3, ref=e110]\n  - link \"Who has made Troy's Premier League team of the week?\" [ref=e184]\n- link \"Premier League\" [ref=e239] hint=\"in:Attribution\"\n- link \"71\" [ref=e240]\n- link \"View more\" [ref=e24]\n- link \"Report an issue\" [ref=e40]\n- link \"Send a story\" [ref=e41]\n- link \"Why you can trust BBC News\" [ref=e42]\n- link \"Instagram\" [ref=e111]\n- link \"TikTok\" [ref=e112]\n- link \"Facebook\" [ref=e113]\n- link \"X\" [ref=e114]\n- heading \"Best of BBC iPlayer\" [level=2, ref=e11]\n- link \"Bringing cherished places back to life in breathtaking miniature\" [ref=e115]\n- link \"A festive comedy featuring Jason Bateman, Olivia Munn and Jennifer Aniston\" [ref=e116]\n- link \"Go on a magical Christmas visit to Longleat Safari Park\" [ref=e117]\n- link \"Don't miss the live Strictly Come Dancing final!\" [ref=e118]\n- link \"Home\" [ref=e43]\n- link \"News\" [ref=e44]\n- link \"Sport\" [ref=e45]\n- link \"Weather\" [ref=e46]\n- link \"iPlayer\" [ref=e47]\n- link \"Sounds\" [ref=e48]\n- link \"Bitesize\" [ref=e49]\n- link \"CBBC\" [ref=e50]\n- link \"CBeebies\" [ref=e51]\n- link \"Food\" [ref=e52]\n- link \"Terms of Use\" [ref=e53]\n- link \"About the BBC\" [ref=e54]\n- link \"Privacy Policy\" [ref=e55]\n- link \"Cookies\" [ref=e56]\n- link \"Accessibility Help\" [ref=e57]\n- link \"Parental Guidance\" [ref=e58]\n- link \"Contact the BBC\" [ref=e59]\n- link \"Make a complaint\" [ref=e60]\n- link \"Careers\" [ref=e61]\n- link \"BBC emails for you\" [ref=e62]\n- link \"Read about our approach to external linking.\" [ref=e25]"
+      },
+      {
+        "step": 4,
+        "tool": "click",
+        "tokens": 51,
+        "ms": 16,
+        "error": true,
+        "view": false,
+        "text": "✗ Element '@e198' is covered by <::after> at its click point, so the input would land on that element instead. Dismiss or interact with the covering element first (it is often a dialog, banner, or sticky header)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "coverage": {
+    "firstLook": 107,
+    "served": [
+      {
+        "url": "https://the-internet.herokuapp.com/checkboxes",
+        "title": "The Internet"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Checkboxes",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "role": "checkbox"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "role": "checkbox",
+          "nth": 1
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Elemental Selenium"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 107,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 107,
+        "ms": 1354,
+        "error": false,
+        "view": true,
+        "text": "session_id: 5P6opG2a9b3NPIHz\nurl: https://the-internet.herokuapp.com/checkboxes\ntitle: The Internet\n\n[26] link \"The Internet: home\"\n  heading \"Checkboxes\"\n[36] checkbox \"\"\n  text \"checkbox 1\"\n[38] checkbox \"\" checked\n  text \"checkbox 2\"\n  text \"Powered by\"\n[44] link \"Elemental Selenium\"\n  text \"and\"\n[45] link \"Sauce Labs\""
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 106
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 105
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "navigate",
+        "ok": true,
+        "note": "",
+        "tokens": 89
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 91
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://elementalselenium.com/",
+      "https://the-internet.herokuapp.com/dropdown",
+      "about:blank"
+    ],
+    "tokens": 494,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 103,
+        "ms": 1305,
+        "error": false,
+        "view": true,
+        "text": "session_id: P14uHB226d1NXwcV\nurl: https://the-internet.herokuapp.com/checkboxes\ntitle: The Internet\n\n[26] link \"The Internet: home\"\n  heading \"Checkboxes\"\n[36] checkbox \"\"\n  text \"checkbox 1\"\n[38] checkbox \"\" checked\n  text \"checkbox 2\"\n  text \"Powered by\"\n[44] link \"Elemental Selenium\"\n  text \"and\"\n[45] link \"Sauce Labs\""
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 106,
+        "ms": 450,
+        "error": false,
+        "view": true,
+        "text": "session_id: P14uHB226d1NXwcV\nurl: https://the-internet.herokuapp.com/checkboxes\ntitle: The Internet\n\n[26] link \"The Internet: home\"\n  heading \"Checkboxes\"\n[36] checkbox \"\" focused checked\n  text \"checkbox 1\"\n[38] checkbox \"\" checked\n  text \"checkbox 2\"\n  text \"Powered by\"\n[44] link \"Elemental Selenium\"\n  text \"and\"\n[45] link \"Sauce Labs\""
+      },
+      {
+        "step": 5,
+        "tool": "click",
+        "tokens": 105,
+        "ms": 462,
+        "error": false,
+        "view": true,
+        "text": "session_id: P14uHB226d1NXwcV\nurl: https://the-internet.herokuapp.com/checkboxes\ntitle: The Internet\n\n[26] link \"The Internet: home\"\n  heading \"Checkboxes\"\n[36] checkbox \"\" checked\n  text \"checkbox 1\"\n[38] checkbox \"\" focused\n  text \"checkbox 2\"\n  text \"Powered by\"\n[44] link \"Elemental Selenium\"\n  text \"and\"\n[45] link \"Sauce Labs\""
+      },
+      {
+        "step": 7,
+        "tool": "navigate",
+        "tokens": 89,
+        "ms": 378,
+        "error": false,
+        "view": true,
+        "text": "session_id: P14uHB226d1NXwcV\nurl: https://the-internet.herokuapp.com/dropdown\ntitle: The Internet\n\n[78] link \"The Internet: home\"\n  heading \"Dropdown List\"\n[55] combobox \"\" value=\"Please select an option\"\n  text \"Powered by\"\n[108] link \"Elemental Selenium\"\n  text \"and\"\n[109] link \"Sauce Labs\""
+      },
+      {
+        "step": 9,
+        "tool": "click",
+        "tokens": 91,
+        "ms": 444,
+        "error": false,
+        "view": true,
+        "text": "session_id: P14uHB226d1NXwcV\nurl: https://the-internet.herokuapp.com/dropdown\ntitle: The Internet\n\n[78] link \"The Internet: home\"\n  heading \"Dropdown List\"\n[55] combobox \"\" value=\"Please select an option\"\n  text \"Powered by\"\n[108] link \"Elemental Selenium\" focused\n  text \"and\"\n[109] link \"Sauce Labs\""
+      }
+    ]
+  }
+}

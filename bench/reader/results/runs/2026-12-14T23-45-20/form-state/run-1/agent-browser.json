@@ -1,0 +1,210 @@
+{
+  "coverage": {
+    "firstLook": 195,
+    "served": [
+      {
+        "url": "https://the-internet.herokuapp.com/checkboxes",
+        "title": "The Internet"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Checkboxes",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "role": "checkbox"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "role": "checkbox",
+          "nth": 1
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Elemental Selenium"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 195,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 15,
+        "ms": 1744,
+        "error": false,
+        "view": false,
+        "text": "✓ The Internet\n  https://the-internet.herokuapp.com/checkboxes"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 180,
+        "ms": 18,
+        "error": false,
+        "view": true,
+        "text": "- generic\n  - link \"Skip to content\" [ref=e1]\n  - link \"The Internet: home\" [ref=e2]\n    - StaticText \"The Internet\"\n    - StaticText \"powered by Sauce Labs\"\n  - region \"Messages\" [ref=e3]\n  - main\n    - heading \"Checkboxes\" [level=3, ref=e4]\n    - form\n      - checkbox [checked=false, ref=e5]\n      - StaticText \" checkbox 1\"\n      - LineBreak \"\\n\"\n      - checkbox [checked=true, ref=e6]\n      - StaticText \" checkbox 2\"\n  - contentinfo\n    - generic\n      - StaticText \"Powered by \"\n      - link \"Elemental Selenium\" [ref=e7]\n      - StaticText \" and \"\n      - link \"Sauce Labs\" [ref=e8]"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 180
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 180
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 180
+      },
+      {
+        "step": "navigate",
+        "ok": true,
+        "note": "",
+        "tokens": 14
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 200
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://elementalselenium.com/",
+      "https://the-internet.herokuapp.com/dropdown"
+    ],
+    "tokens": 775,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 15,
+        "ms": 2029,
+        "error": false,
+        "view": false,
+        "text": "✓ The Internet\n  https://the-internet.herokuapp.com/checkboxes"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 180,
+        "ms": 18,
+        "error": false,
+        "view": true,
+        "text": "- generic\n  - link \"Skip to content\" [ref=e1]\n  - link \"The Internet: home\" [ref=e2]\n    - StaticText \"The Internet\"\n    - StaticText \"powered by Sauce Labs\"\n  - region \"Messages\" [ref=e3]\n  - main\n    - heading \"Checkboxes\" [level=3, ref=e4]\n    - form\n      - checkbox [checked=false, ref=e5]\n      - StaticText \" checkbox 1\"\n      - LineBreak \"\\n\"\n      - checkbox [checked=true, ref=e6]\n      - StaticText \" checkbox 2\"\n  - contentinfo\n    - generic\n      - StaticText \"Powered by \"\n      - link \"Elemental Selenium\" [ref=e7]\n      - StaticText \" and \"\n      - link \"Sauce Labs\" [ref=e8]"
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 13,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 180,
+        "ms": 11,
+        "error": false,
+        "view": true,
+        "text": "- generic\n  - link \"Skip to content\" [ref=e1]\n  - link \"The Internet: home\" [ref=e2]\n    - StaticText \"The Internet\"\n    - StaticText \"powered by Sauce Labs\"\n  - region \"Messages\" [ref=e3]\n  - main\n    - heading \"Checkboxes\" [level=3, ref=e4]\n    - form\n      - checkbox [checked=true, ref=e5]\n      - StaticText \" checkbox 1\"\n      - LineBreak \"\\n\"\n      - checkbox [checked=true, ref=e6]\n      - StaticText \" checkbox 2\"\n  - contentinfo\n    - generic\n      - StaticText \"Powered by \"\n      - link \"Elemental Selenium\" [ref=e7]\n      - StaticText \" and \"\n      - link \"Sauce Labs\" [ref=e8]"
+      },
+      {
+        "step": 5,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 13,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 6,
+        "tool": "observe",
+        "tokens": 180,
+        "ms": 11,
+        "error": false,
+        "view": true,
+        "text": "- generic\n  - link \"Skip to content\" [ref=e1]\n  - link \"The Internet: home\" [ref=e2]\n    - StaticText \"The Internet\"\n    - StaticText \"powered by Sauce Labs\"\n  - region \"Messages\" [ref=e3]\n  - main\n    - heading \"Checkboxes\" [level=3, ref=e4]\n    - form\n      - checkbox [checked=true, ref=e5]\n      - StaticText \" checkbox 1\"\n      - LineBreak \"\\n\"\n      - checkbox [checked=false, ref=e6]\n      - StaticText \" checkbox 2\"\n  - contentinfo\n    - generic\n      - StaticText \"Powered by \"\n      - link \"Elemental Selenium\" [ref=e7]\n      - StaticText \" and \"\n      - link \"Sauce Labs\" [ref=e8]"
+      },
+      {
+        "step": 7,
+        "tool": "navigate",
+        "tokens": 14,
+        "ms": 126,
+        "error": false,
+        "view": false,
+        "text": "✓ The Internet\n  https://the-internet.herokuapp.com/dropdown"
+      },
+      {
+        "step": 8,
+        "tool": "observe",
+        "tokens": 200,
+        "ms": 10,
+        "error": false,
+        "view": true,
+        "text": "- generic\n  - link \"Skip to content\" [ref=e9]\n  - link \"The Internet: home\" [ref=e10]\n    - StaticText \"The Internet\"\n    - StaticText \"powered by Sauce Labs\"\n  - region \"Messages\" [ref=e11]\n  - main\n    - heading \"Dropdown List\" [level=3, ref=e12]\n    - combobox [expanded=false, ref=e13] hint=\"id:dropdown\": Please select an option\n      - MenuListPopup\n        - option \"Please select an option\" [disabled, ref=e14]\n        - option \"Option 1\" [ref=e15]\n        - option \"Option 2\" [ref=e16]\n  - contentinfo\n    - generic\n      - StaticText \"Powered by \"\n      - link \"Elemental Selenium\" [ref=e17]\n      - StaticText \" and \"\n      - link \"Sauce Labs\" [ref=e18]"
+      },
+      {
+        "step": 9,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 148,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      }
+    ]
+  }
+}

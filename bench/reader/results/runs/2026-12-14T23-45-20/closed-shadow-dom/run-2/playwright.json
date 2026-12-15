@@ -1,0 +1,114 @@
+{
+  "coverage": {
+    "firstLook": 206,
+    "served": [
+      {
+        "url": "http://127.0.0.1:46601/parcel.html",
+        "title": "Your delivery"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Order #4471",
+        "found": false
+      },
+      {
+        "fact": "Arriving Tuesday 16 December",
+        "found": false
+      },
+      {
+        "fact": "Delivered by Example Post",
+        "found": false
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Track parcel"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Change address"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Leave with a neighbour"
+        },
+        "found": false
+      }
+    ],
+    "tokens": 206,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 140,
+        "ms": 75,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.goto('http://127.0.0.1:46601/parcel.html');\n```\n### Page\n- Page URL: http://127.0.0.1:46601/parcel.html\n- Page Title: Your delivery\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n- [Snapshot](.playwright-mcp/page-2026-12-15T01-10-13-737Z.yml)\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T01-10-13-695Z.log#L1"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 66,
+        "ms": 6,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: http://127.0.0.1:46601/parcel.html\n- Page Title: Your delivery\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n```yaml\n- heading \"Your delivery\" [level=1] [ref=e2]\n```"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": false,
+        "note": "",
+        "tokens": 132
+      }
+    ],
+    "success": false,
+    "finalUrls": [
+      "http://127.0.0.1:46601/parcel.html"
+    ],
+    "tokens": 272,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 140,
+        "ms": 65,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.goto('http://127.0.0.1:46601/parcel.html');\n```\n### Page\n- Page URL: http://127.0.0.1:46601/parcel.html\n- Page Title: Your delivery\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n- [Snapshot](.playwright-mcp/page-2026-12-15T01-10-14-512Z.yml)\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T01-10-14-475Z.log#L1"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 66,
+        "ms": 5,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: http://127.0.0.1:46601/parcel.html\n- Page Title: Your delivery\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n```yaml\n- heading \"Your delivery\" [level=1] [ref=e2]\n```"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 66,
+        "ms": 4,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: http://127.0.0.1:46601/parcel.html\n- Page Title: Your delivery\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n```yaml\n- heading \"Your delivery\" [level=1] [ref=e2]\n```"
+      }
+    ]
+  }
+}

@@ -1,0 +1,536 @@
+{
+  "url": "https://github.com/microsoft/playwright-mcp",
+  "order": [
+    "trased",
+    "trased-before",
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools"
+  ],
+  "before": {
+    "facts": [
+      "Playwright MCP",
+      "Playwright MCP vs Playwright CLI",
+      "Requirements",
+      "Getting started",
+      "User profile",
+      "Configuration file",
+      "Standalone MCP server",
+      "Tools",
+      "About",
+      "Contributors 72 (72)",
+      "chore(docker): base the image on ubuntu:noble (",
+      ": MCP remains relevant for specialized agentic loops",
+      "Add new MCP Server",
+      "bind the browser, so that the Playwright dashboard",
+      "run browser in headless mode, headed by default",
+      "name of the profile directory in the user",
+      "You can run Playwright MCP with persistent profile",
+      "Or If you prefer to run the container",
+      "Title: Drop files or data onto an element",
+      "Description: Fill multiple form fields",
+      "Description: Returns full details (headers and body) of",
+      "(string, optional): A JavaScript function containing Playwright code",
+      "(boolean, optional): Whether to type one character at",
+      "(string, optional): Abort matching requests with this error",
+      "Description: Get a specific cookie by name",
+      "(string): Key to get",
+      "Description: Save storage state (cookies, local storage) to",
+      "(object, optional): Video size",
+      "Description: Click mouse button at a given position",
+      "(string, optional): File name to save the pdf",
+      ".azure-pipelines",
+      "src",
+      ".npmignore",
+      "LICENSE",
+      "config.d.ts",
+      "package.json"
+    ],
+    "controls": [
+      {
+        "name": "microsoft"
+      },
+      {
+        "name": "Actions"
+      },
+      {
+        "name": "main branch"
+      },
+      {
+        "name": "chore: roll Playwright to 1.67.0-alpha-2026-12-14 ("
+      },
+      {
+        "name": "chore(docker): base the image on ubuntu:noble"
+      },
+      {
+        "name": "fix: readme typo, update devcontainer playwright"
+      },
+      {
+        "name": "tests, (Directory)"
+      },
+      {
+        "name": "devops(docker): add .dockerignore for the Docker"
+      },
+      {
+        "name": ".npmignore, (File)"
+      },
+      {
+        "name": "#1660"
+      },
+      {
+        "name": "README.md, (File)"
+      },
+      {
+        "name": "index.d.ts, (File)"
+      },
+      {
+        "name": "server.json, (File)"
+      },
+      {
+        "name": "README"
+      },
+      {
+        "name": "Playwright"
+      },
+      {
+        "name": "Amp"
+      },
+      {
+        "name": "Cline"
+      },
+      {
+        "hint": "https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli"
+      },
+      {
+        "hint": "https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md#configure-the-mcp-server-in-settingsjson"
+      },
+      {
+        "hint": "https://junie.jetbrains.com/docs/junie-cli-mcp-configuration.html"
+      },
+      {
+        "name": "opencode"
+      },
+      {
+        "name": "Warp"
+      },
+      {
+        "name": "here"
+      },
+      {
+        "name": "Programmatic usage"
+      },
+      {
+        "name": "Network (opt-in via --caps=network)"
+      },
+      {
+        "name": "Test assertions (opt-in via --caps=testing)"
+      },
+      {
+        "name": "3.6k forks"
+      },
+      {
+        "name": "@pavelfeldman"
+      },
+      {
+        "name": "@dgozman"
+      },
+      {
+        "name": "@yyoshiki41"
+      },
+      {
+        "name": ".azure-pipelines"
+      },
+      {
+        "name": ".github"
+      },
+      {
+        "name": "utils/docker"
+      },
+      {
+        "name": "AGENTS.md"
+      },
+      {
+        "name": "LICENSE"
+      },
+      {
+        "name": "SECURITY.md"
+      },
+      {
+        "name": "index.js"
+      },
+      {
+        "name": "playwright.config.ts"
+      }
+    ],
+    "values": {
+      "file": ".azure-pipelines",
+      "dir": "src",
+      "deep": "Configuration"
+    },
+    "url": "https://github.com/microsoft/playwright-mcp",
+    "title": "GitHub - microsoft/playwright-mcp: Playwright MCP server · GitHub"
+  },
+  "after": {
+    "facts": [
+      "Playwright MCP",
+      "Playwright MCP vs Playwright CLI",
+      "Requirements",
+      "Getting started",
+      "User profile",
+      "Configuration file",
+      "Standalone MCP server",
+      "Tools",
+      "About",
+      "Contributors 72 (72)",
+      "chore(docker): base the image on ubuntu:noble (",
+      ": MCP remains relevant for specialized agentic loops",
+      "Add new MCP Server",
+      "bind the browser, so that the Playwright dashboard",
+      "run browser in headless mode, headed by default",
+      "name of the profile directory in the user",
+      "You can run Playwright MCP with persistent profile",
+      "Or If you prefer to run the container",
+      "Title: Drop files or data onto an element",
+      "Description: Fill multiple form fields",
+      "Description: Returns full details (headers and body) of",
+      "(string, optional): A JavaScript function containing Playwright code",
+      "(boolean, optional): Whether to type one character at",
+      "(string, optional): Abort matching requests with this error",
+      "Description: Get a specific cookie by name",
+      "(string): Key to get",
+      "Description: Save storage state (cookies, local storage) to",
+      "(object, optional): Video size",
+      "Description: Click mouse button at a given position",
+      "(string, optional): File name to save the pdf",
+      ".azure-pipelines",
+      "src",
+      ".npmignore",
+      "LICENSE",
+      "config.d.ts",
+      "package.json"
+    ],
+    "controls": [
+      {
+        "name": "microsoft"
+      },
+      {
+        "name": "Actions"
+      },
+      {
+        "name": "main branch"
+      },
+      {
+        "name": "chore: roll Playwright to 1.67.0-alpha-2026-12-14 ("
+      },
+      {
+        "name": "chore(docker): base the image on ubuntu:noble"
+      },
+      {
+        "name": "fix: readme typo, update devcontainer playwright"
+      },
+      {
+        "name": "tests, (Directory)"
+      },
+      {
+        "name": "devops(docker): add .dockerignore for the Docker"
+      },
+      {
+        "name": ".npmignore, (File)"
+      },
+      {
+        "name": "#1660"
+      },
+      {
+        "name": "README.md, (File)"
+      },
+      {
+        "name": "index.d.ts, (File)"
+      },
+      {
+        "name": "server.json, (File)"
+      },
+      {
+        "name": "README"
+      },
+      {
+        "name": "Playwright"
+      },
+      {
+        "name": "Amp"
+      },
+      {
+        "name": "Cline"
+      },
+      {
+        "hint": "https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli"
+      },
+      {
+        "hint": "https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md#configure-the-mcp-server-in-settingsjson"
+      },
+      {
+        "hint": "https://junie.jetbrains.com/docs/junie-cli-mcp-configuration.html"
+      },
+      {
+        "name": "opencode"
+      },
+      {
+        "name": "Warp"
+      },
+      {
+        "name": "here"
+      },
+      {
+        "name": "Programmatic usage"
+      },
+      {
+        "name": "Network (opt-in via --caps=network)"
+      },
+      {
+        "name": "Test assertions (opt-in via --caps=testing)"
+      },
+      {
+        "name": "3.6k forks"
+      },
+      {
+        "name": "@pavelfeldman"
+      },
+      {
+        "name": "@dgozman"
+      },
+      {
+        "name": "@yyoshiki41"
+      },
+      {
+        "name": ".azure-pipelines"
+      },
+      {
+        "name": ".github"
+      },
+      {
+        "name": "utils/docker"
+      },
+      {
+        "name": "AGENTS.md"
+      },
+      {
+        "name": "LICENSE"
+      },
+      {
+        "name": "SECURITY.md"
+      },
+      {
+        "name": "index.js"
+      },
+      {
+        "name": "playwright.config.ts"
+      }
+    ],
+    "values": {
+      "file": ".azure-pipelines",
+      "dir": "src",
+      "deep": "Configuration"
+    },
+    "url": "https://github.com/microsoft/playwright-mcp",
+    "title": "GitHub - microsoft/playwright-mcp: Playwright MCP server · GitHub"
+  },
+  "agreed": {
+    "facts": [
+      "Playwright MCP",
+      "Playwright MCP vs Playwright CLI",
+      "Requirements",
+      "Getting started",
+      "User profile",
+      "Configuration file",
+      "Standalone MCP server",
+      "Tools",
+      "About",
+      "Contributors 72 (72)",
+      "chore(docker): base the image on ubuntu:noble (",
+      ": MCP remains relevant for specialized agentic loops",
+      "Add new MCP Server",
+      "bind the browser, so that the Playwright dashboard",
+      "run browser in headless mode, headed by default",
+      "name of the profile directory in the user",
+      "You can run Playwright MCP with persistent profile",
+      "Or If you prefer to run the container",
+      "Title: Drop files or data onto an element",
+      "Description: Fill multiple form fields",
+      "Description: Returns full details (headers and body) of",
+      "(string, optional): A JavaScript function containing Playwright code",
+      "(boolean, optional): Whether to type one character at",
+      "(string, optional): Abort matching requests with this error",
+      "Description: Get a specific cookie by name",
+      "(string): Key to get",
+      "Description: Save storage state (cookies, local storage) to",
+      "(object, optional): Video size",
+      "Description: Click mouse button at a given position",
+      "(string, optional): File name to save the pdf",
+      ".azure-pipelines",
+      "src",
+      ".npmignore",
+      "LICENSE",
+      "config.d.ts",
+      "package.json"
+    ],
+    "controls": [
+      {
+        "name": "microsoft"
+      },
+      {
+        "name": "Actions"
+      },
+      {
+        "name": "main branch"
+      },
+      {
+        "name": "chore: roll Playwright to 1.67.0-alpha-2026-12-14 ("
+      },
+      {
+        "name": "chore(docker): base the image on ubuntu:noble"
+      },
+      {
+        "name": "fix: readme typo, update devcontainer playwright"
+      },
+      {
+        "name": "tests, (Directory)"
+      },
+      {
+        "name": "devops(docker): add .dockerignore for the Docker"
+      },
+      {
+        "name": ".npmignore, (File)"
+      },
+      {
+        "name": "#1660"
+      },
+      {
+        "name": "README.md, (File)"
+      },
+      {
+        "name": "index.d.ts, (File)"
+      },
+      {
+        "name": "server.json, (File)"
+      },
+      {
+        "name": "README"
+      },
+      {
+        "name": "Playwright"
+      },
+      {
+        "name": "Amp"
+      },
+      {
+        "name": "Cline"
+      },
+      {
+        "hint": "https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli"
+      },
+      {
+        "hint": "https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md#configure-the-mcp-server-in-settingsjson"
+      },
+      {
+        "hint": "https://junie.jetbrains.com/docs/junie-cli-mcp-configuration.html"
+      },
+      {
+        "name": "opencode"
+      },
+      {
+        "name": "Warp"
+      },
+      {
+        "name": "here"
+      },
+      {
+        "name": "Programmatic usage"
+      },
+      {
+        "name": "Network (opt-in via --caps=network)"
+      },
+      {
+        "name": "Test assertions (opt-in via --caps=testing)"
+      },
+      {
+        "name": "3.6k forks"
+      },
+      {
+        "name": "@pavelfeldman"
+      },
+      {
+        "name": "@dgozman"
+      },
+      {
+        "name": "@yyoshiki41"
+      },
+      {
+        "name": ".azure-pipelines"
+      },
+      {
+        "name": ".github"
+      },
+      {
+        "name": "utils/docker"
+      },
+      {
+        "name": "AGENTS.md"
+      },
+      {
+        "name": "LICENSE"
+      },
+      {
+        "name": "SECURITY.md"
+      },
+      {
+        "name": "index.js"
+      },
+      {
+        "name": "playwright.config.ts"
+      }
+    ],
+    "values": {
+      "file": ".azure-pipelines",
+      "dir": "src",
+      "deep": "Configuration"
+    },
+    "stable": true
+  },
+  "steps": [
+    {
+      "read": ".azure-pipelines"
+    },
+    {
+      "read": "Configuration",
+      "anchor": "Configuration"
+    },
+    {
+      "click": {
+        "name": "src"
+      }
+    },
+    {
+      "read": "/\\.ts\\b|\\.js\\b|\\.json\\b/"
+    },
+    {
+      "navigate": "https://github.com/microsoft/playwright-mcp"
+    },
+    {
+      "click": {
+        "name": "/^Issues/"
+      }
+    },
+    {
+      "read": "/open|closed/i"
+    },
+    {
+      "click": {
+        "name": "/^Pull requests/"
+      }
+    },
+    {
+      "read": "/open|closed/i"
+    }
+  ]
+}

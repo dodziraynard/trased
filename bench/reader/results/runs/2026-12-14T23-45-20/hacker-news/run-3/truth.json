@@ -1,0 +1,412 @@
+{
+  "url": "https://news.ycombinator.com/",
+  "order": [
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools",
+    "trased",
+    "trased-before"
+  ],
+  "before": {
+    "facts": [
+      "Skydive",
+      "MacBooks can feel what you type: read keystrokes from the built-in motion sensor",
+      "Technical Review at Oxide",
+      "Gemini Agent",
+      "US cybersecurity firm Kryptos Logic provided code which powered Predator spyware",
+      "I got hacked and now treat local security with more care",
+      "Simulating iOS and Android",
+      "Service Degradation on Microsoft 365",
+      "Why the Vulnerability Flood Is 40 Years of Willful Technical Debt",
+      "LLM Memory Calculator",
+      "Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web",
+      "How AI is impacting Math 55 at Harvard",
+      "GPUI Kit 1.0",
+      "Generating Images Without Neural Networks: A Probabilistic Approach",
+      "German, Anyone? (2006)",
+      "894 points",
+      "128 points",
+      "103 points",
+      "362 points",
+      "195 points",
+      "128 points",
+      "135 points",
+      "245 points",
+      "10 points",
+      "9 points",
+      "55 points",
+      "70 points",
+      "178 points",
+      "55 points",
+      "20 points"
+    ],
+    "controls": [
+      {
+        "name": "Skydive"
+      },
+      {
+        "name": "MacBooks can feel what you type:"
+      },
+      {
+        "name": "No home"
+      },
+      {
+        "name": "I cut GTA Online loading times"
+      },
+      {
+        "name": "I got hacked and now treat"
+      },
+      {
+        "name": "Simulating iOS and Android"
+      },
+      {
+        "name": "Show HN: Grad – open-source post-training"
+      },
+      {
+        "name": "Google Antigravity CLI: 287 GB written"
+      },
+      {
+        "name": "Launch HN: AgentJam (YC W25) –"
+      },
+      {
+        "name": "How AI is impacting Math 55"
+      },
+      {
+        "name": "An offline computer fed through a"
+      },
+      {
+        "name": "Tell Congress: No ID Checks for"
+      },
+      {
+        "name": "More"
+      },
+      {
+        "name": "login"
+      },
+      {
+        "hint": [
+          "upvote",
+          "how=up"
+        ],
+        "after": "1."
+      },
+      {
+        "hint": [
+          "upvote",
+          "how=up"
+        ],
+        "after": "6."
+      },
+      {
+        "hint": [
+          "upvote",
+          "how=up"
+        ],
+        "after": "11."
+      },
+      {
+        "hint": [
+          "upvote",
+          "how=up"
+        ],
+        "after": "16."
+      },
+      {
+        "hint": [
+          "upvote",
+          "how=up"
+        ],
+        "after": "21."
+      },
+      {
+        "hint": [
+          "upvote",
+          "how=up"
+        ],
+        "after": "26."
+      }
+    ],
+    "values": {
+      "first": "Skydive",
+      "deep": "GPUI Kit 1.0"
+    },
+    "url": "https://news.ycombinator.com/",
+    "title": "Hacker News"
+  },
+  "after": {
+    "facts": [
+      "Skydive",
+      "MacBooks can feel what you type: read keystrokes from the built-in motion sensor",
+      "Technical Review at Oxide",
+      "Gemini Agent",
+      "US cybersecurity firm Kryptos Logic provided code which powered Predator spyware",
+      "I got hacked and now treat local security with more care",
+      "Simulating iOS and Android",
+      "Ant Colony Simulation",
+      "Why the Vulnerability Flood Is 40 Years of Willful Technical Debt",
+      "LLM Memory Calculator",
+      "Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web",
+      "How AI is impacting Math 55 at Harvard",
+      "Using Metadata in RTF",
+      "An offline computer fed through a webcam data diode",
+      "Tell Congress: No ID Checks for Open Models",
+      "897 points",
+      "128 points",
+      "104 points",
+      "362 points",
+      "195 points",
+      "128 points",
+      "136 points",
+      "80 points",
+      "10 points",
+      "9 points",
+      "55 points",
+      "70 points",
+      "8 points",
+      "41 points",
+      "393 points"
+    ],
+    "controls": [
+      {
+        "name": "Skydive"
+      },
+      {
+        "name": "MacBooks can feel what you type:"
+      },
+      {
+        "name": "No home"
+      },
+      {
+        "name": "I cut GTA Online loading times"
+      },
+      {
+        "name": "I got hacked and now treat"
+      },
+      {
+        "name": "Simulating iOS and Android"
+      },
+      {
+        "name": "Show HN: Grad – open-source post-training"
+      },
+      {
+        "name": "Google Antigravity CLI: 287 GB written"
+      },
+      {
+        "name": "Launch HN: AgentJam (YC W25) –"
+      },
+      {
+        "name": "How AI is impacting Math 55"
+      },
+      {
+        "name": "360-JEPA: Latent Prediction Is All You"
+      },
+      {
+        "name": "Generating Images Without Neural Networks: A"
+      },
+      {
+        "name": "More"
+      },
+      {
+        "name": "login"
+      },
+      {
+        "hint": [
+          "upvote",
+          "how=up"
+        ],
+        "after": "1."
+      },
+      {
+        "hint": [
+          "upvote",
+          "how=up"
+        ],
+        "after": "6."
+      },
+      {
+        "hint": [
+          "upvote",
+          "how=up"
+        ],
+        "after": "11."
+      },
+      {
+        "hint": [
+          "upvote",
+          "how=up"
+        ],
+        "after": "16."
+      },
+      {
+        "hint": [
+          "upvote",
+          "how=up"
+        ],
+        "after": "21."
+      },
+      {
+        "hint": [
+          "upvote",
+          "how=up"
+        ],
+        "after": "26."
+      }
+    ],
+    "values": {
+      "first": "Skydive",
+      "deep": "Using Metadata in RTF"
+    },
+    "url": "https://news.ycombinator.com/",
+    "title": "Hacker News"
+  },
+  "agreed": {
+    "facts": [
+      "Skydive",
+      "MacBooks can feel what you type: read keystrokes from the built-in motion sensor",
+      "Technical Review at Oxide",
+      "Gemini Agent",
+      "US cybersecurity firm Kryptos Logic provided code which powered Predator spyware",
+      "I got hacked and now treat local security with more care",
+      "Simulating iOS and Android",
+      "Why the Vulnerability Flood Is 40 Years of Willful Technical Debt",
+      "LLM Memory Calculator",
+      "Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web",
+      "How AI is impacting Math 55 at Harvard",
+      "128 points",
+      "362 points",
+      "195 points",
+      "128 points",
+      "10 points",
+      "9 points",
+      "55 points",
+      "70 points",
+      "55 points"
+    ],
+    "controls": [
+      {
+        "name": "Skydive"
+      },
+      {
+        "name": "MacBooks can feel what you type:"
+      },
+      {
+        "name": "No home"
+      },
+      {
+        "name": "I cut GTA Online loading times"
+      },
+      {
+        "name": "I got hacked and now treat"
+      },
+      {
+        "name": "Simulating iOS and Android"
+      },
+      {
+        "name": "Show HN: Grad – open-source post-training"
+      },
+      {
+        "name": "Google Antigravity CLI: 287 GB written"
+      },
+      {
+        "name": "Launch HN: AgentJam (YC W25) –"
+      },
+      {
+        "name": "How AI is impacting Math 55"
+      },
+      {
+        "name": "More"
+      },
+      {
+        "name": "login"
+      },
+      {
+        "hint": [
+          "upvote",
+          "how=up"
+        ],
+        "after": "1."
+      },
+      {
+        "hint": [
+          "upvote",
+          "how=up"
+        ],
+        "after": "6."
+      },
+      {
+        "hint": [
+          "upvote",
+          "how=up"
+        ],
+        "after": "11."
+      },
+      {
+        "hint": [
+          "upvote",
+          "how=up"
+        ],
+        "after": "16."
+      },
+      {
+        "hint": [
+          "upvote",
+          "how=up"
+        ],
+        "after": "21."
+      },
+      {
+        "hint": [
+          "upvote",
+          "how=up"
+        ],
+        "after": "26."
+      }
+    ],
+    "values": {
+      "first": "Skydive",
+      "deep": "GPUI Kit 1.0"
+    },
+    "stable": false
+  },
+  "steps": [
+    {
+      "read": "Skydive"
+    },
+    {
+      "read": "GPUI Kit 1.0",
+      "anchor": "GPUI Kit 1.0"
+    },
+    {
+      "click": {
+        "name": "/^\\d+\\s+comments?$|^discuss$/",
+        "after": "GPUI Kit 1.0"
+      }
+    },
+    {
+      "read": "GPUI Kit 1.0"
+    },
+    {
+      "click": {
+        "name": "Hacker News"
+      }
+    },
+    {
+      "click": {
+        "name": "More"
+      }
+    },
+    {
+      "read": "/\\b31\\./"
+    },
+    {
+      "click": {
+        "name": "login"
+      }
+    },
+    {
+      "read": "Create Account"
+    }
+  ]
+}

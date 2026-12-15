@@ -1,0 +1,527 @@
+{
+  "coverage": {
+    "firstLook": 5363,
+    "served": [
+      {
+        "url": "https://chromestatus.com/features",
+        "title": "Chrome Platform Status"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Chrome Platform Status",
+        "found": true
+      },
+      {
+        "fact": "Features",
+        "found": true
+      },
+      {
+        "fact": "Restrict CSS url() referrer-policy() modifier by the base",
+        "found": true
+      },
+      {
+        "fact": "SVG: <mpath> can reference basic shapes",
+        "found": true
+      },
+      {
+        "fact": "Dedicated workers in shared workers",
+        "found": true
+      },
+      {
+        "fact": "Updated Voice Search UI on Chrome for Android",
+        "found": true
+      },
+      {
+        "fact": "Make timeline names global by default",
+        "found": true
+      },
+      {
+        "fact": "Change default install state of site permissions for",
+        "found": true
+      },
+      {
+        "fact": "Agentic extensions for WebDriver BiDi",
+        "found": true
+      },
+      {
+        "fact": "WebRTC Encoded Transform: generateKeyFrame",
+        "found": true
+      },
+      {
+        "fact": "WebAppLaunch: user activation on focus-existing launch delivery",
+        "found": true
+      },
+      {
+        "fact": "CSS prefers-bold-text media query",
+        "found": true
+      },
+      {
+        "fact": "The `::interest-button` pseudo element",
+        "found": true
+      },
+      {
+        "fact": "Mute media and defer media events in skipped",
+        "found": true
+      },
+      {
+        "fact": "Support WebHID in Extension Service Workers on Android",
+        "found": true
+      },
+      {
+        "fact": "Opening links in a split tab",
+        "found": true
+      },
+      {
+        "fact": "WebTransport anticipated concurrent incoming streams",
+        "found": true
+      },
+      {
+        "fact": "Expose ProgressEvent in service workers",
+        "found": true
+      },
+      {
+        "fact": "object-fit and object-position apply to SVG documents in",
+        "found": true
+      },
+      {
+        "fact": "Host and screenshot restrictions for chrome.debugger API",
+        "found": true
+      },
+      {
+        "fact": "Ask-before-HTTP warning on by default",
+        "found": true
+      },
+      {
+        "fact": "Background layer count independence",
+        "found": true
+      },
+      {
+        "fact": "Restrict CSS url() referrer-policy() modifier by",
+        "found": true
+      },
+      {
+        "fact": "Navigation URLs for web notifications",
+        "found": true
+      },
+      {
+        "fact": "Change default install state of site",
+        "found": true
+      },
+      {
+        "fact": "PaymentHandlerAppError interface",
+        "found": true
+      },
+      {
+        "fact": "Custom Highlight API Extensions",
+        "found": true
+      },
+      {
+        "fact": "Mute media and defer media events",
+        "found": true
+      },
+      {
+        "fact": "Wasm Wide Arithmetic",
+        "found": true
+      },
+      {
+        "fact": "Focusable interface and sequential focus navigation",
+        "found": true
+      },
+      {
+        "fact": "WebGPU: Texture Compression Unaligned",
+        "found": true
+      },
+      {
+        "fact": "Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Chrome Platform Status"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Shipping 2026"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "JS/HTML"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "hint": "https://chromestatus.com/features?start=100"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "SVG: <mpath> can reference basic shapes"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Deprecate and Remove RTCError.httpRequestStatusCode"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Global Privacy Control in Chrome"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Image Preview for HTML Images"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Implement CSS random-item() function"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Agentic extensions for WebDriver BiDi"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Long Animation Frames: PerformanceScriptTiming.stackTrace"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "WebAppLaunch: user activation on focus-existing launch"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "SharedWorkerConnectEventEmptyStringData"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Custom Highlight API Extensions"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "AV2 Decoder"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "document.advanceFocus() and beforefocus"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "WebTransport connection statistics"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Responsive Image Fine-Tuning Knobs"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Opening links in a split tab"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Decisions API"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "WebTransportWriter: atomic writes and reliable stream"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Ship anchor-visible and anchor-valid, and deprecate"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Capability Elements Icon-only mode"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Compression dictionary transport Updates"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Host and screenshot restrictions for chrome.debugger"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Avoid caching module failures"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "scroll-snap-stop: before"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "WebTransport reliability attributes"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "hint": "https://chromestatus.com/features?start=200"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "100"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Restrict CSS url() referrer-policy() modifier by"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Navigation URLs for web notifications"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Change default install state of site"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "PaymentHandlerAppError interface"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Custom Highlight API Extensions"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Mute media and defer media events"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Wasm Wide Arithmetic"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Focusable interface and sequential focus navigation"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "WebGPU: Texture Compression Unaligned"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 5363,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 12,
+        "ms": 1142,
+        "error": false,
+        "view": false,
+        "text": "✓ Chrome Platform Status\n  https://chromestatus.com/features"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 5351,
+        "ms": 61,
+        "error": false,
+        "view": true,
+        "text": "- generic\n  - banner\n    - button [ref=e25]\n    - complementary\n      - link \"Chrome Platform Status\" [ref=e26]\n        - heading \"Chrome Platform Status\" [level=1, ref=e29]\n    - navigation\n      - generic\n        - Iframe \"Sign in with Google Button\" [ref=e30]\n          - button \"Sign in with Google. Opens in new tab\" [ref=e146]\n            - generic\n              - image\n              - StaticText \"Sign in with Google\"\n  - generic\n    - navigation\n      - dialog \"Menu\" [ref=e27] focusable [tabindex]\n        - link \"Roadmap\" [ref=e31]\n          - StaticText \"Roadmap\"\n        - link \"Release notes\" [ref=e32]\n          - StaticText \"Release notes\"\n        - link \"All features\" [ref=e33]\n          - StaticText \"All features\"\n        - link \"Shipping 2026\" [ref=e34]\n          - StaticText \"Shipping 2026\"\n        - link \"Shipping 2027\" [ref=e35]\n          - StaticText \"Shipping 2027\"\n        - separator\n        - StaticText \"Stats\"\n        - link \"CSS\" [ref=e36]\n          - StaticText \"CSS\"\n        - link \"CSS Animation\" [ref=e37]\n          - StaticText \"CSS Animation\"\n        - link \"JS/HTML\" [ref=e38]\n          - StaticText \"JS/HTML\"\n        - link \"Web Features\" [ref=e39]\n          - StaticText \"Web Features\"\n        - separator\n        - StaticText \"Reports\"\n        - link \"Spec Mentors\" [ref=e40]\n          - StaticText \"Spec Mentors\"\n        - link \"External Reviews\" [ref=e41]\n          - StaticText \"External Reviews\"\n    - generic\n      - heading \"Features\" [level=2, ref=e2]\n      - generic\n        - button [ref=e144]\n        - textbox [ref=e143] hint=\"id:input\"\n        - button [ref=e145]\n      - StaticText \"1\"\n      - StaticText \" - \"\n      - StaticText \"100\"\n      - StaticText \" of \"\n      - StaticText \"3625\"\n      - button [disabled, ref=e15]\n      - link [ref=e16]\n      - LayoutTable\n        - LayoutTableRow\n          - LayoutTableCell \"Restrict CSS url() referrer-policy() modifier by the base referrer policy\"\n            - link \"Restrict CSS url() referrer-policy() modifier by the base referrer policy\" [ref=e42]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Support SVG and MathML <template for> patch targets\"\n            - link \"Support SVG and MathML <template for> patch targets\" [ref=e43]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"SVG image sizing with preserveAspectRatio=\\\"none\\\"\"\n            - link \"SVG image sizing with preserveAspectRatio=\\\"none\\\"\" [ref=e44]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"SVG: <mpath> can reference basic shapes\"\n            - link \"SVG: <mpath> can reference basic shapes\" [ref=e45]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Voice search UI on Chrome for Android (Google App Voice Plate)\"\n            - link \"Voice search UI on Chrome for Android (Google App Voice Plate)\" [ref=e46]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"AsyncContext\"\n            - link \"AsyncContext\" [ref=e47]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Required RTCSessionDescriptionInit.type\"\n            - link \"Required RTCSessionDescriptionInit.type\" [ref=e48]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Deprecate and Remove RTCError.httpRequestStatusCode\"\n            - link \"Deprecate and Remove RTCError.httpRequestStatusCode\" [ref=e49]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"AudioContext async state transitions\"\n            - link \"AudioContext async state transitions\" [ref=e50]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Dedicated workers in shared workers\"\n            - link \"Dedicated workers in shared workers\" [ref=e51]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Navigation URLs for web notifications\"\n            - link \"Navigation URLs for web notifications\" [ref=e52]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Global Privacy Control in Chrome\"\n            - link \"Global Privacy Control in Chrome\" [ref=e53]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Updated Voice Search UI on Chrome for Android (Google App Voice Plate)\"\n            - link \"Updated Voice Search UI on Chrome for Android (Google App Voice Plate)\" [ref=e54]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Convert RTCIceCandidatePair from dictionary to interface\"\n            - link \"Convert RTCIceCandidatePair from dictionary to interface\" [ref=e55]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Chrome Extensions - Click-to-script phase 2b fluid site access\"\n            - link \"Chrome Extensions - Click-to-script phase 2b fluid site access\" [ref=e56]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Image Preview for HTML Images\"\n            - link \"Image Preview for HTML Images\" [ref=e57]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Make timeline names global by default\"\n            - link \"Make timeline names global by default\" [ref=e58]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Tree-scope animation timeline names\"\n            - link \"Tree-scope animation timeline names\" [ref=e59]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Local only external protocols\"\n            - link \"Local only external protocols\" [ref=e60]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Implement CSS random-item() function\"\n            - link \"Implement CSS random-item() function\" [ref=e61]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Change default install state of site permissions for newly installed extensions from All Sites to On-Click\"\n            - link \"Change default install state of site permissions for newly installed extensions from All Sites to On-Click\" [ref=e62]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Selectedcontent in select multiple\"\n            - link \"Selectedcontent in select multiple\" [ref=e63]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"SVG Arc Path: flag interpolation threshold\"\n            - link \"SVG Arc Path: flag interpolation threshold\" [ref=e64]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Agentic extensions for WebDriver BiDi\"\n            - link \"Agentic extensions for WebDriver BiDi\" [ref=e65]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"View Transitions: shadowRoots option in startViewTransition()\"\n            - link \"View Transitions: shadowRoots option in startViewTransition()\" [ref=e66]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Allow input in select in HTML parser\"\n            - link \"Allow input in select in HTML parser\" [ref=e67]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Long Animation Frames: Configurable durationThreshold\"\n            - link \"Long Animation Frames: Configurable durationThreshold\" [ref=e68]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebRTC Encoded Transform: generateKeyFrame\"\n            - link \"WebRTC Encoded Transform: generateKeyFrame\" [ref=e69]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Long Animation Frames: PerformanceScriptTiming.stackTrace\"\n            - link \"Long Animation Frames: PerformanceScriptTiming.stackTrace\" [ref=e70]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"PaymentHandlerAppError interface\"\n            - link \"PaymentHandlerAppError interface\" [ref=e71]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"CSS color-mix() with one or more colors\"\n            - link \"CSS color-mix() with one or more colors\" [ref=e72]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests\"\n            - link \"ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests\" [ref=e73]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebAppLaunch: user activation on focus-existing launch delivery\"\n            - link \"WebAppLaunch: user activation on focus-existing launch delivery\" [ref=e74]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"performance.now() in AudioWorkletGlobalScope\"\n            - link \"performance.now() in AudioWorkletGlobalScope\" [ref=e75]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"IdP Privacy Policy & Terms of Service in FedCM UIs\"\n            - link \"IdP Privacy Policy & Terms of Service in FedCM UIs\" [ref=e76]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"<input type=\\\"checkbox\\\" defaultindeterminate>\"\n            - link \"<input type=\\\"checkbox\\\" defaultindeterminate>\" [ref=e77]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"SharedWorkerConnectEventEmptyStringData\"\n            - link \"SharedWorkerConnectEventEmptyStringData\" [ref=e78]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Server Side Gemini Powered Scam Checks for Desktop\"\n            - link \"Server Side Gemini Powered Scam Checks for Desktop\" [ref=e79]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"CSS prefers-bold-text media query\"\n            - link \"CSS prefers-bold-text media query\" [ref=e80]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"MutationObserver reflection for <template for>\"\n            - link \"MutationObserver reflection for <template for>\" [ref=e81]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Custom Highlight API Extensions\"\n            - link \"Custom Highlight API Extensions\" [ref=e82]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Implement MediaStreamTrackHandle\"\n            - link \"Implement MediaStreamTrackHandle\" [ref=e83]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Disallow adding new private fields to non-extensible objects\"\n            - link \"Disallow adding new private fields to non-extensible objects\" [ref=e84]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"The `::interest-button` pseudo element\"\n            - link \"The `::interest-button` pseudo element\" [ref=e85]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"AV2 Decoder\"\n            - link \"AV2 Decoder\" [ref=e86]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Wasm Acquire-Release Atomics\"\n            - link \"Wasm Acquire-Release Atomics\" [ref=e87]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransportError API alignment and serialization\"\n            - link \"WebTransportError API alignment and serialization\" [ref=e88]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"MediaSession: Return Promise<undefined> from setMicrophoneActive() and setCameraActive()\"\n            - link \"MediaSession: Return Promise<undefined> from setMicrophoneActive() and setCameraActive()\" [ref=e89]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"document.advanceFocus() and beforefocus\"\n            - link \"document.advanceFocus() and beforefocus\" [ref=e90]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"CSS border side radius shorthands\"\n            - link \"CSS border side radius shorthands\" [ref=e91]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Mute media and defer media events in skipped content-visibility subtrees\"\n            - link \"Mute media and defer media events in skipped content-visibility subtrees\" [ref=e92]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Web Smart Card API: Allow developers to release a SmartCardContext explicitly\"\n            - link \"Web Smart Card API: Allow developers to release a SmartCardContext explicitly\" [ref=e93]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport connection statistics\"\n            - link \"WebTransport connection statistics\" [ref=e94]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Wasm Compact Import Section\"\n            - link \"Wasm Compact Import Section\" [ref=e95]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Support WebHID in Extension Service Workers on Android\"\n            - link \"Support WebHID in Extension Service Workers on Android\" [ref=e96]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"No-Vary-Search: Deprecate and remove old syntax\"\n            - link \"No-Vary-Search: Deprecate and remove old syntax\" [ref=e97]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Responsive Image Fine-Tuning Knobs\"\n            - link \"Responsive Image Fine-Tuning Knobs\" [ref=e98]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"The focusreset event\"\n            - link \"The focusreset event\" [ref=e99]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Add javascriptURLs option to SanitizerConfig and Sanitizer\"\n            - link \"Add javascriptURLs option to SanitizerConfig and Sanitizer\" [ref=e100]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Wasm Wide Arithmetic\"\n            - link \"Wasm Wide Arithmetic\" [ref=e101]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Opening links in a split tab\"\n            - link \"Opening links in a split tab\" [ref=e102]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport send groups and send-stream prioritization\"\n            - link \"WebTransport send groups and send-stream prioritization\" [ref=e103]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport congestion control\"\n            - link \"WebTransport congestion control\" [ref=e104]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport receive stream\"\n            - link \"WebTransport receive stream\" [ref=e105]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Decisions API\"\n            - link \"Decisions API\" [ref=e106]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"CSSPseudoElement.selectorText\"\n            - link \"CSSPseudoElement.selectorText\" [ref=e107]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Updated UA styles for customizable select\"\n            - link \"Updated UA styles for customizable select\" [ref=e108]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Resource timing: get encoded/decoded body size with CORS instead of TAO\"\n            - link \"Resource timing: get encoded/decoded body size with CORS instead of TAO\" [ref=e109]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport anticipated concurrent incoming streams\"\n            - link \"WebTransport anticipated concurrent incoming streams\" [ref=e110]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransportWriter: atomic writes and reliable stream reset\"\n            - link \"WebTransportWriter: atomic writes and reliable stream reset\" [ref=e111]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Focusable interface and sequential focus navigation\"\n            - link \"Focusable interface and sequential focus navigation\" [ref=e112]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Expose ProgressEvent in service workers\"\n            - link \"Expose ProgressEvent in service workers\" [ref=e113]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"CSS position-visibility:anchor{s}-valid\"\n            - link \"CSS position-visibility:anchor{s}-valid\" [ref=e114]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Ship anchor-visible and anchor-valid, and deprecate the plural versions\"\n            - link \"Ship anchor-visible and anchor-valid, and deprecate the plural versions\" [ref=e115]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Prompt API Thinking Mode\"\n            - link \"Prompt API Thinking Mode\" [ref=e116]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"RemoveTreatAsPublicAddress\"\n            - link \"RemoveTreatAsPublicAddress\" [ref=e117]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport draining\"\n            - link \"WebTransport draining\" [ref=e118]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Capability Elements Icon-only mode\"\n            - link \"Capability Elements Icon-only mode\" [ref=e119]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebGPU: atomic-vec2u-min-max\"\n            - link \"WebGPU: atomic-vec2u-min-max\" [ref=e120]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"object-fit and object-position apply to SVG documents in <object> and <embed>\"\n            - link \"object-fit and object-position apply to SVG documents in <object> and <embed>\" [ref=e121]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebGPU: Texture Compression Unaligned\"\n            - link \"WebGPU: Texture Compression Unaligned\" [ref=e122]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Compression dictionary transport Updates\"\n            - link \"Compression dictionary transport Updates\" [ref=e123]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"<rangegroup> element\"\n            - link \"<rangegroup> element\" [ref=e124]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"MediaTrackConstraintSet.cursor for getDisplayMedia\"\n            - link \"MediaTrackConstraintSet.cursor for getDisplayMedia\" [ref=e125]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Permissions Policy for workers\"\n            - link \"Permissions Policy for workers\" [ref=e126]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Host and screenshot restrictions for chrome.debugger API\"\n            - link \"Host and screenshot restrictions for chrome.debugger API\" [ref=e127]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"CSS scroll-driven animations: tree-scoped timeline names\"\n            - link \"CSS scroll-driven animations: tree-scoped timeline names\" [ref=e128]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport Datagram readable stream type\"\n            - link \"WebTransport Datagram readable stream type\" [ref=e129]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Ask-before-HTTP warning on by default\"\n            - link \"Ask-before-HTTP warning on by default\" [ref=e130]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Avoid caching module failures\"\n            - link \"Avoid caching module failures\" [ref=e131]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget\"\n            - link \"Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget\" [ref=e132]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebGPU HDR texture import\"\n            - link \"WebGPU HDR texture import\" [ref=e133]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebRTC Encoded Source\"\n            - link \"WebRTC Encoded Source\" [ref=e134]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"scroll-snap-stop: before\"\n            - link \"scroll-snap-stop: before\" [ref=e135]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Background layer count independence\"\n            - link \"Background layer count independence\" [ref=e136]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport keying material export\"\n            - link \"WebTransport keying material export\" [ref=e137]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebGL drawingBufferToneMapping\"\n            - link \"WebGL drawingBufferToneMapping\" [ref=e138]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport reliability attributes\"\n            - link \"WebTransport reliability attributes\" [ref=e139]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Trusted Types support in CSP Embedded Enforcement\"\n            - link \"Trusted Types support in CSP Embedded Enforcement\" [ref=e140]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Deprecate and remove WebRTC peer connection method\"\n            - link \"Deprecate and remove WebRTC peer connection method\" [ref=e141]\n          - LayoutTableCell\n      - generic [ref=e3] clickable [cursor:pointer]\n        - button \"Previous\" [disabled, ref=e17]\n          - StaticText \"Previous\"\n      - generic [ref=e4] clickable [cursor:pointer]\n        - link \"1\" [ref=e18]\n          - StaticText \"1\"\n      - generic [ref=e5] clickable [cursor:pointer]\n        - link \"2\" [ref=e19]\n          - StaticText \"2\"\n      - generic [ref=e6] clickable [cursor:pointer]\n        - link \"3\" [ref=e20]\n          - StaticText \"3\"\n      - generic [ref=e7] clickable [cursor:pointer]\n        - link \"4\" [ref=e21]\n          - StaticText \"4\"\n      - generic [ref=e8] clickable [cursor:pointer]\n        - link \"5\" [ref=e22]\n          - StaticText \"5\"\n      - StaticText \"...\"\n      - generic [ref=e9] clickable [cursor:pointer]\n        - link \"37\" [ref=e23]\n          - StaticText \"37\"\n      - generic [ref=e10] clickable [cursor:pointer]\n        - link \"Next\" [ref=e24]\n          - StaticText \"Next\"\n      - generic\n        - generic [ref=e28] clickable [cursor:pointer]\n          - combobox [expanded=false, ref=e142]: 100\n            - StaticText \"100\"\n      - StaticText \"items per page\"\n    - generic\n  - contentinfo\n    - generic\n      - link \"Help\" [ref=e11]\n      - link \"Discuss\" [ref=e12]\n      - link \"File an issue\" [ref=e13]\n      - link \"Privacy\" [ref=e14]\n  - generic\n    - link [ref=e1] hint=\"id:action\""
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 5351
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 5353
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 512
+      },
+      {
+        "step": "navigate",
+        "ok": true,
+        "note": "",
+        "tokens": 12
+      },
+      {
+        "step": "type",
+        "ok": false,
+        "note": "not found",
+        "tokens": 34
+      }
+    ],
+    "success": false,
+    "finalUrls": [
+      "https://chromestatus.com/features"
+    ],
+    "tokens": 11274,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 12,
+        "ms": 1121,
+        "error": false,
+        "view": false,
+        "text": "✓ Chrome Platform Status\n  https://chromestatus.com/features"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 5351,
+        "ms": 69,
+        "error": false,
+        "view": true,
+        "text": "- generic\n  - banner\n    - button [ref=e25]\n    - complementary\n      - link \"Chrome Platform Status\" [ref=e26]\n        - heading \"Chrome Platform Status\" [level=1, ref=e29]\n    - navigation\n      - generic\n        - Iframe \"Sign in with Google Button\" [ref=e30]\n          - button \"Sign in with Google. Opens in new tab\" [ref=e146]\n            - generic\n              - image\n              - StaticText \"Sign in with Google\"\n  - generic\n    - navigation\n      - dialog \"Menu\" [ref=e27] focusable [tabindex]\n        - link \"Roadmap\" [ref=e31]\n          - StaticText \"Roadmap\"\n        - link \"Release notes\" [ref=e32]\n          - StaticText \"Release notes\"\n        - link \"All features\" [ref=e33]\n          - StaticText \"All features\"\n        - link \"Shipping 2026\" [ref=e34]\n          - StaticText \"Shipping 2026\"\n        - link \"Shipping 2027\" [ref=e35]\n          - StaticText \"Shipping 2027\"\n        - separator\n        - StaticText \"Stats\"\n        - link \"CSS\" [ref=e36]\n          - StaticText \"CSS\"\n        - link \"CSS Animation\" [ref=e37]\n          - StaticText \"CSS Animation\"\n        - link \"JS/HTML\" [ref=e38]\n          - StaticText \"JS/HTML\"\n        - link \"Web Features\" [ref=e39]\n          - StaticText \"Web Features\"\n        - separator\n        - StaticText \"Reports\"\n        - link \"Spec Mentors\" [ref=e40]\n          - StaticText \"Spec Mentors\"\n        - link \"External Reviews\" [ref=e41]\n          - StaticText \"External Reviews\"\n    - generic\n      - heading \"Features\" [level=2, ref=e2]\n      - generic\n        - button [ref=e144]\n        - textbox [ref=e143] hint=\"id:input\"\n        - button [ref=e145]\n      - StaticText \"1\"\n      - StaticText \" - \"\n      - StaticText \"100\"\n      - StaticText \" of \"\n      - StaticText \"3625\"\n      - button [disabled, ref=e15]\n      - link [ref=e16]\n      - LayoutTable\n        - LayoutTableRow\n          - LayoutTableCell \"Restrict CSS url() referrer-policy() modifier by the base referrer policy\"\n            - link \"Restrict CSS url() referrer-policy() modifier by the base referrer policy\" [ref=e42]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Support SVG and MathML <template for> patch targets\"\n            - link \"Support SVG and MathML <template for> patch targets\" [ref=e43]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"SVG image sizing with preserveAspectRatio=\\\"none\\\"\"\n            - link \"SVG image sizing with preserveAspectRatio=\\\"none\\\"\" [ref=e44]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"SVG: <mpath> can reference basic shapes\"\n            - link \"SVG: <mpath> can reference basic shapes\" [ref=e45]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Voice search UI on Chrome for Android (Google App Voice Plate)\"\n            - link \"Voice search UI on Chrome for Android (Google App Voice Plate)\" [ref=e46]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"AsyncContext\"\n            - link \"AsyncContext\" [ref=e47]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Required RTCSessionDescriptionInit.type\"\n            - link \"Required RTCSessionDescriptionInit.type\" [ref=e48]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Deprecate and Remove RTCError.httpRequestStatusCode\"\n            - link \"Deprecate and Remove RTCError.httpRequestStatusCode\" [ref=e49]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"AudioContext async state transitions\"\n            - link \"AudioContext async state transitions\" [ref=e50]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Dedicated workers in shared workers\"\n            - link \"Dedicated workers in shared workers\" [ref=e51]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Navigation URLs for web notifications\"\n            - link \"Navigation URLs for web notifications\" [ref=e52]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Global Privacy Control in Chrome\"\n            - link \"Global Privacy Control in Chrome\" [ref=e53]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Updated Voice Search UI on Chrome for Android (Google App Voice Plate)\"\n            - link \"Updated Voice Search UI on Chrome for Android (Google App Voice Plate)\" [ref=e54]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Convert RTCIceCandidatePair from dictionary to interface\"\n            - link \"Convert RTCIceCandidatePair from dictionary to interface\" [ref=e55]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Chrome Extensions - Click-to-script phase 2b fluid site access\"\n            - link \"Chrome Extensions - Click-to-script phase 2b fluid site access\" [ref=e56]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Image Preview for HTML Images\"\n            - link \"Image Preview for HTML Images\" [ref=e57]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Make timeline names global by default\"\n            - link \"Make timeline names global by default\" [ref=e58]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Tree-scope animation timeline names\"\n            - link \"Tree-scope animation timeline names\" [ref=e59]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Local only external protocols\"\n            - link \"Local only external protocols\" [ref=e60]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Implement CSS random-item() function\"\n            - link \"Implement CSS random-item() function\" [ref=e61]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Change default install state of site permissions for newly installed extensions from All Sites to On-Click\"\n            - link \"Change default install state of site permissions for newly installed extensions from All Sites to On-Click\" [ref=e62]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Selectedcontent in select multiple\"\n            - link \"Selectedcontent in select multiple\" [ref=e63]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"SVG Arc Path: flag interpolation threshold\"\n            - link \"SVG Arc Path: flag interpolation threshold\" [ref=e64]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Agentic extensions for WebDriver BiDi\"\n            - link \"Agentic extensions for WebDriver BiDi\" [ref=e65]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"View Transitions: shadowRoots option in startViewTransition()\"\n            - link \"View Transitions: shadowRoots option in startViewTransition()\" [ref=e66]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Allow input in select in HTML parser\"\n            - link \"Allow input in select in HTML parser\" [ref=e67]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Long Animation Frames: Configurable durationThreshold\"\n            - link \"Long Animation Frames: Configurable durationThreshold\" [ref=e68]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebRTC Encoded Transform: generateKeyFrame\"\n            - link \"WebRTC Encoded Transform: generateKeyFrame\" [ref=e69]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Long Animation Frames: PerformanceScriptTiming.stackTrace\"\n            - link \"Long Animation Frames: PerformanceScriptTiming.stackTrace\" [ref=e70]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"PaymentHandlerAppError interface\"\n            - link \"PaymentHandlerAppError interface\" [ref=e71]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"CSS color-mix() with one or more colors\"\n            - link \"CSS color-mix() with one or more colors\" [ref=e72]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests\"\n            - link \"ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests\" [ref=e73]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebAppLaunch: user activation on focus-existing launch delivery\"\n            - link \"WebAppLaunch: user activation on focus-existing launch delivery\" [ref=e74]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"performance.now() in AudioWorkletGlobalScope\"\n            - link \"performance.now() in AudioWorkletGlobalScope\" [ref=e75]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"IdP Privacy Policy & Terms of Service in FedCM UIs\"\n            - link \"IdP Privacy Policy & Terms of Service in FedCM UIs\" [ref=e76]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"<input type=\\\"checkbox\\\" defaultindeterminate>\"\n            - link \"<input type=\\\"checkbox\\\" defaultindeterminate>\" [ref=e77]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"SharedWorkerConnectEventEmptyStringData\"\n            - link \"SharedWorkerConnectEventEmptyStringData\" [ref=e78]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Server Side Gemini Powered Scam Checks for Desktop\"\n            - link \"Server Side Gemini Powered Scam Checks for Desktop\" [ref=e79]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"CSS prefers-bold-text media query\"\n            - link \"CSS prefers-bold-text media query\" [ref=e80]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"MutationObserver reflection for <template for>\"\n            - link \"MutationObserver reflection for <template for>\" [ref=e81]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Custom Highlight API Extensions\"\n            - link \"Custom Highlight API Extensions\" [ref=e82]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Implement MediaStreamTrackHandle\"\n            - link \"Implement MediaStreamTrackHandle\" [ref=e83]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Disallow adding new private fields to non-extensible objects\"\n            - link \"Disallow adding new private fields to non-extensible objects\" [ref=e84]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"The `::interest-button` pseudo element\"\n            - link \"The `::interest-button` pseudo element\" [ref=e85]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"AV2 Decoder\"\n            - link \"AV2 Decoder\" [ref=e86]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Wasm Acquire-Release Atomics\"\n            - link \"Wasm Acquire-Release Atomics\" [ref=e87]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransportError API alignment and serialization\"\n            - link \"WebTransportError API alignment and serialization\" [ref=e88]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"MediaSession: Return Promise<undefined> from setMicrophoneActive() and setCameraActive()\"\n            - link \"MediaSession: Return Promise<undefined> from setMicrophoneActive() and setCameraActive()\" [ref=e89]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"document.advanceFocus() and beforefocus\"\n            - link \"document.advanceFocus() and beforefocus\" [ref=e90]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"CSS border side radius shorthands\"\n            - link \"CSS border side radius shorthands\" [ref=e91]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Mute media and defer media events in skipped content-visibility subtrees\"\n            - link \"Mute media and defer media events in skipped content-visibility subtrees\" [ref=e92]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Web Smart Card API: Allow developers to release a SmartCardContext explicitly\"\n            - link \"Web Smart Card API: Allow developers to release a SmartCardContext explicitly\" [ref=e93]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport connection statistics\"\n            - link \"WebTransport connection statistics\" [ref=e94]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Wasm Compact Import Section\"\n            - link \"Wasm Compact Import Section\" [ref=e95]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Support WebHID in Extension Service Workers on Android\"\n            - link \"Support WebHID in Extension Service Workers on Android\" [ref=e96]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"No-Vary-Search: Deprecate and remove old syntax\"\n            - link \"No-Vary-Search: Deprecate and remove old syntax\" [ref=e97]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Responsive Image Fine-Tuning Knobs\"\n            - link \"Responsive Image Fine-Tuning Knobs\" [ref=e98]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"The focusreset event\"\n            - link \"The focusreset event\" [ref=e99]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Add javascriptURLs option to SanitizerConfig and Sanitizer\"\n            - link \"Add javascriptURLs option to SanitizerConfig and Sanitizer\" [ref=e100]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Wasm Wide Arithmetic\"\n            - link \"Wasm Wide Arithmetic\" [ref=e101]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Opening links in a split tab\"\n            - link \"Opening links in a split tab\" [ref=e102]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport send groups and send-stream prioritization\"\n            - link \"WebTransport send groups and send-stream prioritization\" [ref=e103]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport congestion control\"\n            - link \"WebTransport congestion control\" [ref=e104]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport receive stream\"\n            - link \"WebTransport receive stream\" [ref=e105]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Decisions API\"\n            - link \"Decisions API\" [ref=e106]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"CSSPseudoElement.selectorText\"\n            - link \"CSSPseudoElement.selectorText\" [ref=e107]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Updated UA styles for customizable select\"\n            - link \"Updated UA styles for customizable select\" [ref=e108]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Resource timing: get encoded/decoded body size with CORS instead of TAO\"\n            - link \"Resource timing: get encoded/decoded body size with CORS instead of TAO\" [ref=e109]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport anticipated concurrent incoming streams\"\n            - link \"WebTransport anticipated concurrent incoming streams\" [ref=e110]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransportWriter: atomic writes and reliable stream reset\"\n            - link \"WebTransportWriter: atomic writes and reliable stream reset\" [ref=e111]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Focusable interface and sequential focus navigation\"\n            - link \"Focusable interface and sequential focus navigation\" [ref=e112]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Expose ProgressEvent in service workers\"\n            - link \"Expose ProgressEvent in service workers\" [ref=e113]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"CSS position-visibility:anchor{s}-valid\"\n            - link \"CSS position-visibility:anchor{s}-valid\" [ref=e114]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Ship anchor-visible and anchor-valid, and deprecate the plural versions\"\n            - link \"Ship anchor-visible and anchor-valid, and deprecate the plural versions\" [ref=e115]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Prompt API Thinking Mode\"\n            - link \"Prompt API Thinking Mode\" [ref=e116]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"RemoveTreatAsPublicAddress\"\n            - link \"RemoveTreatAsPublicAddress\" [ref=e117]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport draining\"\n            - link \"WebTransport draining\" [ref=e118]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Capability Elements Icon-only mode\"\n            - link \"Capability Elements Icon-only mode\" [ref=e119]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebGPU: atomic-vec2u-min-max\"\n            - link \"WebGPU: atomic-vec2u-min-max\" [ref=e120]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"object-fit and object-position apply to SVG documents in <object> and <embed>\"\n            - link \"object-fit and object-position apply to SVG documents in <object> and <embed>\" [ref=e121]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebGPU: Texture Compression Unaligned\"\n            - link \"WebGPU: Texture Compression Unaligned\" [ref=e122]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Compression dictionary transport Updates\"\n            - link \"Compression dictionary transport Updates\" [ref=e123]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"<rangegroup> element\"\n            - link \"<rangegroup> element\" [ref=e124]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"MediaTrackConstraintSet.cursor for getDisplayMedia\"\n            - link \"MediaTrackConstraintSet.cursor for getDisplayMedia\" [ref=e125]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Permissions Policy for workers\"\n            - link \"Permissions Policy for workers\" [ref=e126]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Host and screenshot restrictions for chrome.debugger API\"\n            - link \"Host and screenshot restrictions for chrome.debugger API\" [ref=e127]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"CSS scroll-driven animations: tree-scoped timeline names\"\n            - link \"CSS scroll-driven animations: tree-scoped timeline names\" [ref=e128]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport Datagram readable stream type\"\n            - link \"WebTransport Datagram readable stream type\" [ref=e129]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Ask-before-HTTP warning on by default\"\n            - link \"Ask-before-HTTP warning on by default\" [ref=e130]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Avoid caching module failures\"\n            - link \"Avoid caching module failures\" [ref=e131]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget\"\n            - link \"Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget\" [ref=e132]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebGPU HDR texture import\"\n            - link \"WebGPU HDR texture import\" [ref=e133]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebRTC Encoded Source\"\n            - link \"WebRTC Encoded Source\" [ref=e134]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"scroll-snap-stop: before\"\n            - link \"scroll-snap-stop: before\" [ref=e135]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Background layer count independence\"\n            - link \"Background layer count independence\" [ref=e136]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport keying material export\"\n            - link \"WebTransport keying material export\" [ref=e137]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebGL drawingBufferToneMapping\"\n            - link \"WebGL drawingBufferToneMapping\" [ref=e138]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport reliability attributes\"\n            - link \"WebTransport reliability attributes\" [ref=e139]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Trusted Types support in CSP Embedded Enforcement\"\n            - link \"Trusted Types support in CSP Embedded Enforcement\" [ref=e140]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Deprecate and remove WebRTC peer connection method\"\n            - link \"Deprecate and remove WebRTC peer connection method\" [ref=e141]\n          - LayoutTableCell\n      - generic [ref=e3] clickable [cursor:pointer]\n        - button \"Previous\" [disabled, ref=e17]\n          - StaticText \"Previous\"\n      - generic [ref=e4] clickable [cursor:pointer]\n        - link \"1\" [ref=e18]\n          - StaticText \"1\"\n      - generic [ref=e5] clickable [cursor:pointer]\n        - link \"2\" [ref=e19]\n          - StaticText \"2\"\n      - generic [ref=e6] clickable [cursor:pointer]\n        - link \"3\" [ref=e20]\n          - StaticText \"3\"\n      - generic [ref=e7] clickable [cursor:pointer]\n        - link \"4\" [ref=e21]\n          - StaticText \"4\"\n      - generic [ref=e8] clickable [cursor:pointer]\n        - link \"5\" [ref=e22]\n          - StaticText \"5\"\n      - StaticText \"...\"\n      - generic [ref=e9] clickable [cursor:pointer]\n        - link \"37\" [ref=e23]\n          - StaticText \"37\"\n      - generic [ref=e10] clickable [cursor:pointer]\n        - link \"Next\" [ref=e24]\n          - StaticText \"Next\"\n      - generic\n        - generic [ref=e28] clickable [cursor:pointer]\n          - combobox [expanded=false, ref=e142]: 100\n            - StaticText \"100\"\n      - StaticText \"items per page\"\n    - generic\n  - contentinfo\n    - generic\n      - link \"Help\" [ref=e11]\n      - link \"Discuss\" [ref=e12]\n      - link \"File an issue\" [ref=e13]\n      - link \"Privacy\" [ref=e14]\n  - generic\n    - link [ref=e1] hint=\"id:action\""
+      },
+      {
+        "step": 3,
+        "tool": "observe",
+        "tokens": 5351,
+        "ms": 35,
+        "error": false,
+        "view": true,
+        "text": "- generic\n  - banner\n    - button [ref=e25]\n    - complementary\n      - link \"Chrome Platform Status\" [ref=e26]\n        - heading \"Chrome Platform Status\" [level=1, ref=e29]\n    - navigation\n      - generic\n        - Iframe \"Sign in with Google Button\" [ref=e30]\n          - button \"Sign in with Google. Opens in new tab\" [ref=e146]\n            - generic\n              - image\n              - StaticText \"Sign in with Google\"\n  - generic\n    - navigation\n      - dialog \"Menu\" [ref=e27] focusable [tabindex]\n        - link \"Roadmap\" [ref=e31]\n          - StaticText \"Roadmap\"\n        - link \"Release notes\" [ref=e32]\n          - StaticText \"Release notes\"\n        - link \"All features\" [ref=e33]\n          - StaticText \"All features\"\n        - link \"Shipping 2026\" [ref=e34]\n          - StaticText \"Shipping 2026\"\n        - link \"Shipping 2027\" [ref=e35]\n          - StaticText \"Shipping 2027\"\n        - separator\n        - StaticText \"Stats\"\n        - link \"CSS\" [ref=e36]\n          - StaticText \"CSS\"\n        - link \"CSS Animation\" [ref=e37]\n          - StaticText \"CSS Animation\"\n        - link \"JS/HTML\" [ref=e38]\n          - StaticText \"JS/HTML\"\n        - link \"Web Features\" [ref=e39]\n          - StaticText \"Web Features\"\n        - separator\n        - StaticText \"Reports\"\n        - link \"Spec Mentors\" [ref=e40]\n          - StaticText \"Spec Mentors\"\n        - link \"External Reviews\" [ref=e41]\n          - StaticText \"External Reviews\"\n    - generic\n      - heading \"Features\" [level=2, ref=e2]\n      - generic\n        - button [ref=e144]\n        - textbox [ref=e143] hint=\"id:input\"\n        - button [ref=e145]\n      - StaticText \"1\"\n      - StaticText \" - \"\n      - StaticText \"100\"\n      - StaticText \" of \"\n      - StaticText \"3625\"\n      - button [disabled, ref=e15]\n      - link [ref=e16]\n      - LayoutTable\n        - LayoutTableRow\n          - LayoutTableCell \"Restrict CSS url() referrer-policy() modifier by the base referrer policy\"\n            - link \"Restrict CSS url() referrer-policy() modifier by the base referrer policy\" [ref=e42]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Support SVG and MathML <template for> patch targets\"\n            - link \"Support SVG and MathML <template for> patch targets\" [ref=e43]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"SVG image sizing with preserveAspectRatio=\\\"none\\\"\"\n            - link \"SVG image sizing with preserveAspectRatio=\\\"none\\\"\" [ref=e44]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"SVG: <mpath> can reference basic shapes\"\n            - link \"SVG: <mpath> can reference basic shapes\" [ref=e45]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Voice search UI on Chrome for Android (Google App Voice Plate)\"\n            - link \"Voice search UI on Chrome for Android (Google App Voice Plate)\" [ref=e46]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"AsyncContext\"\n            - link \"AsyncContext\" [ref=e47]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Required RTCSessionDescriptionInit.type\"\n            - link \"Required RTCSessionDescriptionInit.type\" [ref=e48]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Deprecate and Remove RTCError.httpRequestStatusCode\"\n            - link \"Deprecate and Remove RTCError.httpRequestStatusCode\" [ref=e49]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"AudioContext async state transitions\"\n            - link \"AudioContext async state transitions\" [ref=e50]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Dedicated workers in shared workers\"\n            - link \"Dedicated workers in shared workers\" [ref=e51]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Navigation URLs for web notifications\"\n            - link \"Navigation URLs for web notifications\" [ref=e52]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Global Privacy Control in Chrome\"\n            - link \"Global Privacy Control in Chrome\" [ref=e53]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Updated Voice Search UI on Chrome for Android (Google App Voice Plate)\"\n            - link \"Updated Voice Search UI on Chrome for Android (Google App Voice Plate)\" [ref=e54]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Convert RTCIceCandidatePair from dictionary to interface\"\n            - link \"Convert RTCIceCandidatePair from dictionary to interface\" [ref=e55]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Chrome Extensions - Click-to-script phase 2b fluid site access\"\n            - link \"Chrome Extensions - Click-to-script phase 2b fluid site access\" [ref=e56]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Image Preview for HTML Images\"\n            - link \"Image Preview for HTML Images\" [ref=e57]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Make timeline names global by default\"\n            - link \"Make timeline names global by default\" [ref=e58]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Tree-scope animation timeline names\"\n            - link \"Tree-scope animation timeline names\" [ref=e59]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Local only external protocols\"\n            - link \"Local only external protocols\" [ref=e60]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Implement CSS random-item() function\"\n            - link \"Implement CSS random-item() function\" [ref=e61]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Change default install state of site permissions for newly installed extensions from All Sites to On-Click\"\n            - link \"Change default install state of site permissions for newly installed extensions from All Sites to On-Click\" [ref=e62]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Selectedcontent in select multiple\"\n            - link \"Selectedcontent in select multiple\" [ref=e63]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"SVG Arc Path: flag interpolation threshold\"\n            - link \"SVG Arc Path: flag interpolation threshold\" [ref=e64]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Agentic extensions for WebDriver BiDi\"\n            - link \"Agentic extensions for WebDriver BiDi\" [ref=e65]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"View Transitions: shadowRoots option in startViewTransition()\"\n            - link \"View Transitions: shadowRoots option in startViewTransition()\" [ref=e66]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Allow input in select in HTML parser\"\n            - link \"Allow input in select in HTML parser\" [ref=e67]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Long Animation Frames: Configurable durationThreshold\"\n            - link \"Long Animation Frames: Configurable durationThreshold\" [ref=e68]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebRTC Encoded Transform: generateKeyFrame\"\n            - link \"WebRTC Encoded Transform: generateKeyFrame\" [ref=e69]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Long Animation Frames: PerformanceScriptTiming.stackTrace\"\n            - link \"Long Animation Frames: PerformanceScriptTiming.stackTrace\" [ref=e70]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"PaymentHandlerAppError interface\"\n            - link \"PaymentHandlerAppError interface\" [ref=e71]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"CSS color-mix() with one or more colors\"\n            - link \"CSS color-mix() with one or more colors\" [ref=e72]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests\"\n            - link \"ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests\" [ref=e73]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebAppLaunch: user activation on focus-existing launch delivery\"\n            - link \"WebAppLaunch: user activation on focus-existing launch delivery\" [ref=e74]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"performance.now() in AudioWorkletGlobalScope\"\n            - link \"performance.now() in AudioWorkletGlobalScope\" [ref=e75]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"IdP Privacy Policy & Terms of Service in FedCM UIs\"\n            - link \"IdP Privacy Policy & Terms of Service in FedCM UIs\" [ref=e76]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"<input type=\\\"checkbox\\\" defaultindeterminate>\"\n            - link \"<input type=\\\"checkbox\\\" defaultindeterminate>\" [ref=e77]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"SharedWorkerConnectEventEmptyStringData\"\n            - link \"SharedWorkerConnectEventEmptyStringData\" [ref=e78]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Server Side Gemini Powered Scam Checks for Desktop\"\n            - link \"Server Side Gemini Powered Scam Checks for Desktop\" [ref=e79]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"CSS prefers-bold-text media query\"\n            - link \"CSS prefers-bold-text media query\" [ref=e80]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"MutationObserver reflection for <template for>\"\n            - link \"MutationObserver reflection for <template for>\" [ref=e81]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Custom Highlight API Extensions\"\n            - link \"Custom Highlight API Extensions\" [ref=e82]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Implement MediaStreamTrackHandle\"\n            - link \"Implement MediaStreamTrackHandle\" [ref=e83]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Disallow adding new private fields to non-extensible objects\"\n            - link \"Disallow adding new private fields to non-extensible objects\" [ref=e84]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"The `::interest-button` pseudo element\"\n            - link \"The `::interest-button` pseudo element\" [ref=e85]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"AV2 Decoder\"\n            - link \"AV2 Decoder\" [ref=e86]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Wasm Acquire-Release Atomics\"\n            - link \"Wasm Acquire-Release Atomics\" [ref=e87]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransportError API alignment and serialization\"\n            - link \"WebTransportError API alignment and serialization\" [ref=e88]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"MediaSession: Return Promise<undefined> from setMicrophoneActive() and setCameraActive()\"\n            - link \"MediaSession: Return Promise<undefined> from setMicrophoneActive() and setCameraActive()\" [ref=e89]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"document.advanceFocus() and beforefocus\"\n            - link \"document.advanceFocus() and beforefocus\" [ref=e90]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"CSS border side radius shorthands\"\n            - link \"CSS border side radius shorthands\" [ref=e91]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Mute media and defer media events in skipped content-visibility subtrees\"\n            - link \"Mute media and defer media events in skipped content-visibility subtrees\" [ref=e92]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Web Smart Card API: Allow developers to release a SmartCardContext explicitly\"\n            - link \"Web Smart Card API: Allow developers to release a SmartCardContext explicitly\" [ref=e93]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport connection statistics\"\n            - link \"WebTransport connection statistics\" [ref=e94]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Wasm Compact Import Section\"\n            - link \"Wasm Compact Import Section\" [ref=e95]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Support WebHID in Extension Service Workers on Android\"\n            - link \"Support WebHID in Extension Service Workers on Android\" [ref=e96]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"No-Vary-Search: Deprecate and remove old syntax\"\n            - link \"No-Vary-Search: Deprecate and remove old syntax\" [ref=e97]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Responsive Image Fine-Tuning Knobs\"\n            - link \"Responsive Image Fine-Tuning Knobs\" [ref=e98]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"The focusreset event\"\n            - link \"The focusreset event\" [ref=e99]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Add javascriptURLs option to SanitizerConfig and Sanitizer\"\n            - link \"Add javascriptURLs option to SanitizerConfig and Sanitizer\" [ref=e100]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Wasm Wide Arithmetic\"\n            - link \"Wasm Wide Arithmetic\" [ref=e101]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Opening links in a split tab\"\n            - link \"Opening links in a split tab\" [ref=e102]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport send groups and send-stream prioritization\"\n            - link \"WebTransport send groups and send-stream prioritization\" [ref=e103]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport congestion control\"\n            - link \"WebTransport congestion control\" [ref=e104]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport receive stream\"\n            - link \"WebTransport receive stream\" [ref=e105]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Decisions API\"\n            - link \"Decisions API\" [ref=e106]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"CSSPseudoElement.selectorText\"\n            - link \"CSSPseudoElement.selectorText\" [ref=e107]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Updated UA styles for customizable select\"\n            - link \"Updated UA styles for customizable select\" [ref=e108]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Resource timing: get encoded/decoded body size with CORS instead of TAO\"\n            - link \"Resource timing: get encoded/decoded body size with CORS instead of TAO\" [ref=e109]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport anticipated concurrent incoming streams\"\n            - link \"WebTransport anticipated concurrent incoming streams\" [ref=e110]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransportWriter: atomic writes and reliable stream reset\"\n            - link \"WebTransportWriter: atomic writes and reliable stream reset\" [ref=e111]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Focusable interface and sequential focus navigation\"\n            - link \"Focusable interface and sequential focus navigation\" [ref=e112]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Expose ProgressEvent in service workers\"\n            - link \"Expose ProgressEvent in service workers\" [ref=e113]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"CSS position-visibility:anchor{s}-valid\"\n            - link \"CSS position-visibility:anchor{s}-valid\" [ref=e114]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Ship anchor-visible and anchor-valid, and deprecate the plural versions\"\n            - link \"Ship anchor-visible and anchor-valid, and deprecate the plural versions\" [ref=e115]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Prompt API Thinking Mode\"\n            - link \"Prompt API Thinking Mode\" [ref=e116]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"RemoveTreatAsPublicAddress\"\n            - link \"RemoveTreatAsPublicAddress\" [ref=e117]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport draining\"\n            - link \"WebTransport draining\" [ref=e118]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Capability Elements Icon-only mode\"\n            - link \"Capability Elements Icon-only mode\" [ref=e119]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebGPU: atomic-vec2u-min-max\"\n            - link \"WebGPU: atomic-vec2u-min-max\" [ref=e120]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"object-fit and object-position apply to SVG documents in <object> and <embed>\"\n            - link \"object-fit and object-position apply to SVG documents in <object> and <embed>\" [ref=e121]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebGPU: Texture Compression Unaligned\"\n            - link \"WebGPU: Texture Compression Unaligned\" [ref=e122]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Compression dictionary transport Updates\"\n            - link \"Compression dictionary transport Updates\" [ref=e123]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"<rangegroup> element\"\n            - link \"<rangegroup> element\" [ref=e124]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"MediaTrackConstraintSet.cursor for getDisplayMedia\"\n            - link \"MediaTrackConstraintSet.cursor for getDisplayMedia\" [ref=e125]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Permissions Policy for workers\"\n            - link \"Permissions Policy for workers\" [ref=e126]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Host and screenshot restrictions for chrome.debugger API\"\n            - link \"Host and screenshot restrictions for chrome.debugger API\" [ref=e127]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"CSS scroll-driven animations: tree-scoped timeline names\"\n            - link \"CSS scroll-driven animations: tree-scoped timeline names\" [ref=e128]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport Datagram readable stream type\"\n            - link \"WebTransport Datagram readable stream type\" [ref=e129]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Ask-before-HTTP warning on by default\"\n            - link \"Ask-before-HTTP warning on by default\" [ref=e130]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Avoid caching module failures\"\n            - link \"Avoid caching module failures\" [ref=e131]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget\"\n            - link \"Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget\" [ref=e132]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebGPU HDR texture import\"\n            - link \"WebGPU HDR texture import\" [ref=e133]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebRTC Encoded Source\"\n            - link \"WebRTC Encoded Source\" [ref=e134]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"scroll-snap-stop: before\"\n            - link \"scroll-snap-stop: before\" [ref=e135]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Background layer count independence\"\n            - link \"Background layer count independence\" [ref=e136]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport keying material export\"\n            - link \"WebTransport keying material export\" [ref=e137]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebGL drawingBufferToneMapping\"\n            - link \"WebGL drawingBufferToneMapping\" [ref=e138]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"WebTransport reliability attributes\"\n            - link \"WebTransport reliability attributes\" [ref=e139]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Trusted Types support in CSP Embedded Enforcement\"\n            - link \"Trusted Types support in CSP Embedded Enforcement\" [ref=e140]\n          - LayoutTableCell\n        - LayoutTableRow\n          - LayoutTableCell \"Deprecate and remove WebRTC peer connection method\"\n            - link \"Deprecate and remove WebRTC peer connection method\" [ref=e141]\n          - LayoutTableCell\n      - generic [ref=e3] clickable [cursor:pointer]\n        - button \"Previous\" [disabled, ref=e17]\n          - StaticText \"Previous\"\n      - generic [ref=e4] clickable [cursor:pointer]\n        - link \"1\" [ref=e18]\n          - StaticText \"1\"\n      - generic [ref=e5] clickable [cursor:pointer]\n        - link \"2\" [ref=e19]\n          - StaticText \"2\"\n      - generic [ref=e6] clickable [cursor:pointer]\n        - link \"3\" [ref=e20]\n          - StaticText \"3\"\n      - generic [ref=e7] clickable [cursor:pointer]\n        - link \"4\" [ref=e21]\n          - StaticText \"4\"\n      - generic [ref=e8] clickable [cursor:pointer]\n        - link \"5\" [ref=e22]\n          - StaticText \"5\"\n      - StaticText \"...\"\n      - generic [ref=e9] clickable [cursor:pointer]\n        - link \"37\" [ref=e23]\n          - StaticText \"37\"\n      - generic [ref=e10] clickable [cursor:pointer]\n        - link \"Next\" [ref=e24]\n          - StaticText \"Next\"\n      - generic\n        - generic [ref=e28] clickable [cursor:pointer]\n          - combobox [expanded=false, ref=e142]: 100\n            - StaticText \"100\"\n      - StaticText \"items per page\"\n    - generic\n  - contentinfo\n    - generic\n      - link \"Help\" [ref=e11]\n      - link \"Discuss\" [ref=e12]\n      - link \"File an issue\" [ref=e13]\n      - link \"Privacy\" [ref=e14]\n  - generic\n    - link [ref=e1] hint=\"id:action\""
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 20,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 512,
+        "ms": 31,
+        "error": false,
+        "view": true,
+        "text": "- generic\n  - banner\n    - button [ref=e25]\n    - complementary\n      - link \"Chrome Platform Status\" [ref=e26]\n        - heading \"Chrome Platform Status\" [level=1, ref=e29]\n    - navigation\n      - generic\n        - Iframe \"Sign in with Google Button\" [ref=e30]\n          - button \"Sign in with Google. Opens in new tab\" [ref=e146]\n            - generic\n              - image\n              - StaticText \"Sign in with Google\"\n  - generic\n    - navigation\n      - dialog \"Menu\" [ref=e27] focusable [tabindex]\n        - link \"Roadmap\" [ref=e31]\n          - StaticText \"Roadmap\"\n        - link \"Release notes\" [ref=e32]\n          - StaticText \"Release notes\"\n        - link \"All features\" [ref=e33]\n          - StaticText \"All features\"\n        - link \"Shipping 2026\" [ref=e34]\n          - StaticText \"Shipping 2026\"\n        - link \"Shipping 2027\" [ref=e35]\n          - StaticText \"Shipping 2027\"\n        - separator\n        - StaticText \"Stats\"\n        - link \"CSS\" [ref=e36]\n          - StaticText \"CSS\"\n        - link \"CSS Animation\" [ref=e37]\n          - StaticText \"CSS Animation\"\n        - link \"JS/HTML\" [ref=e38]\n          - StaticText \"JS/HTML\"\n        - link \"Web Features\" [ref=e39]\n          - StaticText \"Web Features\"\n        - separator\n        - StaticText \"Reports\"\n        - link \"Spec Mentors\" [ref=e40]\n          - StaticText \"Spec Mentors\"\n        - link \"External Reviews\" [ref=e41]\n          - StaticText \"External Reviews\"\n    - generic\n      - heading [level=3]\n    - generic\n      - heading [level=3]\n    - generic\n      - heading [level=3]\n    - generic\n      - heading [level=3]\n    - generic\n  - contentinfo\n    - generic\n      - link \"Help\" [ref=e11]\n      - link \"Discuss\" [ref=e12]\n      - link \"File an issue\" [ref=e13]\n      - link \"Privacy\" [ref=e14]\n  - generic\n    - link [ref=e1] hint=\"id:action\""
+      },
+      {
+        "step": 5,
+        "tool": "navigate",
+        "tokens": 12,
+        "ms": 263,
+        "error": false,
+        "view": false,
+        "text": "✓ Chrome Platform Status\n  https://chromestatus.com/features"
+      },
+      {
+        "step": 6,
+        "tool": "observe",
+        "tokens": 17,
+        "ms": 18,
+        "error": false,
+        "view": true,
+        "text": "- generic\n  - link [ref=e147] hint=\"id:action\""
+      },
+      {
+        "step": 6,
+        "tool": "observe",
+        "tokens": 17,
+        "ms": 13,
+        "error": false,
+        "view": true,
+        "text": "- generic\n  - link [ref=e147] hint=\"id:action\""
+      }
+    ]
+  }
+}

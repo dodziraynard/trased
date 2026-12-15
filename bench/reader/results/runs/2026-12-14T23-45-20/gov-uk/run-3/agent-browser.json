@@ -1,0 +1,384 @@
+{
+  "coverage": {
+    "firstLook": 4023,
+    "served": [
+      {
+        "url": "https://www.gov.uk/",
+        "title": "Welcome to GOV.UK"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "The best place to find government services and information",
+        "found": true
+      },
+      {
+        "fact": "Benefits",
+        "found": true
+      },
+      {
+        "fact": "Childcare and parenting",
+        "found": true
+      },
+      {
+        "fact": "Disabled people",
+        "found": true
+      },
+      {
+        "fact": "Employing people",
+        "found": true
+      },
+      {
+        "fact": "Passports, travel and living abroad",
+        "found": true
+      },
+      {
+        "fact": "Featured",
+        "found": true
+      },
+      {
+        "fact": "Cost of living support",
+        "found": true
+      },
+      {
+        "fact": "Departments",
+        "found": true
+      },
+      {
+        "fact": "Research and statistics",
+        "found": true
+      },
+      {
+        "fact": "HMRC account: sign in or set up",
+        "found": true
+      },
+      {
+        "fact": "Universal Credit account: sign in",
+        "found": true
+      },
+      {
+        "fact": "Childcare account: sign in",
+        "found": true
+      },
+      {
+        "fact": "Includes eligibility, appeals, tax credits and Universal Credit",
+        "found": true
+      },
+      {
+        "fact": "Parenting, civil partnerships, divorce and Lasting Power of",
+        "found": true
+      },
+      {
+        "fact": "Includes giving birth, fostering, adopting, benefits for children,",
+        "found": true
+      },
+      {
+        "fact": "Voting, community participation, life in the UK, international",
+        "found": true
+      },
+      {
+        "fact": "Legal processes, courts and the police",
+        "found": true
+      },
+      {
+        "fact": "Includes vehicle tax, MOT and driving licences",
+        "found": true
+      },
+      {
+        "fact": "Includes pay, contracts, hiring and redundancies",
+        "found": true
+      },
+      {
+        "fact": "Housing and local services",
+        "found": true
+      },
+      {
+        "fact": "Includes debt and Self Assessment",
+        "found": true
+      },
+      {
+        "fact": "Includes renewing passports and travel advice by country",
+        "found": true
+      },
+      {
+        "fact": "Working, jobs and pensions",
+        "found": true
+      },
+      {
+        "fact": "Find out what the government is doing",
+        "found": true
+      },
+      {
+        "fact": "News stories, speeches, letters and notices",
+        "found": true
+      },
+      {
+        "fact": "Reports, analysis and official statistics",
+        "found": true
+      },
+      {
+        "fact": "Data, Freedom of Information releases and corporate reports",
+        "found": true
+      },
+      {
+        "fact": "Check MOT history of a vehicle",
+        "found": true
+      },
+      {
+        "fact": "Student finance: sign in",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Search GOV.UK"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "HMRC account: sign in or set"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "eVisas: access and use your online"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Personal tax account: sign in or"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Childcare account: sign in"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Benefits"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Births, deaths, marriages and care"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Business and self-employed"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Citizenship and living in the UK"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Crime, justice and the law"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Driving and transport"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Education and learning"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Employing people"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Housing and local services"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Money and tax"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Visas and immigration"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Working, jobs and pensions"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Find a job"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Cost of living support"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Get the GOV.UK app"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "News"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Guidance and regulation"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Research and statistics"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Transparency documents"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "HMRC services: sign in"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Tax your vehicle"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Universal Credit"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Foreign travel advice"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Student finance: sign in"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Self Assessment tax returns"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 4023,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 14,
+        "ms": 859,
+        "error": false,
+        "view": false,
+        "text": "✓ Welcome to GOV.UK\n  https://www.gov.uk/"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 4009,
+        "ms": 37,
+        "error": false,
+        "view": true,
+        "text": "- region \"Cookies on GOV.UK\" [ref=e1]\n  - heading \"Cookies on GOV.UK\" [level=2, ref=e3]\n  - paragraph\n    - StaticText \"We use some essential cookies to make this website work.\"\n  - paragraph\n    - StaticText \"We’d like to set additional cookies to understand how you use GOV.UK, remember your settings and improve government services.\"\n  - paragraph\n    - StaticText \"We also use cookies set by other sites to help us deliver content from their services.\"\n  - button \"Accept additional cookies\" [ref=e4]\n  - button \"Reject additional cookies\" [ref=e5]\n  - link \"View cookies\" [ref=e6]\n- link \"Skip to main content\" [ref=e2]\n- banner\n  - navigation \"  Navigation menu  \" [ref=e58]\n    - link \"Go to the GOV.UK homepage\" [ref=e102]\n      - image \"GOV.UK\"\n    - heading \"  Navigation menu  \" [level=2, ref=e73]\n      - StaticText \" Navigation menu \"\n    - button \"Show navigation menu\" [expanded=false, ref=e103]\n      - StaticText \"Menu\"\n    - button \"Show search menu\" [expanded=false, ref=e104]\n      - StaticText \" Search GOV.UK \"\n- main\n  - sectionheader\n    - heading \"The best place to find government services and information\" [level=1, ref=e11]\n      - StaticText \"The best place to find government services and information\"\n    - search\n      - generic\n        - LabelText\n          - StaticText \"Search\"\n        - LayoutTable\n          - generic\n            - generic\n              - status\n              - status\n            - combobox \"Search\" [expanded=false, ref=e105]\n          - button \"Search GOV.UK\" [ref=e106]\n  - heading \"Popular on GOV.UK\" [level=2, ref=e12]\n  - list\n    - listitem [level=1]\n      - LayoutTable\n        - link \"HMRC account: sign in or set up\" [ref=e74]\n    - listitem [level=1]\n      - LayoutTable\n        - link \"eVisas: access and use your online immigration status\" [ref=e75]\n    - listitem [level=1]\n      - LayoutTable\n        - link \"Universal Credit account: sign in\" [ref=e76]\n    - listitem [level=1]\n      - LayoutTable\n        - link \"Personal tax account: sign in or set up\" [ref=e77]\n    - listitem [level=1]\n      - LayoutTable\n        - link \"Childcare account: sign in\" [ref=e78]\n    - listitem [level=1]\n      - LayoutTable\n        - link \"Check your State Pension forecast\" [ref=e79]\n  - heading \"Services and information\" [level=2, ref=e13]\n  - list\n    - listitem [level=1]\n      - generic\n        - heading \"Benefits\" [level=3, ref=e80]\n          - link \"Benefits\" [ref=e107] hint=\"in:Includes eligibility, appeals, tax credits an\"\n            - StaticText \"Benefits\"\n        - paragraph\n          - StaticText \"Includes eligibility, appeals, tax credits and Universal Credit\"\n    - listitem [level=1]\n      - generic\n        - heading \"Births, deaths, marriages and care\" [level=3, ref=e81]\n          - link \"Births, deaths, marriages and care\" [ref=e108]\n            - StaticText \"Births, deaths, marriages and care\"\n        - paragraph\n          - StaticText \"Parenting, civil partnerships, divorce and Lasting Power of Attorney\"\n    - listitem [level=1]\n      - generic\n        - heading \"Business and self-employed\" [level=3, ref=e82]\n          - link \"Business and self-employed\" [ref=e109] hint=\"in:Tools and guidance for businesses\"\n            - StaticText \"Business and self-employed\"\n        - paragraph\n          - StaticText \"Tools and guidance for businesses\"\n    - listitem [level=1]\n      - generic\n        - heading \"Childcare and parenting\" [level=3, ref=e83]\n          - link \"Childcare and parenting\" [ref=e110] hint=\"in:Includes giving birth, fostering, adopting, b\"\n            - StaticText \"Childcare and parenting\"\n        - paragraph\n          - StaticText \"Includes giving birth, fostering, adopting, benefits for children, childcare and schools\"\n    - listitem [level=1]\n      - generic\n        - heading \"Citizenship and living in the UK\" [level=3, ref=e84]\n          - link \"Citizenship and living in the UK\" [ref=e111]\n            - StaticText \"Citizenship and living in the UK\"\n        - paragraph\n          - StaticText \"Voting, community participation, life in the UK, international projects\"\n    - listitem [level=1]\n      - generic\n        - heading \"Crime, justice and the law\" [level=3, ref=e85]\n          - link \"Crime, justice and the law\" [ref=e112]\n            - StaticText \"Crime, justice and the law\"\n        - paragraph\n          - StaticText \"Legal processes, courts and the police\"\n    - listitem [level=1]\n      - generic\n        - heading \"Disabled people\" [level=3, ref=e86]\n          - link \"Disabled people\" [ref=e113] hint=\"in:Includes carers, your rights, benefits and th\"\n            - StaticText \"Disabled people\"\n        - paragraph\n          - StaticText \"Includes carers, your rights, benefits and the Equality Act\"\n    - listitem [level=1]\n      - generic\n        - heading \"Driving and transport\" [level=3, ref=e87]\n          - link \"Driving and transport\" [ref=e114] hint=\"in:Includes vehicle tax, MOT and driving licence\"\n            - StaticText \"Driving and transport\"\n        - paragraph\n          - StaticText \"Includes vehicle tax, MOT and driving licences\"\n    - listitem [level=1]\n      - generic\n        - heading \"Education and learning\" [level=3, ref=e88]\n          - link \"Education and learning\" [ref=e115] hint=\"in:Includes student loans, admissions and appren\"\n            - StaticText \"Education and learning\"\n        - paragraph\n          - StaticText \"Includes student loans, admissions and apprenticeships\"\n    - listitem [level=1]\n      - generic\n        - heading \"Employing people\" [level=3, ref=e89]\n          - link \"Employing people\" [ref=e116] hint=\"in:Includes pay, contracts, hiring and redundanc\"\n            - StaticText \"Employing people\"\n        - paragraph\n          - StaticText \"Includes pay, contracts, hiring and redundancies\"\n    - listitem [level=1]\n      - generic\n        - heading \"Environment and countryside\" [level=3, ref=e90]\n          - link \"Environment and countryside\" [ref=e117] hint=\"in:Includes flooding, recycling, farming and wil\"\n            - StaticText \"Environment and countryside\"\n        - paragraph\n          - StaticText \"Includes flooding, recycling, farming and wildlife\"\n    - listitem [level=1]\n      - generic\n        - heading \"Housing and local services\" [level=3, ref=e91]\n          - link \"Housing and local services\" [ref=e118] hint=\"in:Owning or renting and council services\"\n            - StaticText \"Housing and local services\"\n        - paragraph\n          - StaticText \"Owning or renting and council services\"\n    - listitem [level=1]\n      - generic\n        - heading \"Money and tax\" [level=3, ref=e92]\n          - link \"Money and tax\" [ref=e119] hint=\"in:Includes debt and Self Assessment\"\n            - StaticText \"Money and tax\"\n        - paragraph\n          - StaticText \"Includes debt and Self Assessment\"\n    - listitem [level=1]\n      - generic\n        - heading \"Passports, travel and living abroad\" [level=3, ref=e93]\n          - link \"Passports, travel and living abroad\" [ref=e120]\n            - StaticText \"Passports, travel and living abroad\"\n        - paragraph\n          - StaticText \"Includes renewing passports and travel advice by country\"\n    - listitem [level=1]\n      - generic\n        - heading \"Visas and immigration\" [level=3, ref=e94]\n          - link \"Visas and immigration\" [ref=e121] hint=\"in:Apply to visit, work, study, settle or seek a\"\n            - StaticText \"Visas and immigration\"\n        - paragraph\n          - StaticText \"Apply to visit, work, study, settle or seek asylum in the UK\"\n    - listitem [level=1]\n      - generic\n        - heading \"Working, jobs and pensions\" [level=3, ref=e95]\n          - link \"Working, jobs and pensions\" [ref=e122]\n            - StaticText \"Working, jobs and pensions\"\n        - paragraph\n          - StaticText \"Includes holidays, finding a job and redundancy\"\n  - generic\n    - heading \"Featured\" [level=2, ref=e14]\n    - generic\n      - heading \"Find a job\" [level=3, ref=e20]\n        - link \"Find a job\" [ref=e59]\n          - StaticText \"Find a job\"\n      - StaticText \"Search and apply for jobs in England, Scotland and Wales.\"\n      - figure\n    - generic\n      - heading \"National Insurance\" [level=3, ref=e21]\n        - link \"National Insurance\" [ref=e60]\n          - StaticText \"National Insurance\"\n      - StaticText \"Check your record to see if you can add more contributions.\"\n      - figure\n    - generic\n      - heading \"Cost of living support\" [level=3, ref=e22]\n        - link \"Cost of living support\" [ref=e61]\n          - StaticText \"Cost of living support\"\n      - StaticText \"Find out what support is available to help with the cost of living.\"\n      - figure\n    - generic\n      - heading \"Get the GOV.UK app\" [level=3, ref=e23]\n        - link \"Get the GOV.UK app\" [ref=e62]\n          - StaticText \"Get the GOV.UK app\"\n      - StaticText \"Your government services and information, on the go.\"\n      - figure\n  - generic\n    - heading \"Government activity\" [level=2, ref=e15]\n    - paragraph\n      - StaticText \"Find out what the government is doing\"\n    - list\n      - listitem [level=1]\n        - generic\n          - heading \"Departments\" [level=3, ref=e96]\n            - link \"Departments\" [ref=e123] hint=\"in:Departments, agencies and public bodies\"\n              - StaticText \"Departments\"\n          - paragraph\n            - StaticText \"Departments, agencies and public bodies\"\n      - listitem [level=1]\n        - generic\n          - heading \"News\" [level=3, ref=e97]\n            - link \"News\" [ref=e124] hint=\"in:News stories, speeches, letters and notices\"\n              - StaticText \"News\"\n          - paragraph\n            - StaticText \"News stories, speeches, letters and notices\"\n      - listitem [level=1]\n        - generic\n          - heading \"Guidance and regulation\" [level=3, ref=e98]\n            - link \"Guidance and regulation\" [ref=e125] hint=\"in:Detailed guidance, regulations and rules\"\n              - StaticText \"Guidance and regulation\"\n          - paragraph\n            - StaticText \"Detailed guidance, regulations and rules\"\n      - listitem [level=1]\n        - generic\n          - heading \"Research and statistics\" [level=3, ref=e99]\n            - link \"Research and statistics\" [ref=e126] hint=\"in:Reports, analysis and official statistics\"\n              - StaticText \"Research and statistics\"\n          - paragraph\n            - StaticText \"Reports, analysis and official statistics\"\n      - listitem [level=1]\n        - generic\n          - heading \"Policy papers and consultations\" [level=3, ref=e100]\n            - link \"Policy papers and consultations\" [ref=e127] hint=\"in:Consultations and strategy\"\n              - StaticText \"Policy papers and consultations\"\n          - paragraph\n            - StaticText \"Consultations and strategy\"\n      - listitem [level=1]\n        - generic\n          - heading \"Transparency documents\" [level=3, ref=e101]\n            - link \"Transparency documents\" [ref=e128]\n              - StaticText \"Transparency documents\"\n          - paragraph\n            - StaticText \"Data, Freedom of Information releases and corporate reports\"\n  - generic\n    - heading \"More on GOV.UK\" [level=2, ref=e16]\n    - list\n      - listitem [level=1]\n        - link \"HMRC services: sign in\" [ref=e63]\n      - listitem [level=1]\n        - link \"Check MOT history of a vehicle\" [ref=e64]\n      - listitem [level=1]\n        - link \"Tax your vehicle\" [ref=e65]\n      - listitem [level=1]\n        - link \"Universal Credit\" [ref=e66]\n      - listitem [level=1]\n        - link \"Foreign travel advice\" [ref=e67]\n      - listitem [level=1]\n        - link \"Check your State Pension age\" [ref=e68]\n      - listitem [level=1]\n        - link \"Childcare account: sign in\" [ref=e69]\n      - listitem [level=1]\n        - link \"Student finance: sign in\" [ref=e70]\n      - listitem [level=1]\n        - link \"Self Assessment tax returns\" [ref=e71]\n      - listitem [level=1]\n        - link \"Apply for a passport\" [ref=e72]\n- heading \"Is this page useful?\" [level=2, ref=e7]\n- list\n  - listitem [level=1]\n    - button \"Yes  this page is useful \" [ref=e24]\n      - StaticText \"Yes\"\n      - StaticText \"this page is useful\"\n  - listitem [level=1]\n    - button \"No  this page is not useful \" [ref=e25]\n      - StaticText \"No\"\n      - StaticText \"this page is not useful\"\n- button \"Report a problem with this page\" [ref=e17]\n  - StaticText \"Report a problem with this page\"\n- contentinfo\n  - heading \"Services and information\" [level=2, ref=e8]\n  - list\n    - listitem [level=1]\n      - link \"Benefits\" [ref=e26]\n    - listitem [level=1]\n      - link \"Births, death, marriages and care\" [ref=e27]\n    - listitem [level=1]\n      - link \"Business and self-employed\" [ref=e28]\n    - listitem [level=1]\n      - link \"Childcare and parenting\" [ref=e29]\n    - listitem [level=1]\n      - link \"Citizenship and living in the UK\" [ref=e30]\n    - listitem [level=1]\n      - link \"Crime, justice and the law\" [ref=e31]\n    - listitem [level=1]\n      - link \"Disabled people\" [ref=e32]\n    - listitem [level=1]\n      - link \"Driving and transport\" [ref=e33]\n    - listitem [level=1]\n      - link \"Education and learning\" [ref=e34]\n    - listitem [level=1]\n      - link \"Employing people\" [ref=e35]\n    - listitem [level=1]\n      - link \"Environment and countryside\" [ref=e36]\n    - listitem [level=1]\n      - link \"Housing and local services\" [ref=e37]\n    - listitem [level=1]\n      - link \"Money and tax\" [ref=e38]\n    - listitem [level=1]\n      - link \"Passports, travel and living abroad\" [ref=e39]\n    - listitem [level=1]\n      - link \"Visas and immigration\" [ref=e40]\n    - listitem [level=1]\n      - link \"Working, jobs and pensions\" [ref=e41]\n  - heading \"Government activity\" [level=2, ref=e9]\n  - list\n    - listitem [level=1]\n      - link \"Departments\" [ref=e42]\n    - listitem [level=1]\n      - link \"News\" [ref=e43]\n    - listitem [level=1]\n      - link \"Guidance and regulation\" [ref=e44]\n    - listitem [level=1]\n      - link \"Research and statistics\" [ref=e45]\n    - listitem [level=1]\n      - link \"Policy papers and consultations\" [ref=e46]\n    - listitem [level=1]\n      - link \"Transparency\" [ref=e47]\n    - listitem [level=1]\n      - link \"How government works\" [ref=e48]\n    - listitem [level=1]\n      - link \"Get involved\" [ref=e49]\n  - separator\n  - heading \" Support links \" [level=2, ref=e10]\n    - StaticText \"Support links\"\n  - list\n    - listitem [level=1]\n      - link \"Help\" [ref=e50]\n    - listitem [level=1]\n      - link \"Privacy\" [ref=e51]\n    - listitem [level=1]\n      - link \"Cookies\" [ref=e52]\n    - listitem [level=1]\n      - link \"Accessibility statement\" [ref=e53]\n    - listitem [level=1]\n      - link \"Contact\" [ref=e54]\n    - listitem [level=1]\n      - link \"Terms and conditions\" [ref=e55]\n    - listitem [level=1]\n      - link \"Rhestr o Wasanaethau Cymraeg\" [ref=e56]\n    - listitem [level=1]\n      - link \"Government Digital Service\" [ref=e57]\n  - generic\n    - StaticText \"All content is available under the \"\n    - link \"Open Government Licence v3.0\" [ref=e18]\n    - StaticText \", except where otherwise stated\"\n  - link \"© Crown copyright\" [ref=e19]\n    - StaticText \"© Crown copyright\""
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "consent",
+        "ok": false,
+        "note": "accepted Accept additional cookies",
+        "tokens": 4060
+      }
+    ],
+    "success": false,
+    "finalUrls": [
+      "https://www.gov.uk/"
+    ],
+    "tokens": 4074,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 14,
+        "ms": 842,
+        "error": false,
+        "view": false,
+        "text": "✓ Welcome to GOV.UK\n  https://www.gov.uk/"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 4009,
+        "ms": 43,
+        "error": false,
+        "view": true,
+        "text": "- region \"Cookies on GOV.UK\" [ref=e1]\n  - heading \"Cookies on GOV.UK\" [level=2, ref=e3]\n  - paragraph\n    - StaticText \"We use some essential cookies to make this website work.\"\n  - paragraph\n    - StaticText \"We’d like to set additional cookies to understand how you use GOV.UK, remember your settings and improve government services.\"\n  - paragraph\n    - StaticText \"We also use cookies set by other sites to help us deliver content from their services.\"\n  - button \"Accept additional cookies\" [ref=e4]\n  - button \"Reject additional cookies\" [ref=e5]\n  - link \"View cookies\" [ref=e6]\n- link \"Skip to main content\" [ref=e2]\n- banner\n  - navigation \"  Navigation menu  \" [ref=e58]\n    - link \"Go to the GOV.UK homepage\" [ref=e102]\n      - image \"GOV.UK\"\n    - heading \"  Navigation menu  \" [level=2, ref=e73]\n      - StaticText \" Navigation menu \"\n    - button \"Show navigation menu\" [expanded=false, ref=e103]\n      - StaticText \"Menu\"\n    - button \"Show search menu\" [expanded=false, ref=e104]\n      - StaticText \" Search GOV.UK \"\n- main\n  - sectionheader\n    - heading \"The best place to find government services and information\" [level=1, ref=e11]\n      - StaticText \"The best place to find government services and information\"\n    - search\n      - generic\n        - LabelText\n          - StaticText \"Search\"\n        - LayoutTable\n          - generic\n            - generic\n              - status\n              - status\n            - combobox \"Search\" [expanded=false, ref=e105]\n          - button \"Search GOV.UK\" [ref=e106]\n  - heading \"Popular on GOV.UK\" [level=2, ref=e12]\n  - list\n    - listitem [level=1]\n      - LayoutTable\n        - link \"HMRC account: sign in or set up\" [ref=e74]\n    - listitem [level=1]\n      - LayoutTable\n        - link \"eVisas: access and use your online immigration status\" [ref=e75]\n    - listitem [level=1]\n      - LayoutTable\n        - link \"Universal Credit account: sign in\" [ref=e76]\n    - listitem [level=1]\n      - LayoutTable\n        - link \"Personal tax account: sign in or set up\" [ref=e77]\n    - listitem [level=1]\n      - LayoutTable\n        - link \"Childcare account: sign in\" [ref=e78]\n    - listitem [level=1]\n      - LayoutTable\n        - link \"Check your State Pension forecast\" [ref=e79]\n  - heading \"Services and information\" [level=2, ref=e13]\n  - list\n    - listitem [level=1]\n      - generic\n        - heading \"Benefits\" [level=3, ref=e80]\n          - link \"Benefits\" [ref=e107] hint=\"in:Includes eligibility, appeals, tax credits an\"\n            - StaticText \"Benefits\"\n        - paragraph\n          - StaticText \"Includes eligibility, appeals, tax credits and Universal Credit\"\n    - listitem [level=1]\n      - generic\n        - heading \"Births, deaths, marriages and care\" [level=3, ref=e81]\n          - link \"Births, deaths, marriages and care\" [ref=e108]\n            - StaticText \"Births, deaths, marriages and care\"\n        - paragraph\n          - StaticText \"Parenting, civil partnerships, divorce and Lasting Power of Attorney\"\n    - listitem [level=1]\n      - generic\n        - heading \"Business and self-employed\" [level=3, ref=e82]\n          - link \"Business and self-employed\" [ref=e109] hint=\"in:Tools and guidance for businesses\"\n            - StaticText \"Business and self-employed\"\n        - paragraph\n          - StaticText \"Tools and guidance for businesses\"\n    - listitem [level=1]\n      - generic\n        - heading \"Childcare and parenting\" [level=3, ref=e83]\n          - link \"Childcare and parenting\" [ref=e110] hint=\"in:Includes giving birth, fostering, adopting, b\"\n            - StaticText \"Childcare and parenting\"\n        - paragraph\n          - StaticText \"Includes giving birth, fostering, adopting, benefits for children, childcare and schools\"\n    - listitem [level=1]\n      - generic\n        - heading \"Citizenship and living in the UK\" [level=3, ref=e84]\n          - link \"Citizenship and living in the UK\" [ref=e111]\n            - StaticText \"Citizenship and living in the UK\"\n        - paragraph\n          - StaticText \"Voting, community participation, life in the UK, international projects\"\n    - listitem [level=1]\n      - generic\n        - heading \"Crime, justice and the law\" [level=3, ref=e85]\n          - link \"Crime, justice and the law\" [ref=e112]\n            - StaticText \"Crime, justice and the law\"\n        - paragraph\n          - StaticText \"Legal processes, courts and the police\"\n    - listitem [level=1]\n      - generic\n        - heading \"Disabled people\" [level=3, ref=e86]\n          - link \"Disabled people\" [ref=e113] hint=\"in:Includes carers, your rights, benefits and th\"\n            - StaticText \"Disabled people\"\n        - paragraph\n          - StaticText \"Includes carers, your rights, benefits and the Equality Act\"\n    - listitem [level=1]\n      - generic\n        - heading \"Driving and transport\" [level=3, ref=e87]\n          - link \"Driving and transport\" [ref=e114] hint=\"in:Includes vehicle tax, MOT and driving licence\"\n            - StaticText \"Driving and transport\"\n        - paragraph\n          - StaticText \"Includes vehicle tax, MOT and driving licences\"\n    - listitem [level=1]\n      - generic\n        - heading \"Education and learning\" [level=3, ref=e88]\n          - link \"Education and learning\" [ref=e115] hint=\"in:Includes student loans, admissions and appren\"\n            - StaticText \"Education and learning\"\n        - paragraph\n          - StaticText \"Includes student loans, admissions and apprenticeships\"\n    - listitem [level=1]\n      - generic\n        - heading \"Employing people\" [level=3, ref=e89]\n          - link \"Employing people\" [ref=e116] hint=\"in:Includes pay, contracts, hiring and redundanc\"\n            - StaticText \"Employing people\"\n        - paragraph\n          - StaticText \"Includes pay, contracts, hiring and redundancies\"\n    - listitem [level=1]\n      - generic\n        - heading \"Environment and countryside\" [level=3, ref=e90]\n          - link \"Environment and countryside\" [ref=e117] hint=\"in:Includes flooding, recycling, farming and wil\"\n            - StaticText \"Environment and countryside\"\n        - paragraph\n          - StaticText \"Includes flooding, recycling, farming and wildlife\"\n    - listitem [level=1]\n      - generic\n        - heading \"Housing and local services\" [level=3, ref=e91]\n          - link \"Housing and local services\" [ref=e118] hint=\"in:Owning or renting and council services\"\n            - StaticText \"Housing and local services\"\n        - paragraph\n          - StaticText \"Owning or renting and council services\"\n    - listitem [level=1]\n      - generic\n        - heading \"Money and tax\" [level=3, ref=e92]\n          - link \"Money and tax\" [ref=e119] hint=\"in:Includes debt and Self Assessment\"\n            - StaticText \"Money and tax\"\n        - paragraph\n          - StaticText \"Includes debt and Self Assessment\"\n    - listitem [level=1]\n      - generic\n        - heading \"Passports, travel and living abroad\" [level=3, ref=e93]\n          - link \"Passports, travel and living abroad\" [ref=e120]\n            - StaticText \"Passports, travel and living abroad\"\n        - paragraph\n          - StaticText \"Includes renewing passports and travel advice by country\"\n    - listitem [level=1]\n      - generic\n        - heading \"Visas and immigration\" [level=3, ref=e94]\n          - link \"Visas and immigration\" [ref=e121] hint=\"in:Apply to visit, work, study, settle or seek a\"\n            - StaticText \"Visas and immigration\"\n        - paragraph\n          - StaticText \"Apply to visit, work, study, settle or seek asylum in the UK\"\n    - listitem [level=1]\n      - generic\n        - heading \"Working, jobs and pensions\" [level=3, ref=e95]\n          - link \"Working, jobs and pensions\" [ref=e122]\n            - StaticText \"Working, jobs and pensions\"\n        - paragraph\n          - StaticText \"Includes holidays, finding a job and redundancy\"\n  - generic\n    - heading \"Featured\" [level=2, ref=e14]\n    - generic\n      - heading \"Find a job\" [level=3, ref=e20]\n        - link \"Find a job\" [ref=e59]\n          - StaticText \"Find a job\"\n      - StaticText \"Search and apply for jobs in England, Scotland and Wales.\"\n      - figure\n    - generic\n      - heading \"National Insurance\" [level=3, ref=e21]\n        - link \"National Insurance\" [ref=e60]\n          - StaticText \"National Insurance\"\n      - StaticText \"Check your record to see if you can add more contributions.\"\n      - figure\n    - generic\n      - heading \"Cost of living support\" [level=3, ref=e22]\n        - link \"Cost of living support\" [ref=e61]\n          - StaticText \"Cost of living support\"\n      - StaticText \"Find out what support is available to help with the cost of living.\"\n      - figure\n    - generic\n      - heading \"Get the GOV.UK app\" [level=3, ref=e23]\n        - link \"Get the GOV.UK app\" [ref=e62]\n          - StaticText \"Get the GOV.UK app\"\n      - StaticText \"Your government services and information, on the go.\"\n      - figure\n  - generic\n    - heading \"Government activity\" [level=2, ref=e15]\n    - paragraph\n      - StaticText \"Find out what the government is doing\"\n    - list\n      - listitem [level=1]\n        - generic\n          - heading \"Departments\" [level=3, ref=e96]\n            - link \"Departments\" [ref=e123] hint=\"in:Departments, agencies and public bodies\"\n              - StaticText \"Departments\"\n          - paragraph\n            - StaticText \"Departments, agencies and public bodies\"\n      - listitem [level=1]\n        - generic\n          - heading \"News\" [level=3, ref=e97]\n            - link \"News\" [ref=e124] hint=\"in:News stories, speeches, letters and notices\"\n              - StaticText \"News\"\n          - paragraph\n            - StaticText \"News stories, speeches, letters and notices\"\n      - listitem [level=1]\n        - generic\n          - heading \"Guidance and regulation\" [level=3, ref=e98]\n            - link \"Guidance and regulation\" [ref=e125] hint=\"in:Detailed guidance, regulations and rules\"\n              - StaticText \"Guidance and regulation\"\n          - paragraph\n            - StaticText \"Detailed guidance, regulations and rules\"\n      - listitem [level=1]\n        - generic\n          - heading \"Research and statistics\" [level=3, ref=e99]\n            - link \"Research and statistics\" [ref=e126] hint=\"in:Reports, analysis and official statistics\"\n              - StaticText \"Research and statistics\"\n          - paragraph\n            - StaticText \"Reports, analysis and official statistics\"\n      - listitem [level=1]\n        - generic\n          - heading \"Policy papers and consultations\" [level=3, ref=e100]\n            - link \"Policy papers and consultations\" [ref=e127] hint=\"in:Consultations and strategy\"\n              - StaticText \"Policy papers and consultations\"\n          - paragraph\n            - StaticText \"Consultations and strategy\"\n      - listitem [level=1]\n        - generic\n          - heading \"Transparency documents\" [level=3, ref=e101]\n            - link \"Transparency documents\" [ref=e128]\n              - StaticText \"Transparency documents\"\n          - paragraph\n            - StaticText \"Data, Freedom of Information releases and corporate reports\"\n  - generic\n    - heading \"More on GOV.UK\" [level=2, ref=e16]\n    - list\n      - listitem [level=1]\n        - link \"HMRC services: sign in\" [ref=e63]\n      - listitem [level=1]\n        - link \"Check MOT history of a vehicle\" [ref=e64]\n      - listitem [level=1]\n        - link \"Tax your vehicle\" [ref=e65]\n      - listitem [level=1]\n        - link \"Universal Credit\" [ref=e66]\n      - listitem [level=1]\n        - link \"Foreign travel advice\" [ref=e67]\n      - listitem [level=1]\n        - link \"Check your State Pension age\" [ref=e68]\n      - listitem [level=1]\n        - link \"Childcare account: sign in\" [ref=e69]\n      - listitem [level=1]\n        - link \"Student finance: sign in\" [ref=e70]\n      - listitem [level=1]\n        - link \"Self Assessment tax returns\" [ref=e71]\n      - listitem [level=1]\n        - link \"Apply for a passport\" [ref=e72]\n- heading \"Is this page useful?\" [level=2, ref=e7]\n- list\n  - listitem [level=1]\n    - button \"Yes  this page is useful \" [ref=e24]\n      - StaticText \"Yes\"\n      - StaticText \"this page is useful\"\n  - listitem [level=1]\n    - button \"No  this page is not useful \" [ref=e25]\n      - StaticText \"No\"\n      - StaticText \"this page is not useful\"\n- button \"Report a problem with this page\" [ref=e17]\n  - StaticText \"Report a problem with this page\"\n- contentinfo\n  - heading \"Services and information\" [level=2, ref=e8]\n  - list\n    - listitem [level=1]\n      - link \"Benefits\" [ref=e26]\n    - listitem [level=1]\n      - link \"Births, death, marriages and care\" [ref=e27]\n    - listitem [level=1]\n      - link \"Business and self-employed\" [ref=e28]\n    - listitem [level=1]\n      - link \"Childcare and parenting\" [ref=e29]\n    - listitem [level=1]\n      - link \"Citizenship and living in the UK\" [ref=e30]\n    - listitem [level=1]\n      - link \"Crime, justice and the law\" [ref=e31]\n    - listitem [level=1]\n      - link \"Disabled people\" [ref=e32]\n    - listitem [level=1]\n      - link \"Driving and transport\" [ref=e33]\n    - listitem [level=1]\n      - link \"Education and learning\" [ref=e34]\n    - listitem [level=1]\n      - link \"Employing people\" [ref=e35]\n    - listitem [level=1]\n      - link \"Environment and countryside\" [ref=e36]\n    - listitem [level=1]\n      - link \"Housing and local services\" [ref=e37]\n    - listitem [level=1]\n      - link \"Money and tax\" [ref=e38]\n    - listitem [level=1]\n      - link \"Passports, travel and living abroad\" [ref=e39]\n    - listitem [level=1]\n      - link \"Visas and immigration\" [ref=e40]\n    - listitem [level=1]\n      - link \"Working, jobs and pensions\" [ref=e41]\n  - heading \"Government activity\" [level=2, ref=e9]\n  - list\n    - listitem [level=1]\n      - link \"Departments\" [ref=e42]\n    - listitem [level=1]\n      - link \"News\" [ref=e43]\n    - listitem [level=1]\n      - link \"Guidance and regulation\" [ref=e44]\n    - listitem [level=1]\n      - link \"Research and statistics\" [ref=e45]\n    - listitem [level=1]\n      - link \"Policy papers and consultations\" [ref=e46]\n    - listitem [level=1]\n      - link \"Transparency\" [ref=e47]\n    - listitem [level=1]\n      - link \"How government works\" [ref=e48]\n    - listitem [level=1]\n      - link \"Get involved\" [ref=e49]\n  - separator\n  - heading \" Support links \" [level=2, ref=e10]\n    - StaticText \"Support links\"\n  - list\n    - listitem [level=1]\n      - link \"Help\" [ref=e50]\n    - listitem [level=1]\n      - link \"Privacy\" [ref=e51]\n    - listitem [level=1]\n      - link \"Cookies\" [ref=e52]\n    - listitem [level=1]\n      - link \"Accessibility statement\" [ref=e53]\n    - listitem [level=1]\n      - link \"Contact\" [ref=e54]\n    - listitem [level=1]\n      - link \"Terms and conditions\" [ref=e55]\n    - listitem [level=1]\n      - link \"Rhestr o Wasanaethau Cymraeg\" [ref=e56]\n    - listitem [level=1]\n      - link \"Government Digital Service\" [ref=e57]\n  - generic\n    - StaticText \"All content is available under the \"\n    - link \"Open Government Licence v3.0\" [ref=e18]\n    - StaticText \", except where otherwise stated\"\n  - link \"© Crown copyright\" [ref=e19]\n    - StaticText \"© Crown copyright\""
+      },
+      {
+        "step": 1,
+        "tool": "click",
+        "tokens": 51,
+        "ms": 11,
+        "error": true,
+        "view": false,
+        "text": "✗ Element '@e4' is covered by <::before> at its click point, so the input would land on that element instead. Dismiss or interact with the covering element first (it is often a dialog, banner, or sticky header)."
+      }
+    ]
+  }
+}

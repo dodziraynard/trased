@@ -1,0 +1,192 @@
+{
+  "coverage": {
+    "firstLook": 427,
+    "served": [
+      {
+        "url": "https://the-internet.herokuapp.com/checkboxes",
+        "title": "The Internet"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Checkboxes",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "role": "checkbox"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "role": "checkbox",
+          "nth": 1
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Elemental Selenium"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 427,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 130,
+        "ms": 1076,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.goto('https://the-internet.herokuapp.com/checkboxes');\n```\n### Page\n- Page URL: https://the-internet.herokuapp.com/checkboxes\n- Page Title: The Internet\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n- [Snapshot](.playwright-mcp/page-2026-12-15T01-04-19-662Z.yml)\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T01-04-18-622Z.log#L1"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 297,
+        "ms": 7,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: https://the-internet.herokuapp.com/checkboxes\n- Page Title: The Internet\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n```yaml\n- generic [active] [ref=e1]:\n  - link \"Skip to content\" [ref=e2] [cursor=pointer]:\n    - /url: \"#content\"\n  - 'link \"The Internet: home\" [ref=e3] [cursor=pointer]':\n    - /url: /\n    - text: The Internet powered by Sauce Labs\n  - region \"Messages\" [ref=e5]\n  - main [ref=e7]:\n    - generic [ref=e8]:\n      - heading \"Checkboxes\" [level=3] [ref=e9]\n      - generic [ref=e10]:\n        - checkbox [ref=e11]\n        - text: checkbox 1\n        - checkbox [checked] [ref=e12]\n        - text: checkbox 2\n  - contentinfo [ref=e13]:\n    - generic [ref=e15]:\n      - text: Powered by\n      - link \"Elemental Selenium\" [ref=e16] [cursor=pointer]:\n        - /url: https://elementalselenium.com/\n      - text: and\n      - link \"Sauce Labs\" [ref=e17] [cursor=pointer]:\n        - /url: https://saucelabs.com/\n```"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 297
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 208
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 188
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "navigate",
+        "ok": true,
+        "note": "",
+        "tokens": 130
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 317
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 303
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://elementalselenium.com/",
+      "https://the-internet.herokuapp.com/dropdown"
+    ],
+    "tokens": 1573,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 130,
+        "ms": 1094,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.goto('https://the-internet.herokuapp.com/checkboxes');\n```\n### Page\n- Page URL: https://the-internet.herokuapp.com/checkboxes\n- Page Title: The Internet\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n- [Snapshot](.playwright-mcp/page-2026-12-15T01-04-21-480Z.yml)\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T01-04-20-423Z.log#L1"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 297,
+        "ms": 7,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: https://the-internet.herokuapp.com/checkboxes\n- Page Title: The Internet\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n```yaml\n- generic [active] [ref=e1]:\n  - link \"Skip to content\" [ref=e2] [cursor=pointer]:\n    - /url: \"#content\"\n  - 'link \"The Internet: home\" [ref=e3] [cursor=pointer]':\n    - /url: /\n    - text: The Internet powered by Sauce Labs\n  - region \"Messages\" [ref=e5]\n  - main [ref=e7]:\n    - generic [ref=e8]:\n      - heading \"Checkboxes\" [level=3] [ref=e9]\n      - generic [ref=e10]:\n        - checkbox [ref=e11]\n        - text: checkbox 1\n        - checkbox [checked] [ref=e12]\n        - text: checkbox 2\n  - contentinfo [ref=e13]:\n    - generic [ref=e15]:\n      - text: Powered by\n      - link \"Elemental Selenium\" [ref=e16] [cursor=pointer]:\n        - /url: https://elementalselenium.com/\n      - text: and\n      - link \"Sauce Labs\" [ref=e17] [cursor=pointer]:\n        - /url: https://saucelabs.com/\n```"
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 208,
+        "ms": 1085,
+        "error": false,
+        "view": true,
+        "text": "### Ran Playwright code\n```js\nawait page.getByRole('checkbox').first().click();\n```\n### Page\n- Page URL: https://the-internet.herokuapp.com/checkboxes\n- Page Title: The Internet\n- Console: 3 errors, 0 warnings\n### Snapshot r2\n- [Snapshot](.playwright-mcp/page-2026-12-15T01-04-22-571Z.yml)\n### Snapshot changes since r1\n```diff\n- - generic [active] [ref=e1]:\n+ - generic [ref=e1]:\n    - main [ref=e7]:\n      - generic [ref=e8]:\n        - generic [ref=e10]:\n-         - checkbox [ref=e11]\n+         - checkbox [checked] [active] [ref=e11]\n```\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T01-04-20-423Z.log#L2-L3"
+      },
+      {
+        "step": 5,
+        "tool": "click",
+        "tokens": 188,
+        "ms": 545,
+        "error": false,
+        "view": true,
+        "text": "### Ran Playwright code\n```js\nawait page.getByRole('checkbox').nth(1).click();\n```\n### Page\n- Page URL: https://the-internet.herokuapp.com/checkboxes\n- Page Title: The Internet\n- Console: 3 errors, 0 warnings\n### Snapshot r3\n- [Snapshot](.playwright-mcp/page-2026-12-15T01-04-23-119Z.yml)\n### Snapshot changes since r2\n```diff\n  - generic [ref=e1]:\n    - main [ref=e7]:\n      - generic [ref=e8]:\n        - generic [ref=e10]:\n-         - checkbox [checked] [active] [ref=e11]\n+         - checkbox [checked] [ref=e11]\n-         - checkbox [checked] [ref=e12]\n+         - checkbox [active] [ref=e12]\n```"
+      },
+      {
+        "step": 7,
+        "tool": "navigate",
+        "tokens": 130,
+        "ms": 148,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.goto('https://the-internet.herokuapp.com/dropdown');\n```\n### Page\n- Page URL: https://the-internet.herokuapp.com/dropdown\n- Page Title: The Internet\n- Console: 3 errors, 0 warnings\n### Snapshot r4\n- [Snapshot](.playwright-mcp/page-2026-12-15T01-04-23-267Z.yml)\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T01-04-23-121Z.log#L1-L3"
+      },
+      {
+        "step": 8,
+        "tool": "observe",
+        "tokens": 317,
+        "ms": 4,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: https://the-internet.herokuapp.com/dropdown\n- Page Title: The Internet\n- Console: 3 errors, 0 warnings\n### Snapshot r4\n```yaml\n- generic [active] [ref=f1e1]:\n  - link \"Skip to content\" [ref=f1e2] [cursor=pointer]:\n    - /url: \"#content\"\n  - 'link \"The Internet: home\" [ref=f1e3] [cursor=pointer]':\n    - /url: /\n    - text: The Internet powered by Sauce Labs\n  - region \"Messages\" [ref=f1e5]\n  - main [ref=f1e7]:\n    - generic [ref=f1e8]:\n      - heading \"Dropdown List\" [level=3] [ref=f1e9]\n      - combobox [ref=f1e10]:\n        - option \"Please select an option\" [disabled] [selected]\n        - option \"Option 1\"\n        - option \"Option 2\"\n  - contentinfo [ref=f1e11]:\n    - generic [ref=f1e13]:\n      - text: Powered by\n      - link \"Elemental Selenium\" [ref=f1e14] [cursor=pointer]:\n        - /url: https://elementalselenium.com/\n      - text: and\n      - link \"Sauce Labs\" [ref=f1e15] [cursor=pointer]:\n        - /url: https://saucelabs.com/\n```"
+      },
+      {
+        "step": 9,
+        "tool": "click",
+        "tokens": 303,
+        "ms": 1069,
+        "error": false,
+        "view": true,
+        "text": "### Ran Playwright code\n```js\nawait page.getByRole('link', { name: 'Elemental Selenium' }).click();\n```\n### Open tabs\n- 0: (current) [The Internet](https://the-internet.herokuapp.com/dropdown)\n- 1: [Home | Elemental Selenium](https://elementalselenium.com/)\n### Page\n- Page URL: https://the-internet.herokuapp.com/dropdown\n- Page Title: The Internet\n- Console: 4 errors, 0 warnings\n### Snapshot r5\n- [Snapshot](.playwright-mcp/page-2026-12-15T01-04-24-338Z.yml)\n### Snapshot changes since r4\n```diff\n- - generic [active] [ref=f1e1]:\n+ - generic [ref=f1e1]:\n    - contentinfo [ref=f1e11]:\n      - generic [ref=f1e13]:\n-       - link \"Elemental Selenium\" [ref=f1e14] [cursor=pointer]:\n-         - /url: https://elementalselenium.com/\n+       - link \"Elemental Selenium\" [active] [ref=f1e14] [cursor=pointer]:\n+         - /url: https://elementalselenium.com/\n```\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T01-04-23-121Z.log#L4"
+      }
+    ]
+  }
+}

@@ -1,0 +1,545 @@
+{
+  "url": "https://chromestatus.com/features",
+  "order": [
+    "trased",
+    "trased-before",
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools"
+  ],
+  "before": {
+    "facts": [
+      "Chrome Platform Status",
+      "Features",
+      "Restrict CSS url() referrer-policy() modifier by the base",
+      "SVG: <mpath> can reference basic shapes",
+      "Dedicated workers in shared workers",
+      "Updated Voice Search UI on Chrome for Android",
+      "Make timeline names global by default",
+      "Change default install state of site permissions for",
+      "Agentic extensions for WebDriver BiDi",
+      "WebRTC Encoded Transform: generateKeyFrame",
+      "WebAppLaunch: user activation on focus-existing launch delivery",
+      "CSS prefers-bold-text media query",
+      "The `::interest-button` pseudo element",
+      "Mute media and defer media events in skipped",
+      "Support WebHID in Extension Service Workers on Android",
+      "Opening links in a split tab",
+      "WebTransport anticipated concurrent incoming streams",
+      "Expose ProgressEvent in service workers",
+      "object-fit and object-position apply to SVG documents in",
+      "Host and screenshot restrictions for chrome.debugger API",
+      "Ask-before-HTTP warning on by default",
+      "Background layer count independence",
+      "Restrict CSS url() referrer-policy() modifier by",
+      "Navigation URLs for web notifications",
+      "Change default install state of site",
+      "PaymentHandlerAppError interface",
+      "Custom Highlight API Extensions",
+      "Mute media and defer media events",
+      "Wasm Wide Arithmetic",
+      "Focusable interface and sequential focus navigation",
+      "WebGPU: Texture Compression Unaligned",
+      "Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget"
+    ],
+    "controls": [
+      {
+        "name": "Chrome Platform Status"
+      },
+      {
+        "name": "Shipping 2026"
+      },
+      {
+        "name": "JS/HTML"
+      },
+      {
+        "hint": "https://chromestatus.com/features?start=100"
+      },
+      {
+        "name": "SVG: <mpath> can reference basic shapes"
+      },
+      {
+        "name": "Deprecate and Remove RTCError.httpRequestStatusCode"
+      },
+      {
+        "name": "Global Privacy Control in Chrome"
+      },
+      {
+        "name": "Image Preview for HTML Images"
+      },
+      {
+        "name": "Implement CSS random-item() function"
+      },
+      {
+        "name": "Agentic extensions for WebDriver BiDi"
+      },
+      {
+        "name": "Long Animation Frames: PerformanceScriptTiming.stackTrace"
+      },
+      {
+        "name": "WebAppLaunch: user activation on focus-existing launch"
+      },
+      {
+        "name": "SharedWorkerConnectEventEmptyStringData"
+      },
+      {
+        "name": "Custom Highlight API Extensions"
+      },
+      {
+        "name": "AV2 Decoder"
+      },
+      {
+        "name": "document.advanceFocus() and beforefocus"
+      },
+      {
+        "name": "WebTransport connection statistics"
+      },
+      {
+        "name": "Responsive Image Fine-Tuning Knobs"
+      },
+      {
+        "name": "Opening links in a split tab"
+      },
+      {
+        "name": "Decisions API"
+      },
+      {
+        "name": "WebTransportWriter: atomic writes and reliable stream"
+      },
+      {
+        "name": "Ship anchor-visible and anchor-valid, and deprecate"
+      },
+      {
+        "name": "Capability Elements Icon-only mode"
+      },
+      {
+        "name": "Compression dictionary transport Updates"
+      },
+      {
+        "name": "Host and screenshot restrictions for chrome.debugger"
+      },
+      {
+        "name": "Avoid caching module failures"
+      },
+      {
+        "name": "scroll-snap-stop: before"
+      },
+      {
+        "name": "WebTransport reliability attributes"
+      },
+      {
+        "hint": "https://chromestatus.com/features?start=200"
+      },
+      {
+        "name": "100"
+      },
+      {
+        "name": "Restrict CSS url() referrer-policy() modifier by"
+      },
+      {
+        "name": "Navigation URLs for web notifications"
+      },
+      {
+        "name": "Change default install state of site"
+      },
+      {
+        "name": "PaymentHandlerAppError interface"
+      },
+      {
+        "name": "Custom Highlight API Extensions"
+      },
+      {
+        "name": "Mute media and defer media events"
+      },
+      {
+        "name": "Wasm Wide Arithmetic"
+      },
+      {
+        "name": "Focusable interface and sequential focus navigation"
+      },
+      {
+        "name": "WebGPU: Texture Compression Unaligned"
+      },
+      {
+        "name": "Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget"
+      }
+    ],
+    "values": {
+      "first": "Restrict CSS url() referrer-policy() modifier by",
+      "deep": "WebTransport congestion control"
+    },
+    "url": "https://chromestatus.com/features",
+    "title": "Chrome Platform Status"
+  },
+  "after": {
+    "facts": [
+      "Chrome Platform Status",
+      "Features",
+      "Restrict CSS url() referrer-policy() modifier by the base",
+      "SVG: <mpath> can reference basic shapes",
+      "Dedicated workers in shared workers",
+      "Updated Voice Search UI on Chrome for Android",
+      "Make timeline names global by default",
+      "Change default install state of site permissions for",
+      "Agentic extensions for WebDriver BiDi",
+      "WebRTC Encoded Transform: generateKeyFrame",
+      "WebAppLaunch: user activation on focus-existing launch delivery",
+      "CSS prefers-bold-text media query",
+      "The `::interest-button` pseudo element",
+      "Mute media and defer media events in skipped",
+      "Support WebHID in Extension Service Workers on Android",
+      "Opening links in a split tab",
+      "WebTransport anticipated concurrent incoming streams",
+      "Expose ProgressEvent in service workers",
+      "object-fit and object-position apply to SVG documents in",
+      "Host and screenshot restrictions for chrome.debugger API",
+      "Ask-before-HTTP warning on by default",
+      "Background layer count independence",
+      "Restrict CSS url() referrer-policy() modifier by",
+      "Navigation URLs for web notifications",
+      "Change default install state of site",
+      "PaymentHandlerAppError interface",
+      "Custom Highlight API Extensions",
+      "Mute media and defer media events",
+      "Wasm Wide Arithmetic",
+      "Focusable interface and sequential focus navigation",
+      "WebGPU: Texture Compression Unaligned",
+      "Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget"
+    ],
+    "controls": [
+      {
+        "name": "Chrome Platform Status"
+      },
+      {
+        "name": "Shipping 2026"
+      },
+      {
+        "name": "JS/HTML"
+      },
+      {
+        "hint": "https://chromestatus.com/features?start=100"
+      },
+      {
+        "name": "SVG: <mpath> can reference basic shapes"
+      },
+      {
+        "name": "Deprecate and Remove RTCError.httpRequestStatusCode"
+      },
+      {
+        "name": "Global Privacy Control in Chrome"
+      },
+      {
+        "name": "Image Preview for HTML Images"
+      },
+      {
+        "name": "Implement CSS random-item() function"
+      },
+      {
+        "name": "Agentic extensions for WebDriver BiDi"
+      },
+      {
+        "name": "Long Animation Frames: PerformanceScriptTiming.stackTrace"
+      },
+      {
+        "name": "WebAppLaunch: user activation on focus-existing launch"
+      },
+      {
+        "name": "SharedWorkerConnectEventEmptyStringData"
+      },
+      {
+        "name": "Custom Highlight API Extensions"
+      },
+      {
+        "name": "AV2 Decoder"
+      },
+      {
+        "name": "document.advanceFocus() and beforefocus"
+      },
+      {
+        "name": "WebTransport connection statistics"
+      },
+      {
+        "name": "Responsive Image Fine-Tuning Knobs"
+      },
+      {
+        "name": "Opening links in a split tab"
+      },
+      {
+        "name": "Decisions API"
+      },
+      {
+        "name": "WebTransportWriter: atomic writes and reliable stream"
+      },
+      {
+        "name": "Ship anchor-visible and anchor-valid, and deprecate"
+      },
+      {
+        "name": "Capability Elements Icon-only mode"
+      },
+      {
+        "name": "Compression dictionary transport Updates"
+      },
+      {
+        "name": "Host and screenshot restrictions for chrome.debugger"
+      },
+      {
+        "name": "Avoid caching module failures"
+      },
+      {
+        "name": "scroll-snap-stop: before"
+      },
+      {
+        "name": "WebTransport reliability attributes"
+      },
+      {
+        "hint": "https://chromestatus.com/features?start=200"
+      },
+      {
+        "name": "100"
+      },
+      {
+        "name": "Restrict CSS url() referrer-policy() modifier by"
+      },
+      {
+        "name": "Navigation URLs for web notifications"
+      },
+      {
+        "name": "Change default install state of site"
+      },
+      {
+        "name": "PaymentHandlerAppError interface"
+      },
+      {
+        "name": "Custom Highlight API Extensions"
+      },
+      {
+        "name": "Mute media and defer media events"
+      },
+      {
+        "name": "Wasm Wide Arithmetic"
+      },
+      {
+        "name": "Focusable interface and sequential focus navigation"
+      },
+      {
+        "name": "WebGPU: Texture Compression Unaligned"
+      },
+      {
+        "name": "Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget"
+      }
+    ],
+    "values": {
+      "first": "Restrict CSS url() referrer-policy() modifier by",
+      "deep": "WebTransport congestion control"
+    },
+    "url": "https://chromestatus.com/features",
+    "title": "Chrome Platform Status"
+  },
+  "agreed": {
+    "facts": [
+      "Chrome Platform Status",
+      "Features",
+      "Restrict CSS url() referrer-policy() modifier by the base",
+      "SVG: <mpath> can reference basic shapes",
+      "Dedicated workers in shared workers",
+      "Updated Voice Search UI on Chrome for Android",
+      "Make timeline names global by default",
+      "Change default install state of site permissions for",
+      "Agentic extensions for WebDriver BiDi",
+      "WebRTC Encoded Transform: generateKeyFrame",
+      "WebAppLaunch: user activation on focus-existing launch delivery",
+      "CSS prefers-bold-text media query",
+      "The `::interest-button` pseudo element",
+      "Mute media and defer media events in skipped",
+      "Support WebHID in Extension Service Workers on Android",
+      "Opening links in a split tab",
+      "WebTransport anticipated concurrent incoming streams",
+      "Expose ProgressEvent in service workers",
+      "object-fit and object-position apply to SVG documents in",
+      "Host and screenshot restrictions for chrome.debugger API",
+      "Ask-before-HTTP warning on by default",
+      "Background layer count independence",
+      "Restrict CSS url() referrer-policy() modifier by",
+      "Navigation URLs for web notifications",
+      "Change default install state of site",
+      "PaymentHandlerAppError interface",
+      "Custom Highlight API Extensions",
+      "Mute media and defer media events",
+      "Wasm Wide Arithmetic",
+      "Focusable interface and sequential focus navigation",
+      "WebGPU: Texture Compression Unaligned",
+      "Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget"
+    ],
+    "controls": [
+      {
+        "name": "Chrome Platform Status"
+      },
+      {
+        "name": "Shipping 2026"
+      },
+      {
+        "name": "JS/HTML"
+      },
+      {
+        "hint": "https://chromestatus.com/features?start=100"
+      },
+      {
+        "name": "SVG: <mpath> can reference basic shapes"
+      },
+      {
+        "name": "Deprecate and Remove RTCError.httpRequestStatusCode"
+      },
+      {
+        "name": "Global Privacy Control in Chrome"
+      },
+      {
+        "name": "Image Preview for HTML Images"
+      },
+      {
+        "name": "Implement CSS random-item() function"
+      },
+      {
+        "name": "Agentic extensions for WebDriver BiDi"
+      },
+      {
+        "name": "Long Animation Frames: PerformanceScriptTiming.stackTrace"
+      },
+      {
+        "name": "WebAppLaunch: user activation on focus-existing launch"
+      },
+      {
+        "name": "SharedWorkerConnectEventEmptyStringData"
+      },
+      {
+        "name": "Custom Highlight API Extensions"
+      },
+      {
+        "name": "AV2 Decoder"
+      },
+      {
+        "name": "document.advanceFocus() and beforefocus"
+      },
+      {
+        "name": "WebTransport connection statistics"
+      },
+      {
+        "name": "Responsive Image Fine-Tuning Knobs"
+      },
+      {
+        "name": "Opening links in a split tab"
+      },
+      {
+        "name": "Decisions API"
+      },
+      {
+        "name": "WebTransportWriter: atomic writes and reliable stream"
+      },
+      {
+        "name": "Ship anchor-visible and anchor-valid, and deprecate"
+      },
+      {
+        "name": "Capability Elements Icon-only mode"
+      },
+      {
+        "name": "Compression dictionary transport Updates"
+      },
+      {
+        "name": "Host and screenshot restrictions for chrome.debugger"
+      },
+      {
+        "name": "Avoid caching module failures"
+      },
+      {
+        "name": "scroll-snap-stop: before"
+      },
+      {
+        "name": "WebTransport reliability attributes"
+      },
+      {
+        "hint": "https://chromestatus.com/features?start=200"
+      },
+      {
+        "name": "100"
+      },
+      {
+        "name": "Restrict CSS url() referrer-policy() modifier by"
+      },
+      {
+        "name": "Navigation URLs for web notifications"
+      },
+      {
+        "name": "Change default install state of site"
+      },
+      {
+        "name": "PaymentHandlerAppError interface"
+      },
+      {
+        "name": "Custom Highlight API Extensions"
+      },
+      {
+        "name": "Mute media and defer media events"
+      },
+      {
+        "name": "Wasm Wide Arithmetic"
+      },
+      {
+        "name": "Focusable interface and sequential focus navigation"
+      },
+      {
+        "name": "WebGPU: Texture Compression Unaligned"
+      },
+      {
+        "name": "Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget"
+      }
+    ],
+    "values": {
+      "first": "Restrict CSS url() referrer-policy() modifier by",
+      "deep": "WebTransport congestion control"
+    },
+    "stable": true
+  },
+  "steps": [
+    {
+      "read": "Restrict CSS url() referrer-policy() modifier by"
+    },
+    {
+      "read": "WebTransport congestion control",
+      "anchor": "WebTransport congestion control"
+    },
+    {
+      "click": {
+        "name": "Restrict CSS url() referrer-policy() modifier by"
+      }
+    },
+    {
+      "read": "/Motivation|Specification|Status|Summary/i"
+    },
+    {
+      "navigate": "https://chromestatus.com/features"
+    },
+    {
+      "type": {
+        "role": [
+          "searchbox",
+          "combobox",
+          "textbox"
+        ]
+      },
+      "text": "webgpu",
+      "submit": true
+    },
+    {
+      "read": "/WebGPU/i"
+    },
+    {
+      "click": {
+        "name": "/WebGPU/"
+      }
+    },
+    {
+      "read": "/WebGPU/"
+    }
+  ]
+}

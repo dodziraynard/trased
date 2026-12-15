@@ -1,0 +1,257 @@
+{
+  "coverage": {
+    "firstLook": 289,
+    "served": [
+      {
+        "url": "https://www.saucedemo.com/",
+        "title": "Swag Labs"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Accepted usernames are:",
+        "found": true
+      },
+      {
+        "fact": "Password for all users:",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Username"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Password"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Login"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 289,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 34,
+        "ms": 430,
+        "error": false,
+        "view": false,
+        "text": "Successfully navigated to https://www.saucedemo.com/.\n## Pages\n1: Swag Labs (https://www.saucedemo.com/) [selected]"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 255,
+        "ms": 10,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Swag Labs\" url=\"https://www.saucedemo.com/\"\n  uid=1_1 \"Swag Labs\"\n  uid=1_2 main\n    uid=1_3 form \"Login\"\n      uid=1_4 textbox \"Username\"\n      uid=1_5 textbox \"Password\"\n      uid=1_6 button \"Login\"\n    uid=1_7 heading \"Accepted usernames are:\" level=\"4\"\n    uid=1_8 \"standard_user\"\n    uid=1_9 LineBreak \"\n\"\n    uid=1_10 \"locked_out_user\"\n    uid=1_11 LineBreak \"\n\"\n    uid=1_12 \"problem_user\"\n    uid=1_13 LineBreak \"\n\"\n    uid=1_14 \"performance_glitch_user\"\n    uid=1_15 LineBreak \"\n\"\n    uid=1_16 \"error_user\"\n    uid=1_17 LineBreak \"\n\"\n    uid=1_18 \"visual_user\"\n    uid=1_19 LineBreak \"\n\"\n    uid=1_20 heading \"Password for all users:\" level=\"4\"\n    uid=1_21 \"secret_sauce\"\n"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 260
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 308
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 298
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 1058
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 5
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 1083
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 463
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 28
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 406
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://www.saucedemo.com/checkout-step-one.html"
+    ],
+    "tokens": 3943,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 34,
+        "ms": 519,
+        "error": false,
+        "view": false,
+        "text": "Successfully navigated to https://www.saucedemo.com/.\n## Pages\n1: Swag Labs (https://www.saucedemo.com/) [selected]"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 255,
+        "ms": 8,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Swag Labs\" url=\"https://www.saucedemo.com/\"\n  uid=1_1 \"Swag Labs\"\n  uid=1_2 main\n    uid=1_3 form \"Login\"\n      uid=1_4 textbox \"Username\"\n      uid=1_5 textbox \"Password\"\n      uid=1_6 button \"Login\"\n    uid=1_7 heading \"Accepted usernames are:\" level=\"4\"\n    uid=1_8 \"standard_user\"\n    uid=1_9 LineBreak \"\n\"\n    uid=1_10 \"locked_out_user\"\n    uid=1_11 LineBreak \"\n\"\n    uid=1_12 \"problem_user\"\n    uid=1_13 LineBreak \"\n\"\n    uid=1_14 \"performance_glitch_user\"\n    uid=1_15 LineBreak \"\n\"\n    uid=1_16 \"error_user\"\n    uid=1_17 LineBreak \"\n\"\n    uid=1_18 \"visual_user\"\n    uid=1_19 LineBreak \"\n\"\n    uid=1_20 heading \"Password for all users:\" level=\"4\"\n    uid=1_21 \"secret_sauce\"\n"
+      },
+      {
+        "step": 1,
+        "tool": "type",
+        "tokens": 5,
+        "ms": 251,
+        "error": false,
+        "view": false,
+        "text": "Successfully filled out the element"
+      },
+      {
+        "step": 2,
+        "tool": "observe",
+        "tokens": 263,
+        "ms": 12,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Swag Labs\" url=\"https://www.saucedemo.com/\"\n  uid=1_1 \"Swag Labs\"\n  uid=1_2 main\n    uid=1_3 form \"Login\"\n      uid=1_4 textbox \"Username\" focusable focused value=\"standard_user\"\n      uid=1_5 textbox \"Password\"\n      uid=1_6 button \"Login\"\n    uid=1_7 heading \"Accepted usernames are:\" level=\"4\"\n    uid=1_8 \"standard_user\"\n    uid=1_9 LineBreak \"\n\"\n    uid=1_10 \"locked_out_user\"\n    uid=1_11 LineBreak \"\n\"\n    uid=1_12 \"problem_user\"\n    uid=1_13 LineBreak \"\n\"\n    uid=1_14 \"performance_glitch_user\"\n    uid=1_15 LineBreak \"\n\"\n    uid=1_16 \"error_user\"\n    uid=1_17 LineBreak \"\n\"\n    uid=1_18 \"visual_user\"\n    uid=1_19 LineBreak \"\n\"\n    uid=1_20 heading \"Password for all users:\" level=\"4\"\n    uid=1_21 \"secret_sauce\"\n"
+      },
+      {
+        "step": 2,
+        "tool": "type",
+        "tokens": 45,
+        "ms": 269,
+        "error": false,
+        "view": false,
+        "text": "Successfully filled out the element\n## Console errors during this call\nmsgid=3 [error] Failed to load resource: the server responded with a status of 401 (Unauthorized) (0 args) [2 times]"
+      },
+      {
+        "step": 3,
+        "tool": "observe",
+        "tokens": 272,
+        "ms": 9,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Swag Labs\" url=\"https://www.saucedemo.com/\"\n  uid=1_1 \"Swag Labs\"\n  uid=1_2 main\n    uid=1_3 form \"Login\"\n      uid=1_4 textbox \"Username\" value=\"standard_user\"\n      uid=1_5 textbox \"Password\" focusable focused value=\"••••••••••••\"\n      uid=1_6 button \"Login\"\n    uid=1_7 heading \"Accepted usernames are:\" level=\"4\"\n    uid=1_8 \"standard_user\"\n    uid=1_9 LineBreak \"\n\"\n    uid=1_10 \"locked_out_user\"\n    uid=1_11 LineBreak \"\n\"\n    uid=1_12 \"problem_user\"\n    uid=1_13 LineBreak \"\n\"\n    uid=1_14 \"performance_glitch_user\"\n    uid=1_15 LineBreak \"\n\"\n    uid=1_16 \"error_user\"\n    uid=1_17 LineBreak \"\n\"\n    uid=1_18 \"visual_user\"\n    uid=1_19 LineBreak \"\n\"\n    uid=1_20 heading \"Password for all users:\" level=\"4\"\n    uid=1_21 \"secret_sauce\"\n"
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 26,
+        "ms": 266,
+        "error": false,
+        "view": false,
+        "text": "Successfully clicked on the element\nPage navigated to https://www.saucedemo.com/inventory.html within the same document."
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 1058,
+        "ms": 16,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Swag Labs\" url=\"https://www.saucedemo.com/inventory.html\"\n  uid=4_0 banner\n    uid=4_1 button \"Open Menu\"\n    uid=4_2 image \"Open Menu\" url=\"data:image/svg+xml,%3csvg%20width='32'%20height='32'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M0.666626%202.83333C0.666626%202.3731%201.00863%202%201.43051%20... <truncated>\"\n    uid=4_3 \"Swag Labs\"\n    uid=4_4 button \"Cart, empty\"\n    uid=4_5 \"Products\"\n    uid=4_6 \"Name (A to Z)\"\n    uid=4_7 combobox \"Sort products\" expandable haspopup=\"menu\" value=\"Name (A to Z)\"\n      uid=4_8 option \"Name (A to Z)\" selected\n      uid=4_9 option \"Name (Z to A)\"\n      uid=4_10 option \"Price (low to high)\"\n      uid=4_11 option \"Price (high to low)\"\n  uid=4_12 main\n    uid=4_13 button \"View details for Sauce Labs Backpack\"\n    uid=4_14 button \"View details for Sauce Labs Backpack\"\n    uid=4_15 \"carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.\"\n    uid=4_16 \"$\"\n    uid=4_17 \"29.99\"\n    uid=4_18 button \"Add to cart\"\n    uid=4_19 button \"View details for Sauce Labs Bike Light\"\n    uid=4_20 button \"View details for Sauce Labs Bike Light\"\n    uid=4_21 \"A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included.\"\n    uid=4_22 \"$\"\n    uid=4_23 \"9.99\"\n    uid=4_24 button \"Add to cart\"\n    uid=4_25 button \"View details for Sauce Labs Bolt T-Shirt\"\n    uid=4_26 button \"View details for Sauce Labs Bolt T-Shirt\"\n    uid=4_27 \"Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt.\"\n    uid=4_28 \"$\"\n    uid=4_29 \"15.99\"\n    uid=4_30 button \"Add to cart\"\n    uid=4_31 button \"View details for Sauce Labs Fleece Jacket\"\n    uid=4_32 button \"View details for Sauce Labs Fleece Jacket\"\n    uid=4_33 \"It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office.\"\n    uid=4_34 \"$\"\n    uid=4_35 \"49.99\"\n    uid=4_36 button \"Add to cart\"\n    uid=4_37 button \"View details for Sauce Labs Onesie\"\n    uid=4_38 button \"View details for Sauce Labs Onesie\"\n    uid=4_39 \"Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel.\"\n    uid=4_40 \"$\"\n    uid=4_41 \"7.99\"\n    uid=4_42 button \"Add to cart\"\n    uid=4_43 button \"View details for Test.allTheThings() T-Shirt (Red)\"\n    uid=4_44 button \"View details for Test.allTheThings() T-Shirt (Red)\"\n    uid=4_45 \"This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton.\"\n    uid=4_46 \"$\"\n    uid=4_47 \"15.99\"\n    uid=4_48 button \"Add to cart\"\n  uid=4_49 contentinfo\n    uid=4_50 link \"X\" url=\"https://x.com/saucelabs\"\n    uid=4_52 link \"Facebook\" url=\"https://www.facebook.com/saucelabs\"\n    uid=4_54 link \"LinkedIn\" url=\"https://www.linkedin.com/company/sauce-labs/\"\n    uid=4_56 \"© \"\n    uid=4_57 \"2026\"\n    uid=4_58 \" Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy\"\n"
+      },
+      {
+        "step": 5,
+        "tool": "click",
+        "tokens": 5,
+        "ms": 243,
+        "error": false,
+        "view": false,
+        "text": "Successfully clicked on the element"
+      },
+      {
+        "step": 6,
+        "tool": "observe",
+        "tokens": 1058,
+        "ms": 15,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Swag Labs\" url=\"https://www.saucedemo.com/inventory.html\"\n  uid=4_0 banner\n    uid=4_1 button \"Open Menu\"\n    uid=4_2 image \"Open Menu\" url=\"data:image/svg+xml,%3csvg%20width='32'%20height='32'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M0.666626%202.83333C0.666626%202.3731%201.00863%202%201.43051%20... <truncated>\"\n    uid=4_3 \"Swag Labs\"\n    uid=4_4 button \"Cart, 1 items\"\n    uid=4_5 \"Products\"\n    uid=4_6 \"Name (A to Z)\"\n    uid=4_7 combobox \"Sort products\" expandable haspopup=\"menu\" value=\"Name (A to Z)\"\n      uid=4_8 option \"Name (A to Z)\" selected\n      uid=4_9 option \"Name (Z to A)\"\n      uid=4_10 option \"Price (low to high)\"\n      uid=4_11 option \"Price (high to low)\"\n  uid=4_12 main\n    uid=4_13 button \"View details for Sauce Labs Backpack\"\n    uid=4_14 button \"View details for Sauce Labs Backpack\"\n    uid=4_15 \"carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.\"\n    uid=4_16 \"$\"\n    uid=4_17 \"29.99\"\n    uid=5_0 button \"Remove\"\n    uid=4_19 button \"View details for Sauce Labs Bike Light\"\n    uid=4_20 button \"View details for Sauce Labs Bike Light\"\n    uid=4_21 \"A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included.\"\n    uid=4_22 \"$\"\n    uid=4_23 \"9.99\"\n    uid=4_24 button \"Add to cart\"\n    uid=4_25 button \"View details for Sauce Labs Bolt T-Shirt\"\n    uid=4_26 button \"View details for Sauce Labs Bolt T-Shirt\"\n    uid=4_27 \"Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt.\"\n    uid=4_28 \"$\"\n    uid=4_29 \"15.99\"\n    uid=4_30 button \"Add to cart\"\n    uid=4_31 button \"View details for Sauce Labs Fleece Jacket\"\n    uid=4_32 button \"View details for Sauce Labs Fleece Jacket\"\n    uid=4_33 \"It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office.\"\n    uid=4_34 \"$\"\n    uid=4_35 \"49.99\"\n    uid=4_36 button \"Add to cart\"\n    uid=4_37 button \"View details for Sauce Labs Onesie\"\n    uid=4_38 button \"View details for Sauce Labs Onesie\"\n    uid=4_39 \"Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel.\"\n    uid=4_40 \"$\"\n    uid=4_41 \"7.99\"\n    uid=4_42 button \"Add to cart\"\n    uid=4_43 button \"View details for Test.allTheThings() T-Shirt (Red)\"\n    uid=4_44 button \"View details for Test.allTheThings() T-Shirt (Red)\"\n    uid=4_45 \"This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton.\"\n    uid=4_46 \"$\"\n    uid=4_47 \"15.99\"\n    uid=4_48 button \"Add to cart\"\n  uid=4_49 contentinfo\n    uid=4_50 link \"X\" url=\"https://x.com/saucelabs\"\n    uid=4_52 link \"Facebook\" url=\"https://www.facebook.com/saucelabs\"\n    uid=4_54 link \"LinkedIn\" url=\"https://www.linkedin.com/company/sauce-labs/\"\n    uid=4_56 \"© \"\n    uid=4_57 \"2026\"\n    uid=4_58 \" Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy\"\n"
+      },
+      {
+        "step": 6,
+        "tool": "click",
+        "tokens": 25,
+        "ms": 248,
+        "error": false,
+        "view": false,
+        "text": "Successfully clicked on the element\nPage navigated to https://www.saucedemo.com/cart.html within the same document."
+      },
+      {
+        "step": 7,
+        "tool": "observe",
+        "tokens": 463,
+        "ms": 3,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Swag Labs\" url=\"https://www.saucedemo.com/cart.html\"\n  uid=6_0 banner\n    uid=6_1 button \"Open Menu\"\n    uid=6_2 image \"Open Menu\" url=\"data:image/svg+xml,%3csvg%20width='32'%20height='32'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M0.666626%202.83333C0.666626%202.3731%201.00863%202%201.43051%20... <truncated>\"\n    uid=6_3 \"Swag Labs\"\n    uid=6_4 button \"Cart, 1 items\"\n    uid=6_5 \"Your Cart\"\n  uid=6_6 main\n    uid=6_7 \"QTY\"\n    uid=6_8 \"Description\"\n    uid=6_9 \"1\"\n    uid=6_10 button \"View details for Sauce Labs Backpack\"\n    uid=6_11 \"carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.\"\n    uid=6_12 \"$\"\n    uid=6_13 \"29.99\"\n    uid=6_14 button \"Remove\"\n    uid=6_15 button \"Continue Shopping\"\n    uid=6_16 button \"Checkout\"\n  uid=6_17 contentinfo\n    uid=6_18 link \"X\" url=\"https://x.com/saucelabs\"\n    uid=6_20 link \"Facebook\" url=\"https://www.facebook.com/saucelabs\"\n    uid=6_22 link \"LinkedIn\" url=\"https://www.linkedin.com/company/sauce-labs/\"\n    uid=6_24 \"© \"\n    uid=6_25 \"2026\"\n    uid=6_26 \" Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy\"\n"
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 28,
+        "ms": 231,
+        "error": false,
+        "view": false,
+        "text": "Successfully clicked on the element\nPage navigated to https://www.saucedemo.com/checkout-step-one.html within the same document."
+      },
+      {
+        "step": 9,
+        "tool": "observe",
+        "tokens": 406,
+        "ms": 8,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Swag Labs\" url=\"https://www.saucedemo.com/checkout-step-one.html\"\n  uid=7_0 banner\n    uid=7_1 button \"Open Menu\"\n    uid=7_2 image \"Open Menu\" url=\"data:image/svg+xml,%3csvg%20width='32'%20height='32'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M0.666626%202.83333C0.666626%202.3731%201.00863%202%201.43051%20... <truncated>\"\n    uid=7_3 \"Swag Labs\"\n    uid=7_4 button \"Cart, 1 items\"\n    uid=7_5 \"Checkout: Your Information\"\n  uid=7_6 main\n    uid=7_7 form \"Checkout information\"\n      uid=7_8 textbox \"First Name\"\n      uid=7_9 textbox \"Last Name\"\n      uid=7_10 textbox \"Zip/Postal Code\"\n      uid=7_11 button \"Cancel\"\n      uid=7_12 button \"Continue\"\n  uid=7_13 contentinfo\n    uid=7_14 link \"X\" url=\"https://x.com/saucelabs\"\n    uid=7_16 link \"Facebook\" url=\"https://www.facebook.com/saucelabs\"\n    uid=7_18 link \"LinkedIn\" url=\"https://www.linkedin.com/company/sauce-labs/\"\n    uid=7_20 \"© \"\n    uid=7_21 \"2026\"\n    uid=7_22 \" Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy\"\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "coverage": {
+    "firstLook": 75,
+    "served": [
+      {
+        "url": "https://the-internet.herokuapp.com/checkboxes",
+        "title": "The Internet"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Checkboxes",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "role": "checkbox"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "role": "checkbox",
+          "nth": 1
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Elemental Selenium"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 79,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 75,
+        "ms": 1336,
+        "error": false,
+        "view": true,
+        "text": "session_id: WTqIYKjHbaHbwjr6\nurl: https://the-internet.herokuapp.com/checkboxes\ntitle: The Internet\n[2 The Internet: home]\n### Checkboxes\n[3 checkbox] checkbox 1 [4 checkbox (checked)] checkbox 2\nPowered by [5 Elemental Selenium] and [6 Sauce Labs]"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 443,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 20
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 18
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "navigate",
+        "ok": true,
+        "note": "",
+        "tokens": 53
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 23
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://the-internet.herokuapp.com/dropdown",
+      "https://elementalselenium.com/",
+      "about:blank"
+    ],
+    "tokens": 189,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 75,
+        "ms": 1314,
+        "error": false,
+        "view": true,
+        "text": "session_id: LFZttlwj4dWcWxHj\nurl: https://the-internet.herokuapp.com/checkboxes\ntitle: The Internet\n[2 The Internet: home]\n### Checkboxes\n[3 checkbox] checkbox 1 [4 checkbox (checked)] checkbox 2\nPowered by [5 Elemental Selenium] and [6 Sauce Labs]"
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 20,
+        "ms": 728,
+        "error": false,
+        "view": true,
+        "text": "[3 checkbox (focused, checked)] checkbox 1 [4 checkbox (checked)] checkbox 2"
+      },
+      {
+        "step": 5,
+        "tool": "click",
+        "tokens": 18,
+        "ms": 728,
+        "error": false,
+        "view": true,
+        "text": "[3 checkbox (checked)] checkbox 1 [4 checkbox (focused)] checkbox 2"
+      },
+      {
+        "step": 7,
+        "tool": "navigate",
+        "tokens": 53,
+        "ms": 410,
+        "error": false,
+        "view": true,
+        "text": "url: https://the-internet.herokuapp.com/dropdown\ntitle: The Internet\n[2 The Internet: home]\n### Dropdown List\n[3 combobox = \"Please select an option\"]\nPowered by [4 Elemental Selenium] and [5 Sauce Labs]"
+      },
+      {
+        "step": 9,
+        "tool": "click",
+        "tokens": 23,
+        "ms": 742,
+        "error": false,
+        "view": true,
+        "text": "note: A new tab opened (tab 2). `tab` switches to it.\nNo change on screen."
+      }
+    ]
+  }
+}

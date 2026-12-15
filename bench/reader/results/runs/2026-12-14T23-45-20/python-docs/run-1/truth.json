@@ -1,0 +1,450 @@
+{
+  "url": "https://docs.python.org/3/library/json.html",
+  "order": [
+    "trased",
+    "trased-before",
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools"
+  ],
+  "before": {
+    "facts": [
+      "json — JSON encoder and decoder",
+      "Basic Usage",
+      "Encoders and Decoders",
+      "Exceptions",
+      "Standard Compliance and Interoperability",
+      "Infinite and NaN Number Values",
+      "Repeated Names Within an Object",
+      "Top-level Non-Object, Non-Array Values",
+      "Implementation Limitations",
+      "Command-line interface",
+      "JSON (JavaScript Object Notation)",
+      "Customizing JSON object encoding:",
+      ", JSON is not a framed protocol, so",
+      ", the circular reference check for container types",
+      ", dictionaries will be outputted sorted by key.",
+      "to a Python object using the",
+      "– When the data being deserialized does not",
+      "Changed in version 3.15:",
+      "is an optional function that will be called",
+      "This can be used to decode a JSON",
+      "is true (the default), the output is guaranteed",
+      "tuple. The default is",
+      "with the following additional attributes:",
+      "The column corresponding to",
+      "Since the RFC permits RFC-compliant parsers to accept",
+      "The RFC does not permit the representation of",
+      "Regardless, for maximum interoperability, you may wish to",
+      "This module does not impose any such limits",
+      "Changed in version 3.14:",
+      "Added in version 3.9."
+    ],
+    "controls": [
+      {
+        "name": "Lib/json/__init__.py"
+      },
+      {
+        "name": "JSON (JavaScript Object Notation)"
+      },
+      {
+        "name": "RFC 4627"
+      },
+      {
+        "name": "JavaScript"
+      },
+      {
+        "name": "marshal"
+      },
+      {
+        "name": "pickle"
+      },
+      {
+        "name": "Command-line interface"
+      },
+      {
+        "name": "file-like object"
+      },
+      {
+        "name": "object"
+      },
+      {
+        "name": "str"
+      },
+      {
+        "name": "bool"
+      },
+      {
+        "name": "float"
+      },
+      {
+        "name": "RecursionError"
+      },
+      {
+        "name": "ValueError"
+      },
+      {
+        "name": "None"
+      },
+      {
+        "name": "callable"
+      },
+      {
+        "name": "conversion table"
+      },
+      {
+        "name": "JSON-to-Python conversion table"
+      },
+      {
+        "name": "text file"
+      },
+      {
+        "name": "JSONDecoder"
+      },
+      {
+        "name": "JSON-RPC"
+      },
+      {
+        "name": "decimal.Decimal"
+      },
+      {
+        "name": "JSONDecodeError"
+      },
+      {
+        "name": "int()"
+      },
+      {
+        "name": "load()"
+      },
+      {
+        "name": "frozendict"
+      },
+      {
+        "name": "Unicode strings"
+      },
+      {
+        "name": "sys.stdin"
+      },
+      {
+        "name": "--sort-keys"
+      },
+      {
+        "name": "1"
+      }
+    ],
+    "values": {
+      "first": "json — JSON encoder and decoder",
+      "deep": "Added in version 3.9."
+    },
+    "url": "https://docs.python.org/3/library/json.html",
+    "title": "json — JSON encoder and decoder — Python 3.15.3 documentation"
+  },
+  "after": {
+    "facts": [
+      "json — JSON encoder and decoder",
+      "Basic Usage",
+      "Encoders and Decoders",
+      "Exceptions",
+      "Standard Compliance and Interoperability",
+      "Infinite and NaN Number Values",
+      "Repeated Names Within an Object",
+      "Top-level Non-Object, Non-Array Values",
+      "Implementation Limitations",
+      "Command-line interface",
+      "JSON (JavaScript Object Notation)",
+      "Customizing JSON object encoding:",
+      ", JSON is not a framed protocol, so",
+      ", the circular reference check for container types",
+      ", dictionaries will be outputted sorted by key.",
+      "to a Python object using the",
+      "– When the data being deserialized does not",
+      "Changed in version 3.15:",
+      "is an optional function that will be called",
+      "This can be used to decode a JSON",
+      "is true (the default), the output is guaranteed",
+      "tuple. The default is",
+      "with the following additional attributes:",
+      "The column corresponding to",
+      "Since the RFC permits RFC-compliant parsers to accept",
+      "The RFC does not permit the representation of",
+      "Regardless, for maximum interoperability, you may wish to",
+      "This module does not impose any such limits",
+      "Changed in version 3.14:",
+      "Added in version 3.9."
+    ],
+    "controls": [
+      {
+        "name": "Lib/json/__init__.py"
+      },
+      {
+        "name": "JSON (JavaScript Object Notation)"
+      },
+      {
+        "name": "RFC 4627"
+      },
+      {
+        "name": "JavaScript"
+      },
+      {
+        "name": "marshal"
+      },
+      {
+        "name": "pickle"
+      },
+      {
+        "name": "Command-line interface"
+      },
+      {
+        "name": "file-like object"
+      },
+      {
+        "name": "object"
+      },
+      {
+        "name": "str"
+      },
+      {
+        "name": "bool"
+      },
+      {
+        "name": "float"
+      },
+      {
+        "name": "RecursionError"
+      },
+      {
+        "name": "ValueError"
+      },
+      {
+        "name": "None"
+      },
+      {
+        "name": "callable"
+      },
+      {
+        "name": "conversion table"
+      },
+      {
+        "name": "JSON-to-Python conversion table"
+      },
+      {
+        "name": "text file"
+      },
+      {
+        "name": "JSONDecoder"
+      },
+      {
+        "name": "JSON-RPC"
+      },
+      {
+        "name": "decimal.Decimal"
+      },
+      {
+        "name": "JSONDecodeError"
+      },
+      {
+        "name": "int()"
+      },
+      {
+        "name": "load()"
+      },
+      {
+        "name": "frozendict"
+      },
+      {
+        "name": "Unicode strings"
+      },
+      {
+        "name": "sys.stdin"
+      },
+      {
+        "name": "--sort-keys"
+      },
+      {
+        "name": "1"
+      }
+    ],
+    "values": {
+      "first": "json — JSON encoder and decoder",
+      "deep": "Added in version 3.9."
+    },
+    "url": "https://docs.python.org/3/library/json.html",
+    "title": "json — JSON encoder and decoder — Python 3.15.3 documentation"
+  },
+  "agreed": {
+    "facts": [
+      "json — JSON encoder and decoder",
+      "Basic Usage",
+      "Encoders and Decoders",
+      "Exceptions",
+      "Standard Compliance and Interoperability",
+      "Infinite and NaN Number Values",
+      "Repeated Names Within an Object",
+      "Top-level Non-Object, Non-Array Values",
+      "Implementation Limitations",
+      "Command-line interface",
+      "JSON (JavaScript Object Notation)",
+      "Customizing JSON object encoding:",
+      ", JSON is not a framed protocol, so",
+      ", the circular reference check for container types",
+      ", dictionaries will be outputted sorted by key.",
+      "to a Python object using the",
+      "– When the data being deserialized does not",
+      "Changed in version 3.15:",
+      "is an optional function that will be called",
+      "This can be used to decode a JSON",
+      "is true (the default), the output is guaranteed",
+      "tuple. The default is",
+      "with the following additional attributes:",
+      "The column corresponding to",
+      "Since the RFC permits RFC-compliant parsers to accept",
+      "The RFC does not permit the representation of",
+      "Regardless, for maximum interoperability, you may wish to",
+      "This module does not impose any such limits",
+      "Changed in version 3.14:",
+      "Added in version 3.9."
+    ],
+    "controls": [
+      {
+        "name": "Lib/json/__init__.py"
+      },
+      {
+        "name": "JSON (JavaScript Object Notation)"
+      },
+      {
+        "name": "RFC 4627"
+      },
+      {
+        "name": "JavaScript"
+      },
+      {
+        "name": "marshal"
+      },
+      {
+        "name": "pickle"
+      },
+      {
+        "name": "Command-line interface"
+      },
+      {
+        "name": "file-like object"
+      },
+      {
+        "name": "object"
+      },
+      {
+        "name": "str"
+      },
+      {
+        "name": "bool"
+      },
+      {
+        "name": "float"
+      },
+      {
+        "name": "RecursionError"
+      },
+      {
+        "name": "ValueError"
+      },
+      {
+        "name": "None"
+      },
+      {
+        "name": "callable"
+      },
+      {
+        "name": "conversion table"
+      },
+      {
+        "name": "JSON-to-Python conversion table"
+      },
+      {
+        "name": "text file"
+      },
+      {
+        "name": "JSONDecoder"
+      },
+      {
+        "name": "JSON-RPC"
+      },
+      {
+        "name": "decimal.Decimal"
+      },
+      {
+        "name": "JSONDecodeError"
+      },
+      {
+        "name": "int()"
+      },
+      {
+        "name": "load()"
+      },
+      {
+        "name": "frozendict"
+      },
+      {
+        "name": "Unicode strings"
+      },
+      {
+        "name": "sys.stdin"
+      },
+      {
+        "name": "--sort-keys"
+      },
+      {
+        "name": "1"
+      }
+    ],
+    "values": {
+      "first": "json — JSON encoder and decoder",
+      "deep": "Added in version 3.9."
+    },
+    "stable": true
+  },
+  "steps": [
+    {
+      "read": "json — JSON encoder and decoder"
+    },
+    {
+      "read": "Added in version 3.9.",
+      "anchor": "Added in version 3.9."
+    },
+    {
+      "click": {
+        "name": "Basic Usage"
+      }
+    },
+    {
+      "read": "/Basic Usage/"
+    },
+    {
+      "type": {
+        "role": [
+          "searchbox",
+          "textbox",
+          "combobox"
+        ],
+        "name": "/search/i"
+      },
+      "text": "pathlib",
+      "submit": true
+    },
+    {
+      "read": "/pathlib/"
+    },
+    {
+      "click": {
+        "name": "/^pathlib — Object-oriented filesystem paths/"
+      }
+    },
+    {
+      "read": "/Object-oriented filesystem paths/"
+    },
+    {
+      "read": "/PurePath/"
+    }
+  ]
+}

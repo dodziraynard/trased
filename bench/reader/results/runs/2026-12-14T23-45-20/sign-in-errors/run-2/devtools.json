@@ -1,0 +1,283 @@
+{
+  "coverage": {
+    "firstLook": 404,
+    "served": [
+      {
+        "url": "https://the-internet.herokuapp.com/login",
+        "title": "The Internet"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Login Page",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Skip to content"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The Internet: home"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Login"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Elemental Selenium"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Sauce Labs"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 404,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 90,
+        "ms": 1357,
+        "error": false,
+        "view": false,
+        "text": "Successfully navigated to https://the-internet.herokuapp.com/login.\n## Pages\n1: The Internet (https://the-internet.herokuapp.com/login) [selected]\n## Console errors during this call\nmsgid=3 [error] Failed to load resource: net::ERR_NAME_NOT_RESOLVED (0 args)\nmsgid=4 [error] Failed to load resource: the server responded with a status of 404 () (0 args)"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 314,
+        "ms": 12,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"The Internet\" url=\"https://the-internet.herokuapp.com/login\"\n  \" \"\n  uid=1_1 link \"Skip to content\" url=\"https://the-internet.herokuapp.com/login#content\"\n  uid=1_3 link \"The Internet: home\" url=\"https://the-internet.herokuapp.com/\"\n    \"The Internet\"\n    \"powered by Sauce Labs\"\n  uid=1_4 region \"Messages\" live=\"polite\" relevant=\"additions text\"\n  uid=1_5 main\n    uid=1_6 heading \"Login Page\" level=\"2\"\n    uid=1_7 heading \"This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\" level=\"4\"\n    uid=1_8 form\n      uid=1_9 \"Username\"\n      uid=1_10 textbox \"Username\"\n      uid=1_11 \"Password\"\n      uid=1_12 textbox \"Password\"\n      uid=1_13 button \" Login\"\n  uid=1_14 contentinfo\n    uid=1_15 \"Powered by \"\n    uid=1_16 link \"Elemental Selenium\" url=\"https://elementalselenium.com/\"\n    uid=1_18 \" and \"\n    uid=1_19 link \"Sauce Labs\" url=\"https://saucelabs.com/\"\n"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 319
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 327
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 390
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 328
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 54
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 370
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 378
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 433
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 362
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://the-internet.herokuapp.com/login"
+    ],
+    "tokens": 3051,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 90,
+        "ms": 1321,
+        "error": false,
+        "view": false,
+        "text": "Successfully navigated to https://the-internet.herokuapp.com/login.\n## Pages\n1: The Internet (https://the-internet.herokuapp.com/login) [selected]\n## Console errors during this call\nmsgid=1 [error] Failed to load resource: net::ERR_NAME_NOT_RESOLVED (0 args)\nmsgid=4 [error] Failed to load resource: the server responded with a status of 404 () (0 args)"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 314,
+        "ms": 8,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"The Internet\" url=\"https://the-internet.herokuapp.com/login\"\n  \" \"\n  uid=1_1 link \"Skip to content\" url=\"https://the-internet.herokuapp.com/login#content\"\n  uid=1_3 link \"The Internet: home\" url=\"https://the-internet.herokuapp.com/\"\n    \"The Internet\"\n    \"powered by Sauce Labs\"\n  uid=1_4 region \"Messages\" live=\"polite\" relevant=\"additions text\"\n  uid=1_5 main\n    uid=1_6 heading \"Login Page\" level=\"2\"\n    uid=1_7 heading \"This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\" level=\"4\"\n    uid=1_8 form\n      uid=1_9 \"Username\"\n      uid=1_10 textbox \"Username\"\n      uid=1_11 \"Password\"\n      uid=1_12 textbox \"Password\"\n      uid=1_13 button \" Login\"\n  uid=1_14 contentinfo\n    uid=1_15 \"Powered by \"\n    uid=1_16 link \"Elemental Selenium\" url=\"https://elementalselenium.com/\"\n    uid=1_18 \" and \"\n    uid=1_19 link \"Sauce Labs\" url=\"https://saucelabs.com/\"\n"
+      },
+      {
+        "step": 1,
+        "tool": "type",
+        "tokens": 5,
+        "ms": 251,
+        "error": false,
+        "view": false,
+        "text": "Successfully filled out the element"
+      },
+      {
+        "step": 2,
+        "tool": "observe",
+        "tokens": 322,
+        "ms": 9,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"The Internet\" url=\"https://the-internet.herokuapp.com/login\"\n  \" \"\n  uid=1_1 link \"Skip to content\" url=\"https://the-internet.herokuapp.com/login#content\"\n  uid=1_3 link \"The Internet: home\" url=\"https://the-internet.herokuapp.com/\"\n    \"The Internet\"\n    \"powered by Sauce Labs\"\n  uid=1_4 region \"Messages\" live=\"polite\" relevant=\"additions text\"\n  uid=1_5 main\n    uid=1_6 heading \"Login Page\" level=\"2\"\n    uid=1_7 heading \"This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\" level=\"4\"\n    uid=1_8 form\n      uid=1_9 \"Username\"\n      uid=1_10 textbox \"Username\" focusable focused value=\"tomsmith\"\n      uid=1_11 \"Password\"\n      uid=1_12 textbox \"Password\"\n      uid=1_13 button \" Login\"\n  uid=1_14 contentinfo\n    uid=1_15 \"Powered by \"\n    uid=1_16 link \"Elemental Selenium\" url=\"https://elementalselenium.com/\"\n    uid=1_18 \" and \"\n    uid=1_19 link \"Sauce Labs\" url=\"https://saucelabs.com/\"\n"
+      },
+      {
+        "step": 2,
+        "tool": "type",
+        "tokens": 5,
+        "ms": 257,
+        "error": false,
+        "view": false,
+        "text": "Successfully filled out the element"
+      },
+      {
+        "step": 3,
+        "tool": "observe",
+        "tokens": 335,
+        "ms": 10,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"The Internet\" url=\"https://the-internet.herokuapp.com/login\"\n  \" \"\n  uid=1_1 link \"Skip to content\" url=\"https://the-internet.herokuapp.com/login#content\"\n  uid=1_3 link \"The Internet: home\" url=\"https://the-internet.herokuapp.com/\"\n    \"The Internet\"\n    \"powered by Sauce Labs\"\n  uid=1_4 region \"Messages\" live=\"polite\" relevant=\"additions text\"\n  uid=1_5 main\n    uid=1_6 heading \"Login Page\" level=\"2\"\n    uid=1_7 heading \"This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\" level=\"4\"\n    uid=1_8 form\n      uid=1_9 \"Username\"\n      uid=1_10 textbox \"Username\" value=\"tomsmith\"\n      uid=1_11 \"Password\"\n      uid=1_12 textbox \"Password\" focusable focused value=\"••••••••••••••••••••\"\n      uid=1_13 button \" Login\"\n  uid=1_14 contentinfo\n    uid=1_15 \"Powered by \"\n    uid=1_16 link \"Elemental Selenium\" url=\"https://elementalselenium.com/\"\n    uid=1_18 \" and \"\n    uid=1_19 link \"Sauce Labs\" url=\"https://saucelabs.com/\"\n"
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 55,
+        "ms": 392,
+        "error": false,
+        "view": false,
+        "text": "Successfully clicked on the element\nPage navigated to https://the-internet.herokuapp.com/secure.\n## Console errors during this call\nmsgid=5 [error] Failed to load resource: net::ERR_NAME_NOT_RESOLVED (0 args) [4 times]"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 328,
+        "ms": 7,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=4_0 RootWebArea \"The Internet\" url=\"https://the-internet.herokuapp.com/secure\"\n  \" \"\n  uid=4_1 link \"Skip to content\" url=\"https://the-internet.herokuapp.com/secure#content\"\n  uid=4_3 link \"The Internet: home\" url=\"https://the-internet.herokuapp.com/\"\n    \"The Internet\"\n    \"powered by Sauce Labs\"\n  uid=4_4 region \"Messages\" live=\"polite\" relevant=\"additions text\"\n    \"\"\n    uid=4_5 \" You logged into a secure area!\"\n    uid=4_6 link \"Close\" url=\"https://the-internet.herokuapp.com/secure#\"\n      uid=4_7 \"×\"\n  uid=4_8 main\n    uid=4_9 heading \"Secure Area\" level=\"2\"\n    uid=4_10 heading \"Welcome to the Secure Area. When you are done click logout below.\" level=\"4\"\n    uid=4_11 \"Logged in as \"\n    uid=4_12 \"tomsmith\"\n    uid=4_13 link \"Logout\" url=\"https://the-internet.herokuapp.com/logout\"\n  uid=4_15 contentinfo\n    uid=4_16 \"Powered by \"\n    uid=4_17 link \"Elemental Selenium\" url=\"https://elementalselenium.com/\"\n    uid=4_19 \" and \"\n    uid=4_20 link \"Sauce Labs\" url=\"https://saucelabs.com/\"\n"
+      },
+      {
+        "step": 5,
+        "tool": "click",
+        "tokens": 54,
+        "ms": 355,
+        "error": false,
+        "view": false,
+        "text": "Successfully clicked on the element\nPage navigated to https://the-internet.herokuapp.com/login.\n## Console errors during this call\nmsgid=9 [error] Failed to load resource: net::ERR_NAME_NOT_RESOLVED (0 args) [6 times]"
+      },
+      {
+        "step": 6,
+        "tool": "observe",
+        "tokens": 365,
+        "ms": 9,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=5_0 RootWebArea \"The Internet\" url=\"https://the-internet.herokuapp.com/login\"\n  \" \"\n  uid=5_1 link \"Skip to content\" url=\"https://the-internet.herokuapp.com/login#content\"\n  uid=5_3 link \"The Internet: home\" url=\"https://the-internet.herokuapp.com/\"\n    \"The Internet\"\n    \"powered by Sauce Labs\"\n  uid=5_4 region \"Messages\" live=\"polite\" relevant=\"additions text\"\n    \"\"\n    uid=5_5 \" You logged out of the secure area!\"\n    uid=5_6 link \"Close\" url=\"https://the-internet.herokuapp.com/login#\"\n      uid=5_7 \"×\"\n  uid=5_8 main\n    uid=5_9 heading \"Login Page\" level=\"2\"\n    uid=5_10 heading \"This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\" level=\"4\"\n    uid=5_11 form\n      uid=5_12 \"Username\"\n      uid=5_13 textbox \"Username\"\n      uid=5_14 \"Password\"\n      uid=5_15 textbox \"Password\"\n      uid=5_16 button \" Login\"\n  uid=5_17 contentinfo\n    uid=5_18 \"Powered by \"\n    uid=5_19 link \"Elemental Selenium\" url=\"https://elementalselenium.com/\"\n    uid=5_21 \" and \"\n    uid=5_22 link \"Sauce Labs\" url=\"https://saucelabs.com/\"\n"
+      },
+      {
+        "step": 6,
+        "tool": "type",
+        "tokens": 5,
+        "ms": 240,
+        "error": false,
+        "view": false,
+        "text": "Successfully filled out the element"
+      },
+      {
+        "step": 7,
+        "tool": "observe",
+        "tokens": 373,
+        "ms": 12,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=5_0 RootWebArea \"The Internet\" url=\"https://the-internet.herokuapp.com/login\"\n  \" \"\n  uid=5_1 link \"Skip to content\" url=\"https://the-internet.herokuapp.com/login#content\"\n  uid=5_3 link \"The Internet: home\" url=\"https://the-internet.herokuapp.com/\"\n    \"The Internet\"\n    \"powered by Sauce Labs\"\n  uid=5_4 region \"Messages\" live=\"polite\" relevant=\"additions text\"\n    \"\"\n    uid=5_5 \" You logged out of the secure area!\"\n    uid=5_6 link \"Close\" url=\"https://the-internet.herokuapp.com/login#\"\n      uid=5_7 \"×\"\n  uid=5_8 main\n    uid=5_9 heading \"Login Page\" level=\"2\"\n    uid=5_10 heading \"This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\" level=\"4\"\n    uid=5_11 form\n      uid=5_12 \"Username\"\n      uid=5_13 textbox \"Username\" focusable focused value=\"nobody\"\n      uid=5_14 \"Password\"\n      uid=5_15 textbox \"Password\"\n      uid=5_16 button \" Login\"\n  uid=5_17 contentinfo\n    uid=5_18 \"Powered by \"\n    uid=5_19 link \"Elemental Selenium\" url=\"https://elementalselenium.com/\"\n    uid=5_21 \" and \"\n    uid=5_22 link \"Sauce Labs\" url=\"https://saucelabs.com/\"\n"
+      },
+      {
+        "step": 7,
+        "tool": "type",
+        "tokens": 5,
+        "ms": 255,
+        "error": false,
+        "view": false,
+        "text": "Successfully filled out the element"
+      },
+      {
+        "step": 8,
+        "tool": "observe",
+        "tokens": 379,
+        "ms": 4,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=5_0 RootWebArea \"The Internet\" url=\"https://the-internet.herokuapp.com/login\"\n  \" \"\n  uid=5_1 link \"Skip to content\" url=\"https://the-internet.herokuapp.com/login#content\"\n  uid=5_3 link \"The Internet: home\" url=\"https://the-internet.herokuapp.com/\"\n    \"The Internet\"\n    \"powered by Sauce Labs\"\n  uid=5_4 region \"Messages\" live=\"polite\" relevant=\"additions text\"\n    \"\"\n    uid=5_5 \" You logged out of the secure area!\"\n    uid=5_6 link \"Close\" url=\"https://the-internet.herokuapp.com/login#\"\n      uid=5_7 \"×\"\n  uid=5_8 main\n    uid=5_9 heading \"Login Page\" level=\"2\"\n    uid=5_10 heading \"This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\" level=\"4\"\n    uid=5_11 form\n      uid=5_12 \"Username\"\n      uid=5_13 textbox \"Username\" value=\"nobody\"\n      uid=5_14 \"Password\"\n      uid=5_15 textbox \"Password\" focusable focused value=\"•••••\"\n      uid=5_16 button \" Login\"\n  uid=5_17 contentinfo\n    uid=5_18 \"Powered by \"\n    uid=5_19 link \"Elemental Selenium\" url=\"https://elementalselenium.com/\"\n    uid=5_21 \" and \"\n    uid=5_22 link \"Sauce Labs\" url=\"https://saucelabs.com/\"\n"
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 54,
+        "ms": 369,
+        "error": false,
+        "view": false,
+        "text": "Successfully clicked on the element\nPage navigated to https://the-internet.herokuapp.com/login.\n## Console errors during this call\nmsgid=17 [error] Failed to load resource: net::ERR_NAME_NOT_RESOLVED (0 args) [8 times]"
+      },
+      {
+        "step": 9,
+        "tool": "observe",
+        "tokens": 362,
+        "ms": 11,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=8_0 RootWebArea \"The Internet\" url=\"https://the-internet.herokuapp.com/login\"\n  \" \"\n  uid=8_1 link \"Skip to content\" url=\"https://the-internet.herokuapp.com/login#content\"\n  uid=8_3 link \"The Internet: home\" url=\"https://the-internet.herokuapp.com/\"\n    \"The Internet\"\n    \"powered by Sauce Labs\"\n  uid=8_4 region \"Messages\" live=\"polite\" relevant=\"additions text\"\n    \"\"\n    uid=8_5 \" Your username is invalid!\"\n    uid=8_6 link \"Close\" url=\"https://the-internet.herokuapp.com/login#\"\n      uid=8_7 \"×\"\n  uid=8_8 main\n    uid=8_9 heading \"Login Page\" level=\"2\"\n    uid=8_10 heading \"This is where you can log into the secure area. Enter tomsmith for the username and SuperSecretPassword! for the password. If the information is wrong you should see error messages.\" level=\"4\"\n    uid=8_11 form\n      uid=8_12 \"Username\"\n      uid=8_13 textbox \"Username\"\n      uid=8_14 \"Password\"\n      uid=8_15 textbox \"Password\"\n      uid=8_16 button \" Login\"\n  uid=8_17 contentinfo\n    uid=8_18 \"Powered by \"\n    uid=8_19 link \"Elemental Selenium\" url=\"https://elementalselenium.com/\"\n    uid=8_21 \" and \"\n    uid=8_22 link \"Sauce Labs\" url=\"https://saucelabs.com/\"\n"
+      }
+    ]
+  }
+}

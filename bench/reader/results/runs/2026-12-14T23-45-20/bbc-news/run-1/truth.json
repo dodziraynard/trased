@@ -1,0 +1,443 @@
+{
+  "url": "https://www.bbc.co.uk/news",
+  "order": [
+    "trased",
+    "trased-before",
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools"
+  ],
+  "before": {
+    "facts": [
+      "Some UK defence capabilities will soon be at lowest point, military chief warns",
+      "Billionaire Warren Buffett leaves millions for longtime employees",
+      "More to explore",
+      "Tech Decoded newsletter",
+      "Israel's new cabinet approves inquiry into 7 October 2023 attack",
+      "BBC News app",
+      "Panorama: High Street Heroes",
+      "Actor Daisy May Cooper shares her Desert Island Discs",
+      "Heart and Soul: The man who climbed Everest without legs",
+      "De Zerbi's January dilemma as Tottenham striker problems laid bare",
+      "'We've lived the same stories,' Gisèle Pelicot tells",
+      "Putin tells G20 Ukraine war is not an",
+      "Two men guilty of killing teenage girl in",
+      "Equality body says it will not take action",
+      "Russia confirms Christmas and New Year ceasefires in",
+      "'Getting Cher is better than Elvis,' organisers say,",
+      "Will the Nvidia scandal help rival chip makers?",
+      "The Papers: 'Burnham challenges Putin' and 'New war",
+      "Follow the world’s top tech stories and trends.",
+      "Israel's new cabinet approves inquiry into 7 October",
+      "Ukrainian man jailed for Islamophobic attacks on east",
+      "'Burnham challenges Putin' and 'New war plan'",
+      "Deadly Drinks: Who Killed Greta & Arno?",
+      "Andy Burnham: My plan for 'taking back control'",
+      "First look: It's beginning to look a lot",
+      "A Richard Curtis rom-com played out in the",
+      "An injured police captain, a sunken village and",
+      "What's the story behind Britain's love of pantomime?",
+      "De Zerbi's January dilemma as Tottenham striker problems",
+      "Lack of response to Tarling death unbearable, says"
+    ],
+    "controls": [
+      {
+        "name": "'We've lived the same stories,' Gisèle"
+      },
+      {
+        "name": "Putin tells G20 Ukraine war is"
+      },
+      {
+        "name": "Health"
+      },
+      {
+        "name": "West Yorkshire"
+      },
+      {
+        "name": "Politics"
+      },
+      {
+        "name": "Europe"
+      },
+      {
+        "name": "Next, 2 to 7 of 18"
+      },
+      {
+        "name": "1:42 Joanne Young: 'I saw no"
+      },
+      {
+        "name": "1:13 How has Russia responded to"
+      },
+      {
+        "name": "0:43 Temperatures could hit 17C in"
+      },
+      {
+        "name": "0:24 House lifts off with 609"
+      },
+      {
+        "name": "Sign in"
+      },
+      {
+        "name": "'I got a £25 dessert for"
+      },
+      {
+        "name": "Northern Ireland"
+      },
+      {
+        "name": "What a £100m rocket part gathering"
+      },
+      {
+        "name": "Watch: Eamonn Holmes funeral takes place"
+      },
+      {
+        "name": "Scores killed as earthquake strikes mountainous"
+      },
+      {
+        "name": "Israel's new cabinet approves inquiry into"
+      },
+      {
+        "name": "Teenager pleads not guilty to murder"
+      },
+      {
+        "name": "Download now"
+      },
+      {
+        "name": "Joanne Young On Why She 'Didn't"
+      },
+      {
+        "name": "Andy Burnham: My plan for 'taking"
+      },
+      {
+        "name": "First look: It's beginning to look"
+      },
+      {
+        "name": "The godfather of all panel shows"
+      },
+      {
+        "name": "Sport"
+      },
+      {
+        "name": "De Zerbi's January dilemma as Tottenham"
+      },
+      {
+        "name": "Fury does not need to fight"
+      },
+      {
+        "name": "5"
+      },
+      {
+        "name": "71"
+      },
+      {
+        "name": "Instagram"
+      }
+    ],
+    "values": {
+      "first": "'We've lived the same stories,' Gisèle",
+      "deep": "Diplomacy and Trump branding collide at"
+    },
+    "url": "https://www.bbc.co.uk/news",
+    "title": "Home - BBC News"
+  },
+  "after": {
+    "facts": [
+      "Some UK defence capabilities will soon be at lowest point, military chief warns",
+      "Billionaire Warren Buffett leaves millions for longtime employees",
+      "More to explore",
+      "Tech Decoded newsletter",
+      "Israel's new cabinet approves inquiry into 7 October 2023 attack",
+      "BBC News app",
+      "Panorama: High Street Heroes",
+      "Actor Daisy May Cooper shares her Desert Island Discs",
+      "Heart and Soul: The man who climbed Everest without legs",
+      "De Zerbi's January dilemma as Tottenham striker problems laid bare",
+      "'We've lived the same stories,' Gisèle Pelicot tells",
+      "Putin tells G20 Ukraine war is not an",
+      "Two men guilty of killing teenage girl in",
+      "Equality body says it will not take action",
+      "Russia confirms Christmas and New Year ceasefires in",
+      "'Getting Cher is better than Elvis,' organisers say,",
+      "Will the Nvidia scandal help rival chip makers?",
+      "The Papers: 'Burnham challenges Putin' and 'New war",
+      "Follow the world’s top tech stories and trends.",
+      "Israel's new cabinet approves inquiry into 7 October",
+      "Ukrainian man jailed for Islamophobic attacks on east",
+      "'Burnham challenges Putin' and 'New war plan'",
+      "Deadly Drinks: Who Killed Greta & Arno?",
+      "Andy Burnham: My plan for 'taking back control'",
+      "First look: It's beginning to look a lot",
+      "A Richard Curtis rom-com played out in the",
+      "An injured police captain, a sunken village and",
+      "What's the story behind Britain's love of pantomime?",
+      "De Zerbi's January dilemma as Tottenham striker problems",
+      "Lack of response to Tarling death unbearable, says"
+    ],
+    "controls": [
+      {
+        "name": "'We've lived the same stories,' Gisèle"
+      },
+      {
+        "name": "Putin tells G20 Ukraine war is"
+      },
+      {
+        "name": "Health"
+      },
+      {
+        "name": "West Yorkshire"
+      },
+      {
+        "name": "Politics"
+      },
+      {
+        "name": "Europe"
+      },
+      {
+        "name": "Next, 2 to 7 of 18"
+      },
+      {
+        "name": "1:42 Joanne Young: 'I saw no"
+      },
+      {
+        "name": "1:13 How has Russia responded to"
+      },
+      {
+        "name": "0:43 Temperatures could hit 17C in"
+      },
+      {
+        "name": "0:24 House lifts off with 609"
+      },
+      {
+        "name": "Sign in"
+      },
+      {
+        "name": "'I got a £25 dessert for"
+      },
+      {
+        "name": "Northern Ireland"
+      },
+      {
+        "name": "What a £100m rocket part gathering"
+      },
+      {
+        "name": "Watch: Eamonn Holmes funeral takes place"
+      },
+      {
+        "name": "Scores killed as earthquake strikes mountainous"
+      },
+      {
+        "name": "Israel's new cabinet approves inquiry into"
+      },
+      {
+        "name": "Teenager pleads not guilty to murder"
+      },
+      {
+        "name": "Download now"
+      },
+      {
+        "name": "Joanne Young On Why She 'Didn't"
+      },
+      {
+        "name": "Andy Burnham: My plan for 'taking"
+      },
+      {
+        "name": "First look: It's beginning to look"
+      },
+      {
+        "name": "The godfather of all panel shows"
+      },
+      {
+        "name": "Sport"
+      },
+      {
+        "name": "De Zerbi's January dilemma as Tottenham"
+      },
+      {
+        "name": "Fury does not need to fight"
+      },
+      {
+        "name": "5"
+      },
+      {
+        "name": "71"
+      },
+      {
+        "name": "Instagram"
+      }
+    ],
+    "values": {
+      "first": "'We've lived the same stories,' Gisèle",
+      "deep": "Diplomacy and Trump branding collide at"
+    },
+    "url": "https://www.bbc.co.uk/news",
+    "title": "Home - BBC News"
+  },
+  "agreed": {
+    "facts": [
+      "Some UK defence capabilities will soon be at lowest point, military chief warns",
+      "Billionaire Warren Buffett leaves millions for longtime employees",
+      "More to explore",
+      "Tech Decoded newsletter",
+      "Israel's new cabinet approves inquiry into 7 October 2023 attack",
+      "BBC News app",
+      "Panorama: High Street Heroes",
+      "Actor Daisy May Cooper shares her Desert Island Discs",
+      "Heart and Soul: The man who climbed Everest without legs",
+      "De Zerbi's January dilemma as Tottenham striker problems laid bare",
+      "'We've lived the same stories,' Gisèle Pelicot tells",
+      "Putin tells G20 Ukraine war is not an",
+      "Two men guilty of killing teenage girl in",
+      "Equality body says it will not take action",
+      "Russia confirms Christmas and New Year ceasefires in",
+      "'Getting Cher is better than Elvis,' organisers say,",
+      "Will the Nvidia scandal help rival chip makers?",
+      "The Papers: 'Burnham challenges Putin' and 'New war",
+      "Follow the world’s top tech stories and trends.",
+      "Israel's new cabinet approves inquiry into 7 October",
+      "Ukrainian man jailed for Islamophobic attacks on east",
+      "'Burnham challenges Putin' and 'New war plan'",
+      "Deadly Drinks: Who Killed Greta & Arno?",
+      "Andy Burnham: My plan for 'taking back control'",
+      "First look: It's beginning to look a lot",
+      "A Richard Curtis rom-com played out in the",
+      "An injured police captain, a sunken village and",
+      "What's the story behind Britain's love of pantomime?",
+      "De Zerbi's January dilemma as Tottenham striker problems",
+      "Lack of response to Tarling death unbearable, says"
+    ],
+    "controls": [
+      {
+        "name": "'We've lived the same stories,' Gisèle"
+      },
+      {
+        "name": "Putin tells G20 Ukraine war is"
+      },
+      {
+        "name": "Health"
+      },
+      {
+        "name": "West Yorkshire"
+      },
+      {
+        "name": "Politics"
+      },
+      {
+        "name": "Europe"
+      },
+      {
+        "name": "Next, 2 to 7 of 18"
+      },
+      {
+        "name": "1:42 Joanne Young: 'I saw no"
+      },
+      {
+        "name": "1:13 How has Russia responded to"
+      },
+      {
+        "name": "0:43 Temperatures could hit 17C in"
+      },
+      {
+        "name": "0:24 House lifts off with 609"
+      },
+      {
+        "name": "Sign in"
+      },
+      {
+        "name": "'I got a £25 dessert for"
+      },
+      {
+        "name": "Northern Ireland"
+      },
+      {
+        "name": "What a £100m rocket part gathering"
+      },
+      {
+        "name": "Watch: Eamonn Holmes funeral takes place"
+      },
+      {
+        "name": "Scores killed as earthquake strikes mountainous"
+      },
+      {
+        "name": "Israel's new cabinet approves inquiry into"
+      },
+      {
+        "name": "Teenager pleads not guilty to murder"
+      },
+      {
+        "name": "Download now"
+      },
+      {
+        "name": "Joanne Young On Why She 'Didn't"
+      },
+      {
+        "name": "Andy Burnham: My plan for 'taking"
+      },
+      {
+        "name": "First look: It's beginning to look"
+      },
+      {
+        "name": "The godfather of all panel shows"
+      },
+      {
+        "name": "Sport"
+      },
+      {
+        "name": "De Zerbi's January dilemma as Tottenham"
+      },
+      {
+        "name": "Fury does not need to fight"
+      },
+      {
+        "name": "5"
+      },
+      {
+        "name": "71"
+      },
+      {
+        "name": "Instagram"
+      }
+    ],
+    "values": {
+      "first": "'We've lived the same stories,' Gisèle",
+      "deep": "Diplomacy and Trump branding collide at"
+    },
+    "stable": true
+  },
+  "steps": [
+    {
+      "consent": true
+    },
+    {
+      "read": "'We've lived the same stories,' Gisèle"
+    },
+    {
+      "read": "Diplomacy and Trump branding collide at",
+      "anchor": "Diplomacy and Trump branding collide at"
+    },
+    {
+      "click": {
+        "name": "'We've lived the same stories,' Gisèle"
+      }
+    },
+    {
+      "read": "/ago|2026|BBC/"
+    },
+    {
+      "navigate": "https://www.bbc.co.uk/news"
+    },
+    {
+      "click": {
+        "name": "Diplomacy and Trump branding collide at"
+      }
+    },
+    {
+      "read": "/ago|2026|BBC/"
+    },
+    {
+      "click": {
+        "name": "Sport"
+      }
+    }
+  ]
+}

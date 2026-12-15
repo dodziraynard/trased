@@ -1,0 +1,420 @@
+{
+  "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population",
+  "order": [
+    "trased-before",
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools",
+    "trased"
+  ],
+  "before": {
+    "facts": [
+      "1,429,404,000",
+      "116,452,162",
+      "63,522,380",
+      "43,844,000",
+      "32,684,503",
+      "23,204,000",
+      "18,243,816",
+      "11,937,000",
+      "10,185,363",
+      "7,057,841",
+      "5,646,598",
+      "3,941,100",
+      "2,515,633",
+      "1,582,322",
+      "750,325",
+      "398,165",
+      "158,006",
+      "87,146",
+      "47,329",
+      "11,680",
+      "India",
+      "Democratic Republic of the Congo",
+      "South Africa",
+      "Afghanistan",
+      "Yemen",
+      "Taiwan",
+      "Ecuador",
+      "Jordan",
+      "Papua New Guinea",
+      "Turkmenistan",
+      "Norway",
+      "Georgia",
+      "Botswana",
+      "Kosovo",
+      "Solomon Islands",
+      "Bahamas",
+      "Curaçao",
+      "U.S. Virgin Islands",
+      "Northern Mariana Islands",
+      "Nauru"
+    ],
+    "controls": [
+      {
+        "name": "India"
+      },
+      {
+        "name": "Democratic Republic of the Congo"
+      },
+      {
+        "name": "South Africa"
+      },
+      {
+        "name": "Afghanistan"
+      },
+      {
+        "name": "Yemen"
+      },
+      {
+        "name": "Taiwan"
+      },
+      {
+        "name": "Ecuador"
+      },
+      {
+        "name": "Jordan"
+      },
+      {
+        "name": "Papua New Guinea"
+      },
+      {
+        "name": "Turkmenistan"
+      },
+      {
+        "name": "Norway"
+      },
+      {
+        "name": "Georgia"
+      },
+      {
+        "name": "Botswana"
+      },
+      {
+        "name": "Kosovo"
+      },
+      {
+        "name": "Solomon Islands"
+      },
+      {
+        "name": "Bahamas"
+      },
+      {
+        "name": "Curaçao"
+      },
+      {
+        "name": "U.S. Virgin Islands"
+      },
+      {
+        "name": "Northern Mariana Islands"
+      },
+      {
+        "name": "Nauru"
+      }
+    ],
+    "values": {
+      "a": {
+        "country": "India",
+        "pop": "1,429,404,000"
+      },
+      "b": {
+        "country": "Botswana",
+        "pop": "2,515,633"
+      },
+      "c": {
+        "country": "Falkland Islands",
+        "pop": "3,662"
+      }
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population",
+    "title": "List of countries and dependencies by population - Wikipedia"
+  },
+  "after": {
+    "facts": [
+      "1,429,404,000",
+      "116,452,162",
+      "63,522,380",
+      "43,844,000",
+      "32,684,503",
+      "23,204,000",
+      "18,243,816",
+      "11,937,000",
+      "10,185,363",
+      "7,057,841",
+      "5,646,598",
+      "3,941,100",
+      "2,515,633",
+      "1,582,322",
+      "750,325",
+      "398,165",
+      "158,006",
+      "87,146",
+      "47,329",
+      "11,680",
+      "India",
+      "Democratic Republic of the Congo",
+      "South Africa",
+      "Afghanistan",
+      "Yemen",
+      "Taiwan",
+      "Ecuador",
+      "Jordan",
+      "Papua New Guinea",
+      "Turkmenistan",
+      "Norway",
+      "Georgia",
+      "Botswana",
+      "Kosovo",
+      "Solomon Islands",
+      "Bahamas",
+      "Curaçao",
+      "U.S. Virgin Islands",
+      "Northern Mariana Islands",
+      "Nauru"
+    ],
+    "controls": [
+      {
+        "name": "India"
+      },
+      {
+        "name": "Democratic Republic of the Congo"
+      },
+      {
+        "name": "South Africa"
+      },
+      {
+        "name": "Afghanistan"
+      },
+      {
+        "name": "Yemen"
+      },
+      {
+        "name": "Taiwan"
+      },
+      {
+        "name": "Ecuador"
+      },
+      {
+        "name": "Jordan"
+      },
+      {
+        "name": "Papua New Guinea"
+      },
+      {
+        "name": "Turkmenistan"
+      },
+      {
+        "name": "Norway"
+      },
+      {
+        "name": "Georgia"
+      },
+      {
+        "name": "Botswana"
+      },
+      {
+        "name": "Kosovo"
+      },
+      {
+        "name": "Solomon Islands"
+      },
+      {
+        "name": "Bahamas"
+      },
+      {
+        "name": "Curaçao"
+      },
+      {
+        "name": "U.S. Virgin Islands"
+      },
+      {
+        "name": "Northern Mariana Islands"
+      },
+      {
+        "name": "Nauru"
+      }
+    ],
+    "values": {
+      "a": {
+        "country": "India",
+        "pop": "1,429,404,000"
+      },
+      "b": {
+        "country": "Botswana",
+        "pop": "2,515,633"
+      },
+      "c": {
+        "country": "Falkland Islands",
+        "pop": "3,662"
+      }
+    },
+    "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population",
+    "title": "List of countries and dependencies by population - Wikipedia"
+  },
+  "agreed": {
+    "facts": [
+      "1,429,404,000",
+      "116,452,162",
+      "63,522,380",
+      "43,844,000",
+      "32,684,503",
+      "23,204,000",
+      "18,243,816",
+      "11,937,000",
+      "10,185,363",
+      "7,057,841",
+      "5,646,598",
+      "3,941,100",
+      "2,515,633",
+      "1,582,322",
+      "750,325",
+      "398,165",
+      "158,006",
+      "87,146",
+      "47,329",
+      "11,680",
+      "India",
+      "Democratic Republic of the Congo",
+      "South Africa",
+      "Afghanistan",
+      "Yemen",
+      "Taiwan",
+      "Ecuador",
+      "Jordan",
+      "Papua New Guinea",
+      "Turkmenistan",
+      "Norway",
+      "Georgia",
+      "Botswana",
+      "Kosovo",
+      "Solomon Islands",
+      "Bahamas",
+      "Curaçao",
+      "U.S. Virgin Islands",
+      "Northern Mariana Islands",
+      "Nauru"
+    ],
+    "controls": [
+      {
+        "name": "India"
+      },
+      {
+        "name": "Democratic Republic of the Congo"
+      },
+      {
+        "name": "South Africa"
+      },
+      {
+        "name": "Afghanistan"
+      },
+      {
+        "name": "Yemen"
+      },
+      {
+        "name": "Taiwan"
+      },
+      {
+        "name": "Ecuador"
+      },
+      {
+        "name": "Jordan"
+      },
+      {
+        "name": "Papua New Guinea"
+      },
+      {
+        "name": "Turkmenistan"
+      },
+      {
+        "name": "Norway"
+      },
+      {
+        "name": "Georgia"
+      },
+      {
+        "name": "Botswana"
+      },
+      {
+        "name": "Kosovo"
+      },
+      {
+        "name": "Solomon Islands"
+      },
+      {
+        "name": "Bahamas"
+      },
+      {
+        "name": "Curaçao"
+      },
+      {
+        "name": "U.S. Virgin Islands"
+      },
+      {
+        "name": "Northern Mariana Islands"
+      },
+      {
+        "name": "Nauru"
+      }
+    ],
+    "values": {
+      "a": {
+        "country": "India",
+        "pop": "1,429,404,000"
+      },
+      "b": {
+        "country": "Botswana",
+        "pop": "2,515,633"
+      },
+      "c": {
+        "country": "Falkland Islands",
+        "pop": "3,662"
+      }
+    },
+    "stable": true
+  },
+  "steps": [
+    {
+      "read": "1,429,404,000",
+      "anchor": "India"
+    },
+    {
+      "read": "2,515,633",
+      "anchor": "Botswana"
+    },
+    {
+      "read": "3,662",
+      "anchor": "Falkland Islands"
+    },
+    {
+      "click": {
+        "name": "Botswana"
+      }
+    },
+    {
+      "read": "Botswana"
+    },
+    {
+      "navigate": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population"
+    },
+    {
+      "type": {
+        "role": [
+          "searchbox",
+          "combobox",
+          "textbox"
+        ],
+        "name": "/search/i"
+      },
+      "text": "Tuvalu",
+      "submit": true
+    },
+    {
+      "read": "/Funafuti/"
+    },
+    {
+      "read": "/Polynesian|Pacific/"
+    }
+  ]
+}

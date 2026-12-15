@@ -1,0 +1,207 @@
+{
+  "coverage": {
+    "firstLook": 131,
+    "served": [
+      {
+        "url": "https://the-internet.herokuapp.com/login",
+        "title": "The Internet"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Login Page",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Skip to content"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "The Internet: home"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Login"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Elemental Selenium"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Sauce Labs"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 131,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 131,
+        "ms": 1320,
+        "error": false,
+        "view": true,
+        "text": "session_id: Dy4UbdMYYniYwjpT\nurl: https://the-internet.herokuapp.com/login\ntitle: The Internet\n\n[33] link \"The Internet: home\"\n  heading \"Login Page\"\n  heading \"This is where you can log into the secure area. Enter tomsmith for the username …\"\n  text \"Username\"\n[3] textbox \"Username\"\n  text \"Password\"\n[4] textbox \"Password\"\n[5] button \" Login\"\n  text \"Powered by\"\n[58] link \"Elemental Selenium\"\n  text \"and\"\n[59] link \"Sauce Labs\""
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 129
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 151
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 148
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://the-internet.herokuapp.com/login",
+      "about:blank"
+    ],
+    "tokens": 569,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 133,
+        "ms": 1348,
+        "error": false,
+        "view": true,
+        "text": "session_id: 6wBiuIKYkxeB1nsd\nurl: https://the-internet.herokuapp.com/login\ntitle: The Internet\n\n[33] link \"The Internet: home\"\n  heading \"Login Page\"\n  heading \"This is where you can log into the secure area. Enter tomsmith for the username …\"\n  text \"Username\"\n[3] textbox \"Username\"\n  text \"Password\"\n[4] textbox \"Password\"\n[5] button \" Login\"\n  text \"Powered by\"\n[58] link \"Elemental Selenium\"\n  text \"and\"\n[59] link \"Sauce Labs\""
+      },
+      {
+        "step": 1,
+        "tool": "type",
+        "tokens": 2,
+        "ms": 8,
+        "error": false,
+        "view": true,
+        "text": "Typed."
+      },
+      {
+        "step": 2,
+        "tool": "type",
+        "tokens": 2,
+        "ms": 6,
+        "error": false,
+        "view": true,
+        "text": "Typed."
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 129,
+        "ms": 514,
+        "error": false,
+        "view": true,
+        "text": "session_id: 6wBiuIKYkxeB1nsd\nurl: https://the-internet.herokuapp.com/secure\ntitle: The Internet\n\n[97] link \"The Internet: home\"\n  text \"You logged into a secure area!\"\n[101] link \"Close\"\n  heading \"Secure Area\"\n  heading \"Welcome to the Secure Area. When you are done click logout below.\"\n  text \"Logged in as tomsmith\"\n[112] link \"Logout\"\n  text \"Powered by\"\n[118] link \"Elemental Selenium\"\n  text \"and\"\n[119] link \"Sauce Labs\""
+      },
+      {
+        "step": 5,
+        "tool": "click",
+        "tokens": 151,
+        "ms": 506,
+        "error": false,
+        "view": true,
+        "text": "session_id: 6wBiuIKYkxeB1nsd\nurl: https://the-internet.herokuapp.com/login\ntitle: The Internet\n\n[161] link \"The Internet: home\"\n  text \"You logged out of the secure area!\"\n[165] link \"Close\"\n  heading \"Login Page\"\n  heading \"This is where you can log into the secure area. Enter tomsmith for the username …\"\n  text \"Username\"\n[138] textbox \"Username\"\n  text \"Password\"\n[139] textbox \"Password\"\n[140] button \" Login\"\n  text \"Powered by\"\n[189] link \"Elemental Selenium\"\n  text \"and\"\n[190] link \"Sauce Labs\""
+      },
+      {
+        "step": 6,
+        "tool": "type",
+        "tokens": 2,
+        "ms": 9,
+        "error": false,
+        "view": true,
+        "text": "Typed."
+      },
+      {
+        "step": 7,
+        "tool": "type",
+        "tokens": 2,
+        "ms": 4,
+        "error": false,
+        "view": true,
+        "text": "Typed."
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 148,
+        "ms": 542,
+        "error": false,
+        "view": true,
+        "text": "session_id: 6wBiuIKYkxeB1nsd\nurl: https://the-internet.herokuapp.com/login\ntitle: The Internet\n\n[239] link \"The Internet: home\"\n  text \"Your username is invalid!\"\n[243] link \"Close\"\n  heading \"Login Page\"\n  heading \"This is where you can log into the secure area. Enter tomsmith for the username …\"\n  text \"Username\"\n[215] textbox \"Username\"\n  text \"Password\"\n[216] textbox \"Password\"\n[217] button \" Login\"\n  text \"Powered by\"\n[267] link \"Elemental Selenium\"\n  text \"and\"\n[268] link \"Sauce Labs\""
+      }
+    ]
+  }
+}

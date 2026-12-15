@@ -94,15 +94,15 @@ export default function AgentView() {
 								{"Acme"}
 							</div>
 							<span className="ix fx" style={{ padding: "6px 10px", background: "#1a1a1a" }}>
-								<span className="tag">{"39"}</span>
+								<span className="tag">{"1"}</span>
 								{"Reports"}
 							</span>
 							<span className="ix fx" style={{ padding: "6px 10px", color: "#8a8a8a" }}>
-								<span className="tag">{"41"}</span>
+								<span className="tag">{"2"}</span>
 								{"Settings"}
 							</span>
 							<span className="ix fx" style={{ padding: "6px 10px", color: "#8a8a8a" }}>
-								<span className="tag">{"43"}</span>
+								<span className="tag">{"3"}</span>
 								{"Partners"}
 							</span>
 						</div>
@@ -115,15 +115,15 @@ export default function AgentView() {
 								</div>
 								<div style={{ display: "flex", gap: "10px", fontSize: "12px" }}>
 									<span className="ix fx" style={{ border: "1px solid #333", padding: "6px 12px", color: "#bdbdbd" }}>
-										<span className="tag">{"20"}</span>
+										<span className="tag">{"4"}</span>
 										{"Q3 ▾"}
 									</span>
 									<span className="ix fx" style={{ background: "#fff", color: "#000", padding: "6px 12px", fontWeight: "600" }}>
-										<span className="tag">{"24"}</span>
+										<span className="tag">{"5"}</span>
 										{"Export CSV"}
 									</span>
 									<span className="ix fx" style={{ border: "1px solid #333", padding: "6px 12px" }}>
-										<span className="tag">{"25"}</span>
+										<span className="tag">{"6"}</span>
 										{"New report"}
 									</span>
 								</div>
@@ -179,7 +179,7 @@ export default function AgentView() {
 										{"2 days ago"}
 									</span>
 									<span className="ix fx" style={{ justifySelf: "start", border: "1px solid #333", padding: "4px 9px" }}>
-										<span className="tag">{"96"}</span>
+										<span className="tag">{"7"}</span>
 										{"Delete"}
 									</span>
 								</div>
@@ -198,7 +198,7 @@ export default function AgentView() {
 										{"5 days ago"}
 									</span>
 									<span className="ix fx" style={{ justifySelf: "start", border: "1px solid #333", padding: "4px 9px" }}>
-										<span className="tag">{"107"}</span>
+										<span className="tag">{"8"}</span>
 										{"Delete"}
 									</span>
 								</div>
@@ -211,7 +211,7 @@ export default function AgentView() {
 										{"1 week ago"}
 									</span>
 									<span className="ix fx" style={{ justifySelf: "start", border: "1px solid #333", padding: "4px 9px" }}>
-										<span className="tag">{"118"}</span>
+										<span className="tag">{"9"}</span>
 										{"Delete"}
 									</span>
 								</div>
@@ -232,30 +232,30 @@ export default function AgentView() {
 				>
 					<div className="mono" style={{ fontSize: "11px", color: "#8a8a8a", display: "flex", justifyContent: "space-between" }}>
 						<span>{"GET /look"}</span>
-						<span>{"1.0 KB"}</span>
+						<span>{"0.3 KB"}</span>
 					</div>
 					<pre className="mono" style={{ fontSize: "12px", lineHeight: "1.75", color: "#777" }}>
-						{"heading "}
-						<span style={{ color: "#fff" }}>{'"Reports"'}</span>
+						{"# "}
+						<span style={{ color: "#fff" }}>{"Reports"}</span>
 						{"\n"}
-						<span style={{ color: "#fff" }}>{"[39]"}</span>
-						{' link "Reports" current\n'}
-						<span style={{ color: "#fff" }}>{"[41]"}</span>
-						{' link "Settings"\n'}
-						<span style={{ color: "#fff" }}>{"[43]"}</span>
-						{' link "Partners"\n'}
-						<span style={{ color: "#fff" }}>{"[20]"}</span>
-						{' combobox "Range" = Q3\n'}
-						<span style={{ color: "#fff" }}>{"[24]"}</span>
-						{' button "Export CSV"\n'}
-						<span style={{ color: "#fff" }}>{"[25]"}</span>
-						{' button "New report"\ntable "Reports"\n  row "Churn by plan"\n    '}
-						<span style={{ color: "#fff" }}>{"[96]"}</span>
-						{' button "Delete"\n  row "Revenue by region"\n    '}
-						<span style={{ color: "#fff" }}>{"[107]"}</span>
-						{' button "Delete"\n  row "Trial conversion"\n    '}
-						<span style={{ color: "#fff" }}>{"[118]"}</span>
-						{' button "Delete"'}
+						<span style={{ color: "#fff" }}>{"[1"}</span>
+						{" Reports] "}
+						<span style={{ color: "#fff" }}>{"[2"}</span>
+						{" Settings] "}
+						<span style={{ color: "#fff" }}>{"[3"}</span>
+						{" Partners]\n"}
+						<span style={{ color: "#fff" }}>{"[4"}</span>
+						{' combobox Range = "Q3"] '}
+						<span style={{ color: "#fff" }}>{"[5"}</span>
+						{" button Export CSV] "}
+						<span style={{ color: "#fff" }}>{"[6"}</span>
+						{" button New report]\nReport | Rate\nChurn by plan | 4.2% | "}
+						<span style={{ color: "#fff" }}>{"[7"}</span>
+						{" button Delete]\nRevenue by region | 1.9% | "}
+						<span style={{ color: "#fff" }}>{"[8"}</span>
+						{" button Delete]\nTrial conversion | 12% | "}
+						<span style={{ color: "#fff" }}>{"[9"}</span>
+						{" button Delete]"}
 					</pre>
 				</div>
 			</div>

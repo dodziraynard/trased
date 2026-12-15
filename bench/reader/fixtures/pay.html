@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Example Pay</title><style>body{font:16px system-ui} label{display:block;margin:8px 0}</style></head>
+<body>
+<p>Payments are handled by Example Pay.</p>
+<form id="f">
+<label>Card number <input name="card" autocomplete="cc-number"></label>
+<label>Name on card <input name="name" autocomplete="cc-name"></label>
+<button>Pay £42.50</button>
+</form>
+<p id="result" role="status"></p>
+<script>
+document.getElementById('f').addEventListener('submit', (e) => {
+  e.preventDefault();
+  document.getElementById('result').textContent = 'Payment accepted for ' + e.target.name.value;
+});
+</script>
+</body>
+</html>

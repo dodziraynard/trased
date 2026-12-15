@@ -1,0 +1,73 @@
+{
+  "started": "2026-12-14T23:45:25.257Z",
+  "chrome": "Chrome/153.0.8010.36",
+  "tokenizer": "o200k_base",
+  "readers": [
+    "trased",
+    "trased-before",
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools"
+  ],
+  "runs": 3,
+  "definitions": {
+    "trased": {
+      "tools": 16,
+      "tokens": 1792
+    },
+    "trased-before": {
+      "tools": 9,
+      "tokens": 862
+    },
+    "playwright": {
+      "tools": 25,
+      "tokens": 4700
+    },
+    "playwright-tuned": {
+      "tools": 25,
+      "tokens": 4700
+    },
+    "agent-browser-i": null,
+    "agent-browser": null,
+    "devtools": {
+      "tools": 37,
+      "tokens": 7849
+    }
+  },
+  "commit": "b4e4c57d9b4424b2a60a3f9f46906586e176088a",
+  "uncommitted": [],
+  "rerun": {
+    "bbc-news": {
+      "commit": "b918a3a1105b5cc76db33d94898b457c3b7f8e0f",
+      "started": "2026-12-15T01:26:42.639Z",
+      "uncommitted": [],
+      "why": "the pages with a consent step, after the driver learned to accept YouTube’s consent button, and to wait for the page to settle after accepting consent and look again if it reloaded."
+    },
+    "guardian": {
+      "commit": "b918a3a1105b5cc76db33d94898b457c3b7f8e0f",
+      "started": "2026-12-15T01:26:42.639Z",
+      "uncommitted": [],
+      "why": "the pages with a consent step, after the driver learned to accept YouTube’s consent button, and to wait for the page to settle after accepting consent and look again if it reloaded."
+    },
+    "youtube-search": {
+      "commit": "b918a3a1105b5cc76db33d94898b457c3b7f8e0f",
+      "started": "2026-12-15T01:26:42.639Z",
+      "uncommitted": [],
+      "why": "the pages with a consent step, after the driver learned to accept YouTube’s consent button, and to wait for the page to settle after accepting consent and look again if it reloaded."
+    },
+    "shop-search": {
+      "commit": "b918a3a1105b5cc76db33d94898b457c3b7f8e0f",
+      "started": "2026-12-15T01:26:42.639Z",
+      "uncommitted": [],
+      "why": "the pages with a consent step, after the driver learned to accept YouTube’s consent button, and to wait for the page to settle after accepting consent and look again if it reloaded."
+    },
+    "gov-uk": {
+      "commit": "b918a3a1105b5cc76db33d94898b457c3b7f8e0f",
+      "started": "2026-12-15T01:26:42.639Z",
+      "uncommitted": [],
+      "why": "the pages with a consent step, after the driver learned to accept YouTube’s consent button, and to wait for the page to settle after accepting consent and look again if it reloaded."
+    }
+  }
+}

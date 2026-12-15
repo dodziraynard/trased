@@ -1,0 +1,404 @@
+{
+  "url": "https://books.toscrape.com/",
+  "order": [
+    "trased",
+    "trased-before",
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools"
+  ],
+  "before": {
+    "facts": [
+      "£51.77",
+      "£53.74",
+      "£50.10",
+      "£47.82",
+      "£54.23",
+      "£22.65",
+      "£33.34",
+      "£17.93",
+      "£22.60",
+      "£52.15",
+      "£13.99",
+      "£20.66",
+      "£17.46",
+      "£52.29",
+      "£35.02",
+      "£57.25",
+      "£23.88",
+      "£37.59",
+      "£51.33",
+      "£45.17",
+      "A Light in the ...",
+      "Soumission",
+      "Sapiens: A Brief History ...",
+      "The Dirty Little Secrets ...",
+      "The Boys in the ...",
+      "Starving Hearts (Triangular Trade ...",
+      "Set Me Free",
+      "Rip it Up and ...",
+      "Olio",
+      "Libertarianism for Beginners",
+      "Page 1 of 50"
+    ],
+    "controls": [
+      {
+        "name": "A Light in the ..."
+      },
+      {
+        "name": "Tipping the Velvet"
+      },
+      {
+        "name": "Soumission"
+      },
+      {
+        "name": "Sharp Objects"
+      },
+      {
+        "name": "Sapiens: A Brief History ..."
+      },
+      {
+        "name": "The Requiem Red"
+      },
+      {
+        "name": "The Dirty Little Secrets ..."
+      },
+      {
+        "name": "The Coming Woman: A ..."
+      },
+      {
+        "name": "The Boys in the ..."
+      },
+      {
+        "name": "The Black Maria"
+      },
+      {
+        "name": "Starving Hearts (Triangular Trade ..."
+      },
+      {
+        "name": "Shakespeare's Sonnets"
+      },
+      {
+        "name": "Set Me Free"
+      },
+      {
+        "name": "Scott Pilgrim's Precious Little ..."
+      },
+      {
+        "name": "Rip it Up and ..."
+      },
+      {
+        "name": "Our Band Could Be ..."
+      },
+      {
+        "name": "Olio"
+      },
+      {
+        "name": "Mesaerion: The Best Science ..."
+      },
+      {
+        "name": "Libertarianism for Beginners"
+      },
+      {
+        "name": "It's Only the Himalayas"
+      },
+      {
+        "name": "next"
+      },
+      {
+        "name": "Travel"
+      },
+      {
+        "name": "Add to basket"
+      }
+    ],
+    "values": {
+      "first": {
+        "name": "A Light in the ...",
+        "price": "£51.77"
+      },
+      "last": {
+        "name": "It's Only the Himalayas",
+        "price": "£45.17"
+      }
+    },
+    "url": "https://books.toscrape.com/",
+    "title": "All products | Books to Scrape - Sandbox"
+  },
+  "after": {
+    "facts": [
+      "£51.77",
+      "£53.74",
+      "£50.10",
+      "£47.82",
+      "£54.23",
+      "£22.65",
+      "£33.34",
+      "£17.93",
+      "£22.60",
+      "£52.15",
+      "£13.99",
+      "£20.66",
+      "£17.46",
+      "£52.29",
+      "£35.02",
+      "£57.25",
+      "£23.88",
+      "£37.59",
+      "£51.33",
+      "£45.17",
+      "A Light in the ...",
+      "Soumission",
+      "Sapiens: A Brief History ...",
+      "The Dirty Little Secrets ...",
+      "The Boys in the ...",
+      "Starving Hearts (Triangular Trade ...",
+      "Set Me Free",
+      "Rip it Up and ...",
+      "Olio",
+      "Libertarianism for Beginners",
+      "Page 1 of 50"
+    ],
+    "controls": [
+      {
+        "name": "A Light in the ..."
+      },
+      {
+        "name": "Tipping the Velvet"
+      },
+      {
+        "name": "Soumission"
+      },
+      {
+        "name": "Sharp Objects"
+      },
+      {
+        "name": "Sapiens: A Brief History ..."
+      },
+      {
+        "name": "The Requiem Red"
+      },
+      {
+        "name": "The Dirty Little Secrets ..."
+      },
+      {
+        "name": "The Coming Woman: A ..."
+      },
+      {
+        "name": "The Boys in the ..."
+      },
+      {
+        "name": "The Black Maria"
+      },
+      {
+        "name": "Starving Hearts (Triangular Trade ..."
+      },
+      {
+        "name": "Shakespeare's Sonnets"
+      },
+      {
+        "name": "Set Me Free"
+      },
+      {
+        "name": "Scott Pilgrim's Precious Little ..."
+      },
+      {
+        "name": "Rip it Up and ..."
+      },
+      {
+        "name": "Our Band Could Be ..."
+      },
+      {
+        "name": "Olio"
+      },
+      {
+        "name": "Mesaerion: The Best Science ..."
+      },
+      {
+        "name": "Libertarianism for Beginners"
+      },
+      {
+        "name": "It's Only the Himalayas"
+      },
+      {
+        "name": "next"
+      },
+      {
+        "name": "Travel"
+      },
+      {
+        "name": "Add to basket"
+      }
+    ],
+    "values": {
+      "first": {
+        "name": "A Light in the ...",
+        "price": "£51.77"
+      },
+      "last": {
+        "name": "It's Only the Himalayas",
+        "price": "£45.17"
+      }
+    },
+    "url": "https://books.toscrape.com/",
+    "title": "All products | Books to Scrape - Sandbox"
+  },
+  "agreed": {
+    "facts": [
+      "£51.77",
+      "£53.74",
+      "£50.10",
+      "£47.82",
+      "£54.23",
+      "£22.65",
+      "£33.34",
+      "£17.93",
+      "£22.60",
+      "£52.15",
+      "£13.99",
+      "£20.66",
+      "£17.46",
+      "£52.29",
+      "£35.02",
+      "£57.25",
+      "£23.88",
+      "£37.59",
+      "£51.33",
+      "£45.17",
+      "A Light in the ...",
+      "Soumission",
+      "Sapiens: A Brief History ...",
+      "The Dirty Little Secrets ...",
+      "The Boys in the ...",
+      "Starving Hearts (Triangular Trade ...",
+      "Set Me Free",
+      "Rip it Up and ...",
+      "Olio",
+      "Libertarianism for Beginners",
+      "Page 1 of 50"
+    ],
+    "controls": [
+      {
+        "name": "A Light in the ..."
+      },
+      {
+        "name": "Tipping the Velvet"
+      },
+      {
+        "name": "Soumission"
+      },
+      {
+        "name": "Sharp Objects"
+      },
+      {
+        "name": "Sapiens: A Brief History ..."
+      },
+      {
+        "name": "The Requiem Red"
+      },
+      {
+        "name": "The Dirty Little Secrets ..."
+      },
+      {
+        "name": "The Coming Woman: A ..."
+      },
+      {
+        "name": "The Boys in the ..."
+      },
+      {
+        "name": "The Black Maria"
+      },
+      {
+        "name": "Starving Hearts (Triangular Trade ..."
+      },
+      {
+        "name": "Shakespeare's Sonnets"
+      },
+      {
+        "name": "Set Me Free"
+      },
+      {
+        "name": "Scott Pilgrim's Precious Little ..."
+      },
+      {
+        "name": "Rip it Up and ..."
+      },
+      {
+        "name": "Our Band Could Be ..."
+      },
+      {
+        "name": "Olio"
+      },
+      {
+        "name": "Mesaerion: The Best Science ..."
+      },
+      {
+        "name": "Libertarianism for Beginners"
+      },
+      {
+        "name": "It's Only the Himalayas"
+      },
+      {
+        "name": "next"
+      },
+      {
+        "name": "Travel"
+      },
+      {
+        "name": "Add to basket"
+      }
+    ],
+    "values": {
+      "first": {
+        "name": "A Light in the ...",
+        "price": "£51.77"
+      },
+      "last": {
+        "name": "It's Only the Himalayas",
+        "price": "£45.17"
+      }
+    },
+    "stable": true
+  },
+  "steps": [
+    {
+      "read": "£51.77",
+      "anchor": "A Light in the ..."
+    },
+    {
+      "read": "£45.17",
+      "anchor": "It's Only the Himalayas"
+    },
+    {
+      "click": {
+        "name": "next"
+      }
+    },
+    {
+      "read": "Page 2 of 50"
+    },
+    {
+      "click": {
+        "name": "Travel"
+      }
+    },
+    {
+      "read": "/11 results/"
+    },
+    {
+      "click": {
+        "name": "/^It's Only the Himalayas/"
+      }
+    },
+    {
+      "read": "/UPC/"
+    },
+    {
+      "click": {
+        "name": "Home"
+      }
+    }
+  ]
+}

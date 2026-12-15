@@ -1,0 +1,650 @@
+{
+  "coverage": {
+    "firstLook": 617,
+    "served": [
+      {
+        "url": "https://docs.python.org/3/library/json.html",
+        "title": "json — JSON encoder and decoder — Python 3.15.3 documentation"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "json — JSON encoder and decoder",
+        "found": true
+      },
+      {
+        "fact": "Basic Usage",
+        "found": true
+      },
+      {
+        "fact": "Encoders and Decoders",
+        "found": true
+      },
+      {
+        "fact": "Exceptions",
+        "found": true
+      },
+      {
+        "fact": "Standard Compliance and Interoperability",
+        "found": true
+      },
+      {
+        "fact": "Infinite and NaN Number Values",
+        "found": true
+      },
+      {
+        "fact": "Repeated Names Within an Object",
+        "found": true
+      },
+      {
+        "fact": "Top-level Non-Object, Non-Array Values",
+        "found": true
+      },
+      {
+        "fact": "Implementation Limitations",
+        "found": true
+      },
+      {
+        "fact": "Command-line interface",
+        "found": true
+      },
+      {
+        "fact": "JSON (JavaScript Object Notation)",
+        "found": true
+      },
+      {
+        "fact": "Customizing JSON object encoding:",
+        "found": true
+      },
+      {
+        "fact": ", JSON is not a framed protocol, so",
+        "found": true
+      },
+      {
+        "fact": ", the circular reference check for container types",
+        "found": true
+      },
+      {
+        "fact": ", dictionaries will be outputted sorted by key.",
+        "found": true
+      },
+      {
+        "fact": "to a Python object using the",
+        "found": true
+      },
+      {
+        "fact": "– When the data being deserialized does not",
+        "found": true
+      },
+      {
+        "fact": "Changed in version 3.15:",
+        "found": true
+      },
+      {
+        "fact": "is an optional function that will be called",
+        "found": true
+      },
+      {
+        "fact": "This can be used to decode a JSON",
+        "found": true
+      },
+      {
+        "fact": "is true (the default), the output is guaranteed",
+        "found": true
+      },
+      {
+        "fact": "tuple. The default is",
+        "found": true
+      },
+      {
+        "fact": "with the following additional attributes:",
+        "found": true
+      },
+      {
+        "fact": "The column corresponding to",
+        "found": true
+      },
+      {
+        "fact": "Since the RFC permits RFC-compliant parsers to accept",
+        "found": true
+      },
+      {
+        "fact": "The RFC does not permit the representation of",
+        "found": true
+      },
+      {
+        "fact": "Regardless, for maximum interoperability, you may wish to",
+        "found": true
+      },
+      {
+        "fact": "This module does not impose any such limits",
+        "found": true
+      },
+      {
+        "fact": "Changed in version 3.14:",
+        "found": true
+      },
+      {
+        "fact": "Added in version 3.9.",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Lib/json/__init__.py"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "JSON (JavaScript Object Notation)"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "RFC 4627"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "JavaScript"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "marshal"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "pickle"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Command-line interface"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "file-like object"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "object"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "str"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "bool"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "float"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "RecursionError"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "ValueError"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "None"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "callable"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "conversion table"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "JSON-to-Python conversion table"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "text file"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "JSONDecoder"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "JSON-RPC"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "decimal.Decimal"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "JSONDecodeError"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "int()"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "load()"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "frozendict"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Unicode strings"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "sys.stdin"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "--sort-keys"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "1"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 6624,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 617,
+        "ms": 918,
+        "error": false,
+        "view": true,
+        "text": "session_id: 6C8LmntK4GBGNItl\nurl: https://docs.python.org/3/library/json.html\ntitle: json — JSON encoder and decoder — Python 3.15.3 documentation\n[1 index]\n[2 modules]\n[3 next]\n[4 previous]\n(image: Python logo) [5 Python]\n[6 combobox Language = \"English\"] [7 combobox Python version = \"3.15.3\"]\n[8 3.15.3 documentation] [9 The Python standard library] [10 Internet Data Handling] [11 json — JSON encoder and decoder]\n[12 searchbox Quick search] [13 button Go]\n[14 combobox Theme = \"Auto\"]\n# json — JSON encoder and decoder\nSource code: [15 Lib/json/__init__.py]\n[16 JSON (JavaScript Object Notation)], specified by [17 RFC 7159] (which obsoletes [18 RFC 4627]) and by [19 ECMA-404], is a lightweight data interchange format inspired by [20 JavaScript] object literal syntax (although it is not a strict subset of JavaScript [21 (1)]\nNote The term “object” in the context of JSON processing in Python can be ambiguous. All values in Python are objects. In JSON, an object refers to any data wrapped in curly braces, similar to a Python dic…\nWarning Be cautious when parsing JSON data from untrusted sources. A malicious JSON string may cause the decoder to consume considerable CPU and memory resources. Limiting the size of data to be parsed is rec…\nThis module exposes an API familiar to users of the standard library [22 marshal] and [23 pickle] modules.\nEncoding basic Python object hierarchies:\nimport json dumps 'foo' 'bar' 'baz' None 1.0 2 '[\"foo\", {\"bar\": [\"baz\", null, 1.0, 2]}]' print json dumps foo \\b ar\" \"\\\"foo\\bar\" print json dumps \\u1234 \"\\u1234\" print json dumps print json dumps \"c\" 0 \"b\" 0 \"a\" 0 sort_keys True {\"a\": 0, \"b\": 0, \"c\": 0}\n[138 Table of Contents]\n[139 json — JSON encoder and decoder]\n[140 Basic Usage]\n[141 Encoders and Decoders]\n[142 Exceptions]\n[143 Standard Compliance and Interoperability]\n[144 Character Encodings]\n[145 Infinite and NaN Number Values]\n[146 Repeated Names Within an Object]\n[147 Top-level Non-Object, Non-Array Values]\n[148 Implementation Limitations]\n[149 Command-line interface]\n[150 Command-line options]\n#### Previous topic\n[151 email.iterators: Iterators]\n#### Next topic\n[152 mailbox — Manipulate mailboxes in various formats]\n### This page\n[153 Report a bug]\n[154 Improve this page]\n[155 Show source]\n[156 Collapse sidebar]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 249,
+        "ms": 656,
+        "error": false,
+        "view": true,
+        "text": "\"\\\"foo\\bar\" print json dumps \\u1234 \"\\u1234\" print json dumps print json dumps \"c\" 0 \"b\" 0 \"a\" 0 sort_keys True {\"a\": 0, \"b\": 0, \"c\": 0} from io import StringIO io StringIO json dump 'streaming API' io getvalue '[\"streaming API\"]'\nCompact encoding:\nimport json dumps 1 2 3 '4' 5 '6' 7 separators '[1,2,3,{\"4\":5,\"6\":7}]'\nPretty printing:\n[176 button Copy]\nimport json print json dumps '6' 7 '4' 5 sort_keys True indent 4 \"4\": 5, \"6\": 7\nCustomizing JSON object encoding:\nimport json def custom_json obj if isinstance obj complex return '__complex__' True 'real' obj real 'imag' obj imag raise TypeError f 'Cannot serialize object of type obj json dumps 1 2 j default custom_json '{\"__complex__\": true, \"real\": 1.0, \"imag\": 2.0}'\nDecoding JSON:\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 328,
+        "ms": 632,
+        "error": false,
+        "view": true,
+        "text": "raise TypeError f 'Cannot serialize object of type obj json dumps 1 2 j default custom_json '{\"__complex__\": true, \"real\": 1.0, \"imag\": 2.0}'\nimport json loads '[\"foo\", {\"bar\":[\"baz\", null, 1.0, 2]}]' ['foo', {'bar': ['baz', None, 1.0, 2]}] json loads \"foo bar\"' '\"foo\\x08ar' from io import StringIO io StringIO '[\"streaming API\"]' json load io ['streaming API']\nCustomizing JSON object decoding:\n[177 button Copy]\nimport json def as_complex dct if '__complex__' in dct return complex dct 'real' dct 'imag' return dct json loads '{\"__complex__\": true, \"real\": 1, \"imag\": 2}' object_hook as_complex (1+2j) import decimal json loads '1.1' parse_float decimal Decimal Decimal('1.1') json loads\n'{\"name\": \"point\", \"coords\": [[1, 2], [3, 4]]}' array_hook tuple {'name': 'point', 'coords': ((1, 2), (3, 4))} json loads '{\"name\": \"point\", \"coords\": [1, 2]}' object_pairs_hook frozendict array_hook tuple frozendict({'name': 'point', 'coords': (1, 2)})\nExtending [24 JSONEncoder]\nimport json class ComplexEncoder json JSONEncoder\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 300,
+        "ms": 621,
+        "error": false,
+        "view": true,
+        "text": "object_pairs_hook frozendict array_hook tuple frozendict({'name': 'point', 'coords': (1, 2)})\nimport json class ComplexEncoder json JSONEncoder def default self obj if isinstance obj complex return obj real obj imag # Let the base class default method raise the TypeError return super default obj json dumps 2 1 j cls ComplexEncoder '[2.0, 1.0]' ComplexEncoder encode 2 1 j '[2.0, 1.0]' list ComplexEncoder\niterencode 2 1 j ['[2.0', ', 1.0', ']']\nUsing json from the shell to validate and pretty-print:\n[178 button Copy]\necho '{\"json\":\"obj\"}' python -m json \"json\": \"obj\" echo '{1.2:3.4}' python -m json Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\nSee [25 Command-line interface] for detailed documentation.\nNote JSON is a subset of [26 YAML] 1.2. The JSON produced by this module’s default settings (in particular, the default separators value) is also a subset of YAML 1.0 and 1.1. This module can thus also be used as a YAML serializer.\nNote This module’s encoders and decoders preserve input and output order by default. Order is only lost if the underlying containers are unordered.\n## Basic Usage\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 419,
+        "ms": 619,
+        "error": false,
+        "view": true,
+        "text": "json. dump obj fp skipkeys False ensure_ascii True check_circular True allow_nan True cls None indent None separators None default None sort_keys False kw\nSerialize obj as a JSON formatted stream to fp (a.write() -supporting [27 file-like object]) using this [28 Python-to-JSON conversion table]\nNote Unlike [29 pickle] and [30 marshal], JSON is not a framed protocol, so trying to serialize multiple objects with repeated calls to dump() using the same fp will result in an invalid JSON file.\nParameters\n[31 object]) – The Python object to be serialized.\nfp [32 file-like object]) – The file-like object obj will be serialized to. The json module always produces [33 str] objects, not [34 bytes] objects, therefore fp.write() must support str input.\nskipkeys [35 bool]) – If True, keys that are not of a basic type ( [36 str] [37 int] [38 float] bool None) will be skipped instead of raising a [39 TypeError]. Default False\nensure_ascii [40 bool]) – If True (the default), the output is guaranteed to have all incoming non-ASCII and non-printable characters escaped. If False\n, all characters will be outputted as-is, except for the characters that must be escaped: quotation mark, reverse solidus, and the control characters U+0000 through U+001F.\ncheck_circular [41 bool]) – If False, the circular reference check for container types is skipped and a circular reference will result in a [42 RecursionError] (or worse). Default True\nallow_nan [43 bool]) – If False, serialization of out-of-range [44 float] values ( nan inf -inf) will result in a [45 ValueError], in strict compliance with the JSON specification. If True (the default), their JavaScript equivalents ( NaN Infinity -Infinity) are used.\ncls (a [46 JSONEncoder] subclass) – If set, a custom JSON encoder with the [47 default()]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 449,
+        "ms": 625,
+        "error": false,
+        "view": true,
+        "text": ", the circular reference check for container types is skipped and a circular reference will result in a [42 RecursionError] (or worse). Default True\ncls (a [46 JSONEncoder] subclass) – If set, a custom JSON encoder with the [47 default()] method overridden, for serializing into custom datatypes. If None (the default), JSONEncoder is used.\nindent [48 int] [49 str] [50 None]) – If a positive integer or string, JSON array elements and object members will be pretty-printed with that indent level. A positive integer indents that many spaces per level; a string (such as \"\\t\") is used to indent each level. If zero, negative, or\n(the empty string), only newlines are inserted. If None (the default), no newlines are inserted.\nseparators [51 tuple] [52 None]) – A two-tuple: (item_separator, key_separator). If None (the default), separators defaults to if indent is None, and otherwise. For the most compact JSON, specify to eliminate whitespace.\ndefault [53 callable] | None) – A function that is called for objects that can’t otherwise be serialized. It should return a JSON encodable version of the object or raise a [54 TypeError]. If None (the default), TypeError is raised.\nsort_keys [55 bool]) – If True, dictionaries will be outputted sorted by key. Default False\nNote Keys in key/value pairs of JSON are always of the type [56 str]. When a dictionary is converted into JSON, all the keys of the dictionary are converted to strings. As a result of this, if a dictionary is converted into JSON and then back into a dictionary, the di… loads(dumps(x)) x if x has non-string keys.\nsort_keys sorts the keys before they are converted to strings, so numeric keys are sorted by value, not by their string representation.\nChanged in version 3.2: Allow strings for indent in addition to integers.\nChanged in version 3.4: Use as default if indent is not None\nChanged in version 3.6: All optional parameters are now [57 keyword-only]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 429,
+        "ms": 616,
+        "error": false,
+        "view": true,
+        "text": "json. dumps obj skipkeys False ensure_ascii True check_circular True allow_nan True cls None indent None separators None default None sort_keys False kw\nSerialize obj to a JSON formatted [58 str] using this [59 conversion table]. The arguments have the same meaning as in [60 dump()]\njson. load fp cls None object_hook None parse_float None parse_int None parse_constant None object_pairs_hook None array_hook None kw\nDeserialize fp to a Python object using the [61 JSON-to-Python conversion table]\nfp [62 file-like object]) – A.read() -supporting [63 text file] or [64 binary file] containing the JSON document to be deserialized.\ncls (a [65 JSONDecoder] subclass) – If set, a custom JSON decoder. Additional keyword arguments to load() will be passed to the constructor of cls. If None (the default), JSONDecoder is used.\nobject_hook [66 callable] | None) – If set, a function that is called with the result of any JSON object literal decoded (a [67 dict]). The return value of this function will be used instead of the dict. This feature can be used to implement custom decoders, for example [68 JSON-RPC] class hinting. Default None\nobject_pairs_hook [69 callable] | None) – If set, a function that is called with the result of any JSON object literal decoded with an ordered list of pairs. The return value of this function will be used instead of the [70 dict]. This feature can be used to implement custom decoders. If object_hook is also set,\nobject_pairs_hook takes priority. Default None\narray_hook [71 callable] | None) – If set, a function that is called with the result of any JSON array literal decoded as a Python list. The return value of this function will be used instead of the [72 list]. This feature can be used to implement custom decoders. Default None\nparse_float [73 callable] | None) – If set, a function that is called with the string of every JSON float to be decoded. If\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 402,
+        "ms": 609,
+        "error": false,
+        "view": true,
+        "text": ". This feature can be used to implement custom decoders. If object_hook is also set, object_pairs_hook takes priority. Default None\nparse_float [73 callable] | None) – If set, a function that is called with the string of every JSON float to be decoded. If None (the default), it is equivalent to float(num_str). This can be used to parse JSON floats into custom datatypes, for example [74 decimal.Decimal]\nparse_int [75 callable] | None) – If set, a function that is called with the string of every JSON int to be decoded. If None (the default), it is equivalent to int(num_str). This can be used to parse JSON integers into custom datatypes, for example [76 float]\nparse_constant [77 callable] | None) – If set, a function that is called with one of the following strings: '-Infinity' 'Infinity', or 'NaN'. This can be used to raise an exception if invalid JSON numbers are encountered. Default None\nRaises\n[78 JSONDecodeError] – When the data being deserialized is not a valid JSON document.\n[79 UnicodeDecodeError] – When the data being deserialized does not contain UTF-8, UTF-16 or UTF-32 encoded data.\nChanged in version 3.1:\nAdded the optional object_pairs_hook parameter.\nparse_constant doesn’t get called on ‘null’, ‘true’, ‘false’ anymore.\nChanged in version 3.6:\nAll optional parameters are now [80 keyword-only]\nfp can now be a [81 binary file]. The input encoding should be UTF-8, UTF-16 or UTF-32.\nChanged in version 3.11: The default parse_int of [82 int()] now limits the maximum length of the integer string via the interpreter’s [83 integer string conversion length limitation] to help avoid denial of service attacks.\nChanged in version 3.15: Added the optional array_hook parameter.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 226,
+        "ms": 613,
+        "error": false,
+        "view": true,
+        "text": "json. loads s cls None object_hook None parse_float None parse_int None parse_constant None object_pairs_hook None array_hook None kw\nIdentical to [84 load()], but instead of a file-like object, deserialize s (a [85 str] [86 bytes] or [87 bytearray] instance containing a JSON document) to a Python object using this [88 conversion table]\nChanged in version 3.6: s can now be of type [89 bytes] or [90 bytearray]. The input encoding should be UTF-8, UTF-16 or UTF-32.\nChanged in version 3.9: The keyword argument encoding has been removed.\n## Encoders and Decoders\nclass json. JSONDecoder object_hook None parse_float None parse_int None parse_constant None strict True object_pairs_hook None array_hook None [179 ¶]\nSimple JSON decoder.\nPerforms the following translations in decoding by default:\nJSON | Python\nobject | dict\narray | list\nstring | str\nnumber (int) | int\nnumber (real) | float\ntrue | True\nfalse | False\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 340,
+        "ms": 616,
+        "error": false,
+        "view": true,
+        "text": "null | None\nIt also understands NaN Infinity, and -Infinity as their corresponding float values, which is outside the JSON spec.\nobject_hook is an optional function that will be called with the result of every JSON object decoded and its return value will be used in place of the given [91 dict]. This can be used to provide custom deserializations (e.g. to support [92 JSON-RPC] class hinting).\nobject_pairs_hook is an optional function that will be called with the result of every JSON object decoded with an ordered list of pairs. The return value of object_pairs_hook will be used instead of the [93 dict]. This feature can be used to implement custom decoders. If object_hook is also defined, the\nobject_pairs_hook takes priority.\nChanged in version 3.1: Added support for object_pairs_hook\narray_hook is an optional function that will be called with the result of every JSON array decoded as a list. The return value of array_hook will be used instead of the [94 list]. This feature can be used to implement custom decoders.\nChanged in version 3.15: Added support for array_hook\nparse_float is an optional function that will be called with the string of every JSON float to be decoded. By default, this is equivalent to float(num_str). This can be used to use another datatype or parser for JSON floats (e.g. [95 decimal.Decimal]\nparse_int is an optional function that will be called with the string of every JSON int to be decoded. By default, this is equivalent to int(num_str). This can be used to use another datatype or parser for JSON integers (e.g.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 346,
+        "ms": 636,
+        "error": false,
+        "view": true,
+        "text": "parse_int is an optional function that will be called with the string of every JSON int to be decoded. By default, this is equivalent to int(num_str). This can be used to use another datatype or parser for JSON integers (e.g. [96 float]\nparse_constant is an optional function that will be called with one of the following strings: '-Infinity' 'Infinity' 'NaN'. This can be used to raise an exception if invalid JSON numbers are encountered.\nIf strict is false ( True is the default), then control characters will be allowed inside strings. Control characters in this context are those with character codes in the 0–31 range, including '\\t' (tab), '\\n' '\\r' and '\\0'\nIf the data being deserialized is not a valid JSON document, a [97 JSONDecodeError] will be raised.\nChanged in version 3.6: All parameters are now [98 keyword-only]\ndecode s [180 ¶]\nReturn the Python representation of s (a [99 str] instance containing a JSON document).\n[100 JSONDecodeError] will be raised if the given JSON document is not valid.\nraw_decode s\nDecode a JSON document from s (a [101 str] beginning with a JSON document) and return a 2-tuple of the Python representation and the index in s where the document ended.\nThis can be used to decode a JSON document from a string that may have extraneous data at the end.\nclass json. JSONEncoder skipkeys False ensure_ascii True check_circular True allow_nan True sort_keys False indent None separators None default None\nExtensible JSON encoder for Python data structures.\nSupports the following objects and types by default:\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 262,
+        "ms": 627,
+        "error": false,
+        "view": true,
+        "text": "Python | JSON\ndict, frozendict | object\nlist, tuple | array\nstr | string\nint, float, int- & float-derived Enums | number\nTrue | true\nFalse | false\nNone | null\nChanged in version 3.4: Added support for int- and float-derived Enum classes.\nChanged in version 3.15: Added support for [102 frozendict]\nTo extend this to recognize other objects, subclass and implement a [103 default()] method with another method that returns a serializable object for o if possible, otherwise it should call the superclass implementation (to raise [104 TypeError]\nIf skipkeys is false (the default), a [105 TypeError] will be raised when trying to encode keys that are not [106 str] [107 int] [108 float] [109 bool] or None. If skipkeys is true, such items are simply skipped.\nIf ensure_ascii is true (the default), the output is guaranteed to have all incoming non-ASCII and non-printable characters escaped. If ensure_ascii\nis false, all characters will be output as-is, except for the characters that must be escaped: quotation mark, reverse solidus, and the control characters U+0000 through U+001F.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 352,
+        "ms": 630,
+        "error": false,
+        "view": true,
+        "text": "If check_circular is true (the default), then lists, dicts, and custom encoded objects will be checked for circular references during encoding to prevent an infinite recursion (which would cause a [110 RecursionError]). Otherwise, no such check takes place.\nIf allow_nan is true (the default), then NaN Infinity, and -Infinity will be encoded as such. This behavior is not JSON specification compliant, but is consistent with most JavaScript based encoders and decoders. Otherwise, it will be a [111 ValueError] to encode such floats.\nIf sort_keys is true (default: False), then the output of dictionaries will be sorted by key; this is useful for regression tests to ensure that JSON serializations can be compared on a day-to-day basis.\nIf indent is a non-negative integer or string, then JSON array elements and object members will be pretty-printed with that indent level. An indent level of 0, negative, or will only insert newlines. None\n(the default) selects the most compact representation. Using a positive integer indent indents that many spaces per level. If indent is a string (such as \"\\t\"), that string is used to indent each level.\nIf specified, separators should be an (item_separator, key_separator) tuple. The default is if indent is None and otherwise. To get the most compact JSON representation, you should specify to eliminate whitespace.\nIf specified, default should be a function that gets called for objects that can’t otherwise be serialized. It should return a JSON encodable version of the object or raise a [112 TypeError]. If not specified, TypeError is raised.\nChanged in version 3.6: All parameters are now [113 keyword-only]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 173,
+        "ms": 621,
+        "error": false,
+        "view": true,
+        "text": "default o\nImplement this method in a subclass such that it returns a serializable object for o, or calls the base implementation (to raise a [114 TypeError]\nFor example, to support arbitrary iterators, you could implement default() like this:\n[181 button Copy] def default self o try iterable iter o except TypeError pass else return list iterable # Let the base class default method raise the TypeError return super default o\nencode o\nReturn a JSON string representation of a Python data structure, o. For example:\njson JSONEncoder encode \"foo\" \"bar\" \"baz\" '{\"foo\": [\"bar\", \"baz\"]}'\niterencode o\nEncode the given object, o, and yield each string representation as available. For example:\nfor chunk in json JSONEncoder iterencode bigobject mysocket write chunk\n## Exceptions\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 182,
+        "ms": 638,
+        "error": false,
+        "view": true,
+        "text": "exception json. JSONDecodeError msg doc pos\nSubclass of [115 ValueError] with the following additional attributes:\nmsg\nThe unformatted error message.\ndoc\nThe JSON document being parsed.\npos\nThe start index of doc where parsing failed.\nlineno [182 ¶]\nThe line corresponding to pos\ncolno\nThe column corresponding to pos\nAdded in version 3.5.\n## Standard Compliance and Interoperability\nThe JSON format is specified by [116 RFC 7159] and by [117 ECMA-404]. This section details this module’s level of compliance with the RFC. For simplicity, [118 JSONEncoder] and [119 JSONDecoder] subclasses, and parameters other than those explicitly mentioned, are not considered.\nThis module does not comply with the RFC in a strict fashion, implementing some extensions that are valid JavaScript but not valid JSON. In particular:\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 306,
+        "ms": 631,
+        "error": false,
+        "view": true,
+        "text": "Infinite and NaN number values are accepted and output;\nRepeated names within an object are accepted, and only the value of the last name-value pair is used.\nSince the RFC permits RFC-compliant parsers to accept input texts that are not RFC-compliant, this module’s deserializer is technically RFC-compliant under default settings.\n### Character Encodings\nThe RFC requires that JSON be represented using either UTF-8, UTF-16, or UTF-32, with UTF-8 being the recommended default for maximum interoperability.\nAs permitted, though not required, by the RFC, this module’s serializer sets ensure_ascii=True by default, thus escaping the output so that the resulting strings only contain printable ASCII characters.\nOther than the ensure_ascii parameter, this module is defined strictly in terms of conversion between Python objects and [120 Unicode strings], and thus does not otherwise directly address the issue of character encodings.\nThe RFC prohibits adding a byte order mark (BOM) to the start of a JSON text, and this module’s serializer does not add a BOM to its output. The RFC permits, but does not require, JSON deserializers t… [121 ValueError] when an initial BOM is present.\nThe RFC does not explicitly forbid JSON strings which contain byte sequences that don’t correspond to valid Unicode characters (e.g. unpaired UTF-16 surrogates), but it does note that they may cause i… [122 str]) code points for such sequences.\n### Infinite and NaN Number Values\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 239,
+        "ms": 623,
+        "error": false,
+        "view": true,
+        "text": "The RFC does not permit the representation of infinite or NaN number values. Despite that, by default, this module accepts and outputs Infinity -Infinity, and NaN as if they were valid JSON number literal values:\n# Neither of these calls raises an exception, but the results are not valid JSON json dumps float '-inf' '-Infinity' json dumps float 'nan' 'NaN' # Same when deserializing json loads '-Infinity' -inf json loads 'NaN' nan\nIn the serializer, the allow_nan parameter can be used to alter this behavior. In the deserializer, the parse_constant parameter can be used to alter this behavior.\n### Repeated Names Within an Object\nThe RFC specifies that the names within a JSON object should be unique, but does not mandate how repeated names in JSON objects should be handled. By default, this module does not raise an exception; …\nweird_json '{\"x\": 1, \"x\": 2, \"x\": 3}' json loads weird_json {'x': 3}\nThe object_pairs_hook parameter can be used to alter this behavior.\n### Top-level Non-Object, Non-Array Values\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 275,
+        "ms": 621,
+        "error": false,
+        "view": true,
+        "text": "{'x': 3}\nThe old version of JSON specified by the obsolete [123 RFC 4627] required that the top-level value of a JSON text must be either a JSON object or array (Python [124 dict] or [125 list]), and could not be a JSON null, boolean, number, or string value. [126 RFC 7159]\nremoved that restriction, and this module does not and has never implemented that restriction in either its serializer or its deserializer.\nRegardless, for maximum interoperability, you may wish to voluntarily adhere to the restriction yourself.\n### Implementation Limitations\nSome JSON deserializer implementations may set limits on:\nthe size of accepted JSON texts\nthe maximum level of nesting of JSON objects and arrays\nthe range and precision of JSON numbers\nthe content and maximum length of JSON strings\nThis module does not impose any such limits beyond those of the relevant Python datatypes themselves or the Python interpreter itself.\nWhen serializing to JSON, beware any such limitations in applications that may consume your JSON. In particular, it is common for JSON numbers to be deserialized into IEEE 754 double precision numbers… [127 int] values of extremely large magnitude, or when serializing instances of “exotic” numerical types such as\n[128 decimal.Decimal]\n## Command-line interface\nSource code: [129 Lib/json/tool.py]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 262,
+        "ms": 617,
+        "error": false,
+        "view": true,
+        "text": "values of extremely large magnitude, or when serializing instances of “exotic” numerical types such as [128 decimal.Decimal]\nThe json module can be invoked as a script via python -m json to validate and pretty-print JSON objects. The json.tool submodule implements this interface.\nIf the optional infile and outfile arguments are not specified, [130 sys.stdin] and [131 sys.stdout] will be used respectively:\necho '{\"json\": \"obj\"}' python -m json \"json\": \"obj\" echo '{1.2:3.4}' python -m json Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\nChanged in version 3.5: The output is now in the same order as the input. Use the [132 --sort-keys] option to sort the output of dictionaries alphabetically by key.\nChanged in version 3.14: The json module may now be directly executed as python -m json. For backwards compatibility, invoking the CLI as python -m json.tool remains supported.\n### Command-line options\ninfile\nThe JSON file to be validated or pretty-printed:\npython -m json mp_films.json \"title\": \"And Now for Something Completely Different\", \"year\": 1971\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 183,
+        "ms": 600,
+        "error": false,
+        "view": true,
+        "text": "python -m json mp_films.json \"title\": \"And Now for Something Completely Different\", \"year\": 1971 \"title\": \"Monty Python and the Holy Grail\", \"year\": 1975\nIf infile is not specified, read from [133 sys.stdin]\noutfile\nWrite the output of the infile to the given outfile. Otherwise, write it to [134 sys.stdout]\n--sort-keys\nSort the output of dictionaries alphabetically by key.\n--no-ensure-ascii\nDisable escaping of non-ascii characters, see [135 json.dumps()] for more information.\nAdded in version 3.9.\n--json-lines\nParse every input line as separate JSON object.\nAdded in version 3.8.\n--indent --tab --no-indent --compact\nMutually exclusive options for whitespace control.\nAdded in version 3.9.\n-h --help\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 281,
+        "ms": 617,
+        "error": false,
+        "view": true,
+        "text": "Show the help message.\nFootnotes\n[136 1]\nAs noted in [137 the errata for RFC 7159], JSON permits literal U+2028 (LINE SEPARATOR) and U+2029 (PARAGRAPH SEPARATOR) characters in strings, whereas JavaScript (as of ECMAScript Edition 5.1) does not.\n[157 index]\n[158 modules]\n[159 next]\n[160 previous]\n(image: Python logo) [161 Python]\n[162 combobox Language = \"English\"] [163 combobox Python version = \"3.15.3\"]\n[164 3.15.3 documentation] [165 The Python standard library] [166 Internet Data Handling] [167 json — JSON encoder and decoder]\n[168 searchbox Quick search] [169 button Go]\n[170 combobox Theme = \"Auto\"]\n[171 Copyright] 2001 Python Software Foundation. This page is licensed under the Python Software Foundation License Version 2. Examples, recipes, and other code in the documentation are additionally licensed under the Zero Clause BSD License. See [172 History and License] for more information.\nThe Python Software Foundation is a non-profit corporation. [173 Please donate.] Last updated on Dec 14, 2026 (17:31 UTC). [174 Found a bug] Created using [175 Sphinx] 9.1.1."
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 568,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 30
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 530
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 295
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": false,
+        "note": "not found",
+        "tokens": 254
+      }
+    ],
+    "success": false,
+    "finalUrls": [
+      "https://docs.python.org/3/search.html?q=pathlib",
+      "about:blank"
+    ],
+    "tokens": 1727,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 618,
+        "ms": 711,
+        "error": false,
+        "view": true,
+        "text": "session_id: 0rTZbLFkyKfYY1H2\nurl: https://docs.python.org/3/library/json.html\ntitle: json — JSON encoder and decoder — Python 3.15.3 documentation\n[1 index]\n[2 modules]\n[3 next]\n[4 previous]\n(image: Python logo) [5 Python]\n[6 combobox Language = \"English\"] [7 combobox Python version = \"3.15.3\"]\n[8 3.15.3 documentation] [9 The Python standard library] [10 Internet Data Handling] [11 json — JSON encoder and decoder]\n[12 searchbox Quick search] [13 button Go]\n[14 combobox Theme = \"Auto\"]\n# json — JSON encoder and decoder\nSource code: [15 Lib/json/__init__.py]\n[16 JSON (JavaScript Object Notation)], specified by [17 RFC 7159] (which obsoletes [18 RFC 4627]) and by [19 ECMA-404], is a lightweight data interchange format inspired by [20 JavaScript] object literal syntax (although it is not a strict subset of JavaScript [21 (1)]\nNote The term “object” in the context of JSON processing in Python can be ambiguous. All values in Python are objects. In JSON, an object refers to any data wrapped in curly braces, similar to a Python dic…\nWarning Be cautious when parsing JSON data from untrusted sources. A malicious JSON string may cause the decoder to consume considerable CPU and memory resources. Limiting the size of data to be parsed is rec…\nThis module exposes an API familiar to users of the standard library [22 marshal] and [23 pickle] modules.\nEncoding basic Python object hierarchies:\nimport json dumps 'foo' 'bar' 'baz' None 1.0 2 '[\"foo\", {\"bar\": [\"baz\", null, 1.0, 2]}]' print json dumps foo \\b ar\" \"\\\"foo\\bar\" print json dumps \\u1234 \"\\u1234\" print json dumps print json dumps \"c\" 0 \"b\" 0 \"a\" 0 sort_keys True {\"a\": 0, \"b\": 0, \"c\": 0}\n[138 Table of Contents]\n[139 json — JSON encoder and decoder]\n[140 Basic Usage]\n[141 Encoders and Decoders]\n[142 Exceptions]\n[143 Standard Compliance and Interoperability]\n[144 Character Encodings]\n[145 Infinite and NaN Number Values]\n[146 Repeated Names Within an Object]\n[147 Top-level Non-Object, Non-Array Values]\n[148 Implementation Limitations]\n[149 Command-line interface]\n[150 Command-line options]\n#### Previous topic\n[151 email.iterators: Iterators]\n#### Next topic\n[152 mailbox — Manipulate mailboxes in various formats]\n### This page\n[153 Report a bug]\n[154 Improve this page]\n[155 Show source]\n[156 Collapse sidebar]\n↓ more below"
+      },
+      {
+        "step": 2,
+        "tool": "find",
+        "tokens": 30,
+        "ms": 138,
+        "error": false,
+        "view": true,
+        "text": "(below) Added in version 3.9.\n--json-lines\n…\n(below) Added in version 3.9.\n-h --help"
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 530,
+        "ms": 15436,
+        "error": false,
+        "view": true,
+        "text": "url: https://docs.python.org/3/library/json.html#basic-usage\ntitle: json — JSON encoder and decoder — Python 3.15.3 documentation\n## Basic Usage\njson. dump obj fp skipkeys False ensure_ascii True check_circular True allow_nan True cls None indent None separators None default None sort_keys False kw\nSerialize obj as a JSON formatted stream to fp (a.write() -supporting [27 file-like object]) using this [28 Python-to-JSON conversion table]\nNote Unlike [29 pickle] and [30 marshal], JSON is not a framed protocol, so trying to serialize multiple objects with repeated calls to dump() using the same fp will result in an invalid JSON file.\nParameters\n[31 object]) – The Python object to be serialized.\nfp [32 file-like object]) – The file-like object obj will be serialized to. The json module always produces [33 str] objects, not [34 bytes] objects, therefore fp.write() must support str input.\nskipkeys [35 bool]) – If True, keys that are not of a basic type ( [36 str] [37 int] [38 float] bool None) will be skipped instead of raising a [39 TypeError]. Default False\nensure_ascii [40 bool]) – If True (the default), the output is guaranteed to have all incoming non-ASCII and non-printable characters escaped. If False\n, all characters will be outputted as-is, except for the characters that must be escaped: quotation mark, reverse solidus, and the control characters U+0000 through U+001F.\ncheck_circular [41 bool]) – If False, the circular reference check for container types is skipped and a circular reference will result in a [42 RecursionError] (or worse). Default True\nallow_nan [43 bool]) – If False, serialization of out-of-range [44 float] values ( nan inf -inf) will result in a [45 ValueError], in strict compliance with the JSON specification. If True (the default), their JavaScript equivalents ( NaN Infinity -Infinity) are used.\ncls (a [46 JSONEncoder] subclass) – If set, a custom JSON encoder with the [47 default()] method overridden, for serializing into custom datatypes. If None (the default), JSONEncoder is used.\nindent [48 int] [49 str] [50 None]) – If a positive integer or string, JSON array elements and object members will be pretty-printed with that indent level. A positive integer indents that many spaces per level; a string (such as"
+      },
+      {
+        "step": 5,
+        "tool": "find",
+        "tokens": 49,
+        "ms": 135,
+        "error": false,
+        "view": true,
+        "text": "(above) [12 searchbox Quick search] [13 button Go]\n[14 combobox Theme = \"Auto\"]\n…\n(below) [168 searchbox Quick search] [169 button Go]\n[170 combobox Theme = \"Auto\"]"
+      },
+      {
+        "step": 5,
+        "tool": "type",
+        "tokens": 246,
+        "ms": 1775,
+        "error": false,
+        "view": true,
+        "text": "url: https://docs.python.org/3/search.html?q=pathlib\ntitle: Search — Python 3.15.3 documentation\n[1 index]\n[2 modules]\n(image: Python logo) [3 Python] [4 3.15.3 documentation] [5 Search]\n[6 combobox Theme = \"Auto\"]\n# Search\nSearching for multiple words only shows matches that contain all words.\n[7 textbox Search] [8 button search]\n[9 Collapse sidebar]\n[10 index]\n[11 modules]\n(image: Python logo) [12 Python] [13 3.15.3 documentation] [14 Search]\n[15 combobox Theme = \"Auto\"]\n[16 Copyright] 2001 Python Software Foundation. This page is licensed under the Python Software Foundation License Version 2. Examples, recipes, and other code in the documentation are additionally licensed under the Zero Clause BSD License. See [17 History and License] for more information.\nThe Python Software Foundation is a non-profit corporation. [18 Please donate.] Last updated on Dec 14, 2026 (17:31 UTC). [19 Found a bug] Created using [20 Sphinx] 9.1.1."
+      },
+      {
+        "step": 7,
+        "tool": "observe",
+        "tokens": 246,
+        "ms": 7,
+        "error": false,
+        "view": true,
+        "text": "url: https://docs.python.org/3/search.html?q=pathlib\ntitle: Search — Python 3.15.3 documentation\n[1 index]\n[2 modules]\n(image: Python logo) [3 Python] [4 3.15.3 documentation] [5 Search]\n[6 combobox Theme = \"Auto\"]\n# Search\nSearching for multiple words only shows matches that contain all words.\n[7 textbox Search] [8 button search]\n[9 Collapse sidebar]\n[10 index]\n[11 modules]\n(image: Python logo) [12 Python] [13 3.15.3 documentation] [14 Search]\n[15 combobox Theme = \"Auto\"]\n[16 Copyright] 2001 Python Software Foundation. This page is licensed under the Python Software Foundation License Version 2. Examples, recipes, and other code in the documentation are additionally licensed under the Zero Clause BSD License. See [17 History and License] for more information.\nThe Python Software Foundation is a non-profit corporation. [18 Please donate.] Last updated on Dec 14, 2026 (17:31 UTC). [19 Found a bug] Created using [20 Sphinx] 9.1.1."
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 434,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 432,
+        "error": false,
+        "view": true,
+        "text": "Nothing more above."
+      }
+    ]
+  }
+}

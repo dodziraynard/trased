@@ -1,0 +1,536 @@
+{
+  "url": "https://www.ikea.com/gb/en/search/?q=desk",
+  "order": [
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools",
+    "trased",
+    "trased-before"
+  ],
+  "before": {
+    "facts": [
+      "262 items for \"desk\"",
+      "Availability",
+      "Shape",
+      "Front",
+      "MICKE Desk, white, 73x50 cm",
+      "MITTZON Desk, walnut veneer/black, 160x80 cm",
+      "TONSTAD Desk, oak veneer, 120x47 cm",
+      "KALLAX / LINNMON Desk combination, white, 147x139x147 cm",
+      "LAGKAPTEN / ALEX Desk, grey/wood effect, 140x60 cm",
+      "LAGKAPTEN / ALEX Desk, white stained oak/white, 200x60 cm",
+      "Design your own desk",
+      "Mix & match tables, desks and other items",
+      "Showing 24 of 264 results",
+      "We have lowered the prices on more everyday",
+      "Build Your Own Desk Planner",
+      "Build Your Own Desk Chair Planner",
+      "Design your own office space",
+      "Desks & computer desks",
+      "Desk organisers & accessories",
+      "Desk and chair sets",
+      "Desk & office plants",
+      "Artificial desk & office plants",
+      "Children's desk organisers & study accessories",
+      "£165 £ 165 £135 Price £ 135",
+      "£50 £ 50 £40 Price £ 40",
+      "£119 Price £ 119",
+      "£150 Price £ 150",
+      "£90 Price £ 90",
+      "£75 Price £ 75",
+      "£169 £ 169 £139 Price £ 139",
+      "£219 Previous price £ 219",
+      "£179 £ 179 £149 Price £ 149",
+      "£160 Previous price £ 160"
+    ],
+    "controls": [
+      {
+        "name": "Design your own desk Get started"
+      },
+      {
+        "name": "Category"
+      },
+      {
+        "name": "Front"
+      },
+      {
+        "name": "Option: LAGKAPTEN / ALEX, Desk, grey/wood"
+      },
+      {
+        "name": "Option: LAGKAPTEN / ALEX, Desk, grey/wood"
+      },
+      {
+        "name": "Option: KALLAX, Desk, white stained/oak effect,"
+      },
+      {
+        "name": "Option: MICKE, Desk, black-brown, 105x50 cm"
+      },
+      {
+        "name": "Save \"MALM Dressing table\" to shopping"
+      },
+      {
+        "name": "Option: MALM, Dressing table, white high-gloss,"
+      },
+      {
+        "name": "LINNMON white desk - modern, rectangular"
+      },
+      {
+        "name": "Option: LINNMON / ADILS, Table, white/black,"
+      },
+      {
+        "name": "Save \"TORALD Desk\" to shopping list"
+      },
+      {
+        "name": "Review: 4.5 out of 5 stars."
+      },
+      {
+        "name": "Save \"MITTZON Desk\" to shopping list"
+      },
+      {
+        "name": "Option: MITTZON, Desk, oak veneer/black, 160x80"
+      },
+      {
+        "name": "LAGKAPTEN / ADILS, Desk, white, 120x60"
+      },
+      {
+        "name": "+3 more options are available."
+      },
+      {
+        "name": "KALLAX / LOBERGET, Desk and chair,"
+      },
+      {
+        "name": "Save \"TONSTAD Desk\" to shopping list"
+      },
+      {
+        "name": "Save \"UTESPELARE Gaming desk\" to shopping"
+      },
+      {
+        "name": "Add \"ALEX Desk\" to cart"
+      },
+      {
+        "name": "Add \"LÄNGDHOPP Pull-out desk\" to cart"
+      },
+      {
+        "name": "Light wood KALLAX desk unit with"
+      },
+      {
+        "name": "Save \"KALLAX / LAGKAPTEN Desk combination\""
+      },
+      {
+        "name": "Review: 4.8 out of 5 stars."
+      },
+      {
+        "name": "LAGKAPTEN / ALEX, Desk, grey/wood effect,"
+      },
+      {
+        "name": "Black ikea KALLAX desk, rectangular with"
+      },
+      {
+        "name": "Black desk, white chair. Rectangular desk"
+      },
+      {
+        "name": "Category Desk organisers & accessories"
+      },
+      {
+        "name": "chair(239)"
+      },
+      {
+        "name": "White LAGKAPTEN desk with two 5-drawer"
+      },
+      {
+        "name": "Option: KALLAX, Desk, white, 111x39 cm"
+      },
+      {
+        "name": "Option: MALM, Dressing table, white, 120x41x78"
+      },
+      {
+        "name": "Option: LINNMON / ADILS, Desk, white"
+      },
+      {
+        "name": "LAGKAPTEN / ALEX, Desk, white, 140x60"
+      },
+      {
+        "name": "A LAGKAPTEN desk, white, rectangular with"
+      },
+      {
+        "name": "Option: KALLAX / LOBERGET, Desk and"
+      },
+      {
+        "name": "LÄNGDHOPP, Pull-out desk, white, 90x39/71 cm"
+      },
+      {
+        "name": "KALLAX / LAGKAPTEN, Desk combination, white/white"
+      },
+      {
+        "name": "KALLAX / LAGKAPTEN, Desk combination, white,"
+      }
+    ],
+    "values": {
+      "first": "White LAGKAPTEN desk with two 5-drawer",
+      "deep": "LINNMON / ADILS, Table, white, 100x60"
+    },
+    "url": "https://www.ikea.com/gb/en/search/?q=desk",
+    "title": "Search for \"desk\" - IKEA UK"
+  },
+  "after": {
+    "facts": [
+      "262 items for \"desk\"",
+      "Price",
+      "Availability",
+      "Front",
+      "MICKE Desk, white, 73x50 cm",
+      "MITTZON Desk, walnut veneer/black, 160x80 cm",
+      "TONSTAD Desk, oak veneer, 120x47 cm",
+      "KALLAX / LINNMON Desk combination, white, 147x139x147 cm",
+      "LAGKAPTEN / ALEX Desk, grey/wood effect, 140x60 cm",
+      "LAGKAPTEN / ALEX Desk, white stained oak/white, 200x60 cm",
+      "Design your own desk",
+      "Showing 24 of 264 results",
+      "We have lowered the prices on more everyday",
+      "Mix & match tables, desks and other items",
+      "Build Your Own Desk Planner",
+      "Build Your Own Desk Chair Planner",
+      "Design your own office space",
+      "Desks & computer desks",
+      "Desk organisers & accessories",
+      "Desk and chair sets",
+      "Desk & office plants",
+      "Artificial desk & office plants",
+      "Children's desk organisers & study accessories",
+      "£165 £ 165 £135 Price £ 135",
+      "£50 £ 50 £40 Price £ 40",
+      "£119 Price £ 119",
+      "£150 Price £ 150",
+      "£90 Price £ 90",
+      "£75 Price £ 75",
+      "£169 £ 169 £139 Price £ 139",
+      "£219 Previous price £ 219",
+      "£179 £ 179 £149 Price £ 149",
+      "£160 Previous price £ 160"
+    ],
+    "controls": [
+      {
+        "name": "Design your own desk Get started"
+      },
+      {
+        "name": "Features"
+      },
+      {
+        "name": "Front"
+      },
+      {
+        "name": "Option: LAGKAPTEN / ALEX, Desk, grey/wood"
+      },
+      {
+        "name": "Option: LAGKAPTEN / ALEX, Desk, grey/wood"
+      },
+      {
+        "name": "Option: KALLAX, Desk, white stained/oak effect,"
+      },
+      {
+        "name": "Option: MICKE, Desk, black-brown, 105x50 cm"
+      },
+      {
+        "name": "Save \"MALM Dressing table\" to shopping"
+      },
+      {
+        "name": "Option: MALM, Dressing table, white high-gloss,"
+      },
+      {
+        "name": "LINNMON white desk - modern, rectangular"
+      },
+      {
+        "name": "Option: LINNMON / ADILS, Table, white/black,"
+      },
+      {
+        "name": "Save \"TORALD Desk\" to shopping list"
+      },
+      {
+        "name": "Review: 4.5 out of 5 stars."
+      },
+      {
+        "name": "Save \"MITTZON Desk\" to shopping list"
+      },
+      {
+        "name": "Option: MITTZON, Desk, oak veneer/black, 160x80"
+      },
+      {
+        "name": "LAGKAPTEN / ADILS, Desk, white, 120x60"
+      },
+      {
+        "name": "+3 more options are available."
+      },
+      {
+        "name": "KALLAX / LOBERGET, Desk and chair,"
+      },
+      {
+        "name": "Save \"TONSTAD Desk\" to shopping list"
+      },
+      {
+        "name": "Save \"UTESPELARE Gaming desk\" to shopping"
+      },
+      {
+        "name": "Add \"ALEX Desk\" to cart"
+      },
+      {
+        "name": "Add \"LÄNGDHOPP Pull-out desk\" to cart"
+      },
+      {
+        "name": "Light wood KALLAX desk unit with"
+      },
+      {
+        "name": "Save \"KALLAX / LAGKAPTEN Desk combination\""
+      },
+      {
+        "name": "Review: 4.8 out of 5 stars."
+      },
+      {
+        "name": "LAGKAPTEN / ALEX, Desk, grey/wood effect,"
+      },
+      {
+        "name": "Black ikea KALLAX desk, rectangular with"
+      },
+      {
+        "name": "Black desk, white chair. Rectangular desk"
+      },
+      {
+        "name": "Category Desk organisers & accessories"
+      },
+      {
+        "name": "chair(239)"
+      },
+      {
+        "name": "White LAGKAPTEN desk with two 5-drawer"
+      },
+      {
+        "name": "Option: KALLAX, Desk, white, 111x39 cm"
+      },
+      {
+        "name": "Option: MALM, Dressing table, white, 120x41x78"
+      },
+      {
+        "name": "Option: LINNMON / ADILS, Desk, white"
+      },
+      {
+        "name": "LAGKAPTEN / ALEX, Desk, white, 140x60"
+      },
+      {
+        "name": "A LAGKAPTEN desk, white, rectangular with"
+      },
+      {
+        "name": "Option: KALLAX / LOBERGET, Desk and"
+      },
+      {
+        "name": "LÄNGDHOPP, Pull-out desk, white, 90x39/71 cm"
+      },
+      {
+        "name": "KALLAX / LAGKAPTEN, Desk combination, white/white"
+      },
+      {
+        "name": "KALLAX / LAGKAPTEN, Desk combination, white,"
+      }
+    ],
+    "values": {
+      "first": "White LAGKAPTEN desk with two 5-drawer",
+      "deep": "LINNMON / ADILS, Table, white, 100x60"
+    },
+    "url": "https://www.ikea.com/gb/en/search/?q=desk",
+    "title": "Search for \"desk\" - IKEA UK"
+  },
+  "agreed": {
+    "facts": [
+      "262 items for \"desk\"",
+      "Availability",
+      "Front",
+      "MICKE Desk, white, 73x50 cm",
+      "MITTZON Desk, walnut veneer/black, 160x80 cm",
+      "TONSTAD Desk, oak veneer, 120x47 cm",
+      "KALLAX / LINNMON Desk combination, white, 147x139x147 cm",
+      "LAGKAPTEN / ALEX Desk, grey/wood effect, 140x60 cm",
+      "LAGKAPTEN / ALEX Desk, white stained oak/white, 200x60 cm",
+      "Design your own desk",
+      "Mix & match tables, desks and other items",
+      "Showing 24 of 264 results",
+      "We have lowered the prices on more everyday",
+      "Build Your Own Desk Planner",
+      "Build Your Own Desk Chair Planner",
+      "Design your own office space",
+      "Desks & computer desks",
+      "Desk organisers & accessories",
+      "Desk and chair sets",
+      "Desk & office plants",
+      "Artificial desk & office plants",
+      "Children's desk organisers & study accessories",
+      "£165 £ 165 £135 Price £ 135",
+      "£50 £ 50 £40 Price £ 40",
+      "£119 Price £ 119",
+      "£150 Price £ 150",
+      "£90 Price £ 90",
+      "£75 Price £ 75",
+      "£169 £ 169 £139 Price £ 139",
+      "£219 Previous price £ 219",
+      "£179 £ 179 £149 Price £ 149",
+      "£160 Previous price £ 160"
+    ],
+    "controls": [
+      {
+        "name": "Design your own desk Get started"
+      },
+      {
+        "name": "Front"
+      },
+      {
+        "name": "Option: LAGKAPTEN / ALEX, Desk, grey/wood"
+      },
+      {
+        "name": "Option: LAGKAPTEN / ALEX, Desk, grey/wood"
+      },
+      {
+        "name": "Option: KALLAX, Desk, white stained/oak effect,"
+      },
+      {
+        "name": "Option: MICKE, Desk, black-brown, 105x50 cm"
+      },
+      {
+        "name": "Save \"MALM Dressing table\" to shopping"
+      },
+      {
+        "name": "Option: MALM, Dressing table, white high-gloss,"
+      },
+      {
+        "name": "LINNMON white desk - modern, rectangular"
+      },
+      {
+        "name": "Option: LINNMON / ADILS, Table, white/black,"
+      },
+      {
+        "name": "Save \"TORALD Desk\" to shopping list"
+      },
+      {
+        "name": "Review: 4.5 out of 5 stars."
+      },
+      {
+        "name": "Save \"MITTZON Desk\" to shopping list"
+      },
+      {
+        "name": "Option: MITTZON, Desk, oak veneer/black, 160x80"
+      },
+      {
+        "name": "LAGKAPTEN / ADILS, Desk, white, 120x60"
+      },
+      {
+        "name": "+3 more options are available."
+      },
+      {
+        "name": "KALLAX / LOBERGET, Desk and chair,"
+      },
+      {
+        "name": "Save \"TONSTAD Desk\" to shopping list"
+      },
+      {
+        "name": "Save \"UTESPELARE Gaming desk\" to shopping"
+      },
+      {
+        "name": "Add \"ALEX Desk\" to cart"
+      },
+      {
+        "name": "Add \"LÄNGDHOPP Pull-out desk\" to cart"
+      },
+      {
+        "name": "Light wood KALLAX desk unit with"
+      },
+      {
+        "name": "Save \"KALLAX / LAGKAPTEN Desk combination\""
+      },
+      {
+        "name": "Review: 4.8 out of 5 stars."
+      },
+      {
+        "name": "LAGKAPTEN / ALEX, Desk, grey/wood effect,"
+      },
+      {
+        "name": "Black ikea KALLAX desk, rectangular with"
+      },
+      {
+        "name": "Black desk, white chair. Rectangular desk"
+      },
+      {
+        "name": "Category Desk organisers & accessories"
+      },
+      {
+        "name": "chair(239)"
+      },
+      {
+        "name": "White LAGKAPTEN desk with two 5-drawer"
+      },
+      {
+        "name": "Option: KALLAX, Desk, white, 111x39 cm"
+      },
+      {
+        "name": "Option: MALM, Dressing table, white, 120x41x78"
+      },
+      {
+        "name": "Option: LINNMON / ADILS, Desk, white"
+      },
+      {
+        "name": "LAGKAPTEN / ALEX, Desk, white, 140x60"
+      },
+      {
+        "name": "A LAGKAPTEN desk, white, rectangular with"
+      },
+      {
+        "name": "Option: KALLAX / LOBERGET, Desk and"
+      },
+      {
+        "name": "LÄNGDHOPP, Pull-out desk, white, 90x39/71 cm"
+      },
+      {
+        "name": "KALLAX / LAGKAPTEN, Desk combination, white/white"
+      },
+      {
+        "name": "KALLAX / LAGKAPTEN, Desk combination, white,"
+      }
+    ],
+    "values": {
+      "first": "White LAGKAPTEN desk with two 5-drawer",
+      "deep": "LINNMON / ADILS, Table, white, 100x60"
+    },
+    "stable": true
+  },
+  "steps": [
+    {
+      "consent": true
+    },
+    {
+      "read": "White LAGKAPTEN desk with two 5-drawer"
+    },
+    {
+      "read": "LINNMON / ADILS, Table, white, 100x60",
+      "anchor": "LINNMON / ADILS, Table, white, 100x60"
+    },
+    {
+      "click": {
+        "name": "White LAGKAPTEN desk with two 5-drawer"
+      }
+    },
+    {
+      "read": "/£\\s?\\d/"
+    },
+    {
+      "navigate": "https://www.ikea.com/gb/en/search/?q=desk"
+    },
+    {
+      "click": {
+        "name": "LINNMON / ADILS, Table, white, 100x60"
+      }
+    },
+    {
+      "read": "/£\\s?\\d/"
+    },
+    {
+      "read": "/measurements|product details|dimensions/i"
+    }
+  ]
+}

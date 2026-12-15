@@ -1,0 +1,14 @@
+{
+  "name": "trased-reader-bench",
+  "private": true,
+  "type": "module",
+  "description": "Benchmark of browser readers for agents: tokens, coverage and a 10-step task on live pages.",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@playwright/mcp": "0.0.87",
+    "agent-browser": "0.45.0",
+    "chrome-devtools-mcp": "1.16.0",
+    "js-tiktoken": "1.0.21",
+    "playwright-core": "1.66.0"
+  }
+}

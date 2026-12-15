@@ -1,0 +1,266 @@
+{
+  "coverage": {
+    "firstLook": 2464,
+    "served": [
+      {
+        "url": "https://html.duckduckgo.com/html/?q=rust+async+runtime",
+        "title": "rust async runtime at DuckDuckGo"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "The Async Ecosystem - Asynchronous Programming",
+        "found": true
+      },
+      {
+        "fact": "Fundamentals of Asynchronous Programming: Async, Await",
+        "found": true
+      },
+      {
+        "fact": "Rust Async Runtimes: Tokio vs async-std",
+        "found": true
+      },
+      {
+        "fact": "Async in depth | Tokio -",
+        "found": true
+      },
+      {
+        "fact": "The State of Async Rust: Runtimes",
+        "found": true
+      },
+      {
+        "fact": "GitHub - smol-rs/smol: A small and",
+        "found": true
+      },
+      {
+        "fact": "Applying Concurrency with Async - The",
+        "found": true
+      },
+      {
+        "fact": "Rust Concurrency: When to Use (and",
+        "found": true
+      },
+      {
+        "fact": "Tokio - An asynchronous Rust runtime",
+        "found": true
+      },
+      {
+        "fact": "That is exactly what",
+        "found": true
+      },
+      {
+        "fact": "with 150M monthly downloads. This guide compares Tokio,",
+        "found": true
+      },
+      {
+        "fact": "for writing reliable asynchronous applications with",
+        "found": true
+      },
+      {
+        "fact": "-agnostic fashion requires conditional compilation, compatibility layers and",
+        "found": true
+      },
+      {
+        "fact": "A small and fast",
+        "found": true
+      },
+      {
+        "fact": "decides which task to check. (In practice, the",
+        "found": true
+      },
+      {
+        "fact": "are extremely useful in a variety of scenarios,",
+        "found": true
+      },
+      {
+        "fact": "for writing reliable asynchronous applications with",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "The Async Ecosystem - Asynchronous Programming"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Fundamentals of Asynchronous Programming: Async, Await"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Rust Async Runtimes: Tokio vs async-std"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Async in depth | Tokio -"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The State of Async Rust: Runtimes"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "GitHub - smol-rs/smol: A small and"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Applying Concurrency with Async - The"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Rust Concurrency: When to Use (and"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Tokio - An asynchronous Rust runtime"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Next"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 2464,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 27,
+        "ms": 1790,
+        "error": false,
+        "view": false,
+        "text": "✓ rust async runtime at DuckDuckGo\n  https://html.duckduckgo.com/html/?q=rust+async+runtime"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 2437,
+        "ms": 37,
+        "error": false,
+        "view": true,
+        "text": "- link \"DuckDuckGo\" [ref=e1]\n- textbox [ref=e4] hint=\"name:q\": rust async runtime\n- button [ref=e5] hint=\"name:b\"\n- generic \"All Regions\\n            \\n              Argentina\\n            \\n              Australia\" [ref=e2] clickable [cursor:pointer]\n  - combobox [expanded=false, ref=e6] hint=\"name:kl\": All Regions\n    - option \"All Regions\" [selected, ref=e40]\n    - option \"Argentina\" [ref=e41]\n    - option \"Australia\" [ref=e42]\n    - option \"Austria\" [ref=e43]\n    - option \"Belgium (fr)\" [ref=e44]\n    - option \"Belgium (nl)\" [ref=e45]\n    - option \"Brazil\" [ref=e46]\n    - option \"Bulgaria\" [ref=e47]\n    - option \"Canada (en)\" [ref=e48]\n    - option \"Canada (fr)\" [ref=e49]\n    - option \"Catalonia\" [ref=e50]\n    - option \"Chile\" [ref=e51]\n    - option \"China\" [ref=e52]\n    - option \"Colombia\" [ref=e53]\n    - option \"Croatia\" [ref=e54]\n    - option \"Czech Republic\" [ref=e55]\n    - option \"Denmark\" [ref=e56]\n    - option \"Estonia\" [ref=e57]\n    - option \"Finland\" [ref=e58]\n    - option \"France\" [ref=e59]\n    - option \"Germany\" [ref=e60]\n    - option \"Greece\" [ref=e61]\n    - option \"Hong Kong\" [ref=e62]\n    - option \"Hungary\" [ref=e63]\n    - option \"Iceland\" [ref=e64]\n    - option \"India (en)\" [ref=e65]\n    - option \"Indonesia (en)\" [ref=e66]\n    - option \"Ireland\" [ref=e67]\n    - option \"Israel (en)\" [ref=e68]\n    - option \"Italy\" [ref=e69]\n    - option \"Japan\" [ref=e70]\n    - option \"Korea\" [ref=e71]\n    - option \"Latvia\" [ref=e72]\n    - option \"Lithuania\" [ref=e73]\n    - option \"Malaysia (en)\" [ref=e74]\n    - option \"Mexico\" [ref=e75]\n    - option \"Netherlands\" [ref=e76]\n    - option \"New Zealand\" [ref=e77]\n    - option \"Norway\" [ref=e78]\n    - option \"Pakistan (en)\" [ref=e79]\n    - option \"Peru\" [ref=e80]\n    - option \"Philippines (en)\" [ref=e81]\n    - option \"Poland\" [ref=e82]\n    - option \"Portugal\" [ref=e83]\n    - option \"Romania\" [ref=e84]\n    - option \"Russia\" [ref=e85]\n    - option \"Saudi Arabia\" [ref=e86]\n    - option \"Singapore\" [ref=e87]\n    - option \"Slovakia\" [ref=e88]\n    - option \"Slovenia\" [ref=e89]\n    - option \"South Africa\" [ref=e90]\n    - option \"Spain (ca)\" [ref=e91]\n    - option \"Spain (es)\" [ref=e92]\n    - option \"Sweden\" [ref=e93]\n    - option \"Switzerland (de)\" [ref=e94]\n    - option \"Switzerland (fr)\" [ref=e95]\n    - option \"Taiwan\" [ref=e96]\n    - option \"Thailand (en)\" [ref=e97]\n    - option \"Turkey\" [ref=e98]\n    - option \"US (English)\" [ref=e99]\n    - option \"US (Spanish)\" [ref=e100]\n    - option \"Ukraine\" [ref=e101]\n    - option \"United Kingdom\" [ref=e102]\n    - option \"Vietnam (en)\" [ref=e103]\n- generic \"Any Time\\n            \\n              Past Day\\n            \\n              Past Week\" [ref=e3] clickable [cursor:pointer]\n  - combobox [expanded=false, ref=e7] hint=\"name:df\": Any Time\n    - option \"Any Time\" [selected, ref=e104]\n    - option \"Past Day\" [ref=e105]\n    - option \"Past Week\" [ref=e106]\n    - option \"Past Month\" [ref=e107]\n    - option \"Past Year\" [ref=e108]\n- heading \"Fundamentals of Asynchronous Programming: Async, Await ... - Learn Rust\" [level=2, ref=e8]\n  - link \"Fundamentals of Asynchronous Programming: Async, Await ... - Learn Rust\" [ref=e30]\n- link [ref=e119] hint=\"img:doc.rust-lang.org\"\n- link \"doc.rust-lang.org/book/ch17-00-async-await.html\" [ref=e109]\n- link \"That is exactly what Rust's async (short for asynchronous) abstraction gives us. In this chapter, you'll learn all about async as we cover the following topics: How to use Rust's async and await syntax and execute asynchronous functions with a runtime How to use the async model to solve some of the same challenges we looked at in Chapter 16\" [ref=e9]\n- heading \"The Async Ecosystem - Asynchronous Programming in Rust\" [level=2, ref=e10]\n  - link \"The Async Ecosystem - Asynchronous Programming in Rust\" [ref=e31]\n- link [ref=e120] hint=\"img:rust-lang.github.io\"\n- link \"rust-lang.github.io/async-book/08_ecosystem/00_chapter.html\" [ref=e110]\n- link \"Learn about async runtimes, libraries, and traits for writing and executing async code in Rust. Compare popular runtimes such as Tokio, async-std, and smol, and their compatibility and performance differences.\" [ref=e11]\n- heading \"Rust Async Runtimes: Tokio vs async-std vs smol 2026 | Rustify\" [level=2, ref=e12]\n  - link \"Rust Async Runtimes: Tokio vs async-std vs smol 2026 | Rustify\" [ref=e32]\n- link [ref=e121] hint=\"img:rustify.rs\"\n- link \"rustify.rs/articles/rust-async-runtimes-tokio-vs-async-std-2026\" [ref=e111]\n- link \"Tokio dominates async Rust with 150M monthly downloads. This guide compares Tokio, async-std, and smol on performance and ecosystem lock-in.\" [ref=e13]\n- heading \"Async in depth | Tokio - An asynchronous Rust runtime\" [level=2, ref=e14]\n  - link \"Async in depth | Tokio - An asynchronous Rust runtime\" [ref=e33]\n- link [ref=e122] hint=\"img:tokio.rs\"\n- link \"tokio.rs/tokio/tutorial/async\" [ref=e112]\n- link \"Tokio is a runtime for writing reliable asynchronous applications with Rust. It provides async I/O, networking, scheduling, timers, and more.\" [ref=e15]\n- heading \"GitHub - smol-rs/smol: A small and fast async runtime for Rust\" [level=2, ref=e16]\n  - link \"GitHub - smol-rs/smol: A small and fast async runtime for Rust\" [ref=e34]\n- link [ref=e123] hint=\"img:github.com\"\n- link \"github.com/smol-rs/smol\" [ref=e113]\n- link \"A small and fast async runtime for Rust. Contribute to smol-rs/smol development by creating an account on GitHub.\" [ref=e17]\n- heading \"The State of Async Rust: Runtimes - Corrode Rust Consulting\" [level=2, ref=e18]\n  - link \"The State of Async Rust: Runtimes - Corrode Rust Consulting\" [ref=e35]\n- link [ref=e124] hint=\"img:corrode.dev\"\n- link \"corrode.dev/blog/async/\" [ref=e114]\n- link \"Writing your async code in a runtime-agnostic fashion requires conditional compilation, compatibility layers and handling edge-cases. This is the rationale behind most libraries gravitating towards the One True Runtime — Tokio. Executor coupling is a big problem for async Rust as it breaks the ecosystem into silos.\" [ref=e19]\n- heading \"Applying Concurrency with Async - The Rust Programming Language\" [level=2, ref=e20]\n  - link \"Applying Concurrency with Async - The Rust Programming Language\" [ref=e36]\n- link [ref=e125] hint=\"img:doc.rust-lang.org\"\n- link \"doc.rust-lang.org/stable/book/ch17-02-concurrency-with-async.html\" [ref=e115]\n- link \"With async Rust, the runtime decides which task to check. (In practice, the details get complicated because an async runtime might use operating system threads under the hood as part of how it manages concurrency, so guaranteeing fairness can be more work for a runtime—but it's still possible!)\" [ref=e21]\n- heading \"Rust Concurrency: When to Use (and Avoid) Async Runtimes\" [level=2, ref=e22]\n  - link \"Rust Concurrency: When to Use (and Avoid) Async Runtimes\" [ref=e37]\n- link [ref=e126] hint=\"img:dev.to\"\n- link \"dev.to/leapcell/rust-concurrency-when-to-use-and-avoid-async-runtimes-1dl9\" [ref=e116]\n- link \"Rust's asynchronous runtimes are extremely useful in a variety of scenarios, especially in high-concurrency and high-performance I/O-intensive applications. Below are some common use cases for Rust async runtimes: Network Programming Web servers and clients: Handling a large number of concurrent connections is a key requirement for web servers. Asynchronous runtimes allow servers to ...\" [ref=e23]\n- heading \"Tokio - An asynchronous Rust runtime\" [level=2, ref=e24]\n  - link \"Tokio - An asynchronous Rust runtime\" [ref=e38]\n- link [ref=e127] hint=\"img:tokio.rs\"\n- link \"tokio.rs\" [ref=e117]\n- link \"Tokio is a runtime for writing reliable asynchronous applications with Rust. It provides async I/O, networking, scheduling, timers, and more.\" [ref=e25]\n- heading \"Tokio vs async-std vs smol in 2026: Choosing the Right Rust Async Runtime\" [level=2, ref=e26]\n  - link \"Tokio vs async-std vs smol in 2026: Choosing the Right Rust Async Runtime\" [ref=e39]\n- link [ref=e128] hint=\"img:www.pistack.xyz\"\n- link \"www.pistack.xyz/posts/2026-09-03-rust-async-runtimes-tokio-async-std-smol-comparison/\" [ref=e118]\n- link \"Rust's standard library defines async / await but ships no executor, so every async program selects a runtime — Tokio, smol or async-std — that supplies the scheduler and I/O primitives.\" [ref=e27]\n- button \"Next\" [ref=e28]\n- link \"Feedback\" [ref=e29]"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 2409
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 2411
+      },
+      {
+        "step": "read",
+        "ok": false,
+        "note": "",
+        "tokens": 8
+      }
+    ],
+    "success": false,
+    "finalUrls": [
+      "https://rust-lang.github.io/async-book/08_ecosystem/00_chapter.html"
+    ],
+    "tokens": 4855,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 27,
+        "ms": 1430,
+        "error": false,
+        "view": false,
+        "text": "✓ rust async runtime at DuckDuckGo\n  https://html.duckduckgo.com/html/?q=rust+async+runtime"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 2409,
+        "ms": 50,
+        "error": false,
+        "view": true,
+        "text": "- link \"DuckDuckGo\" [ref=e1]\n- textbox [ref=e4] hint=\"name:q\": rust async runtime\n- button [ref=e5] hint=\"name:b\"\n- generic \"All Regions\\n            \\n              Argentina\\n            \\n              Australia\" [ref=e2] clickable [cursor:pointer]\n  - combobox [expanded=false, ref=e6] hint=\"name:kl\": All Regions\n    - option \"All Regions\" [selected, ref=e40]\n    - option \"Argentina\" [ref=e41]\n    - option \"Australia\" [ref=e42]\n    - option \"Austria\" [ref=e43]\n    - option \"Belgium (fr)\" [ref=e44]\n    - option \"Belgium (nl)\" [ref=e45]\n    - option \"Brazil\" [ref=e46]\n    - option \"Bulgaria\" [ref=e47]\n    - option \"Canada (en)\" [ref=e48]\n    - option \"Canada (fr)\" [ref=e49]\n    - option \"Catalonia\" [ref=e50]\n    - option \"Chile\" [ref=e51]\n    - option \"China\" [ref=e52]\n    - option \"Colombia\" [ref=e53]\n    - option \"Croatia\" [ref=e54]\n    - option \"Czech Republic\" [ref=e55]\n    - option \"Denmark\" [ref=e56]\n    - option \"Estonia\" [ref=e57]\n    - option \"Finland\" [ref=e58]\n    - option \"France\" [ref=e59]\n    - option \"Germany\" [ref=e60]\n    - option \"Greece\" [ref=e61]\n    - option \"Hong Kong\" [ref=e62]\n    - option \"Hungary\" [ref=e63]\n    - option \"Iceland\" [ref=e64]\n    - option \"India (en)\" [ref=e65]\n    - option \"Indonesia (en)\" [ref=e66]\n    - option \"Ireland\" [ref=e67]\n    - option \"Israel (en)\" [ref=e68]\n    - option \"Italy\" [ref=e69]\n    - option \"Japan\" [ref=e70]\n    - option \"Korea\" [ref=e71]\n    - option \"Latvia\" [ref=e72]\n    - option \"Lithuania\" [ref=e73]\n    - option \"Malaysia (en)\" [ref=e74]\n    - option \"Mexico\" [ref=e75]\n    - option \"Netherlands\" [ref=e76]\n    - option \"New Zealand\" [ref=e77]\n    - option \"Norway\" [ref=e78]\n    - option \"Pakistan (en)\" [ref=e79]\n    - option \"Peru\" [ref=e80]\n    - option \"Philippines (en)\" [ref=e81]\n    - option \"Poland\" [ref=e82]\n    - option \"Portugal\" [ref=e83]\n    - option \"Romania\" [ref=e84]\n    - option \"Russia\" [ref=e85]\n    - option \"Saudi Arabia\" [ref=e86]\n    - option \"Singapore\" [ref=e87]\n    - option \"Slovakia\" [ref=e88]\n    - option \"Slovenia\" [ref=e89]\n    - option \"South Africa\" [ref=e90]\n    - option \"Spain (ca)\" [ref=e91]\n    - option \"Spain (es)\" [ref=e92]\n    - option \"Sweden\" [ref=e93]\n    - option \"Switzerland (de)\" [ref=e94]\n    - option \"Switzerland (fr)\" [ref=e95]\n    - option \"Taiwan\" [ref=e96]\n    - option \"Thailand (en)\" [ref=e97]\n    - option \"Turkey\" [ref=e98]\n    - option \"US (English)\" [ref=e99]\n    - option \"US (Spanish)\" [ref=e100]\n    - option \"Ukraine\" [ref=e101]\n    - option \"United Kingdom\" [ref=e102]\n    - option \"Vietnam (en)\" [ref=e103]\n- generic \"Any Time\\n            \\n              Past Day\\n            \\n              Past Week\" [ref=e3] clickable [cursor:pointer]\n  - combobox [expanded=false, ref=e7] hint=\"name:df\": Any Time\n    - option \"Any Time\" [selected, ref=e104]\n    - option \"Past Day\" [ref=e105]\n    - option \"Past Week\" [ref=e106]\n    - option \"Past Month\" [ref=e107]\n    - option \"Past Year\" [ref=e108]\n- heading \"The Async Ecosystem - Asynchronous Programming in Rust\" [level=2, ref=e8]\n  - link \"The Async Ecosystem - Asynchronous Programming in Rust\" [ref=e30]\n- link [ref=e119] hint=\"img:rust-lang.github.io\"\n- link \"rust-lang.github.io/async-book/08_ecosystem/00_chapter.html\" [ref=e109]\n- link \"Learn about async runtimes, libraries, and traits for writing and executing async code in Rust. Compare popular runtimes such as Tokio, async-std, and smol, and their compatibility and performance differences.\" [ref=e9]\n- heading \"Fundamentals of Asynchronous Programming: Async, Await ... - Learn Rust\" [level=2, ref=e10]\n  - link \"Fundamentals of Asynchronous Programming: Async, Await ... - Learn Rust\" [ref=e31]\n- link [ref=e120] hint=\"img:doc.rust-lang.org\"\n- link \"doc.rust-lang.org/book/ch17-00-async-await.html\" [ref=e110]\n- link \"That is exactly what Rust's async (short for asynchronous) abstraction gives us. In this chapter, you'll learn all about async as we cover the following topics: How to use Rust's async and await syntax and execute asynchronous functions with a runtime How to use the async model to solve some of the same challenges we looked at in Chapter 16\" [ref=e11]\n- heading \"Rust Async Runtimes: Tokio vs async-std vs smol 2026 | Rustify\" [level=2, ref=e12]\n  - link \"Rust Async Runtimes: Tokio vs async-std vs smol 2026 | Rustify\" [ref=e32]\n- link [ref=e121] hint=\"img:rustify.rs\"\n- link \"rustify.rs/articles/rust-async-runtimes-tokio-vs-async-std-2026\" [ref=e111]\n- link \"Tokio dominates async Rust with 150M monthly downloads. This guide compares Tokio, async-std, and smol on performance and ecosystem lock-in.\" [ref=e13]\n- heading \"Async in depth | Tokio - An asynchronous Rust runtime\" [level=2, ref=e14]\n  - link \"Async in depth | Tokio - An asynchronous Rust runtime\" [ref=e33]\n- link [ref=e122] hint=\"img:tokio.rs\"\n- link \"tokio.rs/tokio/tutorial/async\" [ref=e112]\n- link \"Tokio is a runtime for writing reliable asynchronous applications with Rust. It provides async I/O, networking, scheduling, timers, and more.\" [ref=e15]\n- heading \"The State of Async Rust: Runtimes - Corrode Rust Consulting\" [level=2, ref=e16]\n  - link \"The State of Async Rust: Runtimes - Corrode Rust Consulting\" [ref=e34]\n- link [ref=e123] hint=\"img:corrode.dev\"\n- link \"corrode.dev/blog/async/\" [ref=e113]\n- link \"Writing your async code in a runtime-agnostic fashion requires conditional compilation, compatibility layers and handling edge-cases. This is the rationale behind most libraries gravitating towards the One True Runtime — Tokio. Executor coupling is a big problem for async Rust as it breaks the ecosystem into silos.\" [ref=e17]\n- heading \"GitHub - smol-rs/smol: A small and fast async runtime for Rust\" [level=2, ref=e18]\n  - link \"GitHub - smol-rs/smol: A small and fast async runtime for Rust\" [ref=e35]\n- link [ref=e124] hint=\"img:github.com\"\n- link \"github.com/smol-rs/smol\" [ref=e114]\n- link \"A small and fast async runtime for Rust. Contribute to smol-rs/smol development by creating an account on GitHub.\" [ref=e19]\n- heading \"Applying Concurrency with Async - The Rust Programming Language\" [level=2, ref=e20]\n  - link \"Applying Concurrency with Async - The Rust Programming Language\" [ref=e36]\n- link [ref=e125] hint=\"img:doc.rust-lang.org\"\n- link \"doc.rust-lang.org/stable/book/ch17-02-concurrency-with-async.html\" [ref=e115]\n- link \"With async Rust, the runtime decides which task to check. (In practice, the details get complicated because an async runtime might use operating system threads under the hood as part of how it manages concurrency, so guaranteeing fairness can be more work for a runtime—but it's still possible!)\" [ref=e21]\n- heading \"Rust Concurrency: When to Use (and Avoid) Async Runtimes\" [level=2, ref=e22]\n  - link \"Rust Concurrency: When to Use (and Avoid) Async Runtimes\" [ref=e37]\n- link [ref=e126] hint=\"img:dev.to\"\n- link \"dev.to/leapcell/rust-concurrency-when-to-use-and-avoid-async-runtimes-1dl9\" [ref=e116]\n- link \"Rust's asynchronous runtimes are extremely useful in a variety of scenarios, especially in high-concurrency and high-performance I/O-intensive applications. Below are some common use cases for Rust async runtimes: Network Programming Web servers and clients: Handling a large number of concurrent connections is a key requirement for web servers. Asynchronous runtimes allow servers to ...\" [ref=e23]\n- heading \"Tokio - An asynchronous Rust runtime\" [level=2, ref=e24]\n  - link \"Tokio - An asynchronous Rust runtime\" [ref=e38]\n- link [ref=e127] hint=\"img:tokio.rs\"\n- link \"tokio.rs\" [ref=e117]\n- link \"Tokio is a runtime for writing reliable asynchronous applications with Rust. It provides async I/O, networking, scheduling, timers, and more.\" [ref=e25]\n- heading \"Rust Async Runtimes Compared: Tokio vs Smol in 2026\" [level=2, ref=e26]\n  - link \"Rust Async Runtimes Compared: Tokio vs Smol in 2026\" [ref=e39]\n- link [ref=e128] hint=\"img:rust-trends.com\"\n- link \"rust-trends.com/posts/rust-async-runtimes-compared/\" [ref=e118]\n- link \"Real crates.io download data on Tokio vs smol vs async-std, why async-std was discontinued, and how to pick a runtime for a new Rust project in 2026.\" [ref=e27]\n- button \"Next\" [ref=e28]\n- link \"Feedback\" [ref=e29]"
+      },
+      {
+        "step": 3,
+        "tool": "observe",
+        "tokens": 2409,
+        "ms": 29,
+        "error": false,
+        "view": true,
+        "text": "- link \"DuckDuckGo\" [ref=e1]\n- textbox [ref=e4] hint=\"name:q\": rust async runtime\n- button [ref=e5] hint=\"name:b\"\n- generic \"All Regions\\n            \\n              Argentina\\n            \\n              Australia\" [ref=e2] clickable [cursor:pointer]\n  - combobox [expanded=false, ref=e6] hint=\"name:kl\": All Regions\n    - option \"All Regions\" [selected, ref=e40]\n    - option \"Argentina\" [ref=e41]\n    - option \"Australia\" [ref=e42]\n    - option \"Austria\" [ref=e43]\n    - option \"Belgium (fr)\" [ref=e44]\n    - option \"Belgium (nl)\" [ref=e45]\n    - option \"Brazil\" [ref=e46]\n    - option \"Bulgaria\" [ref=e47]\n    - option \"Canada (en)\" [ref=e48]\n    - option \"Canada (fr)\" [ref=e49]\n    - option \"Catalonia\" [ref=e50]\n    - option \"Chile\" [ref=e51]\n    - option \"China\" [ref=e52]\n    - option \"Colombia\" [ref=e53]\n    - option \"Croatia\" [ref=e54]\n    - option \"Czech Republic\" [ref=e55]\n    - option \"Denmark\" [ref=e56]\n    - option \"Estonia\" [ref=e57]\n    - option \"Finland\" [ref=e58]\n    - option \"France\" [ref=e59]\n    - option \"Germany\" [ref=e60]\n    - option \"Greece\" [ref=e61]\n    - option \"Hong Kong\" [ref=e62]\n    - option \"Hungary\" [ref=e63]\n    - option \"Iceland\" [ref=e64]\n    - option \"India (en)\" [ref=e65]\n    - option \"Indonesia (en)\" [ref=e66]\n    - option \"Ireland\" [ref=e67]\n    - option \"Israel (en)\" [ref=e68]\n    - option \"Italy\" [ref=e69]\n    - option \"Japan\" [ref=e70]\n    - option \"Korea\" [ref=e71]\n    - option \"Latvia\" [ref=e72]\n    - option \"Lithuania\" [ref=e73]\n    - option \"Malaysia (en)\" [ref=e74]\n    - option \"Mexico\" [ref=e75]\n    - option \"Netherlands\" [ref=e76]\n    - option \"New Zealand\" [ref=e77]\n    - option \"Norway\" [ref=e78]\n    - option \"Pakistan (en)\" [ref=e79]\n    - option \"Peru\" [ref=e80]\n    - option \"Philippines (en)\" [ref=e81]\n    - option \"Poland\" [ref=e82]\n    - option \"Portugal\" [ref=e83]\n    - option \"Romania\" [ref=e84]\n    - option \"Russia\" [ref=e85]\n    - option \"Saudi Arabia\" [ref=e86]\n    - option \"Singapore\" [ref=e87]\n    - option \"Slovakia\" [ref=e88]\n    - option \"Slovenia\" [ref=e89]\n    - option \"South Africa\" [ref=e90]\n    - option \"Spain (ca)\" [ref=e91]\n    - option \"Spain (es)\" [ref=e92]\n    - option \"Sweden\" [ref=e93]\n    - option \"Switzerland (de)\" [ref=e94]\n    - option \"Switzerland (fr)\" [ref=e95]\n    - option \"Taiwan\" [ref=e96]\n    - option \"Thailand (en)\" [ref=e97]\n    - option \"Turkey\" [ref=e98]\n    - option \"US (English)\" [ref=e99]\n    - option \"US (Spanish)\" [ref=e100]\n    - option \"Ukraine\" [ref=e101]\n    - option \"United Kingdom\" [ref=e102]\n    - option \"Vietnam (en)\" [ref=e103]\n- generic \"Any Time\\n            \\n              Past Day\\n            \\n              Past Week\" [ref=e3] clickable [cursor:pointer]\n  - combobox [expanded=false, ref=e7] hint=\"name:df\": Any Time\n    - option \"Any Time\" [selected, ref=e104]\n    - option \"Past Day\" [ref=e105]\n    - option \"Past Week\" [ref=e106]\n    - option \"Past Month\" [ref=e107]\n    - option \"Past Year\" [ref=e108]\n- heading \"The Async Ecosystem - Asynchronous Programming in Rust\" [level=2, ref=e8]\n  - link \"The Async Ecosystem - Asynchronous Programming in Rust\" [ref=e30]\n- link [ref=e119] hint=\"img:rust-lang.github.io\"\n- link \"rust-lang.github.io/async-book/08_ecosystem/00_chapter.html\" [ref=e109]\n- link \"Learn about async runtimes, libraries, and traits for writing and executing async code in Rust. Compare popular runtimes such as Tokio, async-std, and smol, and their compatibility and performance differences.\" [ref=e9]\n- heading \"Fundamentals of Asynchronous Programming: Async, Await ... - Learn Rust\" [level=2, ref=e10]\n  - link \"Fundamentals of Asynchronous Programming: Async, Await ... - Learn Rust\" [ref=e31]\n- link [ref=e120] hint=\"img:doc.rust-lang.org\"\n- link \"doc.rust-lang.org/book/ch17-00-async-await.html\" [ref=e110]\n- link \"That is exactly what Rust's async (short for asynchronous) abstraction gives us. In this chapter, you'll learn all about async as we cover the following topics: How to use Rust's async and await syntax and execute asynchronous functions with a runtime How to use the async model to solve some of the same challenges we looked at in Chapter 16\" [ref=e11]\n- heading \"Rust Async Runtimes: Tokio vs async-std vs smol 2026 | Rustify\" [level=2, ref=e12]\n  - link \"Rust Async Runtimes: Tokio vs async-std vs smol 2026 | Rustify\" [ref=e32]\n- link [ref=e121] hint=\"img:rustify.rs\"\n- link \"rustify.rs/articles/rust-async-runtimes-tokio-vs-async-std-2026\" [ref=e111]\n- link \"Tokio dominates async Rust with 150M monthly downloads. This guide compares Tokio, async-std, and smol on performance and ecosystem lock-in.\" [ref=e13]\n- heading \"Async in depth | Tokio - An asynchronous Rust runtime\" [level=2, ref=e14]\n  - link \"Async in depth | Tokio - An asynchronous Rust runtime\" [ref=e33]\n- link [ref=e122] hint=\"img:tokio.rs\"\n- link \"tokio.rs/tokio/tutorial/async\" [ref=e112]\n- link \"Tokio is a runtime for writing reliable asynchronous applications with Rust. It provides async I/O, networking, scheduling, timers, and more.\" [ref=e15]\n- heading \"The State of Async Rust: Runtimes - Corrode Rust Consulting\" [level=2, ref=e16]\n  - link \"The State of Async Rust: Runtimes - Corrode Rust Consulting\" [ref=e34]\n- link [ref=e123] hint=\"img:corrode.dev\"\n- link \"corrode.dev/blog/async/\" [ref=e113]\n- link \"Writing your async code in a runtime-agnostic fashion requires conditional compilation, compatibility layers and handling edge-cases. This is the rationale behind most libraries gravitating towards the One True Runtime — Tokio. Executor coupling is a big problem for async Rust as it breaks the ecosystem into silos.\" [ref=e17]\n- heading \"GitHub - smol-rs/smol: A small and fast async runtime for Rust\" [level=2, ref=e18]\n  - link \"GitHub - smol-rs/smol: A small and fast async runtime for Rust\" [ref=e35]\n- link [ref=e124] hint=\"img:github.com\"\n- link \"github.com/smol-rs/smol\" [ref=e114]\n- link \"A small and fast async runtime for Rust. Contribute to smol-rs/smol development by creating an account on GitHub.\" [ref=e19]\n- heading \"Applying Concurrency with Async - The Rust Programming Language\" [level=2, ref=e20]\n  - link \"Applying Concurrency with Async - The Rust Programming Language\" [ref=e36]\n- link [ref=e125] hint=\"img:doc.rust-lang.org\"\n- link \"doc.rust-lang.org/stable/book/ch17-02-concurrency-with-async.html\" [ref=e115]\n- link \"With async Rust, the runtime decides which task to check. (In practice, the details get complicated because an async runtime might use operating system threads under the hood as part of how it manages concurrency, so guaranteeing fairness can be more work for a runtime—but it's still possible!)\" [ref=e21]\n- heading \"Rust Concurrency: When to Use (and Avoid) Async Runtimes\" [level=2, ref=e22]\n  - link \"Rust Concurrency: When to Use (and Avoid) Async Runtimes\" [ref=e37]\n- link [ref=e126] hint=\"img:dev.to\"\n- link \"dev.to/leapcell/rust-concurrency-when-to-use-and-avoid-async-runtimes-1dl9\" [ref=e116]\n- link \"Rust's asynchronous runtimes are extremely useful in a variety of scenarios, especially in high-concurrency and high-performance I/O-intensive applications. Below are some common use cases for Rust async runtimes: Network Programming Web servers and clients: Handling a large number of concurrent connections is a key requirement for web servers. Asynchronous runtimes allow servers to ...\" [ref=e23]\n- heading \"Tokio - An asynchronous Rust runtime\" [level=2, ref=e24]\n  - link \"Tokio - An asynchronous Rust runtime\" [ref=e38]\n- link [ref=e127] hint=\"img:tokio.rs\"\n- link \"tokio.rs\" [ref=e117]\n- link \"Tokio is a runtime for writing reliable asynchronous applications with Rust. It provides async I/O, networking, scheduling, timers, and more.\" [ref=e25]\n- heading \"Rust Async Runtimes Compared: Tokio vs Smol in 2026\" [level=2, ref=e26]\n  - link \"Rust Async Runtimes Compared: Tokio vs Smol in 2026\" [ref=e39]\n- link [ref=e128] hint=\"img:rust-trends.com\"\n- link \"rust-trends.com/posts/rust-async-runtimes-compared/\" [ref=e118]\n- link \"Real crates.io download data on Tokio vs smol vs async-std, why async-std was discontinued, and how to pick a runtime for a new Rust project in 2026.\" [ref=e27]\n- button \"Next\" [ref=e28]\n- link \"Feedback\" [ref=e29]"
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 20,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 4,
+        "ms": 166,
+        "error": false,
+        "view": true,
+        "text": "(no interactive elements)"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 4,
+        "ms": 18,
+        "error": false,
+        "view": true,
+        "text": "(no interactive elements)"
+      },
+      {
+        "step": 4,
+        "tool": "read",
+        "tokens": 0,
+        "ms": 8,
+        "error": false,
+        "view": true,
+        "text": ""
+      }
+    ]
+  }
+}
