@@ -2,6 +2,7 @@ pub mod admin;
 pub mod api_keys;
 pub mod browser_sessions;
 pub mod connect;
+pub mod direct;
 pub mod handoffs;
 pub mod live_sessions;
 pub mod logins;

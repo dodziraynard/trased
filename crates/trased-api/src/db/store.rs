@@ -243,6 +243,9 @@ async fn migrate(pool: &PgPool) -> anyhow::Result<()> {
     .await?;
     sqlx::query("CREATE UNIQUE INDEX IF NOT EXISTS idx_live_sessions_profile ON live_sessions (profile_owner, profile_name) WHERE profile_name IS NOT NULL").execute(pool).await?;
     sqlx::query("CREATE INDEX IF NOT EXISTS idx_live_sessions_owner ON live_sessions (owner)").execute(pool).await?;
+    // A session's direct connection: the hash of the secret in its address, and when it was first used (see db/direct.rs).
+    sqlx::query("ALTER TABLE live_sessions ADD COLUMN IF NOT EXISTS connect_hash TEXT").execute(pool).await?;
+    sqlx::query("ALTER TABLE live_sessions ADD COLUMN IF NOT EXISTS direct_at TIMESTAMPTZ").execute(pool).await?;
     // The server processes that are running, each saying so every couple of seconds.
     sqlx::query("CREATE TABLE IF NOT EXISTS api_instances (id TEXT PRIMARY KEY, seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW())").execute(pool).await?;
     // A session token stands for an API key (a connected app) or for a signed-in user (the dashboard).

@@ -86,6 +86,45 @@ curl ${API}/v1/sessions \\
 
 One session uses a profile at a time. Close the session to save it; a session that times out is saved too. \`/v1/capture\` takes \`profile\` as well, so one call can read a signed-in page. See [Profiles](#tag/profiles).
 
+## Use your own Playwright, Puppeteer or Stagehand code
+
+A new session answers with a \`cdp_url\`. Connect any DevTools client to it, and your own code drives the session's browser, on the page the session opened:
+
+\`\`\`python
+import requests
+from playwright.sync_api import sync_playwright
+
+s = requests.post("${API}/v1/sessions", headers={"Authorization": f"Bearer {key}"},
+                  json={"url": "https://example.com"}).json()
+with sync_playwright() as p:
+    browser = p.chromium.connect_over_cdp(s["cdp_url"])
+    page = browser.contexts[0].pages[0]
+    print(page.title())
+    browser.close()
+requests.delete(f"${API}/v1/sessions/{s['id']}", headers={"Authorization": f"Bearer {key}"})
+\`\`\`
+
+Puppeteer:
+
+\`\`\`js
+const browser = await puppeteer.connect({ browserWSEndpoint: session.cdp_url, defaultViewport: null });
+const [page] = await browser.pages();
+\`\`\`
+
+Stagehand 3:
+
+\`\`\`js
+const stagehand = new Stagehand({ env: "LOCAL", localBrowserLaunchOptions: { cdpUrl: session.cdp_url } });
+await stagehand.init();
+const [page] = stagehand.context.pages();
+\`\`\`
+
+The \`cdp_url\` carries a secret for that session alone, so keep it as you would a key. A client that can send headers can connect to \`wss://api.trased.dev/v1/sessions/{id}/cdp\` with your API key as \`Authorization: Bearer\` instead: Playwright's \`connect_over_cdp(url, headers=...)\`, Puppeteer's \`connect({ browserWSEndpoint, headers })\` and Stagehand's \`cdpHeaders\` all take one.
+
+Being connected counts as using the session, so it stays open while your code is attached, up to its 20 minutes. Closing your client leaves the session open; close it with [DELETE](#tag/sessions/DELETE/v1/sessions/{id}) to stop the clock. If the connection drops while Trased updates, connect to the same \`cdp_url\` again: the page is as you left it.
+
+A session your own code has connected to signs in with your own code: from then on the vault's [login](#tag/vault) is not used in it. The session's other calls, look, act and hand-off among them, keep working alongside your client.
+
 ## What Trased does for you
 
 - **Cookie banners** are accepted as a page loads, in the page and in its frames.
@@ -245,10 +284,25 @@ export const openapi = {
 							viewport: VIEWPORT,
 							profile: null,
 							idle_timeout_seconds: 300,
-							max_seconds: 1200
+							max_seconds: 1200,
+							cdp_url: `wss://api.trased.dev/v1/sessions/${SESSION_ID}/cdp?token=cdp_8kQ2…`
 						})
 					},
 					...opening
+				}
+			}
+		},
+		"/v1/sessions/{id}/cdp": {
+			get: {
+				tags: ["Sessions"],
+				operationId: "connectSession",
+				summary: "Connect your own code",
+				description:
+					"A WebSocket that speaks Chrome's DevTools protocol, for Playwright, Puppeteer, Stagehand or any DevTools client. Connect to the session's `cdp_url`, or to this address with your API key as `Authorization: Bearer`. The introduction above shows each library.",
+				parameters: [sessionId],
+				responses: {
+					"101": { description: "Connected: DevTools messages pass both ways until either side closes or the session ends." },
+					...refusals
 				}
 			}
 		},
@@ -734,7 +788,12 @@ export const openapi = {
 					viewport: { $ref: "#/components/schemas/Viewport" },
 					profile: { type: ["string", "null"], description: "The saved profile the session is using, if any." },
 					idle_timeout_seconds: { type: "integer", description: "The session closes after this long without a call." },
-					max_seconds: { type: "integer", description: "The longest a session stays open." }
+					max_seconds: { type: "integer", description: "The longest a session stays open." },
+					cdp_url: {
+						type: "string",
+						description:
+							"Where Playwright, Puppeteer, Stagehand or any DevTools client connects to drive this session's browser with your own code. It carries a secret for this session alone."
+					}
 				}
 			},
 			SessionState: {

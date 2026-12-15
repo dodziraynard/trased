@@ -39,6 +39,7 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/api/handoff/{token}/ws", get(super::handoff::live))
         .route("/api/handoff-view/ws", get(super::handoff::live_view))
         .route("/v1/sessions/{id}/screenshot", get(sessions::screenshot))
+        .route("/v1/sessions/{id}/cdp", get(super::direct::connect))
         .route("/v1/sessions/{id}/markdown", get(sessions::markdown))
         .route("/v1/capture", post(sessions::capture))
         .route("/v1/profiles", get(sessions::profiles))

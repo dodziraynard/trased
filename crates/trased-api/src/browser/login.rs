@@ -184,6 +184,10 @@ pub async fn login(browser: &Browser, db: &PgPool, s: &Session, req: Request<'_>
     if !matches!(req.action, "create" | "fill") {
         return Ok(refused("action must be create or fill"));
     }
+    // Code connected directly to the browser can read whatever is typed into a page, so the vault types nothing there.
+    if crate::db::direct::attached(db, &s.id).await? {
+        return Ok(refused("This session has been driven over a direct connection, so it signs in with its own code. Saved logins are typed in sessions driven through Trased's own tools: open one of those to use them."));
+    }
     // Logins belong to the account behind the key; a key with no account has a vault of its own.
     let owner = crate::db::profiles::owner_of(s.owner.as_deref(), &s.key_id);
     let (owner, key) = (owner.as_str(), s.key_id.as_str());
