@@ -25,7 +25,7 @@ export const changelog: Change[] = [
 		date: "2026-12-15",
 		tag: "New",
 		title: "Shorter pages and seven more tools",
-		body: "Pages come back in about a third of the text. Your agent can now scroll, find, hover, drag, select, upload and switch tabs.",
+		body: "Pages come back as shorter text with one line per row. Your agent can now scroll, find, hover, drag, select, upload and switch tabs.",
 		link: { href: "/docs/mcp", label: "MCP guide" }
 	},
 	{
