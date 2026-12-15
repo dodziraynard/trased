@@ -3,6 +3,7 @@ pub mod admin;
 pub mod auth;
 pub mod billing;
 pub mod config;
+pub mod demo;
 pub mod direct;
 pub mod disposable;
 pub mod handlers;

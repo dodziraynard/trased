@@ -146,7 +146,7 @@ export type SessionRow = {
 	open: boolean;
 	end_reason: string | null;
 	/** How the session was asked for; null for sessions from before this was kept. */
-	via?: "mcp" | "api" | null;
+	via?: "mcp" | "api" | "demo" | null;
 	key_name: string | null;
 };
 export type ActivityDay = { day: string; sessions: number; minutes: number };

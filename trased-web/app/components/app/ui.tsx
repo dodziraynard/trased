@@ -30,7 +30,10 @@ export const ENDED: Record<string, string> = {
 	captured: "Capture",
 	idle: "Idle",
 	max_age: "Time limit",
-	server_restart: "Server restart"
+	server_restart: "Server restart",
+	demo_done: "Visitor stopped",
+	demo_left: "Visitor left",
+	demo_time: "Demo time up"
 };
 
 /** The top of every page: what it is, one line on what it is for, and the page's main action. */
@@ -278,7 +281,7 @@ export function Pill({ children, strong }: { children: ReactNode; strong?: boole
 }
 
 /** Sessions as a table: when, where, which key, how long, how it ended. `who` adds the account column the admin sees. */
-const VIA: Record<string, string> = { mcp: "MCP", api: "API" };
+const VIA: Record<string, string> = { mcp: "MCP", api: "API", demo: "Demo" };
 const via = (s: SessionRow) => VIA[s.via ?? ""] ?? "—";
 
 /** The address a session opened, linked to the page when it is a web address. */
@@ -310,7 +313,7 @@ export function SessionTable({ sessions, who }: { sessions: (SessionRow & { emai
 							{s.open ? <Pill strong>Open now</Pill> : <span className="shrink-0 text-[13px] tabular-nums text-neutral-300">{length(s.seconds)}</span>}
 						</div>
 						<div className="mt-1 truncate text-[13px] text-neutral-500">
-							{when(s.started_at)} · {who ? (s.email ?? `key "${s.key_name ?? "deleted"}"`) : (s.key_name ?? "deleted key")}
+							{when(s.started_at)} · {who ? (s.via === "demo" ? "Homepage demo" : (s.email ?? `key "${s.key_name ?? "deleted"}"`)) : (s.key_name ?? "deleted key")}
 							{who && ` · ${via(s)}`}
 							{!s.open && ` · ${ENDED[s.end_reason ?? ""] ?? s.end_reason ?? ""}`}
 						</div>
@@ -335,7 +338,7 @@ export function SessionTable({ sessions, who }: { sessions: (SessionRow & { emai
 					{sessions.map((s) => (
 						<tr key={s.id}>
 							<td className={`${TD} text-neutral-400`}>{when(s.started_at)}</td>
-							{who && <td className={TD}>{s.email ?? <span className="text-neutral-500">key "{s.key_name ?? "deleted"}"</span>}</td>}
+							{who && <td className={TD}>{s.via === "demo" ? <span className="text-neutral-500">Homepage demo</span> : (s.email ?? <span className="text-neutral-500">key "{s.key_name ?? "deleted"}"</span>)}</td>}
 							<td className={`${TD} max-w-[220px] truncate font-mono text-[13px] sm:max-w-[360px]`} title={s.url}>
 								<SessionUrl url={s.url} />
 							</td>

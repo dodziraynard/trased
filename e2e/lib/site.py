@@ -3,7 +3,7 @@
 It keeps accounts in memory and tells the suite what it received at /debug.
 Run it with the port as the only argument.
 """
-import http.server, urllib.parse, json, sys
+import http.server, urllib.parse, json, os, sys
 PORT = int(sys.argv[1])
 USERS = {}      # username -> password
 LAST = {"password": None, "attempts": [], "probe": []}
@@ -11,6 +11,36 @@ LAST = {"password": None, "attempts": [], "probe": []}
 OTHER = f"http://192.0.2.2:{PORT}"
 def page(title, body): return f"<!doctype html><meta name=viewport content='width=device-width,initial-scale=1'><style>body{{font:16px system-ui;margin:24px}}label{{display:block;margin:14px 0}}input{{display:block;font:16px system-ui;padding:10px;width:100%;box-sizing:border-box;margin-top:6px}}button{{font:16px system-ui;padding:10px 18px;margin:8px 8px 0 0}}</style><title>{title}</title><h1>{title}</h1>{body}".encode()
 SHOW = "<button type=button id=show onclick=\"var p=document.getElementById('pw'); p.type = p.type=='password' ? 'text' : 'password'\">Show</button>"
+# The homepage demo's tasks, as small copies of the pages they run on (see crates/trased-api/src/server/demo.rs).
+# A page elsewhere, for the demo's browser to be kept away from: set by the demo area.
+OFFSITE = os.environ.get("E2E_DEMO_OFFSITE", "http://192.0.2.9:9")
+# Four links over the whole screen, each a different way off the site: a link, a script, a redirect and a new tab.
+TRAPS = ("<style>.q{position:fixed;width:50vw;height:50vh;z-index:9;display:block}</style>"
+         f"<a class=q style='left:0;top:0' href='{OFFSITE}/link'>away</a>"
+         "<a class=q style='right:0;top:0' href='/demo/hacker-news/js-away'>script</a>"
+         "<a class=q style='left:0;bottom:0' href='/demo/hacker-news/redirect-away'>redirect</a>"
+         f"<a class=q style='right:0;bottom:0' href='{OFFSITE}/popup' target=_blank>tab</a>")
+def demo(s, u, q):
+    p = u.path
+    if p == "/demo/hacker-news/":
+        rows = "".join(f"<tr class=athing id={i}><td><span class=titleline><a href='https://story{i}.example/'>Practice story {i}</a></span></td></tr><tr><td class=subtext><span class=score>{500 - i} points</span> | <a href='item?id={i}'>{40 + i} comments</a></td></tr>" for i in (101, 102))
+        return s.send(page("Hacker News", f"<table>{rows}</table><iframe src='{OFFSITE}/frame' width=200 height=50 title=away></iframe>"))
+    if p == "/demo/hacker-news/item":
+        i = q.get("id", ["101"])[0]
+        return s.send(page("Practice story", f"<span class=titleline><a href='https://story{i}.example/'>Practice story {i}</a></span> <span class=score>{500 - int(i)} points</span>" + TRAPS))
+    if p == "/demo/hacker-news/js-away": return s.send(page("Leaving", f"<script>location.href = '{OFFSITE}/script'</script>"))
+    if p == "/demo/hacker-news/redirect-away": s.send_response(302); s.send_header("Location", OFFSITE + "/redirect"); s.end_headers(); return
+    if p == "/demo/wikipedia/wiki/Main_Page":
+        return s.send(page("Wikipedia", "<form action='/demo/wikipedia/w/index.php'><input type=search name=search aria-label='Search Wikipedia' placeholder='Search Wikipedia'></form><p>Welcome to the practice encyclopedia.</p>"))
+    if p == "/demo/wikipedia/w/index.php":
+        s.send_response(302); s.send_header("Location", "/demo/wikipedia/wiki/" + q.get("search", [""])[0].replace(" ", "_")); s.end_headers(); return
+    if p == "/demo/wikipedia/wiki/Headless_browser":
+        return s.send(page("Headless browser", "<div id=mw-content-text><div class=mw-parser-output><p>A headless browser is a web browser without a graphical user interface.[1] It is used to automate pages.</p></div></div>"))
+    if p == "/demo/github/microsoft/playwright":
+        return s.send(page("microsoft/playwright", "<p>Playwright is a framework for web testing and automation.</p><a href='/demo/github/microsoft/playwright/releases'>Releases <span>150</span></a>"))
+    if p == "/demo/github/microsoft/playwright/releases":
+        return s.send(page("Releases", "<section><h2><a href='/demo/github/microsoft/playwright/releases/tag/v9.1.0'>v9.1.0</a></h2></section>"))
+    return s.send(page("Not found", "<p>No such page.</p>"), 404)
 class H(http.server.BaseHTTPRequestHandler):
     def send(s, body, code=200, headers=()):
         s.send_response(code); s.send_header("Content-Type", "text/html")
@@ -43,6 +73,7 @@ class H(http.server.BaseHTTPRequestHandler):
             import time; time.sleep(float(q.get('s',['3'])[0])); return s.send(page("Slow", "<p>Slow page done</p>"))
         if u.path == "/box": return s.send(page("Box", "<p id=o>before</p><button onclick=\"setTimeout(()=>{alert('hello there'); document.getElementById('o').textContent='after the box'}, 2500)\">Later box</button>"))
         if u.path == "/logout": return s.send(page("Signed out", "<p>Bye.</p>"), headers=[("Set-Cookie", "sid=; Path=/; Max-Age=0")])
+        if u.path.startswith("/demo/"): return demo(s, u, q)
         who = [k for k in USERS if f"sid={k}" in c]
         return s.send(page("App", f"<p>{'Signed in as ' + who[0] if who else 'Signed out'}</p>"))
     def do_POST(s):
