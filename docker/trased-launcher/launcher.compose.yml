@@ -47,8 +47,8 @@ services:
       context: ../..
       dockerfile: docker/trased-browser/Dockerfile
     image: trased-browser:latest
-    entrypoint: ["sleep", "infinity"]
-    command: []
+    entrypoint: ["sleep"]
+    command: ["infinity"]
     restart: unless-stopped
     read_only: true
     cap_drop: [ALL]
