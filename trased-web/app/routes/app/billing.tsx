@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { MetaFunction } from "react-router";
 import { BTN, Meter, PageHeader, Panel, Pill, Problem, Stat, StatGrid, hours } from "~/components/app/ui";
 import { API, call, type Plan } from "~/lib/api";
-import { PLANS } from "~/lib/plans";
+import { CUSTOM, PLANS } from "~/lib/plans";
 import { useApp } from "./shell";
 
 export const meta: MetaFunction = () => [{ title: "Plan and billing: Trased" }, { name: "robots", content: "noindex" }];
@@ -58,7 +58,7 @@ export default function Billing() {
 			</div>
 
 			<h2 className="app-h mt-10 text-sm font-medium">Plans</h2>
-			<div className="mt-3 grid gap-3 md:grid-cols-3">
+			<div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
 				{plans.map((p) => {
 					const current = p.id === plan.id;
 					const copy = PLANS.find((x) => x.id === p.id);
@@ -99,6 +99,21 @@ export default function Billing() {
 						</Panel>
 					);
 				})}
+				<Panel className="flex flex-col p-5">
+					<div className="text-base font-medium">{CUSTOM.name}</div>
+					<div className="mt-3 text-[22px] font-medium leading-7 tracking-tight">{CUSTOM.price}</div>
+					<p className="mt-3 text-sm text-neutral-400">{CUSTOM.lead}</p>
+					<ul className="mt-4 grid gap-1.5 text-sm text-neutral-200">
+						{CUSTOM.lines.slice(0, 2).map((line) => (
+							<li key={line}>{line}</li>
+						))}
+					</ul>
+					<div className="mt-auto pt-5">
+						<a href={CUSTOM.href} className={`${BTN.plain} w-full`}>
+							{CUSTOM.cta}
+						</a>
+					</div>
+				</Panel>
 			</div>
 			<p className="mt-6 text-sm text-neutral-400">
 				Running more than this? Write to{" "}

@@ -1,11 +1,12 @@
 import type { MetaFunction } from "react-router";
 import SitePage, { H2, pageMeta } from "~/components/site-page";
-import { CUSTOM, PLANS } from "~/lib/plans";
+import PricingTable from "~/components/pricing-table";
+import { PLANS } from "~/lib/plans";
 import { SITE } from "~/lib/site";
 
 const TITLE = "Pricing: Trased cloud browsers for AI agents";
-const DESCRIPTION =
-	"Start free with 100 browser minutes a month. Starter is $19 for 100 browser hours, Pro is $79 for 500. You pay for the minutes a browser is open.";
+const [FREE, STARTER, PRO] = PLANS;
+const DESCRIPTION = `Start free with ${FREE.time}. ${STARTER.name} is $${STARTER.price} for ${STARTER.time.replace(" a month", "")}, ${PRO.name} is $${PRO.price} for ${PRO.time.replace(" a month", "")}. You pay for the minutes a browser is open.`;
 
 const FAQ = [
 	[
@@ -55,66 +56,8 @@ export default function Pricing() {
 			title="Start free. Upgrade when your agent gets busy."
 			lead="You pay for the minutes a browser is open. Reading a page or taking a screenshot uses about ten seconds."
 		>
-			<div className="mt-12 grid gap-px overflow-hidden rounded border border-neutral-800 bg-neutral-800 md:grid-cols-2 xl:grid-cols-4">
-				{PLANS.map((p) => (
-					<section key={p.id} aria-labelledby={`plan-${p.id}`} className="flex flex-col bg-black p-7">
-						<h2 id={`plan-${p.id}`} className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-							{p.name}
-						</h2>
-						<p className="mt-4 flex items-baseline gap-2">
-							<span className="text-5xl font-medium tracking-tight">${p.price}</span>
-							<span className="text-sm text-neutral-500">a month</span>
-						</p>
-						<p className="mt-2 text-neutral-400">{p.lead}</p>
-						<ul className="mt-6 mb-8 space-y-3 text-[15px]">
-							{[p.time, p.browsers, "REST API and MCP server", "Screenshots, markdown and raw snapshots"].map((line) => (
-								<li key={line} className="flex gap-3">
-									<span
-										aria-hidden="true"
-										className="mt-[3px] grid h-4 w-4 shrink-0 place-items-center bg-white text-[11px] leading-none font-bold text-black"
-									>
-										✓
-									</span>
-									{line}
-								</li>
-							))}
-						</ul>
-						<a
-							href={p.href}
-							className={`mt-auto inline-flex h-11 items-center justify-center rounded text-sm font-medium hover:opacity-90 ${p.id === "starter" ? "bg-white text-black" : "bg-neutral-900 text-white"}`}
-						>
-							{p.cta}
-						</a>
-					</section>
-				))}
-				<section aria-labelledby="plan-custom" className="flex flex-col bg-black p-7">
-					<h2 id="plan-custom" className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-						{CUSTOM.name}
-					</h2>
-					<p className="mt-4 flex h-12 items-end">
-						<span className="text-3xl font-medium tracking-tight">{CUSTOM.price}</span>
-					</p>
-					<p className="mt-2 text-neutral-400">{CUSTOM.lead}</p>
-					<ul className="mt-6 mb-8 space-y-3 text-[15px]">
-						{CUSTOM.lines.map((line) => (
-							<li key={line} className="flex gap-3">
-								<span
-									aria-hidden="true"
-									className="mt-[3px] grid h-4 w-4 shrink-0 place-items-center border border-neutral-600 text-[11px] leading-none font-bold text-neutral-300"
-								>
-									✓
-								</span>
-								{line}
-							</li>
-						))}
-					</ul>
-					<a
-						href={CUSTOM.href}
-						className="mt-auto inline-flex h-11 items-center justify-center rounded border border-neutral-700 text-sm font-medium text-white hover:opacity-90"
-					>
-						{CUSTOM.cta}
-					</a>
-				</section>
+			<div className="mt-12">
+				<PricingTable />
 			</div>
 
 			<H2 id="questions">Questions</H2>

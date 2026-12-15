@@ -7,6 +7,7 @@ export const PLANS = [
 		lead: "Build and test your integration.",
 		time: "100 browser minutes a month",
 		browsers: "1 browser at a time",
+		extras: ["REST API and MCP server", "Screenshots, markdown, cookie banners handled"],
 		href: "/login",
 		cta: "Start free"
 	},
@@ -17,6 +18,7 @@ export const PLANS = [
 		lead: "For one agent doing real work.",
 		time: "100 browser hours a month",
 		browsers: "2 browsers at a time",
+		extras: ["Everything in Free", "Cancel any time"],
 		href: "/login?plan=starter",
 		cta: "Start with Starter"
 	},
@@ -27,6 +29,7 @@ export const PLANS = [
 		lead: "For agents that run all day.",
 		time: "500 browser hours a month",
 		browsers: "5 browsers at a time",
+		extras: ["Everything in Starter", "Email support from the people who build it"],
 		href: "/login?plan=pro",
 		cta: "Start with Pro"
 	}
