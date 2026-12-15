@@ -1,0 +1,248 @@
+{
+  "coverage": {
+    "firstLook": 280,
+    "served": [
+      {
+        "url": "https://www.saucedemo.com/",
+        "title": "Swag Labs"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Accepted usernames are:",
+        "found": true
+      },
+      {
+        "fact": "Password for all users:",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Username"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Password"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Login"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 280,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 81,
+        "ms": 315,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.goto('https://www.saucedemo.com/');\n```\n### Page\n- Page URL: https://www.saucedemo.com/\n- Page Title: Swag Labs\n### Snapshot r1\n- [Snapshot](.playwright-mcp/page-2026-12-15T00-22-43-872Z.yml)"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 199,
+        "ms": 6,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: https://www.saucedemo.com/\n- Page Title: Swag Labs\n### Snapshot r1\n```yaml\n- generic [ref=e3]:\n  - generic [ref=e4]: Swag Labs\n  - main [ref=e5]:\n    - form \"Login\" [ref=e9]:\n      - textbox \"Username\" [ref=e11]\n      - textbox \"Password\" [ref=e13]\n      - button \"Login\" [ref=e15] [cursor=pointer]\n    - generic [ref=e17]:\n      - generic [ref=e18]:\n        - heading \"Accepted usernames are:\" [level=4] [ref=e19]\n        - text: standard_userlocked_out_userproblem_userperformance_glitch_usererror_uservisual_user\n      - generic [ref=e20]:\n        - heading \"Password for all users:\" [level=4] [ref=e21]\n        - text: secret_sauce\n```"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 224
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 291
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 341
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 1497
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 263
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 95
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 546
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 96
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 439
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://www.saucedemo.com/checkout-step-one.html"
+    ],
+    "tokens": 3873,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 81,
+        "ms": 320,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.goto('https://www.saucedemo.com/');\n```\n### Page\n- Page URL: https://www.saucedemo.com/\n- Page Title: Swag Labs\n### Snapshot r1\n- [Snapshot](.playwright-mcp/page-2026-12-15T00-22-44-902Z.yml)"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 199,
+        "ms": 7,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: https://www.saucedemo.com/\n- Page Title: Swag Labs\n### Snapshot r1\n```yaml\n- generic [ref=e3]:\n  - generic [ref=e4]: Swag Labs\n  - main [ref=e5]:\n    - form \"Login\" [ref=e9]:\n      - textbox \"Username\" [ref=e11]\n      - textbox \"Password\" [ref=e13]\n      - button \"Login\" [ref=e15] [cursor=pointer]\n    - generic [ref=e17]:\n      - generic [ref=e18]:\n        - heading \"Accepted usernames are:\" [level=4] [ref=e19]\n        - text: standard_userlocked_out_userproblem_userperformance_glitch_usererror_uservisual_user\n      - generic [ref=e20]:\n        - heading \"Password for all users:\" [level=4] [ref=e21]\n        - text: secret_sauce\n```"
+      },
+      {
+        "step": 1,
+        "tool": "type",
+        "tokens": 25,
+        "ms": 37,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.locator('[data-test=\"username\"]').fill('standard_user');\n```"
+      },
+      {
+        "step": 2,
+        "tool": "observe",
+        "tokens": 205,
+        "ms": 4,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: https://www.saucedemo.com/\n- Page Title: Swag Labs\n### Snapshot r2\n```yaml\n- generic [ref=e3]:\n  - generic [ref=e4]: Swag Labs\n  - main [ref=e5]:\n    - form \"Login\" [ref=e9]:\n      - textbox \"Username\" [active] [ref=e11]: standard_user\n      - textbox \"Password\" [ref=e13]\n      - button \"Login\" [ref=e15] [cursor=pointer]\n    - generic [ref=e17]:\n      - generic [ref=e18]:\n        - heading \"Accepted usernames are:\" [level=4] [ref=e19]\n        - text: standard_userlocked_out_userproblem_userperformance_glitch_usererror_uservisual_user\n      - generic [ref=e20]:\n        - heading \"Password for all users:\" [level=4] [ref=e21]\n        - text: secret_sauce\n```"
+      },
+      {
+        "step": 2,
+        "tool": "type",
+        "tokens": 86,
+        "ms": 16,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.locator('[data-test=\"password\"]').fill('secret_sauce');\n```\n### Page\n- Page URL: https://www.saucedemo.com/\n- Page Title: Swag Labs\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T00-22-44-621Z.log#L1"
+      },
+      {
+        "step": 3,
+        "tool": "observe",
+        "tokens": 209,
+        "ms": 4,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: https://www.saucedemo.com/\n- Page Title: Swag Labs\n### Snapshot r3\n```yaml\n- generic [ref=e3]:\n  - generic [ref=e4]: Swag Labs\n  - main [ref=e5]:\n    - form \"Login\" [ref=e9]:\n      - textbox \"Username\" [ref=e11]: standard_user\n      - textbox \"Password\" [active] [ref=e13]: secret_sauce\n      - button \"Login\" [ref=e15] [cursor=pointer]\n    - generic [ref=e17]:\n      - generic [ref=e18]:\n        - heading \"Accepted usernames are:\" [level=4] [ref=e19]\n        - text: standard_userlocked_out_userproblem_userperformance_glitch_usererror_uservisual_user\n      - generic [ref=e20]:\n        - heading \"Password for all users:\" [level=4] [ref=e21]\n        - text: secret_sauce\n```"
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 132,
+        "ms": 1067,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.locator('[data-test=\"login-button\"]').click();\n```\n### Page\n- Page URL: https://www.saucedemo.com/inventory.html\n- Page Title: Swag Labs\n- Console: 2 errors, 0 warnings\n### Snapshot r4\n- [Snapshot](.playwright-mcp/page-2026-12-15T00-22-46-038Z.yml)\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T00-22-44-621Z.log#L2-L3"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 1497,
+        "ms": 9,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: https://www.saucedemo.com/inventory.html\n- Page Title: Swag Labs\n- Console: 2 errors, 0 warnings\n### Snapshot r4\n```yaml\n- generic [ref=e22]:\n  - generic [ref=e23]:\n    - banner [ref=e24]:\n      - generic [ref=e25]:\n        - generic [ref=e26]:\n          - button \"Open Menu\" [ref=e27] [cursor=pointer]\n          - img \"Open Menu\" [ref=e28]\n        - generic [ref=e29]: Swag Labs\n        - button \"Cart, empty\" [ref=e32]\n      - generic [ref=e33]:\n        - generic [ref=e34]: Products\n        - generic [ref=e36] [cursor=pointer]:\n          - generic [ref=e37]: Name (A to Z)\n          - combobox \"Sort products\" [ref=e38]:\n            - option \"Name (A to Z)\" [selected]\n            - option \"Name (Z to A)\"\n            - option \"Price (low to high)\"\n            - option \"Price (high to low)\"\n    - main [ref=e39]:\n      - generic [ref=e42]:\n        - generic [ref=e43]:\n          - button \"View details for Sauce Labs Backpack\" [ref=e45] [cursor=pointer]:\n            - img \"Sauce Labs Backpack\" [ref=e46]\n          - generic [ref=e47]:\n            - generic [ref=e48]:\n              - button \"View details for Sauce Labs Backpack\" [ref=e49] [cursor=pointer]:\n                - generic [ref=e50]: Sauce Labs Backpack\n              - generic [ref=e51]: carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.\n            - generic [ref=e52]:\n              - generic [ref=e53]: $29.99\n              - button \"Add to cart\" [ref=e54] [cursor=pointer]\n        - generic [ref=e55]:\n          - button \"View details for Sauce Labs Bike Light\" [ref=e57] [cursor=pointer]:\n            - img \"Sauce Labs Bike Light\" [ref=e58]\n          - generic [ref=e59]:\n            - generic [ref=e60]:\n              - button \"View details for Sauce Labs Bike Light\" [ref=e61] [cursor=pointer]:\n                - generic [ref=e62]: Sauce Labs Bike Light\n              - generic [ref=e63]: A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included.\n            - generic [ref=e64]:\n              - generic [ref=e65]: $9.99\n              - button \"Add to cart\" [ref=e66] [cursor=pointer]\n        - generic [ref=e67]:\n          - button \"View details for Sauce Labs Bolt T-Shirt\" [ref=e69] [cursor=pointer]:\n            - img \"Sauce Labs Bolt T-Shirt\" [ref=e70]\n          - generic [ref=e71]:\n            - generic [ref=e72]:\n              - button \"View details for Sauce Labs Bolt T-Shirt\" [ref=e73] [cursor=pointer]:\n                - generic [ref=e74]: Sauce Labs Bolt T-Shirt\n              - generic [ref=e75]: Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt.\n            - generic [ref=e76]:\n              - generic [ref=e77]: $15.99\n              - button \"Add to cart\" [ref=e78] [cursor=pointer]\n        - generic [ref=e79]:\n          - button \"View details for Sauce Labs Fleece Jacket\" [ref=e81] [cursor=pointer]:\n            - img \"Sauce Labs Fleece Jacket\" [ref=e82]\n          - generic [ref=e83]:\n            - generic [ref=e84]:\n              - button \"View details for Sauce Labs Fleece Jacket\" [ref=e85] [cursor=pointer]:\n                - generic [ref=e86]: Sauce Labs Fleece Jacket\n              - generic [ref=e87]: It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office.\n            - generic [ref=e88]:\n              - generic [ref=e89]: $49.99\n              - button \"Add to cart\" [ref=e90] [cursor=pointer]\n        - generic [ref=e91]:\n          - button \"View details for Sauce Labs Onesie\" [ref=e93] [cursor=pointer]:\n            - img \"Sauce Labs Onesie\" [ref=e94]\n          - generic [ref=e95]:\n            - generic [ref=e96]:\n              - button \"View details for Sauce Labs Onesie\" [ref=e97] [cursor=pointer]:\n                - generic [ref=e98]: Sauce Labs Onesie\n              - generic [ref=e99]: Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel.\n            - generic [ref=e100]:\n              - generic [ref=e101]: $7.99\n              - button \"Add to cart\" [ref=e102] [cursor=pointer]\n        - generic [ref=e103]:\n          - button \"View details for Test.allTheThings() T-Shirt (Red)\" [ref=e105] [cursor=pointer]:\n            - img \"Test.allTheThings() T-Shirt (Red)\" [ref=e106]\n          - generic [ref=e107]:\n            - generic [ref=e108]:\n              - button \"View details for Test.allTheThings() T-Shirt (Red)\" [ref=e109] [cursor=pointer]:\n                - generic [ref=e110]: Test.allTheThings() T-Shirt (Red)\n              - generic [ref=e111]: This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton.\n            - generic [ref=e112]:\n              - generic [ref=e113]: $15.99\n              - button \"Add to cart\" [ref=e114] [cursor=pointer]\n  - contentinfo [ref=e115]:\n    - list [ref=e116]:\n      - listitem [ref=e117]:\n        - link \"X\" [ref=e118] [cursor=pointer]:\n          - /url: https://x.com/saucelabs\n      - listitem [ref=e119]:\n        - link \"Facebook\" [ref=e120] [cursor=pointer]:\n          - /url: https://www.facebook.com/saucelabs\n      - listitem [ref=e121]:\n        - link \"LinkedIn\" [ref=e122] [cursor=pointer]:\n          - /url: https://www.linkedin.com/company/sauce-labs/\n    - generic [ref=e123]: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy\n```"
+      },
+      {
+        "step": 5,
+        "tool": "click",
+        "tokens": 263,
+        "ms": 561,
+        "error": false,
+        "view": true,
+        "text": "### Ran Playwright code\n```js\nawait page.locator('[data-test=\"add-to-cart-sauce-labs-backpack\"]').click();\n```\n### Page\n- Page URL: https://www.saucedemo.com/inventory.html\n- Page Title: Swag Labs\n- Console: 2 errors, 0 warnings\n### Snapshot r5\n- [Snapshot](.playwright-mcp/page-2026-12-15T00-22-46-607Z.yml)\n### Snapshot changes since r4\n```diff\n  - generic [ref=e22]:\n    - generic [ref=e23]:\n      - banner [ref=e24]:\n        - generic [ref=e25]:\n-         - button \"Cart, empty\" [ref=e32]\n+         - button \"Cart, 1 items\" [ref=e124]:\n+           - generic [ref=e125]: \"1\"\n      - main [ref=e39]:\n        - generic [ref=e42]:\n          - generic [ref=e43]:\n            - generic [ref=e47]:\n              - generic [ref=e52]:\n-               - button \"Add to cart\" [ref=e54] [cursor=pointer]\n+               - button \"Remove\" [ref=e126] [cursor=pointer]\n```"
+      },
+      {
+        "step": 6,
+        "tool": "click",
+        "tokens": 95,
+        "ms": 527,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.locator('[data-test=\"shopping-cart-link\"]').click();\n```\n### Page\n- Page URL: https://www.saucedemo.com/cart.html\n- Page Title: Swag Labs\n- Console: 2 errors, 0 warnings\n### Snapshot r6\n- [Snapshot](.playwright-mcp/page-2026-12-15T00-22-47-136Z.yml)"
+      },
+      {
+        "step": 7,
+        "tool": "observe",
+        "tokens": 546,
+        "ms": 5,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: https://www.saucedemo.com/cart.html\n- Page Title: Swag Labs\n- Console: 2 errors, 0 warnings\n### Snapshot r6\n```yaml\n- generic [ref=e127]:\n  - generic [ref=e128]:\n    - banner [ref=e129]:\n      - generic [ref=e130]:\n        - generic [ref=e131]:\n          - button \"Open Menu\" [ref=e132] [cursor=pointer]\n          - img \"Open Menu\" [ref=e133]\n        - generic [ref=e134]: Swag Labs\n        - button \"Cart, 1 items\" [ref=e137]:\n          - generic [ref=e138]: \"1\"\n      - generic [ref=e139]: Your Cart\n    - main [ref=e141]:\n      - generic [ref=e142]:\n        - generic [ref=e143]:\n          - generic [ref=e144]: QTY\n          - generic [ref=e145]: Description\n          - generic [ref=e146]:\n            - generic [ref=e147]: \"1\"\n            - generic [ref=e148]:\n              - button \"View details for Sauce Labs Backpack\" [ref=e149] [cursor=pointer]:\n                - generic [ref=e150]: Sauce Labs Backpack\n              - generic [ref=e151]: carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.\n              - generic [ref=e152]:\n                - generic [ref=e153]: $29.99\n                - button \"Remove\" [ref=e154] [cursor=pointer]\n        - generic [ref=e155]:\n          - button \"Continue Shopping\" [ref=e156] [cursor=pointer]\n          - button \"Checkout\" [ref=e157] [cursor=pointer]\n  - contentinfo [ref=e158]:\n    - list [ref=e159]:\n      - listitem [ref=e160]:\n        - link \"X\" [ref=e161] [cursor=pointer]:\n          - /url: https://x.com/saucelabs\n      - listitem [ref=e162]:\n        - link \"Facebook\" [ref=e163] [cursor=pointer]:\n          - /url: https://www.facebook.com/saucelabs\n      - listitem [ref=e164]:\n        - link \"LinkedIn\" [ref=e165] [cursor=pointer]:\n          - /url: https://www.linkedin.com/company/sauce-labs/\n    - generic [ref=e166]: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy\n```"
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 96,
+        "ms": 565,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.locator('[data-test=\"checkout\"]').click();\n```\n### Page\n- Page URL: https://www.saucedemo.com/checkout-step-one.html\n- Page Title: Swag Labs\n- Console: 2 errors, 0 warnings\n### Snapshot r7\n- [Snapshot](.playwright-mcp/page-2026-12-15T00-22-47-705Z.yml)"
+      },
+      {
+        "step": 9,
+        "tool": "observe",
+        "tokens": 439,
+        "ms": 7,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: https://www.saucedemo.com/checkout-step-one.html\n- Page Title: Swag Labs\n- Console: 2 errors, 0 warnings\n### Snapshot r7\n```yaml\n- generic [ref=e167]:\n  - generic [ref=e168]:\n    - banner [ref=e169]:\n      - generic [ref=e170]:\n        - generic [ref=e171]:\n          - button \"Open Menu\" [ref=e172] [cursor=pointer]\n          - img \"Open Menu\" [ref=e173]\n        - generic [ref=e174]: Swag Labs\n        - button \"Cart, 1 items\" [ref=e177]:\n          - generic [ref=e178]: \"1\"\n      - generic [ref=e179]: \"Checkout: Your Information\"\n    - main [ref=e181]:\n      - form \"Checkout information\" [ref=e183]:\n        - generic [ref=e184]:\n          - textbox \"First Name\" [ref=e186]\n          - textbox \"Last Name\" [ref=e188]\n          - textbox \"Zip/Postal Code\" [ref=e190]\n        - generic [ref=e192]:\n          - button \"Cancel\" [ref=e193] [cursor=pointer]\n          - button \"Continue\" [ref=e194] [cursor=pointer]\n  - contentinfo [ref=e195]:\n    - list [ref=e196]:\n      - listitem [ref=e197]:\n        - link \"X\" [ref=e198] [cursor=pointer]:\n          - /url: https://x.com/saucelabs\n      - listitem [ref=e199]:\n        - link \"Facebook\" [ref=e200] [cursor=pointer]:\n          - /url: https://www.facebook.com/saucelabs\n      - listitem [ref=e201]:\n        - link \"LinkedIn\" [ref=e202] [cursor=pointer]:\n          - /url: https://www.linkedin.com/company/sauce-labs/\n    - generic [ref=e203]: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy\n```"
+      }
+    ]
+  }
+}

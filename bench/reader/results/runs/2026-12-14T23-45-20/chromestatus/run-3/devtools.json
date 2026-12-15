@@ -1,0 +1,452 @@
+{
+  "coverage": {
+    "firstLook": 74,
+    "served": [
+      {
+        "url": "https://chromestatus.com/features",
+        "title": "Chrome Platform Status"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Chrome Platform Status",
+        "found": true
+      },
+      {
+        "fact": "Features",
+        "found": true
+      },
+      {
+        "fact": "Restrict CSS url() referrer-policy() modifier by the base",
+        "found": false
+      },
+      {
+        "fact": "SVG: <mpath> can reference basic shapes",
+        "found": false
+      },
+      {
+        "fact": "Dedicated workers in shared workers",
+        "found": false
+      },
+      {
+        "fact": "Updated Voice Search UI on Chrome for Android",
+        "found": false
+      },
+      {
+        "fact": "Make timeline names global by default",
+        "found": false
+      },
+      {
+        "fact": "Change default install state of site permissions for",
+        "found": false
+      },
+      {
+        "fact": "Agentic extensions for WebDriver BiDi",
+        "found": false
+      },
+      {
+        "fact": "WebRTC Encoded Transform: generateKeyFrame",
+        "found": false
+      },
+      {
+        "fact": "WebAppLaunch: user activation on focus-existing launch delivery",
+        "found": false
+      },
+      {
+        "fact": "CSS prefers-bold-text media query",
+        "found": false
+      },
+      {
+        "fact": "The `::interest-button` pseudo element",
+        "found": false
+      },
+      {
+        "fact": "Mute media and defer media events in skipped",
+        "found": false
+      },
+      {
+        "fact": "Support WebHID in Extension Service Workers on Android",
+        "found": false
+      },
+      {
+        "fact": "Opening links in a split tab",
+        "found": false
+      },
+      {
+        "fact": "WebTransport anticipated concurrent incoming streams",
+        "found": false
+      },
+      {
+        "fact": "Expose ProgressEvent in service workers",
+        "found": false
+      },
+      {
+        "fact": "object-fit and object-position apply to SVG documents in",
+        "found": false
+      },
+      {
+        "fact": "Host and screenshot restrictions for chrome.debugger API",
+        "found": false
+      },
+      {
+        "fact": "Ask-before-HTTP warning on by default",
+        "found": false
+      },
+      {
+        "fact": "Background layer count independence",
+        "found": false
+      },
+      {
+        "fact": "Restrict CSS url() referrer-policy() modifier by",
+        "found": false
+      },
+      {
+        "fact": "Navigation URLs for web notifications",
+        "found": false
+      },
+      {
+        "fact": "Change default install state of site",
+        "found": false
+      },
+      {
+        "fact": "PaymentHandlerAppError interface",
+        "found": false
+      },
+      {
+        "fact": "Custom Highlight API Extensions",
+        "found": false
+      },
+      {
+        "fact": "Mute media and defer media events",
+        "found": false
+      },
+      {
+        "fact": "Wasm Wide Arithmetic",
+        "found": false
+      },
+      {
+        "fact": "Focusable interface and sequential focus navigation",
+        "found": false
+      },
+      {
+        "fact": "WebGPU: Texture Compression Unaligned",
+        "found": false
+      },
+      {
+        "fact": "Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget",
+        "found": false
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Chrome Platform Status"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Shipping 2026"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "JS/HTML"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "hint": "https://chromestatus.com/features?start=100"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "SVG: <mpath> can reference basic shapes"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Deprecate and Remove RTCError.httpRequestStatusCode"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Global Privacy Control in Chrome"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Image Preview for HTML Images"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Implement CSS random-item() function"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Agentic extensions for WebDriver BiDi"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Long Animation Frames: PerformanceScriptTiming.stackTrace"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "WebAppLaunch: user activation on focus-existing launch"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "SharedWorkerConnectEventEmptyStringData"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Custom Highlight API Extensions"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "AV2 Decoder"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "document.advanceFocus() and beforefocus"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "WebTransport connection statistics"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Responsive Image Fine-Tuning Knobs"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Opening links in a split tab"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Decisions API"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "WebTransportWriter: atomic writes and reliable stream"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Ship anchor-visible and anchor-valid, and deprecate"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Capability Elements Icon-only mode"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Compression dictionary transport Updates"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Host and screenshot restrictions for chrome.debugger"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Avoid caching module failures"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "scroll-snap-stop: before"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "WebTransport reliability attributes"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "hint": "https://chromestatus.com/features?start=200"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "100"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Restrict CSS url() referrer-policy() modifier by"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Navigation URLs for web notifications"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Change default install state of site"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "PaymentHandlerAppError interface"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Custom Highlight API Extensions"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Mute media and defer media events"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Wasm Wide Arithmetic"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Focusable interface and sequential focus navigation"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "WebGPU: Texture Compression Unaligned"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget"
+        },
+        "found": false
+      }
+    ],
+    "tokens": 74,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 30,
+        "ms": 720,
+        "error": false,
+        "view": false,
+        "text": "Successfully navigated to https://chromestatus.com/features.\n## Pages\n1: Chrome Platform Status (https://chromestatus.com/features) [selected]"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 44,
+        "ms": 10,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Chrome Platform Status\" url=\"https://chromestatus.com/features\"\n  uid=1_1 link url=\"https://chromestatus.com/features#\"\n"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": false,
+        "note": "",
+        "tokens": 690
+      }
+    ],
+    "success": false,
+    "finalUrls": [
+      "https://chromestatus.com/features"
+    ],
+    "tokens": 720,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 30,
+        "ms": 706,
+        "error": false,
+        "view": false,
+        "text": "Successfully navigated to https://chromestatus.com/features.\n## Pages\n1: Chrome Platform Status (https://chromestatus.com/features) [selected]"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 44,
+        "ms": 10,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Chrome Platform Status\" url=\"https://chromestatus.com/features\"\n  uid=1_1 link url=\"https://chromestatus.com/features#\"\n"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 646,
+        "ms": 60,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Chrome Platform Status\" url=\"https://chromestatus.com/features\"\n  uid=2_0 banner\n    uid=2_1 button\n    uid=2_2 complementary\n      uid=2_3 link \"Chrome Platform Status\" url=\"https://chromestatus.com/roadmap\"\n        uid=2_4 heading \"Chrome Platform Status\" level=\"1\"\n    uid=2_5 navigation\n      uid=2_6 button \"Sign in with Google. Opens in new tab\"\n      uid=2_7 Iframe \"Sign in with Google Button\"\n        uid=2_8 RootWebArea url=\"about:blank\"\n  uid=2_9 navigation\n    uid=2_10 dialog \"Menu\" modal\n      uid=2_11 link \"Roadmap\" url=\"https://chromestatus.com/roadmap\"\n      uid=2_13 link \"Release notes\" url=\"https://chromestatus.com/release-notes\"\n      uid=2_15 link \"All features\" url=\"https://chromestatus.com/features\"\n      uid=2_17 link \"Shipping 2026\" url=\"https://chromestatus.com/features?q=shipping_year:2026\"\n      uid=2_19 link \"Shipping 2027\" url=\"https://chromestatus.com/features?q=shipping_year:2027\"\n      uid=2_21 \"Stats\"\n      uid=2_22 link \"CSS\" url=\"https://chromestatus.com/metrics/css/popularity\"\n      uid=2_24 link \"CSS Animation\" url=\"https://chromestatus.com/metrics/css/animated\"\n      uid=2_26 link \"JS/HTML\" url=\"https://chromestatus.com/metrics/feature/popularity\"\n      uid=2_28 link \"Web Features\" url=\"https://chromestatus.com/metrics/webfeature/popularity\"\n      uid=2_30 \"Reports\"\n      uid=2_31 link \"Spec Mentors\" url=\"https://chromestatus.com/reports/spec_mentors\"\n      uid=2_33 link \"External Reviews\" url=\"https://chromestatus.com/reports/external_reviews\"\n  uid=2_35 heading \"Features\" level=\"2\"\n  uid=2_36 button\n  uid=2_37 textbox\n  uid=2_38 button\n  uid=2_39 contentinfo\n    uid=2_40 link \"Help\" url=\"https://github.com/GoogleChrome/chromium-dashboard/wiki/\"\n    uid=2_42 \" \"\n    uid=2_43 link \"Discuss\" url=\"https://groups.google.com/a/chromium.org/forum/#!newtopic/blink-dev\"\n    uid=2_45 \" \"\n    uid=2_46 link \"File an issue\" url=\"https://github.com/GoogleChrome/chromium-dashboard/issues\"\n    uid=2_48 \" \"\n    uid=2_49 link \"Privacy\" url=\"https://policies.google.com/privacy\"\n  uid=1_1 link url=\"https://chromestatus.com/features#\"\n"
+      }
+    ]
+  }
+}

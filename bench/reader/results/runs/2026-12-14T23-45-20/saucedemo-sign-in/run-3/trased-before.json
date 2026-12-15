@@ -1,0 +1,190 @@
+{
+  "coverage": {
+    "firstLook": 103,
+    "served": [
+      {
+        "url": "https://www.saucedemo.com/",
+        "title": "Swag Labs"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Accepted usernames are:",
+        "found": true
+      },
+      {
+        "fact": "Password for all users:",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Username"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Password"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Login"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 103,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 103,
+        "ms": 527,
+        "error": false,
+        "view": true,
+        "text": "session_id: oVSvuZ6r4xZ7Dz6x\nurl: https://www.saucedemo.com/\ntitle: Swag Labs\n\n  text \"Swag Labs\"\n[9] textbox \"Username\"\n[10] textbox \"Password\"\n[4] button \"Login\"\n  heading \"Accepted usernames are:\"\n  text \"standard_user locked_out_user problem_user performance_glitch_user error_user visual_user\"\n  heading \"Password for all users:\"\n  text \"secret_sauce\""
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 514
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 514
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 190
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 158
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://www.saucedemo.com/checkout-step-one.html",
+      "about:blank"
+    ],
+    "tokens": 1481,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 101,
+        "ms": 463,
+        "error": false,
+        "view": true,
+        "text": "session_id: uQXUv7HheyQU6COu\nurl: https://www.saucedemo.com/\ntitle: Swag Labs\n\n  text \"Swag Labs\"\n[9] textbox \"Username\"\n[10] textbox \"Password\"\n[6] button \"Login\"\n  heading \"Accepted usernames are:\"\n  text \"standard_user locked_out_user problem_user performance_glitch_user error_user visual_user\"\n  heading \"Password for all users:\"\n  text \"secret_sauce\""
+      },
+      {
+        "step": 1,
+        "tool": "type",
+        "tokens": 2,
+        "ms": 12,
+        "error": false,
+        "view": true,
+        "text": "Typed."
+      },
+      {
+        "step": 2,
+        "tool": "type",
+        "tokens": 2,
+        "ms": 9,
+        "error": false,
+        "view": true,
+        "text": "Typed."
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 514,
+        "ms": 15307,
+        "error": false,
+        "view": true,
+        "text": "session_id: uQXUv7HheyQU6COu\nurl: https://www.saucedemo.com/inventory.html\ntitle: Swag Labs\n\n[68] button \"Open Menu\"\n  image \"Open Menu\"\n  text \"Swag Labs\"\n[87] button \"Cart, empty\"\n  text \"Products Name (A to Z)\"\n[106] combobox \"Sort products\" value=\"Name (A to Z)\"\n[117] button \"View details for Sauce Labs Backpack\"\n  image \"Sauce Labs Backpack\"\n[119] button \"View details for Sauce Labs Backpack\"\n  text \"carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromis…\"\n  text \"29.99\"\n[122] button \"Add to cart\"\n[128] button \"View details for Sauce Labs Bike Light\"\n  image \"Sauce Labs Bike Light\"\n[130] button \"View details for Sauce Labs Bike Light\"\n  text \"A red light isn't the desired state in testing but it sure helps when riding you…\"\n  text \"9.99\"\n[133] button \"Add to cart\"\n[139] button \"View details for Sauce Labs Bolt T-Shirt\"\n  image \"Sauce Labs Bolt T-Shirt\"\n[141] button \"View details for Sauce Labs Bolt T-Shirt\"\n  text \"Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Ap…\"\n  text \"15.99\"\n[144] button \"Add to cart\"\n[150] button \"View details for Sauce Labs Fleece Jacket\"\n  image \"Sauce Labs Fleece Jacket\"\n[152] button \"View details for Sauce Labs Fleece Jacket\"\n  text \"It's not every day that you come across a midweight quarter-zip fleece jacket ca…\"\n  text \"49.99\"\n[155] button \"Add to cart\"\n[161] button \"View details for Sauce Labs Onesie\"\n  image \"Sauce Labs Onesie\"\n[163] button \"View details for Sauce Labs Onesie\"\n  text \"Rib snap infant onesie for the junior automation engineer in development. Reinfo…\"\n[172] button \"View details for Test.allTheThings() T-Shirt (Red)\"\n  image \"Test.allTheThings() T-Shirt (Red)\"\n[174] button \"View details for Test.allTheThings() T-Shirt (Red)\"\n  text \"This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keybo…\""
+      },
+      {
+        "step": 5,
+        "tool": "click",
+        "tokens": 514,
+        "ms": 444,
+        "error": false,
+        "view": true,
+        "text": "session_id: uQXUv7HheyQU6COu\nurl: https://www.saucedemo.com/inventory.html\ntitle: Swag Labs\n\n[68] button \"Open Menu\"\n  image \"Open Menu\"\n  text \"Swag Labs\"\n[87] button \"Cart, 1 items\"\n  text \"Products Name (A to Z)\"\n[106] combobox \"Sort products\" value=\"Name (A to Z)\"\n[117] button \"View details for Sauce Labs Backpack\"\n  image \"Sauce Labs Backpack\"\n[119] button \"View details for Sauce Labs Backpack\"\n  text \"carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromis…\"\n  text \"29.99\"\n[267] button \"Remove\"\n[128] button \"View details for Sauce Labs Bike Light\"\n  image \"Sauce Labs Bike Light\"\n[130] button \"View details for Sauce Labs Bike Light\"\n  text \"A red light isn't the desired state in testing but it sure helps when riding you…\"\n  text \"9.99\"\n[133] button \"Add to cart\"\n[139] button \"View details for Sauce Labs Bolt T-Shirt\"\n  image \"Sauce Labs Bolt T-Shirt\"\n[141] button \"View details for Sauce Labs Bolt T-Shirt\"\n  text \"Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Ap…\"\n  text \"15.99\"\n[144] button \"Add to cart\"\n[150] button \"View details for Sauce Labs Fleece Jacket\"\n  image \"Sauce Labs Fleece Jacket\"\n[152] button \"View details for Sauce Labs Fleece Jacket\"\n  text \"It's not every day that you come across a midweight quarter-zip fleece jacket ca…\"\n  text \"49.99\"\n[155] button \"Add to cart\"\n[161] button \"View details for Sauce Labs Onesie\"\n  image \"Sauce Labs Onesie\"\n[163] button \"View details for Sauce Labs Onesie\"\n  text \"Rib snap infant onesie for the junior automation engineer in development. Reinfo…\"\n[172] button \"View details for Test.allTheThings() T-Shirt (Red)\"\n  image \"Test.allTheThings() T-Shirt (Red)\"\n[174] button \"View details for Test.allTheThings() T-Shirt (Red)\"\n  text \"This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keybo…\""
+      },
+      {
+        "step": 6,
+        "tool": "click",
+        "tokens": 190,
+        "ms": 15277,
+        "error": false,
+        "view": true,
+        "text": "session_id: uQXUv7HheyQU6COu\nurl: https://www.saucedemo.com/cart.html\ntitle: Swag Labs\n\n[269] button \"Open Menu\"\n  image \"Open Menu\"\n  text \"Swag Labs\"\n[289] button \"Cart, 1 items\"\n  text \"Your Cart\"\n  text \"QTY Description\"\n  text \"1\"\n[299] button \"View details for Sauce Labs Backpack\"\n  text \"carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromis…\"\n  text \"29.99\"\n[298] button \"Remove\"\n[308] button \"Continue Shopping\"\n[309] button \"Checkout\"\n[315] link \"X\"\n[316] link \"Facebook\"\n[317] link \"LinkedIn\"\n  text \"2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy\""
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 158,
+        "ms": 15310,
+        "error": false,
+        "view": true,
+        "text": "session_id: uQXUv7HheyQU6COu\nurl: https://www.saucedemo.com/checkout-step-one.html\ntitle: Swag Labs\n\n[364] button \"Open Menu\"\n  image \"Open Menu\"\n  text \"Swag Labs\"\n[384] button \"Cart, 1 items\"\n  text \"Checkout: Your Information\"\n[391] textbox \"First Name\"\n[392] textbox \"Last Name\"\n[393] textbox \"Zip/Postal Code\"\n[399] button \"Cancel\"\n[400] button \"Continue\"\n[407] link \"X\"\n[408] link \"Facebook\"\n[409] link \"LinkedIn\"\n  text \"2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy\""
+      }
+    ]
+  }
+}

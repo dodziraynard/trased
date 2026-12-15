@@ -1,0 +1,316 @@
+{
+  "coverage": {
+    "firstLook": 322,
+    "served": [
+      {
+        "url": "https://www.youtube.com/results?search_query=lofi+beats",
+        "title": "lofi beats - YouTube"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Lo-Fi Beats",
+        "found": true
+      },
+      {
+        "fact": "Shorts",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "All"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Go to channel Lofi Zen"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Sutton – Lunch Break | Noji"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Go to channel chill chill journal"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "synthwave radio 🌌 beats to chill/game"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Lofi Beats to Get Things Done"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 3350,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 322,
+        "ms": 5843,
+        "error": false,
+        "view": true,
+        "text": "session_id: FJBYW0SdDgV08sbP\nurl: https://www.youtube.com/results?search_query=lofi+beats\ntitle: lofi beats - YouTube\nnote: A cookie banner was accepted for you (\"Accept all\").\n[1 button Guide (focused)] [2 YouTube Home] GB\n[4 combobox Search = \"lofi beats\"] [5 button Clear search query] [6 button Search] [7 button Search with your voice]\n[8 button Settings] [9 Sign in]\n[10 Home]\n[11 Shorts]\n[12 Subscriptions]\n[13 You]\n[14 tab All (selected)] [15 tab Shorts] [16 tab Unwatched] [17 tab Videos] [18 tab Recently uploaded] [19 tab Live]\n[20 button Search filters]\n[21 Party Anthems All Night]\n[22 Packed dancefloors, live medleys & party anthems. Make your Christmas party unfo…]\n[23] Sponsored [24] The Feel Harmonic\n[25 button My Ad Center]\n[26 Lo-Fi Beats @WRLDMusic • 7.41K subscribers 1 video] [27 Lo-Fi Beats] [28 Lo-Fi Beats]\n[29] @WRLDMusic 7.41K subscribers 1 video\n[30 button Subscribe to Lo-Fi Beats.] [31 View Channel] [32 Mix] [33 YouTube Music]\n[35 button More actions]\n[38 button More actions]\n[41 button More actions]\n[66 button Next]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 274,
+        "ms": 662,
+        "error": false,
+        "view": true,
+        "text": "[1 button Guide (focused)] [2 YouTube Home] GB\n[34 Mix - Lo-Fi Beats]\nYouTube Playlist\n[36 Light at the end of the tunnel 3 minutes, 46 seconds]\n[37 D.I.O.D.O - Topic] 91K\n[39 just with my guitar 3 minutes, 18 seconds]\n[40 D.I.O.D.O - Topic] 4.4M\n[42 total relax 3 minutes, 28 seconds]\n[43 D.I.O.D.O - Topic]\n[67] [68 cozy winter music ❄️ lofi beats to study / relax to 1 hour, 5 minutes]\n[69 button Action menu]\n69K 9h ago\n[70 Go to channel Lofi Girl]\n[71 Lofi Girl] [72 Official Artist Channel]\n[73] High up in Lofi Girl's treehouse, snow has covered every branch and rooftop. Bundled in a thick scarf with a steaming mug ...\n[74] (image: New)\n[75 Adobe Photoshop]\n[76 Designer Marina May gives her feed a visual refresh with Photoshop.]\n[77 button Adobe Creative Cloud Media] [78] Sponsored [79] Adobe Creative Cloud\n[80 button My Ad Center]\n[81 Watch] [82 Learn more]\n[85 button Action menu]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 289,
+        "ms": 668,
+        "error": false,
+        "view": true,
+        "text": "[1 button Guide (focused)] [2 YouTube Home] GB\n[83] [84 Best of lofi hip hop 2021 ✨ (beats to relax/study to) 6 hours, 10 minutes]\n59M 4y ago\n[86 Go to channel Lofi Girl]\n[87 Lofi Girl] [88 Official Artist Channel]\n[89] Listen on Spotify, Apple music and more → https://fanlink.tv/BestofLofi2021 The new Lofi Girl compilation “Best of 2021” is out now ...\n[90] (image: 1 product)\n[91] [92 lofi hip hop radio 📚 beats to relax/study to]\n[93 button Action menu]\n12K watching\n[94 Go to channel Lofi Girl]\n[95 Lofi Girl] [96 Official Artist Channel]\n[97] Holiday season is approaching 2026 Christmas playlist available now: https://lnk.to/Christmas_lofi02 | Listen on Spotify, ...\n[98] (image: LIVE) [99] (image: 23 products)\n[100 Entropia Universe | Virtual Economic Sandbox MMO]\n[101 Entropia Universe is a real cash economy MMO created in 2003. Download Today!]\n[102 button Entropia Universe] [103] Sponsored [104] Entropia Universe\n[105 button My Ad Center]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 226,
+        "ms": 662,
+        "error": false,
+        "view": true,
+        "text": "[1 button Guide (focused)] [2 YouTube Home] GB\n[91]\n[106 Watch] [107 Visit site]\n[108] [109 Lofi Zen - Lofi Beats from a Hidden Market Alley near Shikara | For Study, Sleep…] [110 button Action menu]\n188K 5mo ago\n[111 Go to channel Lofi Zen]\n[112 Lofi Zen]\n[113] Just beyond the endless glow of a towering futuristic metropolis lies a peaceful alley filled with cozy shops, warm lanterns, and ...\n[114] (image: 4K)\n[115] [116 Bedtime Lofi 💤 8 hours of relaxing beats to sleep to 8 hours]\n[117 button Action menu]\n8.8M 1y ago\n[118 Go to channel Lofi Girl]\n[119 Lofi Girl] [120 Official Artist Channel]\n[121] Time to catch some z's with our brand-new 8hr sleep mix, perfect to help you unwind and guide you into deep sleep | Listen ...\n[122] (image: 6 products)\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 283,
+        "ms": 676,
+        "error": false,
+        "view": true,
+        "text": "[1 button Guide (focused)] [2 YouTube Home] GB\n[115] [118 Go to channel Lofi Girl]\n[123] [124 Chill Lofi Mix (chill lo-fi hip hop beats) 1 hour, 44 minutes]\n[125 button Action menu]\n35M 4y ago\n[126 Go to channel Settle]\n[127 Settle]\n[128] YouTube Playlists: http://listen.settle.fm/youtube Listen on Spotify, Apple Music & more: https://listen.settle.fm/playlists Tracklist ...\n[129] (image: 4K)\n53 chapters\n[130 button Sutton – Lunch Break | Noji – Exhale | home grown – out of office | Hazue – Bloo…] [131 button More]\n[132] [133 Chill Lofi Beats Mix (chill lo-fi hip hop beats/Study & Relax Music) Vol. 32 1 h…] [134 button Action menu]\n6.3M 2y ago\n[135 Go to channel Art Is Sound]\n[136 Art Is Sound]\n[137] lofimusic #chill #lofi #lofihiphop # Chill Lofi Beats [chill lo-fi hip hop beats] Chill Drive - Lofi hip hop mix - Stress Relief, Relaxing ...\n[138] (image: 4K)\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 277,
+        "ms": 651,
+        "error": false,
+        "view": true,
+        "text": "[1 button Guide (focused)] [2 YouTube Home] GB\n[132] [137]\n[139] [140 Warm Lofi Coffee ☕ Let the City Fade Behind You 🌆 Lofi Beats for Work / Study / …] [141 button Action menu]\n116K Streamed 1mo ago\n[142 Go to channel W I N D]\n[143 W I N D]\n[144] W I N D: https://open.spotify.com/playlist/42osoxBtcCiqNFv0lXTKKC Warm Lofi Coffee ☕ Let the City Fade Behind You Lofi\n[145] [146 90's Chill Lofi ☕️ Study Music Lofi Rain Chillhop Beats ☔️ Lofi Rain Playlist 11…] [147 button Action menu]\n33M Streamed 2y ago\n[148 Go to channel The Japanese Town]\n[149 The Japanese Town]\n[150] The Japanese Town is dedicated for lofi beats & lofi rain music. We present relaxing rain Atmosphere and lofi ambience which is ...\n[151] (image: 4K)\n[152] [153 Why the rush? - lo-fi beats for work/study / cat jazz 3 hours, 31 minutes]\n[154 button Action menu]\n6.5M 1y ago\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 300,
+        "ms": 672,
+        "error": false,
+        "view": true,
+        "text": "[1 button Guide (focused)] [2 YouTube Home] GB\n[145]\n[155 Go to channel chill chill journal]\n[156 chill chill journal] [157 Official Artist Channel]\n[158] jazzhop #chillhop #citypop #rainlofi #lofirain #studymusic #studywithme #lofi #lofihiphop # lofibeats #beatstostudy #chillmusic ...\n[159 button Peace Moves Without Pressure | Quiet Moments Heal Best | Stillness Makes Room Fo…] [160 button More]\n[161] [162 chill music for work 💼 lofi beats to stay productive 10 hours]\n[163 button Action menu]\n1.4M 7mo ago\n[164 Go to channel Lofi Girl]\n[165 Lofi Girl] [166 Official Artist Channel]\n[167] Step behind the bookshelves and into a hidden corner of the library. Here, the soft turning of pages and the gentle purrs of Lofi Cat ...\n[168] (image: 9 products)\n[169] [170 synthwave radio 🌌 beats to chill/game to]\n[171 button Action menu]\n1.6K watching\n[172 Go to channel Lofi Girl]\n[173 Lofi Girl] [174 Official Artist Channel]\n[175] Listen on Spotify, Apple music and more → https://fanlink.tv/ChillSynthwave | Subscribe to this channel for more synthwave ...\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 275,
+        "ms": 675,
+        "error": false,
+        "view": true,
+        "text": "[1 button Guide (focused)] [2 YouTube Home] GB\n[176] (image: LIVE) [177] (image: 23 products)\n[178] [179 1 A.M Study Session 📚 (lofi hip hop) 1 hour, 1 minute]\n[180 button Action menu]\n139M 7y ago\n[181 Go to channel Lofi Girl]\n[182 Lofi Girl] [183 Official Artist Channel]\n[184] Listen on Spotify, Apple music and more → https://fanlink.tv/lofigirl-music | Create your lofi avatar now ...\n[185] (image: 3 products)\n28 chapters\n[186 button Intro | WYS - Snowman | Fatb - Cotton Cloud | rook1e x tender spring - the place…] [187 button More]\n[188] [189 Upbeat Lofi Mix ⚡️ Beats to Boost Your Energy & Focus 4 hours, 27 minutes]\n[190 button Action menu]\n1.8M 1y ago\n[191 Go to channel Lofi Shop 24h]\n[192 Lofi Shop 24h]\n[193] Upbeat Lofi Mix ⚡️ Beats to Boost Your Energy & Focus Kickstart your day with the Lofi Morning Boost ☀️. This is your daily ...\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 281,
+        "ms": 664,
+        "error": false,
+        "view": true,
+        "text": "[1 button Guide (focused)] [2 YouTube Home] GB\n[188] [193] Upbeat Lofi Mix ⚡️ Beats to Boost Your Energy & Focus Kickstart your day with the Lofi Morning Boost ☀️. This is your daily ...\n[194] [195 Ｎｉｇｈｔ Ｄｒｉｖｅ ~ lofi hip hop mix ~ beats to chill / drive to 24 hours] [196 button Action menu]\n6.6M 4y ago\n[197 Go to channel Mimi Lofi Chill]\n[198 Mimi Lofi Chill]\n[199] Listen to PUEBLO VISTA // ⟪ pvmm ⟫ → https://pvmm.ffm.to/lofivibes → https://pvmm.ffm.to/chillbeats ...\n[200] [201 90's Chill Lofi ☕️ Chill Music Lofi Rain Hip Hop Beats ☔️ Lofi Rain Playlist 1 h…] [202 button Action menu]\n[203 Go to channel Retro-Rhythm]\n[204 Retro-Rhythm]\n[205] 90's Chill Lofi ☕️ Chill Music Lofi Rain Hip Hop Beats ☔️ Lofi Rain Playlist Retro-Rhythm is dedicated for lofi beats & lofi rain ...\n[206] (image: 4K)\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 253,
+        "ms": 689,
+        "error": false,
+        "view": true,
+        "text": "[1 button Guide (focused)] [2 YouTube Home] GB\n[200]\n## Shorts\n[207 Chill lofi beats to relax to | Stay Stress-Free and Productive with Our Chill Lo…] [208 button More actions]\n[209 Study with Enzo | 3 Hours of Chill Lofi Beats to Focus] [210 button More actions]\n[211 Beachside Lofi Chill 🌴 Summer Lofi Beats to Stay Focus All Day | Lofi Hip Hop fo…] [212 button More actions]\n[213 A Slower Morning ☕ | Mellow Lofi Beats] [214 button More actions]\n[215 You Are Here 🌙 beats to relax/study to] [216 button More actions]\n[217] [218 Autumn Park Café ☕ Soft Lofi Coffee Glow 🍂 Calm Beats For Study, Work & Stress R…] [219 button Action menu]\n196K Streamed 3mo ago\n[220 Go to channel W I N D]\n[221 W I N D]\n[222] W I N D: https://open.spotify.com/playlist/42osoxBtcCiqNFv0lXTKKC Autumn Park Café ☕ Soft Lofi Coffee Glow Calm Beats For ...\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 236,
+        "ms": 650,
+        "error": false,
+        "view": true,
+        "text": "[1 button Guide (focused)] [2 YouTube Home] GB\n[217] 196K Streamed 3mo ago\n[223] [224 jazz lofi radio 🎷 beats to chill/study to]\n[225 button Action menu]\n1.4K watching\n[226 Go to channel Lofi Girl]\n[227 Lofi Girl] [228 Official Artist Channel]\n[229] Listen on Spotify, Apple music and more → https://fanlink.tv/Jazz- Lofi -Girl | Lofi Girl on all social media ...\n[230] (image: LIVE) [231] (image: 23 products)\n[232] [233 Cozy Focus 🍂 Soulful Lo-Fi Beats for Work, Study & Productivity 3 hours, 14 minu…] [234 button Action menu]\n209K 3mo ago\n[235 Go to channel Afterglow Soul Lo-Fi]\n[236 Afterglow Soul Lo-Fi]\n[237] Settle into a cozy focus session with warm, soulful lo-fi beats for work, study, productivity, reading, and creative flow.\n[238] (image: 4K)\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 170,
+        "ms": 655,
+        "error": false,
+        "view": true,
+        "text": "[1 button Guide (focused)] [2 YouTube Home] GB\n[232]\n[239 SAD SONG 💔 2026 Ultimate Mind Relaxing Lofi Beats | Study Sleep & Chill lofi #lo…] [240 button More actions]\n[241 LO-FI GIRL MYSTERY 😱 #mystery #conspiracy #theory #lofimusic] [242 button More actions]\n[243 Lofi Beats to Read To ✈️ window seat over the Promontory Mountains] [244 button More actions]\n[245 Relaxing Tonight – Chill Lofi Beats to Sleep & Study To 🌙 #deepsleep #relaxingmu…] [246 button More actions]\n[247 Coffee on the Sill | Cozy Lofi Beats to Relax & Focus] [248 button More actions]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 160,
+        "ms": 679,
+        "error": false,
+        "view": true,
+        "text": "[1 button Guide (focused)] [2 YouTube Home] GB\n[249 Lofi for Programmers ⌨️ Calm Deep Work Beats #Shorts] [250 button More actions]\n[251 🎶2026Ultimate Mind Relaxing Lofi Beats |Study, Sleep& Chill, Cool Mind 🎧] [252 button More actions]\n[253 🍂 Cozy Autumn Campfire 🔥 Relaxing Lofi Beats for Study, Focus & Chill - lofi mus…] [254 button More actions]\n[255 Lofi Beats to Get Things Done ☕] [256 button More actions]\n[257 💗 Lofi Love Song ✨ | Aesthetic Lyrics Video #lofi #love #lyrics] [258 button More actions]\n[259 button Show more]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 821,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "consent",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 1268
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 412
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 144
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://www.youtube.com/",
+      "about:blank"
+    ],
+    "tokens": 2260,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 436,
+        "ms": 6150,
+        "error": false,
+        "view": true,
+        "text": "session_id: MjXLY6y9nt1nymZ4\nurl: https://www.youtube.com/results?search_query=lofi+beats\ntitle: lofi beats - YouTube\nnote: A cookie banner was accepted for you (\"Accept all\").\n[1 button Guide (focused)] [2 YouTube Home] GB\n[4 combobox Search = \"lofi beats\"] [5 button Clear search query] [6 button Search] [7 button Search with your voice]\n[8 button Settings] [9 Sign in]\n[10 Home]\n[11 Shorts]\n[12 Subscriptions]\n[13 You]\n[14 tab All (selected)] [15 tab Shorts] [16 tab Unwatched] [17 tab Videos] [18 tab Recently uploaded] [19 tab Live]\n[20 button Search filters]\n[21 Lo-Fi Beats @WRLDMusic • 7.41K subscribers 1 video] [22 Lo-Fi Beats] [23 Lo-Fi Beats]\n[24] @WRLDMusic 7.41K subscribers 1 video\n[25 button Subscribe to Lo-Fi Beats.] [26 View Channel] [27 Mix] [28 YouTube Music]\n[29 Mix - Lo-Fi Beats]\nYouTube Playlist\n[30 button More actions]\n[31 Light at the end of the tunnel 3 minutes, 46 seconds]\n[32 D.I.O.D.O - Topic] 91K\n[33 button More actions]\n[34 just with my guitar 3 minutes, 18 seconds]\n[35 D.I.O.D.O - Topic] 4.4M\n[36 button More actions]\n[37 total relax 3 minutes, 28 seconds]\n[38 D.I.O.D.O - Topic]\n[61 button Next]\n[62 Everything in one place — faster insights, standout content creation, and new PD…]\n[63 Everything in one place — faster insights, standout content creation, and new PD…]\n[64 button Adobe Document Cloud Media] [65] Sponsored [66] Adobe\n[67 button My Ad Center]\n[68 Watch] [69 Learn more]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 407,
+        "ms": 175,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.youtube.com/results?search_query=lofi+beats\ntitle: lofi beats - YouTube\n[1 button Guide (focused)] [2 YouTube Home] GB\n[4 combobox Search = \"lofi beats\"] [5 button Clear search query] [6 button Search] [7 button Search with your voice]\n[8 button Settings] [9 Sign in]\n[10 Home]\n[11 Shorts]\n[12 Subscriptions]\n[13 You]\n[14 tab All (selected)] [15 tab Shorts] [16 tab Unwatched] [17 tab Videos] [18 tab Recently uploaded] [19 tab Live]\n[20 button Search filters]\n[21 Lo-Fi Beats @WRLDMusic • 7.41K subscribers 1 video] [22 Lo-Fi Beats] [23 Lo-Fi Beats]\n[24] @WRLDMusic 7.41K subscribers 1 video\n[25 button Subscribe to Lo-Fi Beats.] [26 View Channel] [27 Mix] [28 YouTube Music]\n[29 Mix - Lo-Fi Beats]\nYouTube Playlist\n[30 button More actions]\n[31 Light at the end of the tunnel 3 minutes, 46 seconds]\n[32 D.I.O.D.O - Topic] 91K\n[33 button More actions]\n[34 just with my guitar 3 minutes, 18 seconds]\n[35 D.I.O.D.O - Topic] 4.4M\n[36 button More actions]\n[37 total relax 3 minutes, 28 seconds]\n[38 D.I.O.D.O - Topic]\n[61 button Next]\n[62 Everything in one place — faster insights, standout content creation, and new PD…]\n[63 Everything in one place — faster insights, standout content creation, and new PD…]\n[64 button Adobe Document Cloud Media] [65] Sponsored [66] Adobe\n[67 button My Ad Center]\n[68 Watch] [69 Learn more]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 189,
+        "ms": 662,
+        "error": false,
+        "view": true,
+        "text": "[1 button Guide (focused)] [2 YouTube Home] GB\n[70 Entropia Universe | Virtual Economic Sandbox MMO]\n[71 Entropia Universe is a real cash economy MMO created in 2003. Download Today!]\n[72 button Entropia Universe] [73] Sponsored [74] Entropia Universe\n[75 button My Ad Center]\n[76 Watch] [77 Visit site]\n[78] [79 cozy winter music ❄️ lofi beats to study / relax to 1 hour, 5 minutes]\n[80 button Action menu]\n69K 9h ago\n[81 Go to channel Lofi Girl]\n[82 Lofi Girl] [83 Official Artist Channel]\n[84] High up in Lofi Girl's treehouse, snow has covered every branch and rooftop. Bundled in a thick scarf with a steaming mug ...\n[85] (image: New)\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "click",
+        "tokens": 672,
+        "ms": 15524,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.youtube.com/watch?v=inmtIsvuLQ0&list=RDinmtIsvuLQ0&start_radio=1\ntitle: cozy winter music ❄️ lofi beats to study / relax to - YouTube\n[1 button Guide] [2 YouTube Home] GB\n[4 combobox Search = \"lofi beats\"] [5 button Clear search query] [6 button Search] [7 button Search with your voice]\n[8 button Settings] [9 Sign in]\n[264] [265 Sponsored] [266 button My Ad Center] [267 bupa.com This link opens in new tab]\n[268] Do you think you were changing your life or changing you?\n[269 slider Seek slider (disabled)]\n[270 button Pause (k)] [271 button Previous (SHIFT+p)] [272 button Next (SHIFT+n)] [273 button Mute (m)] [274 button 0 Minutes 2 Seconds of 30 Minutes 1 Seconds]\n[275 button Subtitles/closed captions unavailable] [276 button Settings] [277 button Theater mode keyboard shortcut t] [278 button Full screen (f)]\n# cozy winter music ❄️ lofi beats to study / relax to\n[279 Lofi Girl] [280 Lofi Girl] [281 Official Artist Channel]\n15.8M subscribers [282 button Join this channel] [283 button Subscribe to Lofi Girl.]\n[284 button like this video along with 1,112 other people] [285 button Dislike this video] [286 button Share] [287 button Save to playlist] [288 button More actions]\n69K views 9h ago [289 🎶 Lofi Girl - Compilations & Mixes]\nHigh up in Lofi Girl's treehouse, snow has covered every branch and rooftop. Bundled in a thick scarf with a steaming mug [290 button more] [291 button Live chat replay] [292 button Open panel]\n## Shop the Lofi Girl store\n[293 button Actions menu]\n### Next: Early in the Morning - Cozy Outdoor Jazz (Official Music Video) 3 minutes, 43 seconds\nMix - cozy winter music ❄️ lofi beats to study / relax to [301 button Expand]\n[302] [303 Adobe Acrobat]\n[304 Create a standout deck in a few clicks. Add your files, chat to AI and pick your…] [305] Sponsored [306] Adobe\n[307 button My Ad Center]\n[308 Learn more]\n[309 Find Your Focus - Soft Piano Session for Immersive Study, Deep Work and Concentr…]\nGiuseppe Centonze\n4.1M 8mo ago\n[310 button More actions]\n[311 Uninterrupted Deep Work Mix ~ Immersive Productivity Soundscape ~ Neural Focus S…]\nBrainwave Workspace\n4.6M 8mo ago\n[312 button More actions]\n[313 Bedtime Lofi 💤 8 hours of relaxing beats to sleep to 8 hours]\nLofi Girl\n8.8M 1y ago\n6 products\n[314 button More actions]\n[315 lofi hip hop radio 📚 beats to relax/study to]\nLofi Girl\n[349 Join this channel and unlock members-only perks (focused)]\n↓ more below"
+      },
+      {
+        "step": 6,
+        "tool": "type",
+        "tokens": 412,
+        "ms": 2255,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.youtube.com/results?search_query=jazz+piano\ntitle: jazz piano - YouTube\n[350 button Close]\n[351 button Expand (i)]\n[352 button Pause (k)]\n[264] [265 Sponsored] [266 button My Ad Center] [267 bupa.com This link opens in new tab]\n[353 button Skip]\n[354 slider Seek slider (disabled)]\n# cozy winter music ❄️ lofi beats to study / relax to\n# Mix - cozy winter music ❄️ lofi beats to study / relax to\n[355 button]\n[356]\n[357]\n[1 button Guide] [2 YouTube Home] GB\n[4 combobox Search = \"jazz piano\"] [5 button Clear search query] [6 button Search] [7 button Search with your voice]\n[8 button Settings] [9 Sign in]\n[10 Home]\n[11 Shorts]\n[12 Subscriptions]\n[13 You]\n[14 tab All (selected)] [15 tab Shorts] [16 tab Unwatched] [17 tab Videos] [18 tab Recently uploaded] [19 tab Live]\n[20 button Search filters]\n[358 Relax with Peaceful Piano & Gentle Rain Sounds Live 24/7]\n[359 Sleep, study or relax with peaceful piano and gentle rain all day.]\n[360 button] [361] Sponsored [362] Piano Rain Nights\n[363 button My Ad Center]\n[364 Watch] [365 Visit site]\n[366 Everything in one place — faster insights, standout content creation, and new PD…]\n[367 Everything in one place — faster insights, standout content creation, and new PD…]\n[368 button Adobe Document Cloud Media] [369] Sponsored [370] Adobe\n[371 button My Ad Center]\n[372 Watch] [373 Learn more]\n[374 4K Cozy Coffee Shop with Smooth Piano Jazz Music for Relaxing, Studying and Work…] [375 button Action menu]\n79M 4y ago\n↓ more below"
+      },
+      {
+        "step": 9,
+        "tool": "click",
+        "tokens": 144,
+        "ms": 15516,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.youtube.com/\ntitle: YouTube\n[551] Welcome.\n## Try searching to get started\nStart watching videos to help us build a feed of videos you'll love.\ngone: [14 tab All (selected)] [15 tab Shorts] [16 tab Unwatched] [17 tab Videos] [18 tab Recently uploaded] [19 tab Live]\ngone: [20 button Search filters]\ngone: [358 Relax with Peaceful Piano & Gentle Rain Sounds Live 24/7]\ngone: [359 Sleep, study or relax with peaceful piano and gentle rain all day.]\ngone: [360 button] [361] Sponsored [362] Piano Rain Nights\ngone: 9 more lines"
+      }
+    ]
+  }
+}

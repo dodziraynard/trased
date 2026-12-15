@@ -1,0 +1,118 @@
+{
+  "url": "http://127.0.0.1:46601/parcel.html",
+  "order": [
+    "trased",
+    "trased-before",
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools"
+  ],
+  "before": {
+    "facts": [
+      "Order #4471",
+      "Arriving Tuesday 16 December",
+      "Delivered by Example Post"
+    ],
+    "controls": [
+      {
+        "name": "Track parcel"
+      },
+      {
+        "name": "Change address"
+      },
+      {
+        "name": "Leave with a neighbour"
+      }
+    ],
+    "values": {},
+    "url": "http://127.0.0.1:46601/parcel.html",
+    "title": "Your delivery"
+  },
+  "after": {
+    "facts": [
+      "Order #4471",
+      "Arriving Tuesday 16 December",
+      "Delivered by Example Post"
+    ],
+    "controls": [
+      {
+        "name": "Track parcel"
+      },
+      {
+        "name": "Change address"
+      },
+      {
+        "name": "Leave with a neighbour"
+      }
+    ],
+    "values": {},
+    "url": "http://127.0.0.1:46601/parcel.html",
+    "title": "Your delivery"
+  },
+  "agreed": {
+    "facts": [
+      "Order #4471",
+      "Arriving Tuesday 16 December",
+      "Delivered by Example Post"
+    ],
+    "controls": [
+      {
+        "name": "Track parcel"
+      },
+      {
+        "name": "Change address"
+      },
+      {
+        "name": "Leave with a neighbour"
+      }
+    ],
+    "values": {},
+    "stable": true
+  },
+  "steps": [
+    {
+      "read": "Order #4471"
+    },
+    {
+      "read": "Arriving Tuesday 16 December"
+    },
+    {
+      "click": {
+        "name": "Track parcel"
+      }
+    },
+    {
+      "read": "Your parcel is at the depot"
+    },
+    {
+      "state": {
+        "role": "checkbox",
+        "name": "/Leave with a neighbour/"
+      },
+      "has": "/^(?![\\s\\S]*\\bchecked\\b(?!=false))/"
+    },
+    {
+      "click": {
+        "role": "checkbox",
+        "name": "/Leave with a neighbour/"
+      }
+    },
+    {
+      "state": {
+        "role": "checkbox",
+        "name": "/Leave with a neighbour/"
+      },
+      "has": "/\\bchecked\\b(?!=false)/"
+    },
+    {
+      "click": {
+        "name": "Change address"
+      }
+    },
+    {
+      "read": "Enter your new address"
+    }
+  ]
+}

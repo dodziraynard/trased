@@ -1,0 +1,531 @@
+{
+  "coverage": {
+    "firstLook": 5152,
+    "served": [
+      {
+        "url": "https://www.gov.uk/",
+        "title": "Welcome to GOV.UK"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "The best place to find government services and information",
+        "found": true
+      },
+      {
+        "fact": "Benefits",
+        "found": true
+      },
+      {
+        "fact": "Childcare and parenting",
+        "found": true
+      },
+      {
+        "fact": "Disabled people",
+        "found": true
+      },
+      {
+        "fact": "Employing people",
+        "found": true
+      },
+      {
+        "fact": "Passports, travel and living abroad",
+        "found": true
+      },
+      {
+        "fact": "Featured",
+        "found": true
+      },
+      {
+        "fact": "Cost of living support",
+        "found": true
+      },
+      {
+        "fact": "Departments",
+        "found": true
+      },
+      {
+        "fact": "Research and statistics",
+        "found": true
+      },
+      {
+        "fact": "HMRC account: sign in or set up",
+        "found": true
+      },
+      {
+        "fact": "Universal Credit account: sign in",
+        "found": true
+      },
+      {
+        "fact": "Childcare account: sign in",
+        "found": true
+      },
+      {
+        "fact": "Includes eligibility, appeals, tax credits and Universal Credit",
+        "found": true
+      },
+      {
+        "fact": "Parenting, civil partnerships, divorce and Lasting Power of",
+        "found": true
+      },
+      {
+        "fact": "Includes giving birth, fostering, adopting, benefits for children,",
+        "found": true
+      },
+      {
+        "fact": "Voting, community participation, life in the UK, international",
+        "found": true
+      },
+      {
+        "fact": "Legal processes, courts and the police",
+        "found": true
+      },
+      {
+        "fact": "Includes vehicle tax, MOT and driving licences",
+        "found": true
+      },
+      {
+        "fact": "Includes pay, contracts, hiring and redundancies",
+        "found": true
+      },
+      {
+        "fact": "Housing and local services",
+        "found": true
+      },
+      {
+        "fact": "Includes debt and Self Assessment",
+        "found": true
+      },
+      {
+        "fact": "Includes renewing passports and travel advice by country",
+        "found": true
+      },
+      {
+        "fact": "Working, jobs and pensions",
+        "found": true
+      },
+      {
+        "fact": "Find out what the government is doing",
+        "found": true
+      },
+      {
+        "fact": "News stories, speeches, letters and notices",
+        "found": true
+      },
+      {
+        "fact": "Reports, analysis and official statistics",
+        "found": true
+      },
+      {
+        "fact": "Data, Freedom of Information releases and corporate reports",
+        "found": true
+      },
+      {
+        "fact": "Check MOT history of a vehicle",
+        "found": true
+      },
+      {
+        "fact": "Student finance: sign in",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Search GOV.UK"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "HMRC account: sign in or set"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "eVisas: access and use your online"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Personal tax account: sign in or"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Childcare account: sign in"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Benefits"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Births, deaths, marriages and care"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Business and self-employed"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Citizenship and living in the UK"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Crime, justice and the law"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Driving and transport"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Education and learning"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Employing people"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Housing and local services"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Money and tax"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Visas and immigration"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Working, jobs and pensions"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Find a job"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Cost of living support"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Get the GOV.UK app"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "News"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Guidance and regulation"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Research and statistics"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Transparency documents"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "HMRC services: sign in"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Tax your vehicle"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Universal Credit"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Foreign travel advice"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Student finance: sign in"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Self Assessment tax returns"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 5152,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 43,
+        "ms": 302,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.goto('https://www.gov.uk/');\n```\n### Page\n- Page URL: https://www.gov.uk/\n- Page Title: Welcome to GOV.UK"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 5109,
+        "ms": 56,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: https://www.gov.uk/\n- Page Title: Welcome to GOV.UK\n### Snapshot r1\n```yaml\n- generic [active] [ref=e1]:\n  - region \"Cookies on GOV.UK\" [ref=e2]:\n    - generic [ref=e3]:\n      - generic [ref=e5]:\n        - heading \"Cookies on GOV.UK\" [level=2] [ref=e6]\n        - generic [ref=e8]:\n          - paragraph [ref=e9]: We use some essential cookies to make this website work.\n          - paragraph [ref=e10]: We’d like to set additional cookies to understand how you use GOV.UK, remember your settings and improve government services.\n          - paragraph [ref=e11]: We also use cookies set by other sites to help us deliver content from their services.\n      - generic [ref=e12]:\n        - button \"Accept additional cookies\" [ref=e13] [cursor=pointer]\n        - button \"Reject additional cookies\" [ref=e14] [cursor=pointer]\n        - link \"View cookies\" [ref=e15] [cursor=pointer]:\n          - /url: help/cookies\n  - link \"Skip to main content\" [ref=e16] [cursor=pointer]:\n    - /url: \"#content\"\n  - banner [ref=e17]:\n    - navigation \"Navigation menu\" [ref=e21]:\n      - link \"Go to the GOV.UK homepage\" [ref=e23] [cursor=pointer]:\n        - /url: \"\"\n        - img \"GOV.UK\" [ref=e24]\n      - heading \"Navigation menu\" [level=2] [ref=e37]\n      - button \"Show navigation menu\" [ref=e39] [cursor=pointer]:\n        - generic [ref=e40]: Menu\n      - button \"Show search menu\" [ref=e42] [cursor=pointer]:\n        - generic [ref=e43]: Search GOV.UK\n  - main [ref=e44]:\n    - generic [ref=e46]:\n      - heading \"The best place to find government services and information\" [level=1] [ref=e48]\n      - search [ref=e52]:\n        - generic [ref=e54]:\n          - generic [ref=e55]: Search\n          - generic [ref=e56]:\n            - generic [ref=e58]:\n              - generic [ref=e59]:\n                - status\n                - status\n              - combobox \"Search\" [ref=e60]\n            - button \"Search GOV.UK\" [ref=e62] [cursor=pointer]\n    - generic [ref=e66]:\n      - heading \"Popular on GOV.UK\" [level=2] [ref=e68]\n      - list [ref=e69]:\n        - listitem [ref=e70]:\n          - 'link \"HMRC account: sign in or set up\" [ref=e79] [cursor=pointer]':\n            - /url: log-in-register-hmrc-online-services\n        - listitem [ref=e80]:\n          - 'link \"eVisas: access and use your online immigration status\" [ref=e89] [cursor=pointer]':\n            - /url: evisa\n        - listitem [ref=e90]:\n          - 'link \"Universal Credit account: sign in\" [ref=e99] [cursor=pointer]':\n            - /url: sign-in-universal-credit\n        - listitem [ref=e100]:\n          - 'link \"Personal tax account: sign in or set up\" [ref=e109] [cursor=pointer]':\n            - /url: personal-tax-account\n        - listitem [ref=e110]:\n          - 'link \"Childcare account: sign in\" [ref=e119] [cursor=pointer]':\n            - /url: sign-in-childcare-account\n        - listitem [ref=e120]:\n          - link \"Check your State Pension forecast\" [ref=e129] [cursor=pointer]:\n            - /url: check-state-pension\n    - generic [ref=e130]:\n      - generic [ref=e132]:\n        - generic [ref=e136]:\n          - heading \"Services and information\" [level=2] [ref=e139]\n          - list [ref=e141]:\n            - listitem [ref=e142]:\n              - generic [ref=e143]:\n                - heading [level=3] [ref=e144]:\n                  - link \"Benefits\" [ref=e145] [cursor=pointer]:\n                    - /url: browse/benefits\n                - paragraph [ref=e146]: Includes eligibility, appeals, tax credits and Universal Credit\n            - listitem [ref=e147]:\n              - generic [ref=e148]:\n                - heading [level=3] [ref=e149]:\n                  - link \"Births, deaths, marriages and care\" [ref=e150] [cursor=pointer]:\n                    - /url: browse/births-deaths-marriages\n                - paragraph [ref=e151]: Parenting, civil partnerships, divorce and Lasting Power of Attorney\n            - listitem [ref=e152]:\n              - generic [ref=e153]:\n                - heading [level=3] [ref=e154]:\n                  - link \"Business and self-employed\" [ref=e155] [cursor=pointer]:\n                    - /url: browse/business\n                - paragraph [ref=e156]: Tools and guidance for businesses\n            - listitem [ref=e157]:\n              - generic [ref=e158]:\n                - heading [level=3] [ref=e159]:\n                  - link \"Childcare and parenting\" [ref=e160] [cursor=pointer]:\n                    - /url: browse/childcare-parenting\n                - paragraph [ref=e161]: Includes giving birth, fostering, adopting, benefits for children, childcare and schools\n            - listitem [ref=e162]:\n              - generic [ref=e163]:\n                - heading [level=3] [ref=e164]:\n                  - link \"Citizenship and living in the UK\" [ref=e165] [cursor=pointer]:\n                    - /url: browse/citizenship\n                - paragraph [ref=e166]: Voting, community participation, life in the UK, international projects\n            - listitem [ref=e167]:\n              - generic [ref=e168]:\n                - heading [level=3] [ref=e169]:\n                  - link \"Crime, justice and the law\" [ref=e170] [cursor=pointer]:\n                    - /url: browse/justice\n                - paragraph [ref=e171]: Legal processes, courts and the police\n            - listitem [ref=e172]:\n              - generic [ref=e173]:\n                - heading [level=3] [ref=e174]:\n                  - link \"Disabled people\" [ref=e175] [cursor=pointer]:\n                    - /url: browse/disabilities\n                - paragraph [ref=e176]: Includes carers, your rights, benefits and the Equality Act\n            - listitem [ref=e177]:\n              - generic [ref=e178]:\n                - heading [level=3] [ref=e179]:\n                  - link \"Driving and transport\" [ref=e180] [cursor=pointer]:\n                    - /url: browse/driving\n                - paragraph [ref=e181]: Includes vehicle tax, MOT and driving licences\n            - listitem [ref=e182]:\n              - generic [ref=e183]:\n                - heading [level=3] [ref=e184]:\n                  - link \"Education and learning\" [ref=e185] [cursor=pointer]:\n                    - /url: browse/education\n                - paragraph [ref=e186]: Includes student loans, admissions and apprenticeships\n            - listitem [ref=e187]:\n              - generic [ref=e188]:\n                - heading [level=3] [ref=e189]:\n                  - link \"Employing people\" [ref=e190] [cursor=pointer]:\n                    - /url: browse/employing-people\n                - paragraph [ref=e191]: Includes pay, contracts, hiring and redundancies\n            - listitem [ref=e192]:\n              - generic [ref=e193]:\n                - heading [level=3] [ref=e194]:\n                  - link \"Environment and countryside\" [ref=e195] [cursor=pointer]:\n                    - /url: browse/environment-countryside\n                - paragraph [ref=e196]: Includes flooding, recycling, farming and wildlife\n            - listitem [ref=e197]:\n              - generic [ref=e198]:\n                - heading [level=3] [ref=e199]:\n                  - link \"Housing and local services\" [ref=e200] [cursor=pointer]:\n                    - /url: browse/housing-local-services\n                - paragraph [ref=e201]: Owning or renting and council services\n            - listitem [ref=e202]:\n              - generic [ref=e203]:\n                - heading [level=3] [ref=e204]:\n                  - link \"Money and tax\" [ref=e205] [cursor=pointer]:\n                    - /url: browse/tax\n                - paragraph [ref=e206]: Includes debt and Self Assessment\n            - listitem [ref=e207]:\n              - generic [ref=e208]:\n                - heading [level=3] [ref=e209]:\n                  - link \"Passports, travel and living abroad\" [ref=e210] [cursor=pointer]:\n                    - /url: browse/abroad\n                - paragraph [ref=e211]: Includes renewing passports and travel advice by country\n            - listitem [ref=e212]:\n              - generic [ref=e213]:\n                - heading [level=3] [ref=e214]:\n                  - link \"Visas and immigration\" [ref=e215] [cursor=pointer]:\n                    - /url: browse/visas-immigration\n                - paragraph [ref=e216]: Apply to visit, work, study, settle or seek asylum in the UK\n            - listitem [ref=e217]:\n              - generic [ref=e218]:\n                - heading [level=3] [ref=e219]:\n                  - link \"Working, jobs and pensions\" [ref=e220] [cursor=pointer]:\n                    - /url: browse/working\n                - paragraph [ref=e221]: Includes holidays, finding a job and redundancy\n        - generic [ref=e223]:\n          - heading \"Featured\" [level=2] [ref=e227]\n          - generic [ref=e228]:\n            - generic [ref=e229]:\n              - heading [level=3] [ref=e230]:\n                - link \"Find a job\" [ref=e231] [cursor=pointer]:\n                  - /url: find-a-job\n              - generic [ref=e232]: Search and apply for jobs in England, Scotland and Wales.\n            - figure [ref=e233]\n          - generic [ref=e234]:\n            - generic [ref=e235]:\n              - heading [level=3] [ref=e236]:\n                - link \"National Insurance\" [ref=e237] [cursor=pointer]:\n                  - /url: check-national-insurance-record\n              - generic [ref=e238]: Check your record to see if you can add more contributions.\n            - figure [ref=e239]\n          - generic [ref=e240]:\n            - generic [ref=e241]:\n              - heading [level=3] [ref=e242]:\n                - link \"Cost of living support\" [ref=e243] [cursor=pointer]:\n                  - /url: cost-of-living\n              - generic [ref=e244]: Find out what support is available to help with the cost of living.\n            - figure [ref=e245]\n          - generic [ref=e247]:\n            - generic [ref=e248]:\n              - heading [level=3] [ref=e249]:\n                - link \"Get the GOV.UK app\" [ref=e250] [cursor=pointer]:\n                  - /url: guidance/download-the-govuk-app\n              - generic [ref=e251]: Your government services and information, on the go.\n            - figure [ref=e252]\n      - generic [ref=e254]:\n        - generic [ref=e256]:\n          - generic [ref=e257]:\n            - heading \"Government activity\" [level=2] [ref=e260]\n            - paragraph [ref=e261]: Find out what the government is doing\n          - list [ref=e263]:\n            - listitem [ref=e264]:\n              - generic [ref=e265]:\n                - heading [level=3] [ref=e266]:\n                  - link \"Departments\" [ref=e267] [cursor=pointer]:\n                    - /url: government/organisations\n                - paragraph [ref=e268]: Departments, agencies and public bodies\n            - listitem [ref=e269]:\n              - generic [ref=e270]:\n                - heading [level=3] [ref=e271]:\n                  - link \"News\" [ref=e272] [cursor=pointer]:\n                    - /url: search/news-and-communications\n                - paragraph [ref=e273]: News stories, speeches, letters and notices\n            - listitem [ref=e274]:\n              - generic [ref=e275]:\n                - heading [level=3] [ref=e276]:\n                  - link \"Guidance and regulation\" [ref=e277] [cursor=pointer]:\n                    - /url: search/guidance-and-regulation\n                - paragraph [ref=e278]: Detailed guidance, regulations and rules\n            - listitem [ref=e279]:\n              - generic [ref=e280]:\n                - heading [level=3] [ref=e281]:\n                  - link \"Research and statistics\" [ref=e282] [cursor=pointer]:\n                    - /url: search/research-and-statistics\n                - paragraph [ref=e283]: Reports, analysis and official statistics\n            - listitem [ref=e284]:\n              - generic [ref=e285]:\n                - heading [level=3] [ref=e286]:\n                  - link \"Policy papers and consultations\" [ref=e287] [cursor=pointer]:\n                    - /url: search/policy-papers-and-consultations\n                - paragraph [ref=e288]: Consultations and strategy\n            - listitem [ref=e289]:\n              - generic [ref=e290]:\n                - heading [level=3] [ref=e291]:\n                  - link \"Transparency documents\" [ref=e292] [cursor=pointer]:\n                    - /url: search/transparency-and-freedom-of-information-releases\n                - paragraph [ref=e293]: Data, Freedom of Information releases and corporate reports\n        - generic [ref=e295]:\n          - heading \"More on GOV.UK\" [level=2] [ref=e298]\n          - list [ref=e299]:\n            - listitem [ref=e300]:\n              - 'link \"HMRC services: sign in\" [ref=e301] [cursor=pointer]':\n                - /url: log-in-register-hmrc-online-services\n            - listitem [ref=e302]:\n              - link \"Check MOT history of a vehicle\" [ref=e303] [cursor=pointer]:\n                - /url: check-mot-history\n            - listitem [ref=e304]:\n              - link \"Tax your vehicle\" [ref=e305] [cursor=pointer]:\n                - /url: vehicle-tax\n            - listitem [ref=e306]:\n              - link \"Universal Credit\" [ref=e307] [cursor=pointer]:\n                - /url: universal-credit\n            - listitem [ref=e308]:\n              - link \"Foreign travel advice\" [ref=e309] [cursor=pointer]:\n                - /url: foreign-travel-advice\n            - listitem [ref=e310]:\n              - link \"Check your State Pension age\" [ref=e311] [cursor=pointer]:\n                - /url: state-pension-age\n            - listitem [ref=e312]:\n              - 'link \"Childcare account: sign in\" [ref=e313] [cursor=pointer]':\n                - /url: sign-in-childcare-account\n            - listitem [ref=e314]:\n              - 'link \"Student finance: sign in\" [ref=e315] [cursor=pointer]':\n                - /url: student-finance-register-login\n            - listitem [ref=e316]:\n              - link \"Self Assessment tax returns\" [ref=e317] [cursor=pointer]:\n                - /url: self-assessment-tax-returns\n            - listitem [ref=e318]:\n              - link \"Apply for a passport\" [ref=e319] [cursor=pointer]:\n                - /url: apply-renew-passport\n  - generic [ref=e323]:\n    - generic [ref=e325]:\n      - heading \"Is this page useful?\" [level=2] [ref=e326]\n      - list [ref=e327]:\n        - listitem [ref=e328]:\n          - button \"Yes this page is useful\" [ref=e329] [cursor=pointer]:\n            - text: \"Yes\"\n            - generic [ref=e330]: this page is useful\n        - listitem [ref=e331]:\n          - button \"No this page is not useful\" [ref=e332] [cursor=pointer]:\n            - text: \"No\"\n            - generic [ref=e333]: this page is not useful\n    - button \"Report a problem with this page\" [ref=e335] [cursor=pointer]\n  - contentinfo [ref=e336]:\n    - generic [ref=e337]:\n      - generic [ref=e348]:\n        - generic [ref=e349]:\n          - heading \"Services and information\" [level=2] [ref=e350]\n          - list [ref=e351]:\n            - listitem [ref=e352]:\n              - link \"Benefits\" [ref=e353] [cursor=pointer]:\n                - /url: browse/benefits\n            - listitem [ref=e354]:\n              - link \"Births, death, marriages and care\" [ref=e355] [cursor=pointer]:\n                - /url: browse/births-deaths-marriages\n            - listitem [ref=e356]:\n              - link \"Business and self-employed\" [ref=e357] [cursor=pointer]:\n                - /url: browse/business\n            - listitem [ref=e358]:\n              - link \"Childcare and parenting\" [ref=e359] [cursor=pointer]:\n                - /url: browse/childcare-parenting\n            - listitem [ref=e360]:\n              - link \"Citizenship and living in the UK\" [ref=e361] [cursor=pointer]:\n                - /url: browse/citizenship\n            - listitem [ref=e362]:\n              - link \"Crime, justice and the law\" [ref=e363] [cursor=pointer]:\n                - /url: browse/justice\n            - listitem [ref=e364]:\n              - link \"Disabled people\" [ref=e365] [cursor=pointer]:\n                - /url: browse/disabilities\n            - listitem [ref=e366]:\n              - link \"Driving and transport\" [ref=e367] [cursor=pointer]:\n                - /url: browse/driving\n            - listitem [ref=e368]:\n              - link \"Education and learning\" [ref=e369] [cursor=pointer]:\n                - /url: browse/education\n            - listitem [ref=e370]:\n              - link \"Employing people\" [ref=e371] [cursor=pointer]:\n                - /url: browse/employing-people\n            - listitem [ref=e372]:\n              - link \"Environment and countryside\" [ref=e373] [cursor=pointer]:\n                - /url: browse/environment-countryside\n            - listitem [ref=e374]:\n              - link \"Housing and local services\" [ref=e375] [cursor=pointer]:\n                - /url: browse/housing-local-services\n            - listitem [ref=e376]:\n              - link \"Money and tax\" [ref=e377] [cursor=pointer]:\n                - /url: browse/tax\n            - listitem [ref=e378]:\n              - link \"Passports, travel and living abroad\" [ref=e379] [cursor=pointer]:\n                - /url: browse/abroad\n            - listitem [ref=e380]:\n              - link \"Visas and immigration\" [ref=e381] [cursor=pointer]:\n                - /url: browse/visas-immigration\n            - listitem [ref=e382]:\n              - link \"Working, jobs and pensions\" [ref=e383] [cursor=pointer]:\n                - /url: browse/working\n        - generic [ref=e384]:\n          - heading \"Government activity\" [level=2] [ref=e385]\n          - list [ref=e386]:\n            - listitem [ref=e387]:\n              - link \"Departments\" [ref=e388] [cursor=pointer]:\n                - /url: government/organisations\n            - listitem [ref=e389]:\n              - link \"News\" [ref=e390] [cursor=pointer]:\n                - /url: search/news-and-communications\n            - listitem [ref=e391]:\n              - link \"Guidance and regulation\" [ref=e392] [cursor=pointer]:\n                - /url: search/guidance-and-regulation\n            - listitem [ref=e393]:\n              - link \"Research and statistics\" [ref=e394] [cursor=pointer]:\n                - /url: search/research-and-statistics\n            - listitem [ref=e395]:\n              - link \"Policy papers and consultations\" [ref=e396] [cursor=pointer]:\n                - /url: search/policy-papers-and-consultations\n            - listitem [ref=e397]:\n              - link \"Transparency\" [ref=e398] [cursor=pointer]:\n                - /url: search/transparency-and-freedom-of-information-releases\n            - listitem [ref=e399]:\n              - link \"How government works\" [ref=e400] [cursor=pointer]:\n                - /url: government/how-government-works\n            - listitem [ref=e401]:\n              - link \"Get involved\" [ref=e402] [cursor=pointer]:\n                - /url: government/get-involved\n      - separator [ref=e403]\n      - generic [ref=e404]:\n        - generic [ref=e405]:\n          - heading \"Support links\" [level=2] [ref=e406]\n          - list [ref=e407]:\n            - listitem [ref=e408]:\n              - link \"Help\" [ref=e409] [cursor=pointer]:\n                - /url: help\n            - listitem [ref=e410]:\n              - link \"Privacy\" [ref=e411] [cursor=pointer]:\n                - /url: help/privacy-notice\n            - listitem [ref=e412]:\n              - link \"Cookies\" [ref=e413] [cursor=pointer]:\n                - /url: help/cookies\n            - listitem [ref=e414]:\n              - link \"Accessibility statement\" [ref=e415] [cursor=pointer]:\n                - /url: help/accessibility-statement\n            - listitem [ref=e416]:\n              - link \"Contact\" [ref=e417] [cursor=pointer]:\n                - /url: contact\n            - listitem [ref=e418]:\n              - link \"Terms and conditions\" [ref=e419] [cursor=pointer]:\n                - /url: help/terms-conditions\n            - listitem [ref=e420]:\n              - link \"Rhestr o Wasanaethau Cymraeg\" [ref=e421] [cursor=pointer]:\n                - /url: cymraeg\n            - listitem [ref=e422]:\n              - link \"Government Digital Service\" [ref=e423] [cursor=pointer]:\n                - /url: government/organisations/government-digital-service\n          - generic [ref=e426]:\n            - text: All content is available under the\n            - link \"Open Government Licence v3.0\" [ref=e427] [cursor=pointer]:\n              - /url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\n            - text: \", except where otherwise stated\"\n        - link \"© Crown copyright\" [ref=e429] [cursor=pointer]:\n          - /url: https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/\n```"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "consent",
+        "ok": true,
+        "note": "accepted Accept additional cookies",
+        "tokens": 5138
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 144
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 175
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 674
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 1089
+      },
+      {
+        "step": "navigate",
+        "ok": true,
+        "note": "",
+        "tokens": 43
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 1475
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 1713
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 3801
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://www.gov.uk/renew-adult-passport"
+    ],
+    "tokens": 14295,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 43,
+        "ms": 207,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.goto('https://www.gov.uk/');\n```\n### Page\n- Page URL: https://www.gov.uk/\n- Page Title: Welcome to GOV.UK"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 5109,
+        "ms": 48,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: https://www.gov.uk/\n- Page Title: Welcome to GOV.UK\n### Snapshot r1\n```yaml\n- generic [active] [ref=e1]:\n  - region \"Cookies on GOV.UK\" [ref=e2]:\n    - generic [ref=e3]:\n      - generic [ref=e5]:\n        - heading \"Cookies on GOV.UK\" [level=2] [ref=e6]\n        - generic [ref=e8]:\n          - paragraph [ref=e9]: We use some essential cookies to make this website work.\n          - paragraph [ref=e10]: We’d like to set additional cookies to understand how you use GOV.UK, remember your settings and improve government services.\n          - paragraph [ref=e11]: We also use cookies set by other sites to help us deliver content from their services.\n      - generic [ref=e12]:\n        - button \"Accept additional cookies\" [ref=e13] [cursor=pointer]\n        - button \"Reject additional cookies\" [ref=e14] [cursor=pointer]\n        - link \"View cookies\" [ref=e15] [cursor=pointer]:\n          - /url: help/cookies\n  - link \"Skip to main content\" [ref=e16] [cursor=pointer]:\n    - /url: \"#content\"\n  - banner [ref=e17]:\n    - navigation \"Navigation menu\" [ref=e21]:\n      - link \"Go to the GOV.UK homepage\" [ref=e23] [cursor=pointer]:\n        - /url: \"\"\n        - img \"GOV.UK\" [ref=e24]\n      - heading \"Navigation menu\" [level=2] [ref=e37]\n      - button \"Show navigation menu\" [ref=e39] [cursor=pointer]:\n        - generic [ref=e40]: Menu\n      - button \"Show search menu\" [ref=e42] [cursor=pointer]:\n        - generic [ref=e43]: Search GOV.UK\n  - main [ref=e44]:\n    - generic [ref=e46]:\n      - heading \"The best place to find government services and information\" [level=1] [ref=e48]\n      - search [ref=e52]:\n        - generic [ref=e54]:\n          - generic [ref=e55]: Search\n          - generic [ref=e56]:\n            - generic [ref=e58]:\n              - generic [ref=e59]:\n                - status\n                - status\n              - combobox \"Search\" [ref=e60]\n            - button \"Search GOV.UK\" [ref=e62] [cursor=pointer]\n    - generic [ref=e66]:\n      - heading \"Popular on GOV.UK\" [level=2] [ref=e68]\n      - list [ref=e69]:\n        - listitem [ref=e70]:\n          - 'link \"HMRC account: sign in or set up\" [ref=e79] [cursor=pointer]':\n            - /url: log-in-register-hmrc-online-services\n        - listitem [ref=e80]:\n          - 'link \"eVisas: access and use your online immigration status\" [ref=e89] [cursor=pointer]':\n            - /url: evisa\n        - listitem [ref=e90]:\n          - 'link \"Universal Credit account: sign in\" [ref=e99] [cursor=pointer]':\n            - /url: sign-in-universal-credit\n        - listitem [ref=e100]:\n          - 'link \"Personal tax account: sign in or set up\" [ref=e109] [cursor=pointer]':\n            - /url: personal-tax-account\n        - listitem [ref=e110]:\n          - 'link \"Childcare account: sign in\" [ref=e119] [cursor=pointer]':\n            - /url: sign-in-childcare-account\n        - listitem [ref=e120]:\n          - link \"Check your State Pension forecast\" [ref=e129] [cursor=pointer]:\n            - /url: check-state-pension\n    - generic [ref=e130]:\n      - generic [ref=e132]:\n        - generic [ref=e136]:\n          - heading \"Services and information\" [level=2] [ref=e139]\n          - list [ref=e141]:\n            - listitem [ref=e142]:\n              - generic [ref=e143]:\n                - heading [level=3] [ref=e144]:\n                  - link \"Benefits\" [ref=e145] [cursor=pointer]:\n                    - /url: browse/benefits\n                - paragraph [ref=e146]: Includes eligibility, appeals, tax credits and Universal Credit\n            - listitem [ref=e147]:\n              - generic [ref=e148]:\n                - heading [level=3] [ref=e149]:\n                  - link \"Births, deaths, marriages and care\" [ref=e150] [cursor=pointer]:\n                    - /url: browse/births-deaths-marriages\n                - paragraph [ref=e151]: Parenting, civil partnerships, divorce and Lasting Power of Attorney\n            - listitem [ref=e152]:\n              - generic [ref=e153]:\n                - heading [level=3] [ref=e154]:\n                  - link \"Business and self-employed\" [ref=e155] [cursor=pointer]:\n                    - /url: browse/business\n                - paragraph [ref=e156]: Tools and guidance for businesses\n            - listitem [ref=e157]:\n              - generic [ref=e158]:\n                - heading [level=3] [ref=e159]:\n                  - link \"Childcare and parenting\" [ref=e160] [cursor=pointer]:\n                    - /url: browse/childcare-parenting\n                - paragraph [ref=e161]: Includes giving birth, fostering, adopting, benefits for children, childcare and schools\n            - listitem [ref=e162]:\n              - generic [ref=e163]:\n                - heading [level=3] [ref=e164]:\n                  - link \"Citizenship and living in the UK\" [ref=e165] [cursor=pointer]:\n                    - /url: browse/citizenship\n                - paragraph [ref=e166]: Voting, community participation, life in the UK, international projects\n            - listitem [ref=e167]:\n              - generic [ref=e168]:\n                - heading [level=3] [ref=e169]:\n                  - link \"Crime, justice and the law\" [ref=e170] [cursor=pointer]:\n                    - /url: browse/justice\n                - paragraph [ref=e171]: Legal processes, courts and the police\n            - listitem [ref=e172]:\n              - generic [ref=e173]:\n                - heading [level=3] [ref=e174]:\n                  - link \"Disabled people\" [ref=e175] [cursor=pointer]:\n                    - /url: browse/disabilities\n                - paragraph [ref=e176]: Includes carers, your rights, benefits and the Equality Act\n            - listitem [ref=e177]:\n              - generic [ref=e178]:\n                - heading [level=3] [ref=e179]:\n                  - link \"Driving and transport\" [ref=e180] [cursor=pointer]:\n                    - /url: browse/driving\n                - paragraph [ref=e181]: Includes vehicle tax, MOT and driving licences\n            - listitem [ref=e182]:\n              - generic [ref=e183]:\n                - heading [level=3] [ref=e184]:\n                  - link \"Education and learning\" [ref=e185] [cursor=pointer]:\n                    - /url: browse/education\n                - paragraph [ref=e186]: Includes student loans, admissions and apprenticeships\n            - listitem [ref=e187]:\n              - generic [ref=e188]:\n                - heading [level=3] [ref=e189]:\n                  - link \"Employing people\" [ref=e190] [cursor=pointer]:\n                    - /url: browse/employing-people\n                - paragraph [ref=e191]: Includes pay, contracts, hiring and redundancies\n            - listitem [ref=e192]:\n              - generic [ref=e193]:\n                - heading [level=3] [ref=e194]:\n                  - link \"Environment and countryside\" [ref=e195] [cursor=pointer]:\n                    - /url: browse/environment-countryside\n                - paragraph [ref=e196]: Includes flooding, recycling, farming and wildlife\n            - listitem [ref=e197]:\n              - generic [ref=e198]:\n                - heading [level=3] [ref=e199]:\n                  - link \"Housing and local services\" [ref=e200] [cursor=pointer]:\n                    - /url: browse/housing-local-services\n                - paragraph [ref=e201]: Owning or renting and council services\n            - listitem [ref=e202]:\n              - generic [ref=e203]:\n                - heading [level=3] [ref=e204]:\n                  - link \"Money and tax\" [ref=e205] [cursor=pointer]:\n                    - /url: browse/tax\n                - paragraph [ref=e206]: Includes debt and Self Assessment\n            - listitem [ref=e207]:\n              - generic [ref=e208]:\n                - heading [level=3] [ref=e209]:\n                  - link \"Passports, travel and living abroad\" [ref=e210] [cursor=pointer]:\n                    - /url: browse/abroad\n                - paragraph [ref=e211]: Includes renewing passports and travel advice by country\n            - listitem [ref=e212]:\n              - generic [ref=e213]:\n                - heading [level=3] [ref=e214]:\n                  - link \"Visas and immigration\" [ref=e215] [cursor=pointer]:\n                    - /url: browse/visas-immigration\n                - paragraph [ref=e216]: Apply to visit, work, study, settle or seek asylum in the UK\n            - listitem [ref=e217]:\n              - generic [ref=e218]:\n                - heading [level=3] [ref=e219]:\n                  - link \"Working, jobs and pensions\" [ref=e220] [cursor=pointer]:\n                    - /url: browse/working\n                - paragraph [ref=e221]: Includes holidays, finding a job and redundancy\n        - generic [ref=e223]:\n          - heading \"Featured\" [level=2] [ref=e227]\n          - generic [ref=e228]:\n            - generic [ref=e229]:\n              - heading [level=3] [ref=e230]:\n                - link \"Find a job\" [ref=e231] [cursor=pointer]:\n                  - /url: find-a-job\n              - generic [ref=e232]: Search and apply for jobs in England, Scotland and Wales.\n            - figure [ref=e233]\n          - generic [ref=e234]:\n            - generic [ref=e235]:\n              - heading [level=3] [ref=e236]:\n                - link \"National Insurance\" [ref=e237] [cursor=pointer]:\n                  - /url: check-national-insurance-record\n              - generic [ref=e238]: Check your record to see if you can add more contributions.\n            - figure [ref=e239]\n          - generic [ref=e240]:\n            - generic [ref=e241]:\n              - heading [level=3] [ref=e242]:\n                - link \"Cost of living support\" [ref=e243] [cursor=pointer]:\n                  - /url: cost-of-living\n              - generic [ref=e244]: Find out what support is available to help with the cost of living.\n            - figure [ref=e245]\n          - generic [ref=e247]:\n            - generic [ref=e248]:\n              - heading [level=3] [ref=e249]:\n                - link \"Get the GOV.UK app\" [ref=e250] [cursor=pointer]:\n                  - /url: guidance/download-the-govuk-app\n              - generic [ref=e251]: Your government services and information, on the go.\n            - figure [ref=e252]\n      - generic [ref=e254]:\n        - generic [ref=e256]:\n          - generic [ref=e257]:\n            - heading \"Government activity\" [level=2] [ref=e260]\n            - paragraph [ref=e261]: Find out what the government is doing\n          - list [ref=e263]:\n            - listitem [ref=e264]:\n              - generic [ref=e265]:\n                - heading [level=3] [ref=e266]:\n                  - link \"Departments\" [ref=e267] [cursor=pointer]:\n                    - /url: government/organisations\n                - paragraph [ref=e268]: Departments, agencies and public bodies\n            - listitem [ref=e269]:\n              - generic [ref=e270]:\n                - heading [level=3] [ref=e271]:\n                  - link \"News\" [ref=e272] [cursor=pointer]:\n                    - /url: search/news-and-communications\n                - paragraph [ref=e273]: News stories, speeches, letters and notices\n            - listitem [ref=e274]:\n              - generic [ref=e275]:\n                - heading [level=3] [ref=e276]:\n                  - link \"Guidance and regulation\" [ref=e277] [cursor=pointer]:\n                    - /url: search/guidance-and-regulation\n                - paragraph [ref=e278]: Detailed guidance, regulations and rules\n            - listitem [ref=e279]:\n              - generic [ref=e280]:\n                - heading [level=3] [ref=e281]:\n                  - link \"Research and statistics\" [ref=e282] [cursor=pointer]:\n                    - /url: search/research-and-statistics\n                - paragraph [ref=e283]: Reports, analysis and official statistics\n            - listitem [ref=e284]:\n              - generic [ref=e285]:\n                - heading [level=3] [ref=e286]:\n                  - link \"Policy papers and consultations\" [ref=e287] [cursor=pointer]:\n                    - /url: search/policy-papers-and-consultations\n                - paragraph [ref=e288]: Consultations and strategy\n            - listitem [ref=e289]:\n              - generic [ref=e290]:\n                - heading [level=3] [ref=e291]:\n                  - link \"Transparency documents\" [ref=e292] [cursor=pointer]:\n                    - /url: search/transparency-and-freedom-of-information-releases\n                - paragraph [ref=e293]: Data, Freedom of Information releases and corporate reports\n        - generic [ref=e295]:\n          - heading \"More on GOV.UK\" [level=2] [ref=e298]\n          - list [ref=e299]:\n            - listitem [ref=e300]:\n              - 'link \"HMRC services: sign in\" [ref=e301] [cursor=pointer]':\n                - /url: log-in-register-hmrc-online-services\n            - listitem [ref=e302]:\n              - link \"Check MOT history of a vehicle\" [ref=e303] [cursor=pointer]:\n                - /url: check-mot-history\n            - listitem [ref=e304]:\n              - link \"Tax your vehicle\" [ref=e305] [cursor=pointer]:\n                - /url: vehicle-tax\n            - listitem [ref=e306]:\n              - link \"Universal Credit\" [ref=e307] [cursor=pointer]:\n                - /url: universal-credit\n            - listitem [ref=e308]:\n              - link \"Foreign travel advice\" [ref=e309] [cursor=pointer]:\n                - /url: foreign-travel-advice\n            - listitem [ref=e310]:\n              - link \"Check your State Pension age\" [ref=e311] [cursor=pointer]:\n                - /url: state-pension-age\n            - listitem [ref=e312]:\n              - 'link \"Childcare account: sign in\" [ref=e313] [cursor=pointer]':\n                - /url: sign-in-childcare-account\n            - listitem [ref=e314]:\n              - 'link \"Student finance: sign in\" [ref=e315] [cursor=pointer]':\n                - /url: student-finance-register-login\n            - listitem [ref=e316]:\n              - link \"Self Assessment tax returns\" [ref=e317] [cursor=pointer]:\n                - /url: self-assessment-tax-returns\n            - listitem [ref=e318]:\n              - link \"Apply for a passport\" [ref=e319] [cursor=pointer]:\n                - /url: apply-renew-passport\n  - generic [ref=e323]:\n    - generic [ref=e325]:\n      - heading \"Is this page useful?\" [level=2] [ref=e326]\n      - list [ref=e327]:\n        - listitem [ref=e328]:\n          - button \"Yes this page is useful\" [ref=e329] [cursor=pointer]:\n            - text: \"Yes\"\n            - generic [ref=e330]: this page is useful\n        - listitem [ref=e331]:\n          - button \"No this page is not useful\" [ref=e332] [cursor=pointer]:\n            - text: \"No\"\n            - generic [ref=e333]: this page is not useful\n    - button \"Report a problem with this page\" [ref=e335] [cursor=pointer]\n  - contentinfo [ref=e336]:\n    - generic [ref=e337]:\n      - generic [ref=e348]:\n        - generic [ref=e349]:\n          - heading \"Services and information\" [level=2] [ref=e350]\n          - list [ref=e351]:\n            - listitem [ref=e352]:\n              - link \"Benefits\" [ref=e353] [cursor=pointer]:\n                - /url: browse/benefits\n            - listitem [ref=e354]:\n              - link \"Births, death, marriages and care\" [ref=e355] [cursor=pointer]:\n                - /url: browse/births-deaths-marriages\n            - listitem [ref=e356]:\n              - link \"Business and self-employed\" [ref=e357] [cursor=pointer]:\n                - /url: browse/business\n            - listitem [ref=e358]:\n              - link \"Childcare and parenting\" [ref=e359] [cursor=pointer]:\n                - /url: browse/childcare-parenting\n            - listitem [ref=e360]:\n              - link \"Citizenship and living in the UK\" [ref=e361] [cursor=pointer]:\n                - /url: browse/citizenship\n            - listitem [ref=e362]:\n              - link \"Crime, justice and the law\" [ref=e363] [cursor=pointer]:\n                - /url: browse/justice\n            - listitem [ref=e364]:\n              - link \"Disabled people\" [ref=e365] [cursor=pointer]:\n                - /url: browse/disabilities\n            - listitem [ref=e366]:\n              - link \"Driving and transport\" [ref=e367] [cursor=pointer]:\n                - /url: browse/driving\n            - listitem [ref=e368]:\n              - link \"Education and learning\" [ref=e369] [cursor=pointer]:\n                - /url: browse/education\n            - listitem [ref=e370]:\n              - link \"Employing people\" [ref=e371] [cursor=pointer]:\n                - /url: browse/employing-people\n            - listitem [ref=e372]:\n              - link \"Environment and countryside\" [ref=e373] [cursor=pointer]:\n                - /url: browse/environment-countryside\n            - listitem [ref=e374]:\n              - link \"Housing and local services\" [ref=e375] [cursor=pointer]:\n                - /url: browse/housing-local-services\n            - listitem [ref=e376]:\n              - link \"Money and tax\" [ref=e377] [cursor=pointer]:\n                - /url: browse/tax\n            - listitem [ref=e378]:\n              - link \"Passports, travel and living abroad\" [ref=e379] [cursor=pointer]:\n                - /url: browse/abroad\n            - listitem [ref=e380]:\n              - link \"Visas and immigration\" [ref=e381] [cursor=pointer]:\n                - /url: browse/visas-immigration\n            - listitem [ref=e382]:\n              - link \"Working, jobs and pensions\" [ref=e383] [cursor=pointer]:\n                - /url: browse/working\n        - generic [ref=e384]:\n          - heading \"Government activity\" [level=2] [ref=e385]\n          - list [ref=e386]:\n            - listitem [ref=e387]:\n              - link \"Departments\" [ref=e388] [cursor=pointer]:\n                - /url: government/organisations\n            - listitem [ref=e389]:\n              - link \"News\" [ref=e390] [cursor=pointer]:\n                - /url: search/news-and-communications\n            - listitem [ref=e391]:\n              - link \"Guidance and regulation\" [ref=e392] [cursor=pointer]:\n                - /url: search/guidance-and-regulation\n            - listitem [ref=e393]:\n              - link \"Research and statistics\" [ref=e394] [cursor=pointer]:\n                - /url: search/research-and-statistics\n            - listitem [ref=e395]:\n              - link \"Policy papers and consultations\" [ref=e396] [cursor=pointer]:\n                - /url: search/policy-papers-and-consultations\n            - listitem [ref=e397]:\n              - link \"Transparency\" [ref=e398] [cursor=pointer]:\n                - /url: search/transparency-and-freedom-of-information-releases\n            - listitem [ref=e399]:\n              - link \"How government works\" [ref=e400] [cursor=pointer]:\n                - /url: government/how-government-works\n            - listitem [ref=e401]:\n              - link \"Get involved\" [ref=e402] [cursor=pointer]:\n                - /url: government/get-involved\n      - separator [ref=e403]\n      - generic [ref=e404]:\n        - generic [ref=e405]:\n          - heading \"Support links\" [level=2] [ref=e406]\n          - list [ref=e407]:\n            - listitem [ref=e408]:\n              - link \"Help\" [ref=e409] [cursor=pointer]:\n                - /url: help\n            - listitem [ref=e410]:\n              - link \"Privacy\" [ref=e411] [cursor=pointer]:\n                - /url: help/privacy-notice\n            - listitem [ref=e412]:\n              - link \"Cookies\" [ref=e413] [cursor=pointer]:\n                - /url: help/cookies\n            - listitem [ref=e414]:\n              - link \"Accessibility statement\" [ref=e415] [cursor=pointer]:\n                - /url: help/accessibility-statement\n            - listitem [ref=e416]:\n              - link \"Contact\" [ref=e417] [cursor=pointer]:\n                - /url: contact\n            - listitem [ref=e418]:\n              - link \"Terms and conditions\" [ref=e419] [cursor=pointer]:\n                - /url: help/terms-conditions\n            - listitem [ref=e420]:\n              - link \"Rhestr o Wasanaethau Cymraeg\" [ref=e421] [cursor=pointer]:\n                - /url: cymraeg\n            - listitem [ref=e422]:\n              - link \"Government Digital Service\" [ref=e423] [cursor=pointer]:\n                - /url: government/organisations/government-digital-service\n          - generic [ref=e426]:\n            - text: All content is available under the\n            - link \"Open Government Licence v3.0\" [ref=e427] [cursor=pointer]:\n              - /url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\n            - text: \", except where otherwise stated\"\n        - link \"© Crown copyright\" [ref=e429] [cursor=pointer]:\n          - /url: https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/\n```"
+      },
+      {
+        "step": 1,
+        "tool": "click",
+        "tokens": 29,
+        "ms": 1066,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.getByRole('button', { name: 'Accept additional cookies' }).click();\n```"
+      },
+      {
+        "step": 2,
+        "tool": "find",
+        "tokens": 144,
+        "ms": 26,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 1 match for \"The best place to find government services and information\":\n\n- generic [ref=e1]:\n  - banner [ref=e17]:\n    - navigation \"Navigation menu\" [ref=e21]:\n      ...\n      - button \"Show search menu\" [ref=e42] [cursor=pointer]:\n        - generic [ref=e43]: Search GOV.UK\n  - main [ref=e44]:\n    - generic [ref=e46]:\n      - heading \"The best place to find government services and information\" [level=1] [ref=e48]\n      - search [ref=e52]:\n        - generic [ref=e54]:\n          - generic [ref=e55]: Search"
+      },
+      {
+        "step": 3,
+        "tool": "find",
+        "tokens": 175,
+        "ms": 15,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 1 match for \"Student finance: sign in\":\n\n- generic [ref=e1]:\n  - main [ref=e44]:\n    - generic [ref=e130]:\n      - generic [ref=e254]:\n        - generic [ref=e295]:\n          - list [ref=e299]:\n            - listitem [ref=e312]:\n              - 'link \"Childcare account: sign in\" [ref=e313] [cursor=pointer]':\n                - /url: sign-in-childcare-account\n            - listitem [ref=e314]:\n              - 'link \"Student finance: sign in\" [ref=e315] [cursor=pointer]':\n                - /url: student-finance-register-login\n            - listitem [ref=e316]:\n              - link \"Self Assessment tax returns\" [ref=e317] [cursor=pointer]:"
+      },
+      {
+        "step": 4,
+        "tool": "find",
+        "tokens": 614,
+        "ms": 18,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 6 matches for \"Benefits\":\n\n- generic [ref=e1]:\n  - main [ref=e44]:\n    - generic [ref=e130]:\n      - generic [ref=e132]:\n        - generic [ref=e136]:\n          - list [ref=e141]:\n            - listitem [ref=e142]:\n              - generic [ref=e143]:\n                - heading [level=3] [ref=e144]:\n                  - link \"Benefits\" [ref=e145] [cursor=pointer]:\n                    - /url: browse/benefits\n                - paragraph [ref=e146]: Includes eligibility, appeals, tax credits and Universal Credit\n            - listitem [ref=e147]:\n              - generic [ref=e148]:\n\n----\n\n- generic [ref=e1]:\n  - main [ref=e44]:\n    - generic [ref=e130]:\n      - generic [ref=e132]:\n        - generic [ref=e136]:\n          - list [ref=e141]:\n            - listitem [ref=e157]:\n              - generic [ref=e158]:\n                - heading [level=3] [ref=e159]:\n                  - link \"Childcare and parenting\" [ref=e160] [cursor=pointer]:\n                    - /url: browse/childcare-parenting\n                - paragraph [ref=e161]: Includes giving birth, fostering, adopting, benefits for children, childcare and schools\n            - listitem [ref=e162]:\n              - generic [ref=e163]:\n                - heading [level=3] [ref=e164]:\n\n----\n\n- generic [ref=e1]:\n  - main [ref=e44]:\n    - generic [ref=e130]:\n      - generic [ref=e132]:\n        - generic [ref=e136]:\n          - list [ref=e141]:\n            - listitem [ref=e172]:\n              - generic [ref=e173]:\n                - heading [level=3] [ref=e174]:\n                  - link \"Disabled people\" [ref=e175] [cursor=pointer]:\n                    - /url: browse/disabilities\n                - paragraph [ref=e176]: Includes carers, your rights, benefits and the Equality Act\n            - listitem [ref=e177]:\n              - generic [ref=e178]:\n                - heading [level=3] [ref=e179]:\n\n----\n\n- generic [ref=e1]:\n  - contentinfo [ref=e336]:\n    - generic [ref=e337]:\n      - generic [ref=e348]:\n        - generic [ref=e349]:\n          - heading \"Services and information\" [level=2] [ref=e350]\n          - list [ref=e351]:\n            - listitem [ref=e352]:\n              - link \"Benefits\" [ref=e353] [cursor=pointer]:\n                - /url: browse/benefits\n            - listitem [ref=e354]:\n              - link \"Births, death, marriages and care\" [ref=e355] [cursor=pointer]:\n                - /url: browse/births-deaths-marriages"
+      },
+      {
+        "step": 4,
+        "tool": "click",
+        "tokens": 60,
+        "ms": 587,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.locator('#content').getByRole('link', { name: 'Benefits' }).click();\n```\n### Page\n- Page URL: https://www.gov.uk/browse/benefits\n- Page Title: Benefits - GOV.UK"
+      },
+      {
+        "step": 5,
+        "tool": "find",
+        "tokens": 1089,
+        "ms": 39,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 9 matches for \"Universal Credit\":\n\n- generic [active] [ref=f1e1]:\n  - generic [ref=f1e30]:\n    - main [ref=f1e39]:\n      - generic [ref=f1e43]:\n        - heading \"Benefits\" [level=1] [ref=f1e45]\n        - paragraph [ref=f1e46]: Includes eligibility, appeals, tax credits and Universal Credit\n      - generic [ref=f1e50]:\n        - heading \"Most viewed\" [level=2] [ref=f1e52]\n        - list [ref=f1e53]:\n          - listitem [ref=f1e54]:\n            - link \"Sign in to your Universal Credit account\" [ref=f1e63] [cursor=pointer]:\n              - /url: /sign-in-universal-credit\n          - listitem [ref=f1e64]:\n            - link \"Universal Credit\" [ref=f1e73] [cursor=pointer]:\n              - /url: /universal-credit\n          - listitem [ref=f1e74]:\n            - link \"Sign in to your childcare account\" [ref=f1e83] [cursor=pointer]:\n\n----\n\n- generic [active] [ref=f1e1]:\n  - generic [ref=f1e30]:\n    - main [ref=f1e39]:\n      - generic [ref=f1e87]:\n        - list [ref=f1e89]:\n          - listitem [ref=f1e90]:\n            - generic [ref=f1e91]:\n              - heading [level=3] [ref=f1e92]:\n                - link \"Manage an existing benefit, payment or claim\" [ref=f1e93] [cursor=pointer]:\n                  - /url: /browse/benefits/manage-your-benefit\n              - paragraph [ref=f1e94]: Sign in to your account, report changes, find out about overpayments, or appeal a decision. Includes existing Universal Credit and tax credits claims.\n          - listitem [ref=f1e95]:\n            - generic [ref=f1e96]:\n              - heading [level=3] [ref=f1e97]:\n                - link \"Benefits and financial support if you're looking for work\" [ref=f1e98] [cursor=pointer]:\n                  - /url: /browse/benefits/looking-for-work\n              - paragraph [ref=f1e99]: Help if you're looking for a new job, are out of work or affected by redundancy. Includes Universal Credit and Jobseeker’s Allowance (JSA).\n          - listitem [ref=f1e100]:\n            - generic [ref=f1e101]:\n              - heading [level=3] [ref=f1e102]:\n                - link \"Benefits and financial support if you're temporarily unable to work\" [ref=f1e103] [cursor=pointer]:\n                  - /url: /browse/benefits/unable-to-work\n              - paragraph [ref=f1e104]: Help if you’re unable to work because you’re ill or self-isolating. Includes Universal Credit and Employment and Support Allowance (ESA).\n          - listitem [ref=f1e105]:\n            - generic [ref=f1e106]:\n              - heading [level=3] [ref=f1e107]:\n\n----\n\n- generic [active] [ref=f1e1]:\n  - generic [ref=f1e30]:\n    - main [ref=f1e39]:\n      - generic [ref=f1e87]:\n        - list [ref=f1e89]:\n          - listitem [ref=f1e115]:\n            - generic [ref=f1e116]:\n              - heading [level=3] [ref=f1e117]:\n                - link \"Benefits and financial support if you're caring for someone\" [ref=f1e118] [cursor=pointer]:\n                  - /url: /browse/benefits/help-for-carers\n              - paragraph [ref=f1e119]: Help if you regularly spend time caring for someone. Includes Universal Credit.\n          - listitem [ref=f1e120]:\n            - generic [ref=f1e121]:\n              - heading [level=3] [ref=f1e122]:\n                - link \"Benefits and financial support if you're on a low income\" [ref=f1e123] [cursor=pointer]:\n                  - /url: /browse/benefits/low-income\n              - paragraph [ref=f1e124]: Help with heating, housing and other living costs. Includes Universal Credit.\n          - listitem [ref=f1e125]:\n            - generic [ref=f1e126]:\n              - heading [level=3] [ref=f1e127]:\n                - link \"Benefits and financial support when someone dies\" [ref=f1e128] [cursor=pointer]:\n                  - /url: /browse/benefits/bereavement\n              - paragraph [ref=f1e129]: Help with costs and funeral expenses after someone has died. Includes Universal Credit.\n  - generic [ref=f1e133]:\n    - generic [ref=f1e135]:\n      - heading \"Is this page useful?\" [level=2] [ref=f1e136]"
+      },
+      {
+        "step": 6,
+        "tool": "navigate",
+        "tokens": 43,
+        "ms": 48,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.goto('https://www.gov.uk/');\n```\n### Page\n- Page URL: https://www.gov.uk/\n- Page Title: Welcome to GOV.UK"
+      },
+      {
+        "step": 7,
+        "tool": "find",
+        "tokens": 1390,
+        "ms": 32,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 19 matches for \"search\":\n\n- generic [active] [ref=f2e1]:\n  - banner [ref=f2e3]:\n    - navigation \"Navigation menu\" [ref=f2e7]:\n      - heading \"Navigation menu\" [level=2] [ref=f2e23]\n      - button \"Show navigation menu\" [ref=f2e25] [cursor=pointer]:\n        - generic [ref=f2e26]: Menu\n      - button \"Show search menu\" [ref=f2e28] [cursor=pointer]:\n        - generic [ref=f2e29]: Search GOV.UK\n  - main [ref=f2e30]:\n    - generic [ref=f2e32]:\n      - heading \"The best place to find government services and information\" [level=1] [ref=f2e34]\n      - search [ref=f2e38]:\n        - generic [ref=f2e40]:\n          - generic [ref=f2e41]: Search\n          - generic [ref=f2e42]:\n            - generic [ref=f2e44]:\n              - generic [ref=f2e45]:\n                - status\n                - status\n              - combobox \"Search\" [ref=f2e46]\n            - button \"Search GOV.UK\" [ref=f2e48] [cursor=pointer]\n    - generic [ref=f2e52]:\n      - heading \"Popular on GOV.UK\" [level=2] [ref=f2e54]\n      - list [ref=f2e55]:\n\n----\n\n- generic [active] [ref=f2e1]:\n  - main [ref=f2e30]:\n    - generic [ref=f2e116]:\n      - generic [ref=f2e118]:\n        - generic [ref=f2e209]:\n          - generic [ref=f2e214]:\n            - generic [ref=f2e215]:\n              - heading [level=3] [ref=f2e216]:\n                - link \"Find a job\" [ref=f2e217] [cursor=pointer]:\n                  - /url: find-a-job\n              - generic [ref=f2e218]: Search and apply for jobs in England, Scotland and Wales.\n            - figure [ref=f2e219]\n          - generic [ref=f2e220]:\n            - generic [ref=f2e221]:\n\n----\n\n- generic [active] [ref=f2e1]:\n  - main [ref=f2e30]:\n    - generic [ref=f2e116]:\n      - generic [ref=f2e240]:\n        - generic [ref=f2e242]:\n          - list [ref=f2e249]:\n            - listitem [ref=f2e255]:\n              - generic [ref=f2e256]:\n                - heading [level=3] [ref=f2e257]:\n                  - link \"News\" [ref=f2e258] [cursor=pointer]:\n                    - /url: search/news-and-communications\n                - paragraph [ref=f2e259]: News stories, speeches, letters and notices\n            - listitem [ref=f2e260]:\n              - generic [ref=f2e261]:\n                - heading [level=3] [ref=f2e262]:\n                  - link \"Guidance and regulation\" [ref=f2e263] [cursor=pointer]:\n                    - /url: search/guidance-and-regulation\n                - paragraph [ref=f2e264]: Detailed guidance, regulations and rules\n            - listitem [ref=f2e265]:\n              - generic [ref=f2e266]:\n                - heading [level=3] [ref=f2e267]:\n                  - link \"Research and statistics\" [ref=f2e268] [cursor=pointer]:\n                    - /url: search/research-and-statistics\n                - paragraph [ref=f2e269]: Reports, analysis and official statistics\n            - listitem [ref=f2e270]:\n              - generic [ref=f2e271]:\n                - heading [level=3] [ref=f2e272]:\n                  - link \"Policy papers and consultations\" [ref=f2e273] [cursor=pointer]:\n                    - /url: search/policy-papers-and-consultations\n                - paragraph [ref=f2e274]: Consultations and strategy\n            - listitem [ref=f2e275]:\n              - generic [ref=f2e276]:\n                - heading [level=3] [ref=f2e277]:\n                  - link \"Transparency documents\" [ref=f2e278] [cursor=pointer]:\n                    - /url: search/transparency-and-freedom-of-information-releases\n                - paragraph [ref=f2e279]: Data, Freedom of Information releases and corporate reports\n        - generic [ref=f2e281]:\n          - heading \"More on GOV.UK\" [level=2] [ref=f2e284]\n\n----\n\n- generic [active] [ref=f2e1]:\n  - contentinfo [ref=f2e322]:\n    - generic [ref=f2e323]:\n      - generic [ref=f2e334]:\n        - generic [ref=f2e370]:\n          - list [ref=f2e372]:\n            - listitem [ref=f2e373]:\n              - link \"Departments\" [ref=f2e374] [cursor=pointer]:\n                - /url: government/organisations\n            - listitem [ref=f2e375]:\n              - link \"News\" [ref=f2e376] [cursor=pointer]:\n                - /url: search/news-and-communications\n            - listitem [ref=f2e377]:\n              - link \"Guidance and regulation\" [ref=f2e378] [cursor=pointer]:\n                - /url: search/guidance-and-regulation\n            - listitem [ref=f2e379]:\n              - link \"Research and statistics\" [ref=f2e380] [cursor=pointer]:\n                - /url: search/research-and-statistics\n            - listitem [ref=f2e381]:\n              - link \"Policy papers and consultations\" [ref=f2e382] [cursor=pointer]:\n                - /url: search/policy-papers-and-consultations\n            - listitem [ref=f2e383]:\n              - link \"Transparency\" [ref=f2e384] [cursor=pointer]:\n                - /url: search/transparency-and-freedom-of-information-releases\n            - listitem [ref=f2e385]:\n              - link \"How government works\" [ref=f2e386] [cursor=pointer]:\n                - /url: government/how-government-works"
+      },
+      {
+        "step": 7,
+        "tool": "type",
+        "tokens": 85,
+        "ms": 582,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.getByRole('combobox', { name: 'Search' }).fill('renew passport');\nawait page.getByRole('combobox', { name: 'Search' }).press('Enter');\n```\n### Page\n- Page URL: https://www.gov.uk/search/all?keywords=renew+passport\n- Page Title: renew passport - Search - GOV.UK"
+      },
+      {
+        "step": 8,
+        "tool": "find",
+        "tokens": 1713,
+        "ms": 41,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 39 matches for \"passport\":\n\n- generic [active] [ref=f3e1]:\n  - generic [ref=f3e30]:\n    - main [ref=f3e36]:\n      - generic [ref=f3e41]:\n        - search \"Sitewide\" [ref=f3e42]:\n          - generic [ref=f3e44]:\n            - generic [ref=f3e48]:\n              - generic [ref=f3e50]:\n                - generic [ref=f3e51]:\n                  - status\n                  - status\n                - combobox \"Search all content on GOV.UK\" [ref=f3e52]: renew passport\n              - button \"Search\" [ref=f3e54] [cursor=pointer]\n        - generic [ref=f3e56]:\n          - button \"Filter and sort\" [ref=f3e57] [cursor=pointer]\n          - heading \"4,179 results\" [level=2] [ref=f3e58]\n        - list [ref=f3e59]:\n          - listitem [ref=f3e60]:\n            - link \"Renew or replace your adult passport\" [ref=f3e62] [cursor=pointer]:\n              - /url: /renew-adult-passport\n            - paragraph [ref=f3e63]: How to apply, how long it takes, how much it costs, track your application, unexpired visas, replacing a damaged passport.\n            - list\n            - list [ref=f3e64]:\n              - listitem [ref=f3e65]:\n                - link \"Overview\" [ref=f3e66] [cursor=pointer]:\n                  - /url: /renew-adult-passport/overview\n                - paragraph [ref=f3e67]: It costs £102 to renew or replace your passport if you apply online or…\n              - listitem [ref=f3e68]:\n                - link \"Renew\" [ref=f3e69] [cursor=pointer]:\n                  - /url: /renew-adult-passport/renew\n                - paragraph [ref=f3e70]: \"You must renew your passport before you can travel if either: your…\"\n              - listitem [ref=f3e71]:\n                - link \"Replace a lost, stolen or damaged passport\" [ref=f3e72] [cursor=pointer]:\n                  - /url: /renew-adult-passport/replace\n                - paragraph [ref=f3e73]: If your passport has been lost or stolen, you must cancel it before…\n          - listitem [ref=f3e74]:\n            - link \"Get a passport urgently\" [ref=f3e76] [cursor=pointer]:\n              - /url: /get-a-passport-urgently\n            - paragraph [ref=f3e77]: Renew or replace a passport urgently with the 1 day Premium service or the 1 week Fast Track service.\n            - list\n          - listitem [ref=f3e78]:\n            - link \"Renew your passport online in 3 easy steps (accessible)\" [ref=f3e80] [cursor=pointer]:\n              - /url: /government/publications/renew-your-passport-online-in-3-easy-steps/renew-your-passport-online-in-3-easy-steps-accessible\n            - list [ref=f3e81]:\n              - listitem [ref=f3e82]:\n                - text: \"Updated:\"\n                - time [ref=f3e83]: 18 May 2022\n          - listitem [ref=f3e84]:\n            - link \"Apply online for a UK passport\" [ref=f3e86] [cursor=pointer]:\n              - /url: /apply-renew-passport\n            - paragraph [ref=f3e87]: You can apply for, update, renew or replace a passport online.\n            - list\n          - listitem [ref=f3e88]:\n            - link \"Get a passport for your child\" [ref=f3e90] [cursor=pointer]:\n              - /url: /get-a-child-passport\n            - paragraph [ref=f3e91]: Get a passport for your child or baby - renewals and first child passports, application form, supporting paperwork, eligibility, costs\n            - list\n          - listitem [ref=f3e92]:\n            - link \"Overseas British passport applications\" [ref=f3e94] [cursor=pointer]:\n              - /url: /overseas-passports\n            - paragraph [ref=f3e95]: Renew, replace or apply for an adult or child British passport if you’re living abroad or working overseas - forms, prices, how long it takes\n            - list\n          - listitem [ref=f3e96]:\n            - link \"Apply for or renew a British passport if you're visiting the UK\" [ref=f3e98] [cursor=pointer]:\n              - /url: /passport-application-while-visiting-uk\n            - paragraph [ref=f3e99]: You can apply for or renew a British passport while you're visiting the UK - as long as you expect to be in the UK for long enough\n            - list\n          - listitem [ref=f3e100]:\n            - link \"Renew your passport online in 3 easy steps\" [ref=f3e102] [cursor=pointer]:\n              - /url: /government/publications/renew-your-passport-online-in-3-easy-steps\n            - paragraph [ref=f3e103]: Leaflet explaining how to renew an adult passport online in simple steps.\n            - list [ref=f3e104]:\n              - listitem [ref=f3e105]:\n                - text: \"Updated:\"\n                - time [ref=f3e106]: 18 May 2022\n          - listitem [ref=f3e107]:\n            - 'link \"Applying for or renewing a passport online: step-by-step leaflets\" [ref=f3e109] [cursor=pointer]':\n              - /url: /government/collections/applying-for-or-renewing-a-passport-online-step-by-step-leaflets\n            - paragraph [ref=f3e110]: Leaflets explaining how to apply for or renew an adult passport online in simple steps.\n            - list [ref=f3e111]:\n              - listitem [ref=f3e112]:\n                - text: \"Updated:\"\n                - time [ref=f3e113]: 25 January 2019\n          - listitem [ref=f3e114]:\n            - link \"Change your name or personal details on your passport\" [ref=f3e116] [cursor=pointer]:\n              - /url: /changing-passport-information\n            - paragraph [ref=f3e117]: To change your name or other personal details on your passport, send the standard passport application form with evidence about the change\n            - list\n        - navigation \"Pagination\" [ref=f3e118]:\n          - 'link \"Next page : 2 of 418\" [ref=f3e120] [cursor=pointer]':\n            - /url: /search/all?keywords=renew+passport&page=2\n            - text: Next page\n            - generic [ref=f3e123]: \":\"\n            - generic [ref=f3e124]: 2 of 418\n\n----\n\n- generic [active] [ref=f3e1]:\n  - contentinfo [ref=f3e141]:\n    - generic [ref=f3e142]:\n      - generic [ref=f3e153]:\n        - generic [ref=f3e154]:\n          - list [ref=f3e156]:\n            - listitem [ref=f3e181]:\n              - link \"Money and tax\" [ref=f3e182] [cursor=pointer]:\n                - /url: /browse/tax\n            - listitem [ref=f3e183]:\n              - link \"Passports, travel and living abroad\" [ref=f3e184] [cursor=pointer]:\n                - /url: /browse/abroad\n            - listitem [ref=f3e185]:\n              - link \"Visas and immigration\" [ref=f3e186] [cursor=pointer]:"
+      },
+      {
+        "step": 9,
+        "tool": "observe",
+        "tokens": 3734,
+        "ms": 16,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: https://www.gov.uk/search/all?keywords=renew+passport\n- Page Title: renew passport - Search - GOV.UK\n### Snapshot r2\n```yaml\n- generic [active] [ref=f3e1]:\n  - link \"Skip to main content\" [ref=f3e2] [cursor=pointer]:\n    - /url: \"#content\"\n  - banner [ref=f3e3]:\n    - navigation \"Navigation menu\" [ref=f3e7]:\n      - link \"Go to the GOV.UK homepage\" [ref=f3e9] [cursor=pointer]:\n        - /url: /\n        - img \"GOV.UK\" [ref=f3e10]\n      - heading \"Navigation menu\" [level=2] [ref=f3e23]\n      - button \"Show navigation menu\" [ref=f3e25] [cursor=pointer]:\n        - generic [ref=f3e26]: Menu\n      - button \"Show search menu\" [ref=f3e28] [cursor=pointer]:\n        - generic [ref=f3e29]: Search GOV.UK\n  - generic [ref=f3e30]:\n    - navigation \"Breadcrumb\" [ref=f3e32]:\n      - list [ref=f3e33]:\n        - listitem [ref=f3e34]:\n          - link \"Home\" [ref=f3e35] [cursor=pointer]:\n            - /url: /\n    - main [ref=f3e36]:\n      - generic [ref=f3e41]:\n        - search \"Sitewide\" [ref=f3e42]:\n          - generic [ref=f3e44]:\n            - heading \"Search all content on GOV.UK\" [level=1] [ref=f3e45]:\n              - generic [ref=f3e46]:\n                - text: Search\n                - generic [ref=f3e47]: all content on\n                - text: GOV.UK\n            - generic [ref=f3e48]:\n              - generic [ref=f3e50]:\n                - generic [ref=f3e51]:\n                  - status\n                  - status\n                - combobox \"Search all content on GOV.UK\" [ref=f3e52]: renew passport\n              - button \"Search\" [ref=f3e54] [cursor=pointer]\n        - generic [ref=f3e56]:\n          - button \"Filter and sort\" [ref=f3e57] [cursor=pointer]\n          - heading \"4,179 results\" [level=2] [ref=f3e58]\n        - list [ref=f3e59]:\n          - listitem [ref=f3e60]:\n            - link \"Renew or replace your adult passport\" [ref=f3e62] [cursor=pointer]:\n              - /url: /renew-adult-passport\n            - paragraph [ref=f3e63]: How to apply, how long it takes, how much it costs, track your application, unexpired visas, replacing a damaged passport.\n            - list\n            - list [ref=f3e64]:\n              - listitem [ref=f3e65]:\n                - link \"Overview\" [ref=f3e66] [cursor=pointer]:\n                  - /url: /renew-adult-passport/overview\n                - paragraph [ref=f3e67]: It costs £102 to renew or replace your passport if you apply online or…\n              - listitem [ref=f3e68]:\n                - link \"Renew\" [ref=f3e69] [cursor=pointer]:\n                  - /url: /renew-adult-passport/renew\n                - paragraph [ref=f3e70]: \"You must renew your passport before you can travel if either: your…\"\n              - listitem [ref=f3e71]:\n                - link \"Replace a lost, stolen or damaged passport\" [ref=f3e72] [cursor=pointer]:\n                  - /url: /renew-adult-passport/replace\n                - paragraph [ref=f3e73]: If your passport has been lost or stolen, you must cancel it before…\n          - listitem [ref=f3e74]:\n            - link \"Get a passport urgently\" [ref=f3e76] [cursor=pointer]:\n              - /url: /get-a-passport-urgently\n            - paragraph [ref=f3e77]: Renew or replace a passport urgently with the 1 day Premium service or the 1 week Fast Track service.\n            - list\n          - listitem [ref=f3e78]:\n            - link \"Renew your passport online in 3 easy steps (accessible)\" [ref=f3e80] [cursor=pointer]:\n              - /url: /government/publications/renew-your-passport-online-in-3-easy-steps/renew-your-passport-online-in-3-easy-steps-accessible\n            - list [ref=f3e81]:\n              - listitem [ref=f3e82]:\n                - text: \"Updated:\"\n                - time [ref=f3e83]: 18 May 2022\n          - listitem [ref=f3e84]:\n            - link \"Apply online for a UK passport\" [ref=f3e86] [cursor=pointer]:\n              - /url: /apply-renew-passport\n            - paragraph [ref=f3e87]: You can apply for, update, renew or replace a passport online.\n            - list\n          - listitem [ref=f3e88]:\n            - link \"Get a passport for your child\" [ref=f3e90] [cursor=pointer]:\n              - /url: /get-a-child-passport\n            - paragraph [ref=f3e91]: Get a passport for your child or baby - renewals and first child passports, application form, supporting paperwork, eligibility, costs\n            - list\n          - listitem [ref=f3e92]:\n            - link \"Overseas British passport applications\" [ref=f3e94] [cursor=pointer]:\n              - /url: /overseas-passports\n            - paragraph [ref=f3e95]: Renew, replace or apply for an adult or child British passport if you’re living abroad or working overseas - forms, prices, how long it takes\n            - list\n          - listitem [ref=f3e96]:\n            - link \"Apply for or renew a British passport if you're visiting the UK\" [ref=f3e98] [cursor=pointer]:\n              - /url: /passport-application-while-visiting-uk\n            - paragraph [ref=f3e99]: You can apply for or renew a British passport while you're visiting the UK - as long as you expect to be in the UK for long enough\n            - list\n          - listitem [ref=f3e100]:\n            - link \"Renew your passport online in 3 easy steps\" [ref=f3e102] [cursor=pointer]:\n              - /url: /government/publications/renew-your-passport-online-in-3-easy-steps\n            - paragraph [ref=f3e103]: Leaflet explaining how to renew an adult passport online in simple steps.\n            - list [ref=f3e104]:\n              - listitem [ref=f3e105]:\n                - text: \"Updated:\"\n                - time [ref=f3e106]: 18 May 2022\n          - listitem [ref=f3e107]:\n            - 'link \"Applying for or renewing a passport online: step-by-step leaflets\" [ref=f3e109] [cursor=pointer]':\n              - /url: /government/collections/applying-for-or-renewing-a-passport-online-step-by-step-leaflets\n            - paragraph [ref=f3e110]: Leaflets explaining how to apply for or renew an adult passport online in simple steps.\n            - list [ref=f3e111]:\n              - listitem [ref=f3e112]:\n                - text: \"Updated:\"\n                - time [ref=f3e113]: 25 January 2019\n          - listitem [ref=f3e114]:\n            - link \"Change your name or personal details on your passport\" [ref=f3e116] [cursor=pointer]:\n              - /url: /changing-passport-information\n            - paragraph [ref=f3e117]: To change your name or other personal details on your passport, send the standard passport application form with evidence about the change\n            - list\n        - navigation \"Pagination\" [ref=f3e118]:\n          - 'link \"Next page : 2 of 418\" [ref=f3e120] [cursor=pointer]':\n            - /url: /search/all?keywords=renew+passport&page=2\n            - text: Next page\n            - generic [ref=f3e123]: \":\"\n            - generic [ref=f3e124]: 2 of 418\n  - generic [ref=f3e128]:\n    - generic [ref=f3e130]:\n      - heading \"Is this page useful?\" [level=2] [ref=f3e131]\n      - list [ref=f3e132]:\n        - listitem [ref=f3e133]:\n          - button \"Yes this page is useful\" [ref=f3e134] [cursor=pointer]:\n            - text: \"Yes\"\n            - generic [ref=f3e135]: this page is useful\n        - listitem [ref=f3e136]:\n          - button \"No this page is not useful\" [ref=f3e137] [cursor=pointer]:\n            - text: \"No\"\n            - generic [ref=f3e138]: this page is not useful\n    - button \"Report a problem with this page\" [ref=f3e140] [cursor=pointer]\n  - contentinfo [ref=f3e141]:\n    - generic [ref=f3e142]:\n      - generic [ref=f3e153]:\n        - generic [ref=f3e154]:\n          - heading \"Services and information\" [level=2] [ref=f3e155]\n          - list [ref=f3e156]:\n            - listitem [ref=f3e157]:\n              - link \"Benefits\" [ref=f3e158] [cursor=pointer]:\n                - /url: /browse/benefits\n            - listitem [ref=f3e159]:\n              - link \"Births, death, marriages and care\" [ref=f3e160] [cursor=pointer]:\n                - /url: /browse/births-deaths-marriages\n            - listitem [ref=f3e161]:\n              - link \"Business and self-employed\" [ref=f3e162] [cursor=pointer]:\n                - /url: /browse/business\n            - listitem [ref=f3e163]:\n              - link \"Childcare and parenting\" [ref=f3e164] [cursor=pointer]:\n                - /url: /browse/childcare-parenting\n            - listitem [ref=f3e165]:\n              - link \"Citizenship and living in the UK\" [ref=f3e166] [cursor=pointer]:\n                - /url: /browse/citizenship\n            - listitem [ref=f3e167]:\n              - link \"Crime, justice and the law\" [ref=f3e168] [cursor=pointer]:\n                - /url: /browse/justice\n            - listitem [ref=f3e169]:\n              - link \"Disabled people\" [ref=f3e170] [cursor=pointer]:\n                - /url: /browse/disabilities\n            - listitem [ref=f3e171]:\n              - link \"Driving and transport\" [ref=f3e172] [cursor=pointer]:\n                - /url: /browse/driving\n            - listitem [ref=f3e173]:\n              - link \"Education and learning\" [ref=f3e174] [cursor=pointer]:\n                - /url: /browse/education\n            - listitem [ref=f3e175]:\n              - link \"Employing people\" [ref=f3e176] [cursor=pointer]:\n                - /url: /browse/employing-people\n            - listitem [ref=f3e177]:\n              - link \"Environment and countryside\" [ref=f3e178] [cursor=pointer]:\n                - /url: /browse/environment-countryside\n            - listitem [ref=f3e179]:\n              - link \"Housing and local services\" [ref=f3e180] [cursor=pointer]:\n                - /url: /browse/housing-local-services\n            - listitem [ref=f3e181]:\n              - link \"Money and tax\" [ref=f3e182] [cursor=pointer]:\n                - /url: /browse/tax\n            - listitem [ref=f3e183]:\n              - link \"Passports, travel and living abroad\" [ref=f3e184] [cursor=pointer]:\n                - /url: /browse/abroad\n            - listitem [ref=f3e185]:\n              - link \"Visas and immigration\" [ref=f3e186] [cursor=pointer]:\n                - /url: /browse/visas-immigration\n            - listitem [ref=f3e187]:\n              - link \"Working, jobs and pensions\" [ref=f3e188] [cursor=pointer]:\n                - /url: /browse/working\n        - generic [ref=f3e189]:\n          - heading \"Government activity\" [level=2] [ref=f3e190]\n          - list [ref=f3e191]:\n            - listitem [ref=f3e192]:\n              - link \"Departments\" [ref=f3e193] [cursor=pointer]:\n                - /url: /government/organisations\n            - listitem [ref=f3e194]:\n              - link \"News\" [ref=f3e195] [cursor=pointer]:\n                - /url: /search/news-and-communications\n            - listitem [ref=f3e196]:\n              - link \"Guidance and regulation\" [ref=f3e197] [cursor=pointer]:\n                - /url: /search/guidance-and-regulation\n            - listitem [ref=f3e198]:\n              - link \"Research and statistics\" [ref=f3e199] [cursor=pointer]:\n                - /url: /search/research-and-statistics\n            - listitem [ref=f3e200]:\n              - link \"Policy papers and consultations\" [ref=f3e201] [cursor=pointer]:\n                - /url: /search/policy-papers-and-consultations\n            - listitem [ref=f3e202]:\n              - link \"Transparency\" [ref=f3e203] [cursor=pointer]:\n                - /url: /search/transparency-and-freedom-of-information-releases\n            - listitem [ref=f3e204]:\n              - link \"How government works\" [ref=f3e205] [cursor=pointer]:\n                - /url: /government/how-government-works\n            - listitem [ref=f3e206]:\n              - link \"Get involved\" [ref=f3e207] [cursor=pointer]:\n                - /url: /government/get-involved\n      - separator [ref=f3e208]\n      - generic [ref=f3e209]:\n        - generic [ref=f3e210]:\n          - heading \"Support links\" [level=2] [ref=f3e211]\n          - list [ref=f3e212]:\n            - listitem [ref=f3e213]:\n              - link \"Help\" [ref=f3e214] [cursor=pointer]:\n                - /url: /help\n            - listitem [ref=f3e215]:\n              - link \"Privacy\" [ref=f3e216] [cursor=pointer]:\n                - /url: /help/privacy-notice\n            - listitem [ref=f3e217]:\n              - link \"Cookies\" [ref=f3e218] [cursor=pointer]:\n                - /url: /help/cookies\n            - listitem [ref=f3e219]:\n              - link \"Accessibility statement\" [ref=f3e220] [cursor=pointer]:\n                - /url: /help/accessibility-statement\n            - listitem [ref=f3e221]:\n              - link \"Contact\" [ref=f3e222] [cursor=pointer]:\n                - /url: /contact\n            - listitem [ref=f3e223]:\n              - link \"Terms and conditions\" [ref=f3e224] [cursor=pointer]:\n                - /url: /help/terms-conditions\n            - listitem [ref=f3e225]:\n              - link \"Rhestr o Wasanaethau Cymraeg\" [ref=f3e226] [cursor=pointer]:\n                - /url: /cymraeg\n            - listitem [ref=f3e227]:\n              - link \"Government Digital Service\" [ref=f3e228] [cursor=pointer]:\n                - /url: /government/organisations/government-digital-service\n          - generic [ref=f3e231]:\n            - text: All content is available under the\n            - link \"Open Government Licence v3.0\" [ref=f3e232] [cursor=pointer]:\n              - /url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\n            - text: \", except where otherwise stated\"\n        - link \"© Crown copyright\" [ref=f3e234] [cursor=pointer]:\n          - /url: https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/\n```"
+      },
+      {
+        "step": 9,
+        "tool": "click",
+        "tokens": 67,
+        "ms": 615,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.getByRole('link', { name: 'Renew or replace your adult' }).click();\n```\n### Page\n- Page URL: https://www.gov.uk/renew-adult-passport\n- Page Title: Renew or replace your adult passport: Overview - GOV.UK"
+      }
+    ]
+  }
+}

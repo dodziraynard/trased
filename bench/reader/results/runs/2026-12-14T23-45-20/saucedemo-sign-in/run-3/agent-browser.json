@@ -1,0 +1,266 @@
+{
+  "coverage": {
+    "firstLook": 219,
+    "served": [
+      {
+        "url": "https://www.saucedemo.com/",
+        "title": "Swag Labs"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Accepted usernames are:",
+        "found": true
+      },
+      {
+        "fact": "Password for all users:",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Username"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Password"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Login"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 219,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 15,
+        "ms": 821,
+        "error": false,
+        "view": false,
+        "text": "✓ Swag Labs\n  https://www.saucedemo.com/"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 204,
+        "ms": 25,
+        "error": false,
+        "view": true,
+        "text": "- generic [ref=e1] clickable [onclick]\n  - StaticText \"Swag Labs\"\n  - main\n    - form \"Login\"\n      - textbox \"Username\" [ref=e5]\n      - textbox \"Password\" [ref=e6]\n      - button \"Login\" [ref=e4]\n    - generic\n      - heading \"Accepted usernames are:\" [level=4, ref=e3]\n      - StaticText \"standard_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"locked_out_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"problem_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"performance_glitch_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"error_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"visual_user\"\n      - LineBreak \"\\n\"\n    - heading \"Password for all users:\" [level=4, ref=e2]\n    - StaticText \"secret_sauce\""
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 206
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 217
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 236
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 1317
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 1313
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 1637
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 262
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://www.saucedemo.com/checkout-step-one.html"
+    ],
+    "tokens": 5207,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 15,
+        "ms": 964,
+        "error": false,
+        "view": false,
+        "text": "✓ Swag Labs\n  https://www.saucedemo.com/"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 204,
+        "ms": 22,
+        "error": false,
+        "view": true,
+        "text": "- generic [ref=e1] clickable [onclick]\n  - StaticText \"Swag Labs\"\n  - main\n    - form \"Login\"\n      - textbox \"Username\" [ref=e5]\n      - textbox \"Password\" [ref=e6]\n      - button \"Login\" [ref=e4]\n    - generic\n      - heading \"Accepted usernames are:\" [level=4, ref=e3]\n      - StaticText \"standard_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"locked_out_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"problem_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"performance_glitch_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"error_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"visual_user\"\n      - LineBreak \"\\n\"\n    - heading \"Password for all users:\" [level=4, ref=e2]\n    - StaticText \"secret_sauce\""
+      },
+      {
+        "step": 1,
+        "tool": "type",
+        "tokens": 2,
+        "ms": 12,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 2,
+        "tool": "observe",
+        "tokens": 215,
+        "ms": 15,
+        "error": false,
+        "view": true,
+        "text": "- generic [ref=e1] clickable [onclick]\n  - StaticText \"Swag Labs\"\n  - main\n    - form \"Login\"\n      - textbox \"Username\" [ref=e5]: standard_user\n        - StaticText \"standard_user\"\n      - textbox \"Password\" [ref=e6]\n      - button \"Login\" [ref=e4]\n    - generic\n      - heading \"Accepted usernames are:\" [level=4, ref=e3]\n      - StaticText \"standard_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"locked_out_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"problem_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"performance_glitch_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"error_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"visual_user\"\n      - LineBreak \"\\n\"\n    - heading \"Password for all users:\" [level=4, ref=e2]\n    - StaticText \"secret_sauce\""
+      },
+      {
+        "step": 2,
+        "tool": "type",
+        "tokens": 2,
+        "ms": 11,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 3,
+        "tool": "observe",
+        "tokens": 234,
+        "ms": 11,
+        "error": false,
+        "view": true,
+        "text": "- generic [ref=e1] clickable [onclick]\n  - StaticText \"Swag Labs\"\n  - main\n    - form \"Login\"\n      - textbox \"Username\" [ref=e5]: standard_user\n        - StaticText \"standard_user\"\n      - textbox \"Password\" [ref=e6]: ••••••••••••\n        - StaticText \"••••••••••••\"\n      - button \"Login\" [ref=e4]\n    - generic\n      - heading \"Accepted usernames are:\" [level=4, ref=e3]\n      - StaticText \"standard_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"locked_out_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"problem_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"performance_glitch_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"error_user\"\n      - LineBreak \"\\n\"\n      - StaticText \"visual_user\"\n      - LineBreak \"\\n\"\n    - heading \"Password for all users:\" [level=4, ref=e2]\n    - StaticText \"secret_sauce\""
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 14,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 1317,
+        "ms": 34,
+        "error": false,
+        "view": true,
+        "text": "- generic [ref=e1] clickable [onclick]\n  - generic\n    - generic\n      - banner\n        - generic\n          - button \"Open Menu\" [ref=e34]\n          - image \"Open Menu\"\n        - StaticText \"Swag Labs\"\n        - button \"Cart, empty\" [ref=e8]\n        - StaticText \"Products\"\n        - StaticText \"Name (A to Z)\"\n        - combobox \"Sort products\" [expanded=false, ref=e7]: Name (A to Z)\n          - MenuListPopup\n            - option \"Name (A to Z)\" [selected, ref=e12]\n            - option \"Name (Z to A)\" [ref=e13]\n            - option \"Price (low to high)\" [ref=e14]\n            - option \"Price (high to low)\" [ref=e15]\n      - main\n        - generic\n          - button \"View details for Sauce Labs Backpack\" [ref=e16] hint=\"img:sauce-backpack-1200x1500-CjRW-Djj; id:item_4_img_link\"\n            - image \"Sauce Labs Backpack\"\n          - button \"View details for Sauce Labs Backpack\" [ref=e17] hint=\"id:item_4_title_link\"\n            - StaticText \"Sauce Labs Backpack\"\n          - StaticText \"carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.\"\n          - generic\n            - StaticText \"$29.99\"\n          - button \"Add to cart\" [ref=e18] hint=\"name:add-to-cart-sauce-labs-backpack\"\n        - generic\n          - button \"View details for Sauce Labs Bike Light\" [ref=e19] hint=\"img:bike-light-1200x1500-DxcZRFOA; id:item_0_img_link\"\n            - image \"Sauce Labs Bike Light\"\n          - button \"View details for Sauce Labs Bike Light\" [ref=e20] hint=\"id:item_0_title_link\"\n            - StaticText \"Sauce Labs Bike Light\"\n          - StaticText \"A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included.\"\n          - generic\n            - StaticText \"$9.99\"\n          - button \"Add to cart\" [ref=e21] hint=\"name:add-to-cart-sauce-labs-bike-light\"\n        - generic\n          - button \"View details for Sauce Labs Bolt T-Shirt\" [ref=e22] hint=\"img:bolt-shirt-1200x1500-mR0ldpVS; id:item_1_img_link\"\n            - image \"Sauce Labs Bolt T-Shirt\"\n          - button \"View details for Sauce Labs Bolt T-Shirt\" [ref=e23] hint=\"id:item_1_title_link\"\n            - StaticText \"Sauce Labs Bolt T-Shirt\"\n          - StaticText \"Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt.\"\n          - generic\n            - StaticText \"$15.99\"\n          - button \"Add to cart\" [ref=e24] hint=\"name:add-to-cart-sauce-labs-bolt-t-shirt\"\n        - generic\n          - button \"View details for Sauce Labs Fleece Jacket\" [ref=e25] hint=\"img:sauce-pullover-1200x1500-BfbI-PSd; id:item_5_img_link\"\n            - image \"Sauce Labs Fleece Jacket\"\n          - button \"View details for Sauce Labs Fleece Jacket\" [ref=e26] hint=\"id:item_5_title_link\"\n            - StaticText \"Sauce Labs Fleece Jacket\"\n          - StaticText \"It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office.\"\n          - generic\n            - StaticText \"$49.99\"\n          - button \"Add to cart\" [ref=e27] hint=\"name:add-to-cart-sauce-labs-fleece-jacket\"\n        - generic\n          - button \"View details for Sauce Labs Onesie\" [ref=e28] hint=\"img:red-onesie-1200x1500-BrSuq0ic; id:item_2_img_link\"\n            - image \"Sauce Labs Onesie\"\n          - button \"View details for Sauce Labs Onesie\" [ref=e29] hint=\"id:item_2_title_link\"\n            - StaticText \"Sauce Labs Onesie\"\n          - StaticText \"Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel.\"\n          - generic\n            - StaticText \"$7.99\"\n          - button \"Add to cart\" [ref=e30] hint=\"name:add-to-cart-sauce-labs-onesie\"\n        - generic\n          - button \"View details for Test.allTheThings() T-Shirt (Red)\" [ref=e31] hint=\"img:red-tatt-1200x1500-E-qp6aYf; id:item_3_img_link\"\n            - image \"Test.allTheThings() T-Shirt (Red)\"\n          - button \"View details for Test.allTheThings() T-Shirt (Red)\" [ref=e32] hint=\"id:item_3_title_link\"\n            - StaticText \"Test.allTheThings() T-Shirt (Red)\"\n          - StaticText \"This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton.\"\n          - generic\n            - StaticText \"$15.99\"\n          - button \"Add to cart\" [ref=e33]\n    - contentinfo\n      - list\n        - listitem [level=1]\n          - link \"X\" [ref=e9]\n        - listitem [level=1]\n          - link \"Facebook\" [ref=e10]\n        - listitem [level=1]\n          - link \"LinkedIn\" [ref=e11]\n      - generic\n        - StaticText \"© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy\""
+      },
+      {
+        "step": 5,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 12,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 6,
+        "tool": "observe",
+        "tokens": 1311,
+        "ms": 18,
+        "error": false,
+        "view": true,
+        "text": "- generic [ref=e1] clickable [onclick]\n  - generic\n    - generic\n      - banner\n        - generic\n          - button \"Open Menu\" [ref=e34]\n          - image \"Open Menu\"\n        - StaticText \"Swag Labs\"\n        - button \"Cart, 1 items\" [ref=e8]\n          - StaticText \"1\"\n        - StaticText \"Products\"\n        - StaticText \"Name (A to Z)\"\n        - combobox \"Sort products\" [expanded=false, ref=e7]: Name (A to Z)\n          - MenuListPopup\n            - option \"Name (A to Z)\" [selected, ref=e12]\n            - option \"Name (Z to A)\" [ref=e13]\n            - option \"Price (low to high)\" [ref=e14]\n            - option \"Price (high to low)\" [ref=e15]\n      - main\n        - generic\n          - button \"View details for Sauce Labs Backpack\" [ref=e16] hint=\"img:sauce-backpack-1200x1500-CjRW-Djj; id:item_4_img_link\"\n            - image \"Sauce Labs Backpack\"\n          - button \"View details for Sauce Labs Backpack\" [ref=e17] hint=\"id:item_4_title_link\"\n            - StaticText \"Sauce Labs Backpack\"\n          - StaticText \"carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.\"\n          - generic\n            - StaticText \"$29.99\"\n          - button \"Remove\" [ref=e35]\n        - generic\n          - button \"View details for Sauce Labs Bike Light\" [ref=e19] hint=\"img:bike-light-1200x1500-DxcZRFOA; id:item_0_img_link\"\n            - image \"Sauce Labs Bike Light\"\n          - button \"View details for Sauce Labs Bike Light\" [ref=e20] hint=\"id:item_0_title_link\"\n            - StaticText \"Sauce Labs Bike Light\"\n          - StaticText \"A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included.\"\n          - generic\n            - StaticText \"$9.99\"\n          - button \"Add to cart\" [ref=e21] hint=\"name:add-to-cart-sauce-labs-bike-light\"\n        - generic\n          - button \"View details for Sauce Labs Bolt T-Shirt\" [ref=e22] hint=\"img:bolt-shirt-1200x1500-mR0ldpVS; id:item_1_img_link\"\n            - image \"Sauce Labs Bolt T-Shirt\"\n          - button \"View details for Sauce Labs Bolt T-Shirt\" [ref=e23] hint=\"id:item_1_title_link\"\n            - StaticText \"Sauce Labs Bolt T-Shirt\"\n          - StaticText \"Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt.\"\n          - generic\n            - StaticText \"$15.99\"\n          - button \"Add to cart\" [ref=e24] hint=\"name:add-to-cart-sauce-labs-bolt-t-shirt\"\n        - generic\n          - button \"View details for Sauce Labs Fleece Jacket\" [ref=e25] hint=\"img:sauce-pullover-1200x1500-BfbI-PSd; id:item_5_img_link\"\n            - image \"Sauce Labs Fleece Jacket\"\n          - button \"View details for Sauce Labs Fleece Jacket\" [ref=e26] hint=\"id:item_5_title_link\"\n            - StaticText \"Sauce Labs Fleece Jacket\"\n          - StaticText \"It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office.\"\n          - generic\n            - StaticText \"$49.99\"\n          - button \"Add to cart\" [ref=e27] hint=\"name:add-to-cart-sauce-labs-fleece-jacket\"\n        - generic\n          - button \"View details for Sauce Labs Onesie\" [ref=e28] hint=\"img:red-onesie-1200x1500-BrSuq0ic; id:item_2_img_link\"\n            - image \"Sauce Labs Onesie\"\n          - button \"View details for Sauce Labs Onesie\" [ref=e29] hint=\"id:item_2_title_link\"\n            - StaticText \"Sauce Labs Onesie\"\n          - StaticText \"Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel.\"\n          - generic\n            - StaticText \"$7.99\"\n          - button \"Add to cart\" [ref=e30] hint=\"name:add-to-cart-sauce-labs-onesie\"\n        - generic\n          - button \"View details for Test.allTheThings() T-Shirt (Red)\" [ref=e31] hint=\"img:red-tatt-1200x1500-E-qp6aYf; id:item_3_img_link\"\n            - image \"Test.allTheThings() T-Shirt (Red)\"\n          - button \"View details for Test.allTheThings() T-Shirt (Red)\" [ref=e32] hint=\"id:item_3_title_link\"\n            - StaticText \"Test.allTheThings() T-Shirt (Red)\"\n          - StaticText \"This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton.\"\n          - generic\n            - StaticText \"$15.99\"\n          - button \"Add to cart\" [ref=e33]\n    - contentinfo\n      - list\n        - listitem [level=1]\n          - link \"X\" [ref=e9]\n        - listitem [level=1]\n          - link \"Facebook\" [ref=e10]\n        - listitem [level=1]\n          - link \"LinkedIn\" [ref=e11]\n      - generic\n        - StaticText \"© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy\""
+      },
+      {
+        "step": 6,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 11,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 7,
+        "tool": "observe",
+        "tokens": 1311,
+        "ms": 13,
+        "error": false,
+        "view": true,
+        "text": "- generic [ref=e1] clickable [onclick]\n  - generic\n    - generic\n      - banner\n        - generic\n          - button \"Open Menu\" [ref=e34]\n          - image \"Open Menu\"\n        - StaticText \"Swag Labs\"\n        - button \"Cart, 1 items\" [ref=e8]\n          - StaticText \"1\"\n        - StaticText \"Products\"\n        - StaticText \"Name (A to Z)\"\n        - combobox \"Sort products\" [expanded=false, ref=e7]: Name (A to Z)\n          - MenuListPopup\n            - option \"Name (A to Z)\" [selected, ref=e12]\n            - option \"Name (Z to A)\" [ref=e13]\n            - option \"Price (low to high)\" [ref=e14]\n            - option \"Price (high to low)\" [ref=e15]\n      - main\n        - generic\n          - button \"View details for Sauce Labs Backpack\" [ref=e16] hint=\"img:sauce-backpack-1200x1500-CjRW-Djj; id:item_4_img_link\"\n            - image \"Sauce Labs Backpack\"\n          - button \"View details for Sauce Labs Backpack\" [ref=e17] hint=\"id:item_4_title_link\"\n            - StaticText \"Sauce Labs Backpack\"\n          - StaticText \"carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.\"\n          - generic\n            - StaticText \"$29.99\"\n          - button \"Remove\" [ref=e35]\n        - generic\n          - button \"View details for Sauce Labs Bike Light\" [ref=e19] hint=\"img:bike-light-1200x1500-DxcZRFOA; id:item_0_img_link\"\n            - image \"Sauce Labs Bike Light\"\n          - button \"View details for Sauce Labs Bike Light\" [ref=e20] hint=\"id:item_0_title_link\"\n            - StaticText \"Sauce Labs Bike Light\"\n          - StaticText \"A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included.\"\n          - generic\n            - StaticText \"$9.99\"\n          - button \"Add to cart\" [ref=e21] hint=\"name:add-to-cart-sauce-labs-bike-light\"\n        - generic\n          - button \"View details for Sauce Labs Bolt T-Shirt\" [ref=e22] hint=\"img:bolt-shirt-1200x1500-mR0ldpVS; id:item_1_img_link\"\n            - image \"Sauce Labs Bolt T-Shirt\"\n          - button \"View details for Sauce Labs Bolt T-Shirt\" [ref=e23] hint=\"id:item_1_title_link\"\n            - StaticText \"Sauce Labs Bolt T-Shirt\"\n          - StaticText \"Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt.\"\n          - generic\n            - StaticText \"$15.99\"\n          - button \"Add to cart\" [ref=e24] hint=\"name:add-to-cart-sauce-labs-bolt-t-shirt\"\n        - generic\n          - button \"View details for Sauce Labs Fleece Jacket\" [ref=e25] hint=\"img:sauce-pullover-1200x1500-BfbI-PSd; id:item_5_img_link\"\n            - image \"Sauce Labs Fleece Jacket\"\n          - button \"View details for Sauce Labs Fleece Jacket\" [ref=e26] hint=\"id:item_5_title_link\"\n            - StaticText \"Sauce Labs Fleece Jacket\"\n          - StaticText \"It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office.\"\n          - generic\n            - StaticText \"$49.99\"\n          - button \"Add to cart\" [ref=e27] hint=\"name:add-to-cart-sauce-labs-fleece-jacket\"\n        - generic\n          - button \"View details for Sauce Labs Onesie\" [ref=e28] hint=\"img:red-onesie-1200x1500-BrSuq0ic; id:item_2_img_link\"\n            - image \"Sauce Labs Onesie\"\n          - button \"View details for Sauce Labs Onesie\" [ref=e29] hint=\"id:item_2_title_link\"\n            - StaticText \"Sauce Labs Onesie\"\n          - StaticText \"Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel.\"\n          - generic\n            - StaticText \"$7.99\"\n          - button \"Add to cart\" [ref=e30] hint=\"name:add-to-cart-sauce-labs-onesie\"\n        - generic\n          - button \"View details for Test.allTheThings() T-Shirt (Red)\" [ref=e31] hint=\"img:red-tatt-1200x1500-E-qp6aYf; id:item_3_img_link\"\n            - image \"Test.allTheThings() T-Shirt (Red)\"\n          - button \"View details for Test.allTheThings() T-Shirt (Red)\" [ref=e32] hint=\"id:item_3_title_link\"\n            - StaticText \"Test.allTheThings() T-Shirt (Red)\"\n          - StaticText \"This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton.\"\n          - generic\n            - StaticText \"$15.99\"\n          - button \"Add to cart\" [ref=e33]\n    - contentinfo\n      - list\n        - listitem [level=1]\n          - link \"X\" [ref=e9]\n        - listitem [level=1]\n          - link \"Facebook\" [ref=e10]\n        - listitem [level=1]\n          - link \"LinkedIn\" [ref=e11]\n      - generic\n        - StaticText \"© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy\""
+      },
+      {
+        "step": 7,
+        "tool": "observe",
+        "tokens": 326,
+        "ms": 11,
+        "error": false,
+        "view": true,
+        "text": "- generic [ref=e1] clickable [onclick]\n  - generic\n    - generic\n      - banner\n        - generic\n          - button \"Open Menu\" [ref=e44]\n          - image \"Open Menu\"\n        - StaticText \"Swag Labs\"\n        - button \"Cart, 1 items\" [ref=e38]\n          - StaticText \"1\"\n        - StaticText \"Your Cart\"\n      - main\n        - StaticText \"QTY\"\n        - StaticText \"Description\"\n        - StaticText \"1\"\n        - generic\n          - button \"View details for Sauce Labs Backpack\" [ref=e39]\n            - StaticText \"Sauce Labs Backpack\"\n          - StaticText \"carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.\"\n          - generic\n            - StaticText \"$29.99\"\n          - button \"Remove\" [ref=e40]\n        - button \"Continue Shopping\" [ref=e36]\n          - StaticText \"Continue Shopping\"\n        - button \"Checkout\" [ref=e37]\n    - contentinfo\n      - list\n        - listitem [level=1]\n          - link \"X\" [ref=e41]\n        - listitem [level=1]\n          - link \"Facebook\" [ref=e42]\n        - listitem [level=1]\n          - link \"LinkedIn\" [ref=e43]\n      - generic\n        - StaticText \"© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy\""
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 2,
+        "ms": 14,
+        "error": false,
+        "view": false,
+        "text": "✓ Done"
+      },
+      {
+        "step": 9,
+        "tool": "observe",
+        "tokens": 262,
+        "ms": 18,
+        "error": false,
+        "view": true,
+        "text": "- generic [ref=e1] clickable [onclick]\n  - generic\n    - generic\n      - banner\n        - generic\n          - button \"Open Menu\" [ref=e54]\n          - image \"Open Menu\"\n        - StaticText \"Swag Labs\"\n        - button \"Cart, 1 items\" [ref=e45]\n          - StaticText \"1\"\n        - StaticText \"Checkout: Your Information\"\n      - main\n        - form \"Checkout information\"\n          - textbox \"First Name\" [ref=e51]\n          - textbox \"Last Name\" [ref=e52]\n          - textbox \"Zip/Postal Code\" [ref=e53]\n          - button \"Cancel\" [ref=e46]\n            - StaticText \"Cancel\"\n          - button \"Continue\" [ref=e47]\n    - contentinfo\n      - list\n        - listitem [level=1]\n          - link \"X\" [ref=e48]\n        - listitem [level=1]\n          - link \"Facebook\" [ref=e49]\n        - listitem [level=1]\n          - link \"LinkedIn\" [ref=e50]\n      - generic\n        - StaticText \"© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy\""
+      }
+    ]
+  }
+}

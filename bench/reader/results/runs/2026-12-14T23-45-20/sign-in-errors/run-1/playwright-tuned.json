@@ -1,0 +1,283 @@
+{
+  "coverage": {
+    "firstLook": 522,
+    "served": [
+      {
+        "url": "https://the-internet.herokuapp.com/login",
+        "title": "The Internet"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Login Page",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Skip to content"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The Internet: home"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Login"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Elemental Selenium"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Sauce Labs"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 522,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 95,
+        "ms": 1284,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.goto('https://the-internet.herokuapp.com/login');\n```\n### Page\n- Page URL: https://the-internet.herokuapp.com/login\n- Page Title: The Internet\n- Console: 1 errors, 0 warnings\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T01-06-40-623Z.log#L1-L2"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 427,
+        "ms": 31,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: https://the-internet.herokuapp.com/login\n- Page Title: The Internet\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n```yaml\n- generic [active] [ref=e1]:\n  - link \"Skip to content\" [ref=e2] [cursor=pointer]:\n    - /url: \"#content\"\n  - 'link \"The Internet: home\" [ref=e3] [cursor=pointer]':\n    - /url: /\n    - text: The Internet powered by Sauce Labs\n  - region \"Messages\" [ref=e5]\n  - main [ref=e7]:\n    - generic [ref=e8]:\n      - heading \"Login Page\" [level=2] [ref=e9]\n      - heading [level=4] [ref=e10]:\n        - text: This is where you can log into the secure area. Enter\n        - emphasis [ref=e11]: tomsmith\n        - text: for the username and\n        - emphasis [ref=e12]: SuperSecretPassword!\n        - text: for the password. If the information is wrong you should see error messages.\n      - generic [ref=e13]:\n        - generic [ref=e15]:\n          - generic [ref=e16] [cursor=pointer]: Username\n          - textbox \"Username\" [ref=e17]\n        - generic [ref=e19]:\n          - generic [ref=e20] [cursor=pointer]: Password\n          - textbox \"Password\" [ref=e21]\n        - button \" Login\" [ref=e22] [cursor=pointer]\n  - contentinfo [ref=e24]:\n    - generic [ref=e26]:\n      - text: Powered by\n      - link \"Elemental Selenium\" [ref=e27] [cursor=pointer]:\n        - /url: https://elementalselenium.com/\n      - text: and\n      - link \"Sauce Labs\" [ref=e28] [cursor=pointer]:\n        - /url: https://saucelabs.com/\n```"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 224
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 333
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 319
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 401
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 99
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 250
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 292
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 388
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 523
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://the-internet.herokuapp.com/login"
+    ],
+    "tokens": 2924,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 95,
+        "ms": 1087,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.goto('https://the-internet.herokuapp.com/login');\n```\n### Page\n- Page URL: https://the-internet.herokuapp.com/login\n- Page Title: The Internet\n- Console: 1 errors, 0 warnings\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T01-06-42-649Z.log#L1-L2"
+      },
+      {
+        "step": 1,
+        "tool": "find",
+        "tokens": 194,
+        "ms": 28,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 3 matches for \"username\":\n\n- generic [active] [ref=e1]:\n  - main [ref=e7]:\n    - generic [ref=e8]:\n      - heading [level=4] [ref=e10]:\n        - text: This is where you can log into the secure area. Enter\n        - emphasis [ref=e11]: tomsmith\n        - text: for the username and\n        - emphasis [ref=e12]: SuperSecretPassword!\n        - text: for the password. If the information is wrong you should see error messages.\n      - generic [ref=e13]:\n        - generic [ref=e15]:\n          - generic [ref=e16] [cursor=pointer]: Username\n          - textbox \"Username\" [ref=e17]\n        - generic [ref=e19]:\n          - generic [ref=e20] [cursor=pointer]: Password\n          - textbox \"Password\" [ref=e21]"
+      },
+      {
+        "step": 1,
+        "tool": "type",
+        "tokens": 30,
+        "ms": 35,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.getByRole('textbox', { name: 'Username' }).fill('tomsmith');\n```"
+      },
+      {
+        "step": 2,
+        "tool": "find",
+        "tokens": 232,
+        "ms": 5,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 4 matches for \"password\":\n\n- generic [ref=e1]:\n  - main [ref=e7]:\n    - generic [ref=e8]:\n      - heading [level=4] [ref=e10]:\n        - text: This is where you can log into the secure area. Enter\n        - emphasis [ref=e11]: tomsmith\n        - text: for the username and\n        - emphasis [ref=e12]: SuperSecretPassword!\n        - text: for the password. If the information is wrong you should see error messages.\n      - generic [ref=e13]:\n        - generic [ref=e15]:\n          - generic [ref=e16] [cursor=pointer]: Username\n          - textbox \"Username\" [active] [ref=e17]: tomsmith\n        - generic [ref=e19]:\n          - generic [ref=e20] [cursor=pointer]: Password\n          - textbox \"Password\" [ref=e21]\n        - button \" Login\" [ref=e22] [cursor=pointer]\n  - contentinfo [ref=e24]:\n    - generic [ref=e26]:"
+      },
+      {
+        "step": 2,
+        "tool": "type",
+        "tokens": 101,
+        "ms": 11,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.getByRole('textbox', { name: 'Password' }).fill('SuperSecretPassword!');\n```\n### Page\n- Page URL: https://the-internet.herokuapp.com/login\n- Page Title: The Internet\n- Console: 2 errors, 0 warnings\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T01-06-42-649Z.log#L3"
+      },
+      {
+        "step": 3,
+        "tool": "find",
+        "tokens": 217,
+        "ms": 4,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 2 matches for \"Login\":\n\n- generic [ref=e1]:\n  - region \"Messages\" [ref=e5]\n  - main [ref=e7]:\n    - generic [ref=e8]:\n      - heading \"Login Page\" [level=2] [ref=e9]\n      - heading [level=4] [ref=e10]:\n        - text: This is where you can log into the secure area. Enter\n        - emphasis [ref=e11]: tomsmith\n\n----\n\n- generic [ref=e1]:\n  - main [ref=e7]:\n    - generic [ref=e8]:\n      - generic [ref=e13]:\n        - generic [ref=e19]:\n          - generic [ref=e20] [cursor=pointer]: Password\n          - textbox \"Password\" [active] [ref=e21]: SuperSecretPassword!\n        - button \" Login\" [ref=e22] [cursor=pointer]\n  - contentinfo [ref=e24]:\n    - generic [ref=e26]:\n      - text: Powered by"
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 102,
+        "ms": 745,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.getByRole('button', { name: ' Login' }).click();\n```\n### Page\n- Page URL: https://the-internet.herokuapp.com/secure\n- Page Title: The Internet\n- Console: 3 errors, 0 warnings\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T01-06-42-649Z.log#L4-L7"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 401,
+        "ms": 42,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: https://the-internet.herokuapp.com/secure\n- Page Title: The Internet\n- Console: 3 errors, 0 warnings\n### Snapshot r1\n```yaml\n- generic [active] [ref=f1e1]:\n  - link \"Skip to content\" [ref=f1e2] [cursor=pointer]:\n    - /url: \"#content\"\n  - 'link \"The Internet: home\" [ref=f1e3] [cursor=pointer]':\n    - /url: /\n    - text: The Internet powered by Sauce Labs\n  - region \"Messages\" [ref=f1e5]:\n    - generic [ref=f1e6]:\n      - text:  You logged into a secure area!\n      - link \"Close\" [ref=f1e7] [cursor=pointer]:\n        - /url: \"#\"\n        - text: ×\n  - main [ref=f1e9]:\n    - generic [ref=f1e10]:\n      - heading \"Secure Area\" [level=2] [ref=f1e11]\n      - heading \"Welcome to the Secure Area. When you are done click logout below.\" [level=4] [ref=f1e12]\n      - paragraph [ref=f1e13]: Logged in as tomsmith\n      - link \"Logout\" [ref=f1e14] [cursor=pointer]:\n        - /url: /logout\n  - contentinfo [ref=f1e15]:\n    - generic [ref=f1e17]:\n      - text: Powered by\n      - link \"Elemental Selenium\" [ref=f1e18] [cursor=pointer]:\n        - /url: https://elementalselenium.com/\n      - text: and\n      - link \"Sauce Labs\" [ref=f1e19] [cursor=pointer]:\n        - /url: https://saucelabs.com/\n```"
+      },
+      {
+        "step": 5,
+        "tool": "click",
+        "tokens": 99,
+        "ms": 768,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.getByRole('link', { name: 'Logout' }).click();\n```\n### Page\n- Page URL: https://the-internet.herokuapp.com/login\n- Page Title: The Internet\n- Console: 5 errors, 0 warnings\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T01-06-42-649Z.log#L8-L14"
+      },
+      {
+        "step": 6,
+        "tool": "find",
+        "tokens": 220,
+        "ms": 22,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 3 matches for \"username\":\n\n- generic [active] [ref=f2e1]:\n  - main [ref=f2e9]:\n    - generic [ref=f2e10]:\n      - heading [level=4] [ref=f2e12]:\n        - text: This is where you can log into the secure area. Enter\n        - emphasis [ref=f2e13]: tomsmith\n        - text: for the username and\n        - emphasis [ref=f2e14]: SuperSecretPassword!\n        - text: for the password. If the information is wrong you should see error messages.\n      - generic [ref=f2e15]:\n        - generic [ref=f2e17]:\n          - generic [ref=f2e18] [cursor=pointer]: Username\n          - textbox \"Username\" [ref=f2e19]\n        - generic [ref=f2e21]:\n          - generic [ref=f2e22] [cursor=pointer]: Password\n          - textbox \"Password\" [ref=f2e23]"
+      },
+      {
+        "step": 6,
+        "tool": "type",
+        "tokens": 30,
+        "ms": 36,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.getByRole('textbox', { name: 'Username' }).fill('nobody');\n```"
+      },
+      {
+        "step": 7,
+        "tool": "find",
+        "tokens": 263,
+        "ms": 6,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 4 matches for \"password\":\n\n- generic [ref=f2e1]:\n  - main [ref=f2e9]:\n    - generic [ref=f2e10]:\n      - heading [level=4] [ref=f2e12]:\n        - text: This is where you can log into the secure area. Enter\n        - emphasis [ref=f2e13]: tomsmith\n        - text: for the username and\n        - emphasis [ref=f2e14]: SuperSecretPassword!\n        - text: for the password. If the information is wrong you should see error messages.\n      - generic [ref=f2e15]:\n        - generic [ref=f2e17]:\n          - generic [ref=f2e18] [cursor=pointer]: Username\n          - textbox \"Username\" [active] [ref=f2e19]: nobody\n        - generic [ref=f2e21]:\n          - generic [ref=f2e22] [cursor=pointer]: Password\n          - textbox \"Password\" [ref=f2e23]\n        - button \" Login\" [ref=f2e24] [cursor=pointer]\n  - contentinfo [ref=f2e26]:\n    - generic [ref=f2e28]:"
+      },
+      {
+        "step": 7,
+        "tool": "type",
+        "tokens": 29,
+        "ms": 13,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.getByRole('textbox', { name: 'Password' }).fill('wrong');\n```"
+      },
+      {
+        "step": 8,
+        "tool": "find",
+        "tokens": 287,
+        "ms": 5,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 2 matches for \"Login\":\n\n- generic [ref=f2e1]:\n  - region \"Messages\" [ref=f2e5]:\n    - generic [ref=f2e6]:\n      ...\n      - link \"Close\" [ref=f2e7] [cursor=pointer]:\n        ...\n        - text: ×\n  - main [ref=f2e9]:\n    - generic [ref=f2e10]:\n      - heading \"Login Page\" [level=2] [ref=f2e11]\n      - heading [level=4] [ref=f2e12]:\n        - text: This is where you can log into the secure area. Enter\n        - emphasis [ref=f2e13]: tomsmith\n\n----\n\n- generic [ref=f2e1]:\n  - main [ref=f2e9]:\n    - generic [ref=f2e10]:\n      - generic [ref=f2e15]:\n        - generic [ref=f2e21]:\n          - generic [ref=f2e22] [cursor=pointer]: Password\n          - textbox \"Password\" [active] [ref=f2e23]: wrong\n        - button \" Login\" [ref=f2e24] [cursor=pointer]\n  - contentinfo [ref=f2e26]:\n    - generic [ref=f2e28]:\n      - text: Powered by"
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 101,
+        "ms": 770,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.getByRole('button', { name: ' Login' }).click();\n```\n### Page\n- Page URL: https://the-internet.herokuapp.com/login\n- Page Title: The Internet\n- Console: 7 errors, 0 warnings\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T01-06-42-649Z.log#L15-L23"
+      },
+      {
+        "step": 9,
+        "tool": "observe",
+        "tokens": 523,
+        "ms": 35,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: https://the-internet.herokuapp.com/login\n- Page Title: The Internet\n- Console: 7 errors, 0 warnings\n### Snapshot r2\n```yaml\n- generic [active] [ref=f3e1]:\n  - link \"Skip to content\" [ref=f3e2] [cursor=pointer]:\n    - /url: \"#content\"\n  - 'link \"The Internet: home\" [ref=f3e3] [cursor=pointer]':\n    - /url: /\n    - text: The Internet powered by Sauce Labs\n  - region \"Messages\" [ref=f3e5]:\n    - generic [ref=f3e6]:\n      - text:  Your username is invalid!\n      - link \"Close\" [ref=f3e7] [cursor=pointer]:\n        - /url: \"#\"\n        - text: ×\n  - main [ref=f3e9]:\n    - generic [ref=f3e10]:\n      - heading \"Login Page\" [level=2] [ref=f3e11]\n      - heading [level=4] [ref=f3e12]:\n        - text: This is where you can log into the secure area. Enter\n        - emphasis [ref=f3e13]: tomsmith\n        - text: for the username and\n        - emphasis [ref=f3e14]: SuperSecretPassword!\n        - text: for the password. If the information is wrong you should see error messages.\n      - generic [ref=f3e15]:\n        - generic [ref=f3e17]:\n          - generic [ref=f3e18] [cursor=pointer]: Username\n          - textbox \"Username\" [ref=f3e19]\n        - generic [ref=f3e21]:\n          - generic [ref=f3e22] [cursor=pointer]: Password\n          - textbox \"Password\" [ref=f3e23]\n        - button \" Login\" [ref=f3e24] [cursor=pointer]\n  - contentinfo [ref=f3e26]:\n    - generic [ref=f3e28]:\n      - text: Powered by\n      - link \"Elemental Selenium\" [ref=f3e29] [cursor=pointer]:\n        - /url: https://elementalselenium.com/\n      - text: and\n      - link \"Sauce Labs\" [ref=f3e30] [cursor=pointer]:\n        - /url: https://saucelabs.com/\n```"
+      }
+    ]
+  }
+}

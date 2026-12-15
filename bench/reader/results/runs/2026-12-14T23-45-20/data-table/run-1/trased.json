@@ -1,0 +1,822 @@
+{
+  "coverage": {
+    "firstLook": 596,
+    "served": [
+      {
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population",
+        "title": "List of countries and dependencies by population - Wikipedia"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "1,429,404,000",
+        "found": true
+      },
+      {
+        "fact": "116,452,162",
+        "found": true
+      },
+      {
+        "fact": "63,522,380",
+        "found": true
+      },
+      {
+        "fact": "43,844,000",
+        "found": true
+      },
+      {
+        "fact": "32,684,503",
+        "found": true
+      },
+      {
+        "fact": "23,204,000",
+        "found": true
+      },
+      {
+        "fact": "18,243,816",
+        "found": true
+      },
+      {
+        "fact": "11,937,000",
+        "found": true
+      },
+      {
+        "fact": "10,185,363",
+        "found": true
+      },
+      {
+        "fact": "7,057,841",
+        "found": true
+      },
+      {
+        "fact": "5,646,598",
+        "found": true
+      },
+      {
+        "fact": "3,941,100",
+        "found": true
+      },
+      {
+        "fact": "2,515,633",
+        "found": true
+      },
+      {
+        "fact": "1,582,322",
+        "found": true
+      },
+      {
+        "fact": "750,325",
+        "found": true
+      },
+      {
+        "fact": "398,165",
+        "found": true
+      },
+      {
+        "fact": "158,006",
+        "found": true
+      },
+      {
+        "fact": "87,146",
+        "found": true
+      },
+      {
+        "fact": "47,329",
+        "found": true
+      },
+      {
+        "fact": "11,680",
+        "found": true
+      },
+      {
+        "fact": "India",
+        "found": true
+      },
+      {
+        "fact": "Democratic Republic of the Congo",
+        "found": true
+      },
+      {
+        "fact": "South Africa",
+        "found": true
+      },
+      {
+        "fact": "Afghanistan",
+        "found": true
+      },
+      {
+        "fact": "Yemen",
+        "found": true
+      },
+      {
+        "fact": "Taiwan",
+        "found": true
+      },
+      {
+        "fact": "Ecuador",
+        "found": true
+      },
+      {
+        "fact": "Jordan",
+        "found": true
+      },
+      {
+        "fact": "Papua New Guinea",
+        "found": true
+      },
+      {
+        "fact": "Turkmenistan",
+        "found": true
+      },
+      {
+        "fact": "Norway",
+        "found": true
+      },
+      {
+        "fact": "Georgia",
+        "found": true
+      },
+      {
+        "fact": "Botswana",
+        "found": true
+      },
+      {
+        "fact": "Kosovo",
+        "found": true
+      },
+      {
+        "fact": "Solomon Islands",
+        "found": true
+      },
+      {
+        "fact": "Bahamas",
+        "found": true
+      },
+      {
+        "fact": "Curaçao",
+        "found": true
+      },
+      {
+        "fact": "U.S. Virgin Islands",
+        "found": true
+      },
+      {
+        "fact": "Northern Mariana Islands",
+        "found": true
+      },
+      {
+        "fact": "Nauru",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "India"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Democratic Republic of the Congo"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "South Africa"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Afghanistan"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Yemen"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Taiwan"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Ecuador"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Jordan"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Papua New Guinea"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Turkmenistan"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Norway"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Georgia"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Botswana"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Kosovo"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Solomon Islands"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Bahamas"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Curaçao"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "U.S. Virgin Islands"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Northern Mariana Islands"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Nauru"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 24791,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 596,
+        "ms": 1497,
+        "error": false,
+        "view": true,
+        "text": "session_id: 7wi98tUnGt6IIm3E\nurl: https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population\ntitle: List of countries and dependencies by population - Wikipedia\n[2 button Main menu] [3 Wikipedia The Free Encyclopedia] [4 searchbox Search Wikipedia] [5 button Search]\n[6 Donate]\n[7 Create account]\n[8 Log in]\n[9 button Close]\nThe internet is changing.\n15 December: An important update for readers in the UK\nThank you for visiting Wikipedia this Tuesday 15 December. This year, because more people are relying on AI for answers, Wikipedia is seeing fewer visitors—and fewer new readers. You only had a small chance of seeing our message. We have just a few seconds …\nLike public libraries and food banks, we exist to serve everyone, not profit from your attention. That's why we don't run ads here or put knowledge behind a paywall. Wikipedia is here to satisfy your …\nWikipedia is free to use, but not free to provide. An unprecedented rise in hardware costs is making the essential equipment needed to keep Wikipedia available to everyone much more expensive. Your do…\n(image: Wikimedia Foundation) Proud host of Wikipedia and other free knowledge projects\nPlease select an amount ( GBP The average donation in the UK is around £6. Many first-time donors give less. If you've never given, all that matters is that you're choosing to stand up for free, open information. For that, you have our gratitude.\n[10 button £3.25]\n[11 button £15]\n[12 button 💝 £25]\n[13 button £50]\n[14 button £100]\n[15 button £250]\n[16 button £500]\n[17 button Other]\n[18 button Maybe later]\n[19 Problems donating?] [20 Frequently asked questions] [21 Where your donation goes] [22 Other ways to give] [23 I already donated]\n## Contents\n[24 button Hide Contents]\n[25 (Top)]\n[26 Method]\n[27 List]\n[28 See also]\n[29 Explanatory notes]\n[30 References]\n# List of countries and dependencies by population\n[31 button 124 languages]\n[32 Article]\n[33 Talk]\n[34 Read]\n[35 View source]\n[36 View history]\n[37 Save]\n[38 button Tools]\nAppearance [39 button Hide Appearance]\nText\n[40 radio Small] [41 radio Standard (checked)] [42 radio Large]\nWidth\n[48 Page semi-protected]\nFrom Wikipedia, the free encyclopedia\nThis article is about a list of countries and dependencies by population based on figures from official sources or, if not available, estimates and projections from the United Nations. For a list base… [49 List of countries and dependencies by population (United Nations)]\nThis article reflects continually changing information from hundreds of sources. You can help by updating items to more recent figures from\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 520,
+        "ms": 1026,
+        "error": false,
+        "view": true,
+        "text": "We don't take your attention for granted, but we're asking you to donate £3.25 this Tuesday if you can. Thank you.\n[1462 button Close]\n[1463 button No, but maybe later when I have more time] [1464 button Yes, I'll donate £3.25]\n[43 radio Standard (checked)] [44 radio Wide]\nColor\n[45 radio Automatic] [46 radio Light (checked)] [47 radio Dark]\nThis article reflects continually changing information from hundreds of sources. You can help by updating items to more recent figures from [50 official sources]\nPopulation distribution by country in June–July 2025:\n[51 India] (17.3%)\n[52 China] (17.0%)\n[53 United States] (4.10%)\n[54 Indonesia] (3.50%)\n[55 Pakistan] (2.90%)\n[56 Nigeria] (2.70%)\n[57 Brazil] (2.60%)\n[58 Bangladesh] (2.10%)\n[59 Russia] (1.80%)\nOther countries (46.0%)\nAs of 2026, the most populous country in the world is [60 India], followed closely by [61 China], with both exceeding 1.4 billion. Over a third of the world population lives in those countries.\n## Method\nSee also: [62 List of countries and dependencies by population density] and [63 List of regional organizations by population]\nThis list includes [64 sovereign states], inhabited [65 dependent territories] and, in some cases, constituent countries of sovereign states, with inclusion within the list being primarily based on the [66 ISO] standard [67 ISO 3166-1]. For instance, the [68 United Kingdom]\nis considered a single entity, while the constituent countries of the [69 Kingdom of the Netherlands] are considered separately. In addition, this list includes certain [70 states with limited recognition] not found in ISO 3166-1. Also given in a percentage is each country's population compared with the\n[71 world population], which the [72 United Nations] estimated at 8.232 billion as of 2025. [73 (1)]\nFigures used in this chart are based on the most up-to-date estimates or [74 projections] by the national [75 census] authority, where available, and are usually rounded off. Where updated national data are not available, figures are based on the estimates or projections for 2024 by the Population Division of the\n[76 United Nations Department of Economic and Social Affairs]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 263,
+        "ms": 1039,
+        "error": false,
+        "view": true,
+        "text": "Because the compiled figures are not collected at the same time in every country, or at the same level of accuracy, the resulting numerical comparisons may create misleading conclusions. Furthermore, …\nAreas that form integral parts of [77 sovereign states], such as the [78 countries of the United Kingdom], are counted as part of the sovereign states concerned. Not included are other entities that are not sovereign states, such as the [79 European Union] [80 (a)]\nand independent territories that do not have permanent populations, such as the [81 Chagos Archipelago] and [82 various countries' claims] to [83 Antarctica] [84 (2)]\n## List\nNote: A numbered rank is assigned to the 197 states listed as sovereign in [85 United Nations] reports and lists, which includes the 193 [86 member states of the United Nations], plus the 2 [87 observer states to the United Nations General Assembly] [88 Holy See] [89 Vatican City] and [90 Palestine]\n) and two non-member states ( [91 Cook Islands] and [92 Niue]). Dependent territories and constituent countries that are parts of sovereign states are not assigned a numbered rank. In addition, [93 sovereign states with limited recognition] are also included, but not assigned a numbered rank.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 250,
+        "ms": 1299,
+        "error": false,
+        "view": true,
+        "text": "[94 World Map of population of soverign states and dependencies, log scale, viridis …]\nList of countries and territories by total population\n[95 Location] | [96 Population] | [97 % of world] | [98 Date] | Source (official or from the [99 United Nations] | Notes\nWorld | 8,232,000,000 | 100% | 13 Jun 2025 | UN projection [100 (1)] [101 (3)]\n1 [102 India] | 1,429,404,000 | 17.2% | 1 Jul 2026 | Official projection [103 (4)] | [104 (b)]\n2 [105 China] | 1,404,890,000 | 17.0% | 31 Dec 2025 | Official estimate [106 (5)] | [107 (c)]\n3 [108 United States] | 341,784,857 | 4.1% | 1 Jul 2025 | Official estimate [109 (6)] | [110 (d)]\n4 290,125,073 | 3.5% | 30 Jun 2026 | National annual projection\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 628,
+        "ms": 1043,
+        "error": false,
+        "view": true,
+        "text": "World | 8,232,000,000 | 100% | 13 Jun 2025\n[102 India] | 1,429,404,000 | 17.2% | 1 Jul 2026 | Official projection [103 (4)] | [104 (b)]\n4 [111 Indonesia] | 290,125,073 | 3.5% | 30 Jun 2026 | National annual projection [112 (7)]\n5 [113 Pakistan] | 241,499,431 | 2.9% | 1 Mar 2023 | 2023 census result [114 (8)] | [115 (e)]\n6 [116 Nigeria] | 223,800,000 | 2.7% | 1 Jul 2023 | Official projection [117 (9)]\n7 [118 Brazil] | 214,211,951 | 2.6% | 1 Jul 2026 | Official estimate [119 (10)]\n8 [120 Bangladesh] | 169,828,911 | 2.0% | 14 Jun 2022 | 2022 census result [121 (11)] | [122 (f)]\n9 [123 Russia] | 146,028,325 | 1.8% | 1 Jan 2025 | Official estimate [124 (13)] | [125 (g)]\n10 [126 Mexico] | 131,231,919 | 1.6% | 30 Jun 2026 | National quarterly estimate [127 (14)]\n11 [128 Japan] | 122,430,000 | 1.5% | 1 Nov 2026 | Monthly national estimate [129 (15)]\n12 [130 Democratic Republic of the Congo] | 116,452,162 | 1.4% | 1 Jul 2026 | UN projection [131 (16)]\n13 [132 Philippines] | 114,849,400 | 1.4% | 1 Jul 2026 | Official projection [133 (17)]\n14 [134 Ethiopia] | 111,652,998 | 1.3% | 1 Jul 2025 | National annual projection [135 (18)]\n15 [136 Egypt] | 108,613,296 | 1.3% | 1 Jan 2026 | Official estimate [137 (19)]\n16 [138 Vietnam] | 102,300,000 | 1.2% | 31 Dec 2025 | Official estimate [139 (20)]\n17 [140 Iran] | 87,134,000 | 1.1% | 21 Mar 2026 | Official estimate [141 (21)]\n18 [142 Turkey] | 86,502,286 | 1.0% | 31 Dec 2026 | Official estimate [143 (22)]\n19 [144 Germany] | 83,298,787 | 1.0% | 30 Jun 2026 | National quarterly estimate [145 (23)]\n20\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 570,
+        "ms": 1036,
+        "error": false,
+        "view": true,
+        "text": "[138 Vietnam] | 102,300,000 | 1.2% | 31 Dec 2025 | Official estimate [139 (20)]\n20 [146 Thailand] | 70,250,751 | 0.8% | 2025 | Preliminary census results [147 (24)]\n21 [148 Tanzania] | 70,038,850 | 0.8% | 1 Jul 2026 | Official projection [149 (25)] | [150 (h)]\n22 [151 United Kingdom] | 69,564,000 | 0.8% | 30 Jun 2026 | Official estimate [152 (26)] | [153 (i)]\n23 [154 France] | 69,081,996 | 0.8% | 1 Jan 2026 | Yearly national estimate [155 (27)] | [156 (j)]\n24 [157 South Africa] | 63,522,380 | 0.8% | 30 Jun 2026 | Official estimate [158 (28)]\n25 [159 Italy] | 58,946,570 | 0.7% | 31 Aug 2026 | Monthly national estimate [160 (29)]\n26 [161 Kenya] | 54,227,015 | 0.7% | 1 Jul 2026 | Official projection [162 (30)]\n27 [163 Colombia] | 53,399,171 | 0.6% | 1 Jan 2026 | Official projection [164 (31)]\n28 [165 Sudan] | 53,282,719 | 0.6% | 1 Jul 2026 | UN projection [166 (32)]\n29 [167 Myanmar] | 51,375,327 | 0.6% | 15 Oct 2024 | 2024 census result [168 (33)] | [169 (k)]\n30 [170 South Korea] | 51,088,284 | 0.6% | 31 Jul 2026 | Monthly national estimate [171 (35)]\n31 [172 Spain] | 49,935,642 | 0.6% | 1 Oct 2026 | National quarterly estimate [173 (36)]\n32 [174 Algeria] | 47,400,000 | 0.6% | 1 Jan 2025 | National annual projection [175 (37)]\n33 [176 Argentina] | 46,466,688 | 0.6% | 1 Jul 2026 | National annual projection [177 (38)]\n34 [178 Iraq] | 46,118,793 | 0.6% | 21 Nov 2024 | 2024 census result [179 (39)]\n35\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 538,
+        "ms": 1059,
+        "error": false,
+        "view": true,
+        "text": "[174 Algeria] | 47,400,000 | 0.6% | 1 Jan 2025 | National annual projection [175 (37)]\n35 [180 Uganda] | 45,905,417 | 0.6% | 10 May 2024 | 2024 census result [181 (40)]\n36 [182 Afghanistan] | 43,844,000 | 0.5% | 1 Jul 2025 | UN projection [183 (41)] [184 (42)] (see note) | [185 (l)]\n37 [186 Canada] | 41,798,407 | 0.5% | 1 Jul 2026 | National quarterly estimate [187 (49)]\n38 [188 Uzbekistan] | 39,047,321 | 0.5% | 15 Jan 2026 | 2026 census result [189 (50)]\n39 [190 Angola] | 38,778,554 | 0.5% | 1 Jan 2026 | National estimate [191 (51)]\n40 [192 Morocco] | 37,254,695 | 0.4% | 1 Jul 2026 | National annual projection [193 (52)] | [194 (m)]\n41 [195 Poland] | 37,212,000 | 0.4% | 30 Sep 2026 | Monthly national estimate [196 (53)]\n42 [197 Saudi Arabia] | 35,300,280 | 0.4% | 1 Jul 2024 | Official estimate [198 (54)]\n43 [199 Mozambique] | 34,958,973 | 0.4% | 1 Jul 2026 | National annual projection [200 (55)]\n44 [201 Malaysia] | 34,389,400 | 0.4% | 30 Jun 2026 | National quarterly estimate [202 (56)]\n45 [203 Ghana] | 34,378,768 | 0.4% | 1 Jul 2026 | National annual projection [204 (57)]\n46 [205 Peru] | 34,157,732 | 0.4% | 4 Aug 2025 | Census 2025 [206 (58)]\n47 [207 Ivory Coast] | 33,293,101 | 0.4% | 1 Jul 2026 | National annual projection [208 (59)]\n48 [209 Yemen] | 32,684,503 | 0.4% | 1 Jul 2023 | Official estimate [210 (60)]\n49\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 603,
+        "ms": 1001,
+        "error": false,
+        "view": true,
+        "text": "34,378,768 | 0.4% | 1 Jul 2026 | National annual projection\n[205 Peru] | 34,157,732 | 0.4% | 4 Aug 2025 | Census 2025 [206 (58)]\n49 [211 Madagascar] | 32,658,977 | 0.4% | 1 Jul 2026 | National annual projection [212 (61)]\n50 [213 Nepal] | 30,034,040 | 0.4% | 1 Jul 2026 | National annual projection [214 (62)]\n51 [215 Cameroon] | 29,442,327 | 0.4% | 1 Jul 2025 | National annual projection [216 (63)]\n52 [217 Venezuela] | 28,633,711 | 0.3% | 1 Jul 2026 | UN projection [218 (64)]\n53 [219 Ukraine] | 28,500,000 | 0.3% | 1 Jul 2026 | State migration service [220 (65)] | [221 (n)]\n54 [222 Australia] | 27,921,150 | 0.3% | 31 Mar 2026 | Official projection [223 (66)] | [224 (o)]\n55 [225 Niger] | 27,522,750 | 0.3% | 1 Jul 2025 | National annual projection [226 (67)]\n56 [227 Syria] | 26,472,497 | 0.3% | 1 Jul 2026 | Monthly estimate [228 (68)]\n57 [229 North Korea] | 25,950,000 | 0.3% | 1 Jul 2024 | National annual projection [230 (69)]\n58 [231 Burkina Faso] | 24,736,828 | 0.3% | 1 Jul 2026 | Official projection [232 (70)]\n59 [233 Mali] | 23,929,000 | 0.3% | 1 Jul 2024 | Official projection [234 (71)]\n[235 Taiwan] | 23,204,000 | 0.3% | 31 Oct 2026 | Official estimate [236 (72)] | [237 (p)]\n60 [238 Zambia] | 23,003,214 | 0.3% | 1 Jul 2026 | Official estimate [239 (73)]\n61 [240 Sri Lanka] | 21,778,000 | 0.3% | 1 Jul 2026 | Official estimate [241 (74)]\n62 [242 Malawi] | 21,201,635 | 0.3% | 1 Jul 2026 | National annual projection [243 (75)]\n63 20,633,529 | 0.2% | 1 Oct 2026\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 557,
+        "ms": 1037,
+        "error": false,
+        "view": true,
+        "text": "[238 Zambia] | 23,003,214 | 0.3% | 1 Jul 2026 | Official estimate [239 (73)]\n63 [244 Kazakhstan] | 20,633,529 | 0.2% | 1 Oct 2026 | Official estimate [245 (76)]\n64 [246 Somalia] | 20,305,907 | 0.2% | 1 Jul 2026 | UN projection [247 (32)] | [248 (q)]\n65 [249 Chile] | 20,150,948 | 0.2% | 30 Jun 2026 | National annual projection [250 (77)]\n66 [251 Chad] | 20,031,602 | 0.2% | 1 Jul 2026 | National annual projection [252 (78)]\n67 [253 Senegal] | 19,575,061 | 0.2% | 1 Jul 2026 | National annual projection [254 (79)]\n68 [255 Romania] | 19,041,322 | 0.2% | 1 Jan 2026 | Official estimate [256 (80)]\n69 [257 Guatemala] | 18,312,373 | 0.2% | 1 Jul 2026 | National annual projection [258 (81)]\n70 [259 Ecuador] | 18,243,816 | 0.2% | 1 Jul 2026 | National annual projection [260 (82)]\n71 [261 Netherlands] | 18,192,693 | 0.2% | 30 Sep 2026 | Official estimate [262 (83)] | [263 (r)]\n72 [264 Cambodia] | 17,816,143 | 0.2% | 1 Jul 2026 | Official projection [265 (84)]\n73 [266 Guinea] | 17,521,167 | 0.2% | 1 Jul 2025 | Census July 2025 [267 (85)]\n74 [268 Zimbabwe] | 16,175,966 | 0.2% | 1 Jul 2026 | Official projection [269 (86)]\n75 [270 South Sudan] | 15,786,898 | 0.2% | 1 Jul 2025 | National annual projection [271 (87)]\n76 [272 Rwanda] | 14,418,145 | 0.2% | 1 Jul 2026 | National annual projection [273 (88)]\n77 [274 Benin] | 13,551,992 | 0.2% | 1 Jul 2026 | National annual projection [275 (89)]\n78\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 542,
+        "ms": 1049,
+        "error": false,
+        "view": true,
+        "text": "[270 South Sudan] | 15,786,898 | 0.2% | 1 Jul 2025 | National annual projection [271 (87)]\n78 [276 Burundi] | 12,332,788 | 0.1% | 16 Aug 2024 | Preliminary census result [277 (90)]\n79 [278 United Arab Emirates] | 12,063,953 | 0.1% | 31 Dec 2025 | Official estimate [279 (91)]\n80 [280 Tunisia] | 11,992,843 | 0.1% | 1 Jan 2026 | National estimate [281 (92)]\n81 [282 Belgium] | 11,956,868 | 0.1% | 1 Oct 2026 | Official estimate [283 (93)]\n82 [284 Jordan] | 11,937,000 | 0.1% | 31 Dec 2025 | National estimate [285 (94)]\n83 [286 Haiti] | 11,867,032 | 0.1% | 1 Jul 2024 | National annual projection [287 (95)]\n84 [288 Portugal] | 11,424,031 | 0.1% | 31 Dec 2025 | Official estimate [289 (96)]\n85 [290 Bolivia] | 11,365,333 | 0.1% | 23 Mar 2024 | 2024 census result [291 (97)]\n86 [292 Czech Republic] | 10,903,655 | 0.1% | 30 Jun 2026 | Official estimate [293 (98)]\n87 [294 Dominican Republic] | 10,771,504 | 0.1% | 10 Nov 2022 | 2022 census result [295 (99)]\n88 [296 Tajikistan] | 10,721,000 | 0.1% | 1 Jan 2026 | Official estimate [297 (100)]\n89 [298 Sweden] | 10,623,148 | 0.1% | 31 Oct 2026 | Monthly national estimate [299 (101)]\n90 [300 Greece] | 10,372,335 | 0.1% | 1 Jan 2025 | Official estimate [301 (102)]\n91 [302 Israel] | 10,310,300 | 0.1% | 31 Oct 2026 | Monthly national estimate [303 (103)] | [304 (s)]\n92 10,273,450 | 0.1% | 1 Jul 2026\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 522,
+        "ms": 1058,
+        "error": false,
+        "view": true,
+        "text": "[298 Sweden] | 10,623,148 | 0.1% | 31 Oct 2026 | Monthly national estimate [299 (101)]\n92 [305 Azerbaijan] | 10,273,450 | 0.1% | 1 Jul 2026 | Monthly national estimate [306 (104)]\n93 [307 Honduras] | 10,186,738 | 0.1% | 1 Jul 2026 | National annual projection [308 (105)]\n94 [309 Papua New Guinea] | 10,185,363 | 0.1% | 16 Jun 2024 | 2024 census result [310 (106)]\n95 [311 Hungary] | 9,488,428 | 0.1% | 1 Jan 2026 | Official estimate [312 (107)]\n96 [313 Cuba] | 9,434,593 | 0.1% | 31 Dec 2025 | Official estimate [314 (108)]\n97 [315 Sierra Leone] | 9,270,700 | 0.1% | 1 Jul 2026 | National annual projection [316 (109)]\n98 [317 Austria] | 9,228,795 | 0.1% | 1 Oct 2026 | National quarterly estimate [318 (110)]\n99 [319 Switzerland] | 9,175,991 | 0.1% | 30 Sep 2026 | National quarterly estimate [320 (111)]\n100 [321 Belarus] | 9,056,080 | 0.1% | 1 Jan 2026 | Official estimate [322 (112)]\n101 [323 Togo] | 8,095,498 | 0.10% | 8 Nov 2022 | 2022 census result [324 (113)]\n102 [325 Laos] | 7,745,000 | 0.09% | 1 Jul 2025 | National annual projection [326 (114)]\n103 [327 Libya] | 7,539,852 | 0.09% | 1 Jul 2026 | UN projection [328 (115)]\n[329 Hong Kong] (China) | 7,518,300 | 0.09% | 30 Jun 2026 | National estimate [330 (116)]\n104 [331 Kyrgyzstan] | 7,404,300 | 0.09% | 1 Jan 2026 | Monthly national estimate [332 (117)]\n105\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 588,
+        "ms": 1070,
+        "error": false,
+        "view": true,
+        "text": "[327 Libya] | 7,539,852 | 0.09% | 1 Jul 2026 | UN projection [328 (115)]\n105 [333 Turkmenistan] | 7,057,841 | 0.09% | 17 Dec 2022 | 2022 census result [334 (118)]\n106 [335 Nicaragua] | 6,874,748 | 0.08% | 30 Jun 2024 | Official estimate [336 (119)]\n107 [337 Serbia] | 6,532,019 | 0.08% | 1 Jan 2026 | Official estimate [338 (120)] | [339 (t)]\n108 [340 Central African Republic] | 6,470,307 | 0.08% | 1 Jul 2024 | National annual projection [341 (121)]\n109 [342 Bulgaria] | 6,423,207 | 0.08% | 31 Dec 2025 | Official estimate [343 (122)]\n110 [344 Singapore] | 6,208,500 | 0.07% | 30 Jun 2026 | National annual projection [345 (123)]\n111 [346 Republic of the Congo] | 6,142,180 | 0.07% | 17 May 2023 | 2023 census result [347 (124)]\n112 [348 Paraguay] | 6,109,644 | 0.07% | 9 Nov 2022 | 2022 census result [349 (125)]\n113 [350 Denmark] | 6,047,010 | 0.07% | 1 Nov 2026 | Monthly national estimate [351 (126)] | [352 (u)]\n114 [353 El Salvador] | 6,029,976 | 0.07% | 2 May 2024 | 2024 census result [354 (127)]\n115 [355 Lebanon] | 5,897,467 | 0.07% | 1 Jul 2026 | UN projection [356 (32)]\n116 [357 Finland] | 5,664,010 | 0.07% | 31 Oct 2026 | Monthly national estimate [358 (128)] | [359 (v)]\n117 [360 Norway] | 5,646,598 | 0.07% | 30 Oct 2026 | National quarterly estimate [361 (129)] | [362 (w)]\n118 [363 Palestine] | 5,557,096 | 0.07% | 31 Dec 2025 | National annual projection [364 (130)] | [365 (x)]\n119 [366 Ireland] | 5,525,600 | 0.07% | 1 Apr 2026 | National estimate [367 (131)]\n120\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 551,
+        "ms": 1057,
+        "error": false,
+        "view": true,
+        "text": "[360 Norway] | 5,646,598 | 0.07% | 30 Oct 2026 | National quarterly estimate [361 (129)] | [362 (w)]\n120 [368 Oman] | 5,454,352 | 0.07% | 30 Sep 2026 | Monthly national estimate [369 (132)]\n121 [370 Slovakia] | 5,403,009 | 0.07% | 30 Jun 2026 | National quarterly estimate [371 (133)]\n122 [372 New Zealand] | 5,372,400 | 0.06% | 30 Sep 2026 | National quarterly estimate [373 (134)] | [374 (y)]\n123 [375 Liberia] | 5,248,621 | 0.06% | 10 Nov 2022 | 2022 census result [376 (135)]\n124 [377 Costa Rica] | 5,217,296 | 0.06% | 30 Jun 2026 | National annual projection [378 (136)]\n125 [379 Mauritania] | 4,927,532 | 0.06% | 25 Dec 2023 | 2023 census result [380 (137)]\n126 [381 Kuwait] | 4,691,416 | 0.06% | 1 Jan 2026 | Official estimate [382 (138)]\n127 [383 Panama] | 4,064,780 | 0.05% | 1 Jul 2026 | 2023 census result [384 (139)]\n128 [385 Georgia] | 3,941,100 | 0.05% | 1 Jan 2026 | Official estimate [386 (140)] | [387 (z)]\n129 [388 Croatia] | 3,874,993 | 0.05% | 1 Jul 2025 | Official estimate [389 (141)]\n130 [390 Eritrea] | 3,682,669 | 0.04% | 1 Jul 2026 | UN projection [391 (115)] (see note) | [392 (aa)]\n131 [393 Mongolia] | 3,591,120 | 0.04% | 31 Dec 2025 | National annual projection [394 (147)]\n132 [395 Uruguay] | 3,480,601 | 0.04% | 30 Jun 2026 | National annual projection [396 (148)]\n133 [397 Bosnia and Herzegovina] | 3,402,000 | 0.04% | 1 Jul 2025 | Official estimate [398 (149)]\n134\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 525,
+        "ms": 1060,
+        "error": false,
+        "view": true,
+        "text": "3,591,120 | 0.04% | 31 Dec 2025 | National annual projection [394 (147)]\n134 [399 Qatar] | 3,370,611 | 0.04% | 31 Mar 2026 | Monthly national estimate [400 (150)]\n[401 Puerto Rico] (US) | 3,184,835 | 0.04% | 1 Jul 2025 | Annual projection [402 (151)]\n135 [403 Armenia] | 3,103,900 | 0.04% | 1 Jan 2026 | Official estimate [404 (152)]\n136 [405 Namibia] | 3,022,401 | 0.04% | 24 Sep 2023 | 2023 Census [406 (153)]\n137 [407 Lithuania] | 2,890,874 | 0.03% | 1 Nov 2026 | Monthly national estimate [408 (154)]\n138 [409 Jamaica] | 2,774,538 | 0.03% | 12 Sep 2022 | 2022 census result [410 (155)]\n139 [411 Botswana] | 2,515,633 | 0.03% | 1 Jul 2026 | Official estimate [412 (156)]\n140 [413 Gabon] | 2,469,296 | 0.03% | 1 Jul 2025 | National annual projection [414 (157)]\n141 [415 Gambia] | 2,422,712 | 0.03% | 1 May 2024 | Preliminary census results [416 (158)]\n142 [417 Moldova] | 2,365,600 | 0.03% | 1 Jan 2026 | Official estimate [418 (159)] | [419 (ab)]\n143 [420 Albania] | 2,335,930 | 0.03% | 1 Jan 2026 | Official estimate [421 (160)]\n144 [422 Slovenia] | 2,138,751 | 0.03% | 1 Jul 2026 | National quarterly estimate [423 (161)]\n145 [424 Lesotho] | 2,116,427 | 0.03% | 2024 | Official survey [425 (162)]\n146 [426 Guinea-Bissau] | 1,890,252 | 0.02% | 1 Jul 2026 | National annual projection [427 (163)] [428 dubious] [429 discuss]\n147\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 588,
+        "ms": 1045,
+        "error": false,
+        "view": true,
+        "text": "2,138,751 | 0.03% | 1 Jul 2026 | National quarterly estimate\n[424 Lesotho] | 2,116,427 | 0.03% | 2024 | Official survey [425 (162)]\n147 [430 Latvia] | 1,828,600 | 0.02% | 1 Oct 2026 | Monthly national estimate [431 (164)]\n148 [432 North Macedonia] | 1,819,074 | 0.02% | 31 Dec 2025 | Official estimate [433 (165)]\n149 [434 Equatorial Guinea] | 1,727,151 | 0.02% | 1 Jul 2025 | Official estimate [435 (166)]\n150 [436 Bahrain] | 1,603,260 | 0.02% | 30 Jun 2025 | Official estimate [437 (167)]\n[438 Kosovo] | 1,582,322 | 0.02% | 31 Dec 2025 | 2024 national census [439 (168)]\n151 [440 Timor-Leste] | 1,409,452 | 0.02% | 1 Jul 2026 | National annual projection [441 (169)]\n152 [442 Trinidad and Tobago] | 1,367,764 | 0.02% | 30 Jun 2025 | Official estimate [443 (170)]\n153 [444 Estonia] | 1,360,745 | 0.02% | 1 Jan 2026 | Official estimate [445 (171)]\n154 [446 Mauritius] | 1,240,316 | 0.01% | 30 Jun 2026 | National estimate [447 (172)]\n155 [448 Eswatini] | 1,235,549 | 0.01% | 1 Jul 2024 | Official projection [449 (173)]\n156 [450 Djibouti] | 1,066,809 | 0.01% | 20 May 2024 | 2024 census result [451 (174)]\n157 [452 Cyprus] | 996,600 | 0.01% | 31 Dec 2025 | Official estimate [453 (175)] | [454 (ac)]\n158 [455 Guyana] | 956,044 | 0.01% | 31 Dec 2024 | Official estimate [456 (176)]\n159 [457 Comoros] | 944,388 | 0.01% | 2026 | Official estimate [458 (177)]\n160 [459 Fiji] | 902,623 | 0.01% | 1 Jan 2026 | National annual projection [460 (178)]\n161 790,718 | 0.010% | 2026 | National annual projection\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 609,
+        "ms": 1048,
+        "error": false,
+        "view": true,
+        "text": "[455 Guyana] | 956,044 | 0.01% | 31 Dec 2024 | Official estimate\n[457 Comoros] | 944,388 | 0.01% | 2026 | Official estimate [458 (177)]\n161 [461 Bhutan] | 790,718 | 0.010% | 2026 | National annual projection [462 (179)]\n162 [463 Solomon Islands] | 750,325 | 0.009% | 1 Jul 2024 | National annual projection [464 (180)]\n163 [465 Luxembourg] | 690,959 | 0.008% | 1 Jan 2026 | Official estimate [466 (181)]\n[467 Macau] (China) | 688,000 | 0.008% | 30 Sep 2026 | National quarterly estimate [468 (182)]\n164 [469 Montenegro] | 622,902 | 0.008% | 1 Jan 2026 | Official estimate [470 (183)]\n165 [471 Suriname] | 616,500 | 0.007% | 1 Jul 2021 | Official estimate [472 (184)]\n[473 Western Sahara] [474 (disputed)] | 610,813 | 0.007% | 1 Jul 2026 | UN projection [475 (115)]\n166 [476 Malta] | 588,254 | 0.007% | 31 Dec 2025 | Official estimate [477 (185)]\n167 [478 Maldives] | 515,132 | 0.006% | 13 Sep 2022 | 2022 census result [479 (186)]\n168 [480 Cape Verde] | 491,233 | 0.006% | 16 Jun 2021 | 2021 census result [481 (187)]\n[482 Northern Cyprus] | 476,214 | 0.006% | 31 Dec 2023 | Official projection [483 (188)] | [484 (ad)]\n169 [485 Brunei] | 458,600 | 0.006% | 1 Jul 2025 | Official estimate [486 (189)]\n170 [487 Belize] | 418,982 | 0.005% | 1 Jul 2026 | Official estimate [488 (190)]\n171 [489 Bahamas] | 398,165 | 0.005% | 4 Apr 2022 | 2022 census result [490 (191)]\n172 [491 Iceland] | 397,710 | 0.005% | 30 Sep 2026 | National quarterly estimate [492 (192)]\n[493 Transnistria] | 367,776 | 0.004% | 31 Mar 2024 | Official estimate [494 (193)] | [495 (ae)]\n173 343,320 | 0.004% | 1 Jun 2025\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 509,
+        "ms": 1046,
+        "error": false,
+        "view": true,
+        "text": "[489 Bahamas] | 398,165 | 0.005% | 4 Apr 2022 | 2022 census result [490 (191)]\n173 [496 Vanuatu] | 343,320 | 0.004% | 1 Jun 2025 | National annual projection [497 (194)]\n[498 French Polynesia] (France) | 279,500 | 0.003% | 31 Dec 2025 | National annual projection [499 (195)]\n[500 New Caledonia] (France) | 264,596 | 0.003% | 1 Jan 2025 | National annual projection [501 (196)]\n174 [502 Barbados] | 261,692 | 0.003% | 31 Dec 2025 | Official estimate [503 (197)]\n[504 Abkhazia] | 244,236 | 0.003% | 1 Jan 2022 | Official estimate [505 (198)] | [506 (af)]\n175 [507 São Tomé and Príncipe] | 209,607 | 0.003% | 2024 | Preliminary census result [508 (199)]\n176 [509 Samoa] | 205,557 | 0.002% | 6 Nov 2021 | 2021 Census [510 (200)]\n177 [511 Saint Lucia] | 184,100 | 0.002% | 1 Jul 2023 | Official estimate [512 (201)]\n[513 Curaçao] (Netherlands) | 158,006 | 0.002% | 1 Jan 2026 | Official estimate [514 (202)]\n[515 Guam] (US) | 153,836 | 0.002% | 1 Apr 2020 | 2020 census result [516 (203)]\n178 [517 Seychelles] | 123,565 | 0.001% | 30 Jun 2026 | Official estimate [518 (204)]\n179 [519 Kiribati] | 120,740 | 0.001% | 1 Jul 2021 | National annual projection [520 (205)]\n[521 Aruba] (Netherlands) | 110,625 | 0.001% | 31 Dec 2025 | Official estimate [522 (206)]\n180 [523 Saint Vincent and the Grenadines] | 109,296 | 0.001% | 15 Jun 2023\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 510,
+        "ms": 1024,
+        "error": false,
+        "view": true,
+        "text": "[519 Kiribati] | 120,740 | 0.001% | 1 Jul 2021 | National annual projection [520 (205)]\n180 [523 Saint Vincent and the Grenadines] | 109,296 | 0.001% | 15 Jun 2023 | 2023 census result [524 (207)]\n181 [525 Grenada] | 109,021 | 0.001% | 2021 | Preliminary Census results [526 (208)]\n182 [527 Antigua and Barbuda] | 106,365 | 0.001% | 1 Jan 2026 | Official estimate [528 (209)]\n[529 Jersey] (UK) | 104,540 | 0.001% | 31 Dec 2024 | 2021 census result [530 (210)]\n183 [531 Tonga] | 100,179 | 0.001% | 30 Nov 2021 | 2021 census result [532 (211)]\n[533 Cayman Islands] (UK) | 90,577 | 0.001% | 31 Dec 2025 | National annual projection [534 (212)]\n184 [535 Andorra] | 90,271 | 0.001% | 31 Oct 2026 | Monthly national estimate [536 (213)]\n[537 U.S. Virgin Islands] (US) | 87,146 | 0.001% | 1 Apr 2020 | 2020 census result [538 (214)]\n[539 Isle of Man] (UK) | 84,975 | 0.001% | 1 Apr 2025 | Official estimate [540 (215)]\n185 [541 Micronesia] | 75,817 | 0.0009% | 12 Feb 2023 | 2023 Census [542 (216)]\n186 [543 Dominica] | 65,385 | 0.0008% | Dec 2026 | Official estimate [544 (217)]\n[545 Guernsey] (UK) | 64,781 | 0.0008% | 31 Dec 2023 | National quarterly estimate [546 (218)]\n[547 Bermuda] (UK) | 64,055 | 0.0008% | 1 Jul 2021 | National annual projection [548 (219)]\n56,853 | 0.0007% | 1 Oct 2026\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 442,
+        "ms": 1048,
+        "error": false,
+        "view": true,
+        "text": "[549 Greenland] (Denmark) | 56,853 | 0.0007% | 1 Oct 2026 | National quarterly estimate [550 (220)]\n[551 South Ossetia] | 56,520 | 0.0007% | 31 Dec 2021 | Official estimate [552 (221)] | [553 (ag)]\n[554 Faroe Islands] (Denmark) | 55,616 | 0.0007% | 1 Oct 2026 | Monthly national estimate [555 (222)]\n[556 Turks and Caicos Islands] (UK) | 52,299 | 0.0006% | 1 Jul 2025 | Official estimate [557 (223)]\n187 [558 Saint Kitts and Nevis] | 51,320 | 0.0006% | 2022 | 2022 census result [559 (224)]\n[560 American Samoa] (US) | 49,710 | 0.0006% | 1 Apr 2020 | 2020 census result [561 (225)]\n[562 Northern Mariana Islands] (US) | 47,329 | 0.0006% | 1 Apr 2020 | 2020 census result [563 (226)]\n[564 Sint Maarten] (Netherlands) | 42,449 | 0.0005% | 31 Dec 2025 | Official estimate [565 (227)]\n188 [566 Marshall Islands] | 42,418 | 0.0005% | 30 Sep 2021 | 2021 Census [567 (228)]\n189 [568 Liechtenstein] | 41,228 | 0.0005% | 31 Dec 2025 | National estimate [569 (229)]\n[570 British Virgin Islands] (UK) | 39,471 | 0.0005% | 1 Jul 2024 | UN projection [571 (3)]\n190 [572 Monaco] | 38,857 | 0.0005% | 31 Dec 2025 | Census [573 (230)]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 483,
+        "ms": 1008,
+        "error": false,
+        "view": true,
+        "text": "[568 Liechtenstein] | 41,228 | 0.0005% | 31 Dec 2025 | National estimate [569 (229)]\n[574 Gibraltar] (UK) | 38,196 | 0.0005% | 14 Nov 2022 | Preliminary census results [575 (231)]\n191 [576 San Marino] | 34,151 | 0.0004% | 30 Sep 2026 | Monthly national estimate [577 (232)]\n[578 Saint Martin] (France) | 31,496 | 0.0004% | 1 Jan 2025 | Official estimate [579 (233)]\n192 [580 Palau] | 16,733 | 0.0002% | 1 Jul 2021 | 2021 Census [581 (234)]\n[582 Anguilla] (UK) | 16,010 | 0.0002% | 31 Dec 2024 | Official estimate [583 (235)]\n193 [584 Cook Islands] | 15,040 | 0.0002% | 1 Jul 2021 | 2021 Census [585 (236)]\n194 [586 Nauru] | 11,680 | 0.0001% | 30 Oct 2021 | 2021 Census [587 (237)]\n[588 Wallis and Futuna] (France) | 11,620 | 0.0001% | 24 Jul 2023 | 2023 Census [589 (238)]\n195 [590 Tuvalu] | 10,643 | 0.0001% | 12 Dec 2022 | 2022 Census [591 (239)]\n[592 Saint Barthélemy] (France) | 10,562 | 0.0001% | 1 Jan 2025 | Official estimate [593 (233)]\n[594 Saint Pierre and Miquelon] (France) | 5,819 | 0% | 1 Jan 2025 | Official estimate [595 (233)]\n[596 Saint Helena, Ascension and Tristan da Cunha] (UK) | 5,651 | 0% | 1 Jul 2021 | 2021 Census [597 (240)] [598 (241)] [599 (242)]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 377,
+        "ms": 1054,
+        "error": false,
+        "view": true,
+        "text": "(France) | 5,819 | 0% | 1 Jan 2025\n[600 Montserrat] (UK) | 4,386 | 0% | 23 Sep 2023 | 2023 census result [601 (243)]\n[602 Falkland Islands] (UK) | 3,662 | 0% | 10 Oct 2021 | 2021 census result [603 (244)]\n[604 Tokelau] (New Zealand) | 2,608 | 0% | 1 Jan 2025 | 2025 Census [605 (245)]\n[606 Norfolk Island] (Australia) | 2,188 | 0% | 1 Jan 2021 | 2021 Census [607 (246)]\n[608 Christmas Island] (Australia) | 1,692 | 0% | 1 Jan 2021 | 2021 Census [609 (247)]\n196 [610 Niue] | 1,681 | 0% | 11 Nov 2022 | 2022 Census [611 (248)]\n197 [612 Vatican City] | 882 | 0% | 31 Dec 2024 | Official figure [613 (249)] | [614 (ah)]\n[615 Cocos (Keeling) Islands] (Australia) | 593 | 0% | 30 Jun 2020 | 2021 Census [616 (250)]\n[617 Pitcairn Islands] (UK) | 35 | 0% | 2023 | Official estimate [618 (251)]\n## See also\n[619 List of countries and dependencies by population (United Nations)]\n[620 Demographics of the world]\n[621 List of countries and dependencies by area]\n[622 List of countries and dependencies by population density]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 606,
+        "ms": 1057,
+        "error": false,
+        "view": true,
+        "text": "[623 List of countries by population growth rate]\n[624 List of countries by number of births]\n## Explanatory notes\n[625 Jump up] The European Union is a [626 sui generis] [627 supranational union] whose sovereign members delegate to it by treaty certain powers that are often exercised by sovereign states. Its combined population has been estimated at 447,319,916 on 1 January 2020, and it would …\n[628 \"Eurostat-Tables, Graphs and Maps Interface（TGM）table\"] [629 European Commission]\n[630 Jump up] Includes the population of the [631 India-administered] [632 union territories] of [633 Jammu and Kashmir], and [634 Ladakh]\n[635 Jump up] Referring to [636 Mainland China]; excluding China's [637 special administrative regions] of [638 Hong Kong] and [639 Macau], which returned to Chinese sovereignty in 1997 and 1999, respectively.\n[640 Jump up] Includes the [641 50 states] and the [642 District of Columbia], but excludes the [643 territories of the United States]\n[644 Jump up] Excludes the population of [645 Pakistan-administered] regions of the [646 Kashmir] [647 Azad Kashmir] and [648 Gilgit-Baltistan], which, according to 2017 Pakistani census, had a population of 4,045,367 and 1,492,924 respectively.\n[649 Jump up] The [650 Bangladesh Bureau of Statistics] has a projection of 181 million for 2025, but this method derives from a base year of 2011. This same projection overcounted the population for 2022 by about 4.4 million. [651 (12)]\n[652 Jump up] Includes the [653 Republic of Crimea] and [654 Sevastopol], administrative areas on the [655 Crimean Peninsula] occupied by Russia. The population does not include the [656 four annexed Ukrainian oblasts]. The Ukrainian government and [657 most of the world's other states] consider the Crimean Peninsula,\n[658 Donetsk] [659 Kherson] [660 Luhansk], and [661 Zaporizhzhia] parts of [662 Ukraine's territory]\n[663 Jump up] Including [664 Zanzibar]\n[665 Jump up] Excluding the three [666 British Crown Dependencies] and the 14 [667 British Overseas Territories], listed separately. Four British Overseas Territories are not listed due to a lack of permanent population. These are the [668 British Antarctic Territory]\n(an Antarctic territorial claim hosting only government officials and research station staff), the [669 British Indian Ocean Territory] (a military base), [670 South Georgia and the South Sandwich Islands] (hosting only government officials and research station staff), and the\n[671 Sovereign Base Areas of Akrotiri and Dhekelia] (a military base where permanent residency is limited to citizens of the\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 701,
+        "ms": 1008,
+        "error": false,
+        "view": true,
+        "text": "[671 Sovereign Base Areas of Akrotiri and Dhekelia] (a military base where permanent residency is limited to citizens of the [672 Republic of Cyprus]\n[673 Jump up] Including the integral 18 [674 regions of France] (including five [675 overseas regions]). Excluding France's five [676 overseas collectivities] [677 French Polynesia] [678 Saint Barthélemy] [679 Saint Martin] [680 Saint Pierre and Miquelon], and [681 Wallis and Futuna], and the\n[682 sui generis collectivity] of [683 New Caledonia], which are shown separately. [684 Clipperton Island] (an uninhabited [685 state private property] of France) and the [686 French Southern and Antarctic Lands] (including several [687 uninhabited islands] and an [688 Antarctic territorial claim]\nhosting only government officials and research station staff) are not listed at all due to a lack of permanent population.\n[689 Jump up] Does not include the [690 Rohingya people]. Some regions were estimated by satellite. [691 (34)]\n[692 Jump up] The last census was conducted in 1979. Sources disagree about the current population:\nThe Afghani [693 National Statistics and Information Authority] gives an estimate of 35,695,527 for 2024. [694 (43)] [695 (44)]\nThe [696 Encyclopædia Britannica] gives an estimate of 36,432,000 for 2025. [697 (45)]\nThe BBC gives a figure of 38.3 million for 2023. [698 (46)]\nThe CIA gives an estimate of 40,121,552 for 2024. [699 (47)]\nThe US Census Bureau provides an estimate of 49,552,566 for 2025. [700 (48)]\nAll figures are mid-year.\n[701 Jump up] Includes the regions [702 Laâyoune-Sakia El Hamra] and [703 Dakhla-Oued Ed-Dahab], the [704 disputed territory] of [705 Western Sahara] administered by Morocco and excluding [706 Sahrawi Arab Democratic Republic] (see [707 Western Sahara conflict]\n[708 Jump up] Excludes the [709 Autonomous Republic of Crimea] and the city of [710 Sevastopol], Ukraine's de jure territory which is occupied by Russia (however, includes the [711 Donbas] region, [712 partly occupied by Russia]\n[713 Jump up] Excludes the external territories of [714 Christmas Island], the [715 Cocos (Keeling) Islands], and [716 Norfolk Island]\n[717 Jump up] [718 Taiwan] includes [719 Penghu] [720 Kinmen] [721 Matsu] and other minor islands.\n[722 Jump up] Includes [723 Somaliland]\n[724 Jump up] Excludes the three constituent countries of the [725 Kingdom of the Netherlands] in the Caribbean Sea ( [726 Aruba] [727 Curaçao], and [728 Sint Maarten]), but includes the three special municipalities of the [729 Caribbean Netherlands] [730 Bonaire] [731 Sint Eustatius] and [732 Saba]\n[733 Jump up] Includes [734 East Jerusalem] and the [735 Golan Heights]. Also includes [736 Israeli settlers] within [737 Area C] of the [738 West Bank]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 545,
+        "ms": 1039,
+        "error": false,
+        "view": true,
+        "text": "[739 Jump up] Excludes [740 Kosovo]\n[741 Jump up] Excludes the [742 Faroe Islands] and [743 Greenland]\n[744 Jump up] Includes [745 Åland]\n[746 Jump up] Includes [747 Svalbard]\n[748 Jump up] Excludes [749 East Jerusalem] or [750 Israeli settlements] in the [751 West Bank]\n[752 Jump up] Excludes the two self-governing associated states of the [753 Cook Islands] and [754 Niue], and the dependent territory of [755 Tokelau]\n[756 Jump up] Excludes [757 Abkhazia] (242,862, census 2011) and [758 South Ossetia] (53,559, census 2015).\n[759 Jump up] Eritrea has never conducted an official government census. [760 (142)] Sources disagree about the current population:\nThe UN gives an estimate of 3,502,000 for 2024. [761 (41)]\nThe [762 Eritrea Ministry Of Information] gives an estimate of 5.8 million for 2020. [763 (143)]\nThe BBC gives an estimate of 6.2 million for 2023. [764 (144)]\nThe [765 US Census Bureau] gives an estimate of 6.4 million for 2025. [766 (145)]\n[767 Encyclopedia Britannica] gives an estimate of 6,416,000 for 2025. [768 (146)]\n[769 Jump up] Excludes [770 Transnistria]\n[771 Jump up] Excludes [772 Northern Cyprus]\n[773 Jump up] De facto independent, de jure part of [774 Cyprus]\n[775 Jump up] De facto independent, de jure part of [776 Moldova]\n[777 Jump up] The political status of Abkhazia is disputed. Having unilaterally declared independence from [778 Georgia] in 1992, Abkhazia [779 is formally recognised as an independent state]\nby 4 UN member states (three other states previously recognised it but then withdrew their recognition), while the remainder of the international community recognizes it as [780 de jure] Georgian territory. Georgia continues to claim the area as its own territory, designating it as [781 Russian-occupied territory]\n[782 Jump up] [783 South Ossetia] 's status is disputed. It considers itself to be an independent state, but this is recognised by [784 only a few other countries]. The [785 Georgian] government and most of the world's other states consider South Ossetia [786 de jure] a part of Georgia's territory.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 623,
+        "ms": 1032,
+        "error": false,
+        "view": true,
+        "text": "[787 Jump up] 882 residents regardless of citizenship, 618 citizens regardless of residence, 246 resident citizens. [788 (249)]\n## References\n[789 Jump up to:] [790 → #cite_ref-UNFPA_1-1] [791 \"World Population Dashboard\"] United Nations Population Fund. UNFPA. 2024. Retrieved 12 September 2025\n[792 Jump up] [793 \"World Population Prospects – Population Division – United Nations\"]. population.un.org. [794 Archived] from the original on 5 February 2019. Retrieved 4 September 2022\n[795 Jump up to:] [796 → #cite_ref-auto1_4-1] [797 \"World Population Prospects 2024\"] population.un.org [798 United Nations Department of Economic and Social Affairs]. Retrieved 24 March 2025\n[799 Jump up] [800 \"Projected Total Population by Sex as on 1st July 2011-2036: India, States and U…] (PDF) www.main.mohfw.gov.in [801 Ministry of Health and Family Welfare]. 9 July 2020. Archived from [802 the original] (PDF) on 4 June 2023. Retrieved 3 July 2026\n[803 Jump up] [804 \"National Economy – 10. Total Population went down and Urbanization rate continu…] www.stats.gov.cn [805 National Bureau of Statistics of China] (NBSC). 19 January 2026. Retrieved 19 January 2026\n[806 Jump up] [807 \"National Population Totals and Components of Change: April 1, 2020 to July 1, 2…] www.census.gov [808 United States Census Bureau] (USCB). Retrieved 27 January 2026\n[809 Jump up] [810 \"Penduduk Indonesia Tembus 290,1 Juta Jiwa, Bonus Demografi Masih Jadi Modal Ind…] Directorate General of Population and Civil Registration, Ministry of Home Affairs of the Republic of Indonesia (in Indonesian). Ministry of Home Affairs of the Republic of Indonesia. Retrieved 24 October 2026\n[811 Jump up] [812 \"Announcement of Results of 7th Population and Housing Census-2023 'The Digital …] (PDF) Pakistan Bureau of Statistics (www.pbs.gov.pk). 5 August 2023. Archived from [813 the original] (PDF) on 14 August 2023. Retrieved 14 August 2023\n[814 Jump up] [815 \"The annual population lecture series – APLS (pg.1 and pg.159)\"] (PDF) www.nationalpopulation.gov.ng. National Population Commission – NPC Nigeria. 22 November 2023. Retrieved 11 March 2024\n[816 Jump up] [817 \"Estimativas da população residente para os municípios e para as unidades da fed…] www.ibge.gov.br. Retrieved 5 September 2025\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 702,
+        "ms": 999,
+        "error": false,
+        "view": true,
+        "text": "Pakistan Bureau of Statistics (www.pbs.gov.pk). 5 August 2023. Archived from [813 the original] (PDF) on 14 August 2023. Retrieved 14 August 2023\n[818 Jump up] [819 \"Population & Housing Census 2022 – Post Enumeration Check (PEC) Adjusted Popula…] (PDF) Bangladesh Bureau of Statistics (www.bbs.gov.bd). 18 April 2023. [820 Archived] (PDF) from the original on 24 August 2023. Retrieved 24 August 2023\n[821 Jump up] [822 \"Statistical Yearbook\"] bbs.gov.bd. Retrieved 1 January 2025\n[823 Jump up] [824 \"Оценка численности постоянного населения на 1 января 2025 г. (Estimated permane…] www.rosstat.gov.ru (in Russian). [825 Russian Federal State Statistics Service (Росстат)]. Retrieved 11 February 2025\n[826 Jump up]\ndata provided by [827 INEGI → ENOE] [828 \"Mexico Population\"] www.economy.com. Moody's Analytics. Retrieved 28 August 2026\n[829 Jump up] [830 \"Preliminary counts of population of Japan\"] [831 Statistics Bureau of Japan]. Retrieved 20 November 2026\n[832 Jump up] [833 \"World Population Prospects 2024\"] population.un.org [834 United Nations Department of Economic and Social Affairs]. Retrieved 25 December 2024\n[835 Jump up] [836 \"Population Projection Statistics\"] www.psa.gov.ph [837 Philippine Statistics Authority] (PSA). 13 January 2026. Retrieved 3 August 2026\n[838 Jump up] [839 \"Population\"] www.ess.gov.et [840 Ethiopian Statistical Service] (ESS). Archived from [841 the original] on 11 December 2024. Retrieved 1 July 2025\n[842 Jump up] [843 \"Population estimates by Sex & Governorate\"] www.capmas.gov.eg [844 CAPMAS]. Retrieved 4 May 2026\n[845 Jump up] [846 Infographic social-economic situation in the 4th quarter and 2025] (Report). [847 National Statistics Office of Vietnam]. January 2026.\n[848 Jump up] [849 \"Estimated population in Iran\"] www.iranopendata.org/fa/. Iran Open Data. 24 April 2026. Retrieved 28 May 2026 via data processed from www.amar.org.ir.\n[850 Jump up] [851 \"The Results of Address Based Population Registration System, 2025\"] www.tuik.gov.tr [852 Turkish Statistical Institute]. 12 December 2026. Retrieved 12 December 2026\n[853 Jump up] [854 \"Population by nationality and sex (quarterly figures)\"] www.destatis.de [855 DESTATIS]. 22 September 2026. Retrieved 23 September 2026\n[856 Jump up] จำนวนประชากร (population) → ตรวจสอบข้อมูลแยกรายเดือน (check monthly data separately) → ขอบเขตข้อมูล (data scope - monthly) → ยอดรวมข้อมูล (total data - whole country). [857 \"สถิติประชากรทางการทะเบียนราษฎร(รายเดือน) – Official population statistics from …]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 758,
+        "ms": 1013,
+        "error": false,
+        "view": true,
+        "text": "[856 Jump up] จำนวนประชากร (population) → ตรวจสอบข้อมูลแยกรายเดือน (check monthly data separately) → ขอบเขตข้อมูล (data scope - monthly) → ยอดรวมข้อมูล (total data - whole country). [857 \"สถิติประชากรทางการทะเบียนราษฎร(รายเดือน) – Official population statistics from …] www.bora.dopa.go.th\n(in Thai). The Bureau of Registration Administration (BORA). Retrieved 7 July 2026\n[858 Jump up] [859 \"National Population Projections 2023 - 2050 (pg.118)\"] (PDF) www.nbs.go.tz [860 National Bureau of Statistics (Tanzania)]. September 2024. Archived from [861 the original] (PDF) on 7 June 2025. Retrieved 3 August 2026\n[862 Jump up] [863 \"United Kingdom population mid-year estimate - Office for National Statistics\"] www.ons.gov.uk. Retrieved 12 December 2026\n[864 Jump up] [865 \"Estimation de la population au 1ᵉʳ janvier 2026\"] www.insee.fr. INSEE. Retrieved 2 February 2026\n[866 Jump up] [867 \"Mid-year population estimates 2026\"] (PDF) www.gov.za. Government of South Africa. 30 July 2026. Retrieved 19 August 2026\n[868 Jump up] [869 \"ISTAT – Bilancio Demografico Mensile / Monthly Demographic Balance\"] demo.istat.it (in Italian). Istituto Nazionale di Statistica (Istat). Retrieved 28 November 2026\n[870 Jump up] [871 \"2019 Kenya Census: Analytical report on Population Projections (pg.55)\"] (PDF) www.knbs.or.ke [872 Kenya National Bureau of Statistics] (KNBS). September 2022. Retrieved 19 August 2026\n[873 Jump up] [874 \"Proyecciones de Población DANE\"]. Retrieved 3 August 2026\n[875 Jump up to:] [876 → #cite_ref-auto3_42-1] [877 → #cite_ref-auto3_42-2] [878 \"World Population Prospects 2024\"] population.un.org [879 United Nations Department of Economic and Social Affairs]. Retrieved 3 August 2026\n[880 Jump up] [881 \"The 2024 Myanmar Population and Housing Census The Union Report\"] (PDF) Myanmar Ministry of Information. October 2025. Retrieved 6 January 2026\n[882 Jump up] [883 \"Myanmar says 2024 census shows population of 51.3 million\"] reuters.com. Retrieved 31 December 2024\n[884 Jump up] [885 \"Resident population by City, County, and District\"] www.kostat.go.kr [886 Statistics Korea (KOSTAT)] → Korean Statistical Information Service (KOSIS). Retrieved 28 August 2026\n[887 Jump up] [888 \"INEbase / Continuous Population Statistics (CPS). 1st July 2026. Provisional da…] ine.es. Retrieved 12 November 2026\n[889 Jump up] [890 \"Demographie Algerienne 2020 à 2025\"] (PDF) www.ons.dz (in French). [891 National Office of Statistics] (NOS). July 2024. Retrieved 17 January 2025\n[892 Jump up] [893 \"Proyecciones nacionales\"]. Instituto Nacional de Estadística y Censos (INDEC). Retrieved 17 August\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 789,
+        "ms": 1002,
+        "error": false,
+        "view": true,
+        "text": "[892 Jump up] [893 \"Proyecciones nacionales\"]. Instituto Nacional de Estadística y Censos (INDEC). Retrieved 17 August 2026\n[894 Jump up] [895 \"نتائج تعداد 2024 Census results\"]. Commission of Statistics and GIS, Ministry of Planning. 23 March 2025.\n[896 Jump up] [897 \"National Population and Housing Census 2024 – Final Report – Volume I (Main)\"] (PDF) [898 Archived] (PDF) from the original on 26 January 2025. Retrieved 6 February 2025\n[899 Jump up to:] [900 → #cite_ref-UN_pop_52-1] [901 \"World Population Prospects 2024 Summary of Results\"] (PDF) un.org. p61. Retrieved 6 January 2025\n[902 Jump up] [903 \"World Population Prospects 2024 Data Sources\"] (PDF) un.org. p11. Retrieved 6 January 2025\n[904 Jump up] [905 \"Library\"] nsia.gov.af. Archived from [906 the original] on 23 March 2022. Retrieved 23 January 2025\n[907 Jump up] [908 \"Estimated Population of Afghanistan 2024-25\"] [909 National Statistics and Information Authority]. Retrieved 23 January 2025\n[910 Jump up] [911 \"Afghanistan\"] www.britannica.com. Retrieved 25 January 2025\n[912 Jump up] [913 \"Afghanistan country profile\"] bbc.com. 15 August 2023. Retrieved 23 January 2025\n[914 Jump up] [915 \"Afghanistan\"] cia.gov. Archived from [916 the original] on 4 January 2021. Retrieved 6 January 2025\n[917 Jump up] [918 \"Afghanistan\"] nsia.gov.af. Retrieved 23 January 2025\n[919 Jump up] [920 \"Population estimates, quarterly\"] statcan.gc.ca. 23 September 2026. Retrieved 23 September 2026\n[921 Jump up] [922 \"Uzbekistan population exceeds 39 mln: preliminary census results\"] english.news.cn. 1 July 2026.\n[923 Jump up] [924 \"Publicação das Estimativas da População para o Período de 2025 a 2027\"] INE-Instituto Nacional De Estatísticas. 27 March 2026. Retrieved 15 April 2026\n[925 Jump up] [926 \"Projections de la population du Maroc 2024 - 2060\"] www.hcp.ma [927 Haut Commissariat au Plan (Morocco)] (HCP). 7 July 2026. Retrieved 28 August 2026\n[928 Jump up] [929 \"Demography\"] www.stat.gov.pl [930 Statistics Poland] (GUS). Retrieved 28 November 2026\n[931 Jump up] [932 \"Population Estimates Statistics 2024\"] www.stats.gov.sa [933 General Authority for Statistics (Saudi Arabia)] - GASTAT. Retrieved 24 May 2025\n[934 Jump up] [935 \"População 2026\"] www.ine.gov.mz. Retrieved 3 August 2026\n[936 Jump up] [937 \"Demographic Statistic Malaysia, Second Quarter 2026\"] dosm.gov.my. 13 August 2026. Retrieved 14 August 2026\n[938 Jump up] [939 \"Projected Population\"] www.statsghana.gov.gh [940 Ghana Statistical Service] (GSS). Retrieved 3 August 2026\n[941 Jump up] [942 \"Indicadores de población total\"] www.gob.pe [943 INEI – Peru]. Retrieved 3 August 2026\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 717,
+        "ms": 1069,
+        "error": false,
+        "view": true,
+        "text": "[944 Jump up] [945 \"Évolution de la population totale (2022-2041)\"] www.ins.ci. Retrieved 12 September 2026\n[946 Jump up] [947 \"Annual Statistical Health Report 2023 (pg.11)\"] (PDF) www.moh.gov.ye [948 Yemen - Ministry Of Health]. 11 March 2025. Retrieved 24 May 2025\n[949 Jump up] [950 \"Projections démographiques (pg.13)\"] (PDF) instat.mg [951 Archived] (PDF) from the original on 15 June 2024. Retrieved 3 August 2026\n[952 Jump up] [953 \"Population Projections for Nepal 2021-2051\"] (PDF) www.cbs.gov.np. Retrieved 3 August 2026\n[954 Jump up] [955 \"Projections demographiques et estimations des cibles prioritaires des different…] www.ins-cameroun.cm. INS du Cameroun. 30 June 2023. [956 Archived] from the original on 2 October 2023. Retrieved 1 July 2025\n[957 Jump up] [958 \"World Population Prospects 2024\"] population.un.org [959 United Nations Department of Economic and Social Affairs]. Retrieved 4 August 2026\n[960 Jump up] [961 https://en.h.ua/2026/10/22/ukraine-population-estimated-28-5-million]\n[962 Jump up] [963 \"National, state and territory population\"] abs.gov.au. 19 September 2024. Retrieved 18 September 2026\n[964 Jump up] [965 \"Données démographiques\"] www.stat-niger.org. INSN. Retrieved 6 January 2026\n[966 Jump up] [967 \"Syria Population (2026)\"] Worldometer. Retrieved 7 July 2026\n[968 Jump up] [969 \"Democratic People's Republic of Korea (2014–2050) (pg.40)\"] (PDF). Archived from [970 the original] (PDF) on 12 April 2019. Retrieved 6 February 2025\n[971 Jump up] [972 \"Projections Demographiques 2020–2035\"] (PDF) www.insd.bf. INSD Burkina Faso. January 2023. Retrieved 4 August 2026\n[973 Jump up] [974 \"Mali en chiffres 2024\"] (PDF) www.instat-mali.org/fr. INSTAT Mali. 24 August 2026. Retrieved 28 August 2026\n[975 Jump up] [976 \"National Statistics, Taiwan\"] eng.stat.gov.tw. Retrieved 12 November 2026\n[977 Jump up] [978 \"Population and Demographic Projections 2023 - 2047\"] (PDF) www.zamstats.gov.zm. 25 March 2026. Retrieved 19 August 2026\n[979 Jump up] [980 \"Estimated Mid-Year Population (As of 1 July, 2026)\"]. Department of Census and Statistics (DCS). Retrieved 23 September 2026\n[981 Jump up] [982 \"Population Projections 2018–2050\"] (PDF). Archived from [983 the original] (PDF) on 14 February 2024. Retrieved 4 August 2026\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 776,
+        "ms": 1050,
+        "error": false,
+        "view": true,
+        "text": "[978 \"Population and Demographic Projections 2023 - 2047\"]. Retrieved 19 August 2026\n[984 Jump up] [985 \"Population\"] www.stat.gov.kz. QAZSTAT. Retrieved 12 November 2026\n[986 Jump up] [987 \"Estimaciones y Proyecciones de población\"] www.ine.cl. Retrieved 4 August 2026\n[988 Jump up] [989 \"Projection de la population totale par année de projection selon le sexe (2009 …] www.inseed-td. Institut National de la Statistique, des Etudes Economiques et Démographiques. Retrieved 14 July 2026\n[990 Jump up] [991 \"Données de population\"] www.ansd.sn [992 ANSD]. Retrieved 4 August 2026\n[993 Jump up] [994 \"The usually resident population as of January 1st 2026\"] (PDF) www.insse.ro [995 INS]. 28 August 2026. Retrieved 28 August 2026\n[996 Jump up] [997 \"Proyecciones Nacionales 1950-2050\"] [998 website=www.ine.gob.gt]. Retrieved 1 July 2025\n[999 Jump up] [1000 \"Estimaciones y Proyecciones de Población - Nivel Nacional, revision 2024 (1950-…] www.ecuadorencifras.gob.ec. INEC - Ecuador. Retrieved 28 August 2026\n[1001 Jump up] [1002 \"Population dynamics – month and year\"] www.opendata.cbs.nl. Centraal Bureau voor de Statistiek. Retrieved 1 November 2026\n[1003 Jump up] [1004 \"Population Projection\"] (PDF). National Institute of Statistics. November 2021. [1005 Archived] (PDF) from the original on 8 September 2023. Retrieved 4 August 2026\n[1006 Jump up] [1007 \"Institut National de la Statistique - stat-guinee.org\"] www.stat-guinee.org [1008 Archived] from the original on 6 February 2025. Retrieved 27 February 2025\n[1009 Jump up] [1010 2022-2042 Zimbabwe Population and Housing Census Projections Report] (PDF) (Report). Zimbabwe National Statistics Agency. [1011 Archived] (PDF) from the original on 13 April 2026. Retrieved 2 October 2026\n[1012 Jump up] [1013 \"South Sudan Population Projections, 2020–2040 (pg.12)\"] (PDF) www.nbs.gov.ss. National Bureau of Statistics – South Sudan (NBSS). January 2016. Archived from [1014 the original] (PDF) on 3 June 2023. Retrieved 1 July 2025\n[1015 Jump up] [1016 \"Resident Population\"] www.statistics.gov.rw [1017 National Institute of Statistics of Rwanda] (NISR). Retrieved 13 July 2026\n[1018 Jump up] [1019 \"Projections Demographiques de 2014 a 2063 et Perspectives de La Demande Sociale…] (PDF) www.insae-bj [1020 Archived] (PDF) from the original on 29 May 2023. Retrieved 4 August 2026\n[1021 Jump up] [1022 \"Résultats du RGPHAE - Édition 2024\"] www.isteebu.bi. Retrieved 10 June 2025\n[1023 Jump up] [1024 \"Demography and Social\"] fcsc.gov.ae. Retrieved 12 November 2026\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 818,
+        "ms": 1078,
+        "error": false,
+        "view": true,
+        "text": "13 July 2026\n[1025 Jump up] [1026 \"Population\"] ins.tn. Retrieved 28 August 2026\n[1027 Jump up] [1028 \"Population movement\"] www.ibz.rrn.fgov.be [1029 IBZ]. Retrieved 16 June 2025\n[1030 Jump up] [1031 \"Estimated population of 2025 and some of selected data\"] (PDF) www.dosweb.dos.gov.jo. Department of Statistics (DOS). January 2025. Archived from [1032 the original] (PDF) on 21 January 2025. Retrieved 10 March 2025\n[1033 Jump up] [1034 \"Projections et estimations de la population 2024\"] ihsi.gou.ht. Retrieved 30 March 2025\n[1035 Jump up] [1036 \"População residente atinge 11,4 milhões - 2025\"] ine.pt [1037 INE]. Retrieved 22 June 2026\n[1038 Jump up] [1039 \"Censo Bolivia 2024\"] www.ine.gob.bo [1040 National Institute of Statistics of Bolivia]. Retrieved 3 December 2024\n[1041 Jump up] [1042 \"Population and population change since 1992 - quarterly absolute figures\"] DataStat [1043 Czech Statistical Office]. 11 September 2026. Retrieved 12 September 2026\n[1044 Jump up] [1045 \"Población por sexo, según provincia de residencia\"] one.gob.do. Oficina Nacional de Estadística. [1046 Archived] from the original on 27 June 2024. Retrieved 12 November 2024\n[1047 Jump up] [1048 \"Population\"] www.stat.tj. TAJSTAT. 28 March 2024. Retrieved 28 May 2026\n[1049 Jump up] [1050 \"Population statistics\"] www.scb.se [1051 Statistics Sweden]. Retrieved 13 July 2026\n[1052 Jump up] [1053 \"Estimated Population and Migration Flows, 2025\"]. Piraeus: [1054 Hellenic Statistical Authority]. 18 December 2025. Retrieved 18 December 2025\n[1055 Jump up] [1056 \"Time Series DataBank\"] cbs.gov.il. Retrieved 28 November 2026\n[1057 Jump up] [1058 \"Population\"] www.stat.gov.az [1059 AZSTAT] (portal ASIS). Retrieved 28 August 2026\n[1060 Jump up] [1061 \"TOMO: Honduras: Proyecciones de Población 2013–2050\"] (PDF) INE – Instituto Nacional de Estadística Honduras [1062 Archived] (PDF) from the original on 5 April 2023. Retrieved 2 July 2024\n[1063 Jump up] [1064 \"Population\"] nso.gov.pg [1065 Archived] from the original on 9 November 2025. Retrieved 10 November 2025\n[1066 Jump up] [1067 \"22.1.1.1. Main indicators of population and vital events\"] www.ksh.hu. Hungarian Central Statistical Office (KSH). Retrieved 4 August 2026\n[1068 Jump up] Oficina Nacional de Estadística e Información (July 2026). [1069 \"INDICADORES DEMOGRÁFICOS DE CUBA Y SUS TERRITORIOS 2025\"] (PDF) (in Spanish). p. 3.\n[1070 Jump up] Gershon P. Y. Togoh; Abu Bakarr Turay; Allieu Komba (October 2017). [1071 Sierra Leone 2015 Population and Housing Census – Thematic Report on Population …] (PDF) www.statistics.sl (Report). Statistics Sierra Leone. [1072 Archived]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 878,
+        "ms": 1049,
+        "error": false,
+        "view": true,
+        "text": ". Hungarian Central Statistical Office (KSH). Retrieved 4 August 2026\n[1070 Jump up] Gershon P. Y. Togoh; Abu Bakarr Turay; Allieu Komba (October 2017). [1071 Sierra Leone 2015 Population and Housing Census – Thematic Report on Population …] (PDF) www.statistics.sl (Report). Statistics Sierra Leone. [1072 Archived] (PDF) from the original on 13 November 2019. Retrieved 14 August 2026\n[1073 Jump up] [1074 \"Population at beginning of year/quarter\"] www.statistik.at. Retrieved 14 August 2026\n[1075 Jump up] [1076 \"Bevölkerungsstand am Ende des 2. Quartals 2026\"] bfs.admin.ch (in German). Bundesamt für Statistik. 3 September 2026. Retrieved 3 September 2026\n[1077 Jump up] [1078 \"Population at the beginning of 2022\"] belstat.gov.by [1079 Archived] from the original on 5 January 2023. Retrieved 3 August 2022\n[1080 Jump up] [1081 \"Resultats RGPH5\"] (PDF) inseed.tg (Press release) (in French). [1082 Archived] (PDF) from the original on 18 April 2023. Retrieved 20 April 2023\n[1083 Jump up] [1084 \"Distribution of citizens by gender and age group\"] laosis.lsb.gov.la [1085 Archived] from the original on 23 May 2025. Retrieved 13 July 2026\n[1086 Jump up to:] [1087 → #cite_ref-auto2_134-1] [1088 → #cite_ref-auto2_134-2] [1089 \"World Population Prospects 2024\"] population.un.org [1090 United Nations Department of Economic and Social Affairs]. Retrieved 4 August 2026\n[1091 Jump up] [1092 \"Population – Overview | Census and Statistics Department\"] www.censtatd.gov.hk. Retrieved 3 September 2026\n[1093 Jump up] [1094 \"Население\"]. Retrieved 3 April 2026\n[1095 Jump up] [1096 \"Итоги сплошной переписи населения и жилищного фонда Туркменистана 2022 года\"] www.stat.gov.tm/. 14 July 2023. [1097 Archived] from the original on 20 July 2023. Retrieved 21 September 2023\n[1098 Jump up] [1099 \"Anuario Estadístico 2023\"] (PDF) www.inide.gob.ni. Retrieved 6 January 2026\n[1100 Jump up] [1101 \"Population\"] www.stat.gov.rs. Statistical Office of the Republic of Serbia (РЗС). [1102 Archived] from the original on 1 July 2026. Retrieved 1 July 2026\n[1103 Jump up] [1104 \"Population of the central African Republic in 2021 and 2024\"] icasees.org. 14 May 2024. Archived from [1105 the original] on 29 May 2024. Retrieved 5 September 2024\n[1106 Jump up] [1107 \"Population and Demographic Processes in 2025\"] www.nsi.bg (in Bulgarian). 29 April 2025. Retrieved 11 May 2026\n[1108 Jump up] [1109 \"Population in Brief 2026\"] (PDF) www.population.gov.sg. Retrieved 27 September 2026\n[1110 Jump up] [1111 \"Le cinquième Recensement Général de la Population et de l'habitation du Congo (…] www.ins-congo.cg. INS Congo. 29 December 2023. Retrieved 23 January 2024\n[1112 Jump up] [1113 \"Resultados finales del Censo Nacional de Población y Viviendas 2022\"] (PDF) ABC Color (in Spanish). 31 August 2023. [1114 Archived]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 821,
+        "ms": 1025,
+        "error": false,
+        "view": true,
+        "text": "11 May 2026\n[1112 Jump up] [1113 \"Resultados finales del Censo Nacional de Población y Viviendas 2022\"] (PDF) ABC Color (in Spanish). 31 August 2023. [1114 Archived] (PDF) from the original on 5 October 2024. Retrieved 10 June 2025\n[1115 Jump up] [1116 \"Population figures\"] www.dst.dk. Retrieved 14 August 2026\n[1117 Jump up] [1118 \"Censo de Población y Vivienda El Salvador 2024\"] (PDF). Government of El Salvador. [1119 Archived] (PDF) from the original on 14 February 2025. Retrieved 27 February 2025\n[1120 Jump up] [1121 \"Statistics Finland – Population – Preliminary population statistics\"] statfin.stat.fi. Retrieved 25 September 2026\n[1122 Jump up] [1123 \"2020-01-01\"] ssb.no. Retrieved 19 August 2026\n[1124 Jump up] [1125 \"عدد السكان المقدر في فلسطين منتصف العام حسب المحافظة، 1997–2026\"] www.pcbs.gov.ps [1126 Archived] from the original on 7 December 2022. Retrieved 13 July 2025\n[1127 Jump up] [1128 \"Population and Migration Estimates, April 2026\"] www.cso.ie. 24 August 2026. Retrieved 29 August 2026\n[1129 Jump up] [1130 \"Monthly Statistical Bulletin: October 2026\"] (PDF) ncsi.gov.om. 20 October 2026. Retrieved 20 October 2026\n[1131 Jump up] [1132 \"Stock of population on 30 June 2026\"] slovak.statistics.sk. 31 August 2026. Retrieved 3 September 2026\n[1133 Jump up] [1134 \"Estimated population of NZ\"] stats.govt.nz. Retrieved 19 August 2026\n[1135 Jump up] [1136 \"Liberia announces provisional results of its 5th National Population and Housin…] www.liberia.un.org. United Nations Liberia. 23 February 2023. [1137 Archived] from the original on 24 March 2023. Retrieved 14 October 2023\n[1138 Jump up] [1139 \"Subnational Population Estimates and Projections 2000 - 2050. Chart Kit\"] www.inec.go.cr. 30 June 2025. Retrieved 4 August 2026\n[1140 Jump up] [1141 \"Recensement Général de la Population et de l'Habitat (RGPH-5 2023)\"] (PDF) www.ansade.mr. ANSADE – Mauritanie. September 2024. Retrieved 23 October 2024\n[1142 Jump up] [1143 \"Population Estimates at the beginning of 2026\"] www.csb.gov.kw. Retrieved 28 November 2026\n[1144 Jump up] [1145 \"Censos década – 2023\"] (PDF) www.inec.gob.pa [1146 INEC de Panamá]. 9 October 2023. Retrieved 9 March 2023\n[1147 Jump up] [1148 \"National Statistics Office of Georgia\"] www.geostat.ge. Retrieved 15 May 2026\n[1149 Jump up] [1150 \"Population Estimate of the Republic of Croatia, 2025\"] podaci.dzs.hr. 4 September 2026. Retrieved 25 September 2026\n[1151 Jump up] [1152 \"Eritrea – Population and Health Survey 2010\"] (PDF) [1153 National Statistics Office] [1154 Fafo Institute for Applied International Studies] [1155 Archived]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 882,
+        "ms": 1063,
+        "error": false,
+        "view": true,
+        "text": "[1145 \"Censos década – 2023\"] 2023\n[1151 Jump up] [1152 \"Eritrea – Population and Health Survey 2010\"] (PDF) [1153 National Statistics Office] [1154 Fafo Institute for Applied International Studies]. 2010. [1155 Archived] (PDF) from the original on 6 June 2019. Retrieved 3 March 2021\n[1156 Jump up] [1157 \"The Role of Insurance in a Developing Society a perspective from the Eritrean i…] www.shabait.com. Eritrea Ministry Of Information. 4 November 2020. Retrieved 26 January 2025\n[1158 Jump up] [1159 \"Eritrea country profile\"] BBC. 10 May 2011. Retrieved 25 January 2025\n[1160 Jump up] [1161 \"Eritrea\"] census.gov. Retrieved 25 January 2025\n[1162 Jump up] [1163 \"Eritrea: Facts & Stats\"] britannica.com. Retrieved 25 January 2025\n[1164 Jump up] [1165 \"Unified Database of Statistics\"] nso.mn [1166 Archived] from the original on 27 September 2018. Retrieved 19 June 2023\n[1167 Jump up] [1168 \"Proyecciones de población revisión 2025\"] www.ine.gub.uy. Retrieved 14 August 2026\n[1169 Jump up] [1170 \"Demografija, 2025\"] (PDF) Thematic Bulletin (in Bosnian and English). Agency for Statistics of Bosnia and Herzegovina: 26. 6 November 2026. [1171 ISSN] [1172 1840-104X]. Retrieved 24 November 2026\n[1173 Jump up] [1174 \"Statistical Key Indicators\"] www.npc.qa. Retrieved 13 July 2026\n[1175 Jump up] [1176 \"Quick Facts Puerto Rico\"] [1177 United States Census Bureau]. Retrieved 13 July 2026\n[1178 Jump up] [1179 \"The number of de jure population, thousand person 2026\"] www.armstat.am. Statistical Committee of the Republic of Armenia. Retrieved 19 September 2026\n[1180 Jump up] [1181 \"Namibia – Census (2023)\"] www.census.nsa.org.na. Namibia Statistics Agency. Archived from [1182 the original] on 13 March 2024. Retrieved 18 April 2024\n[1183 Jump up] [1184 \"Pradžia – Oficialiosios statistikos portalas\"] osp.stat.gov.lt. Retrieved 20 October 2026\n[1185 Jump up] [1186 \"Census 2022\"] statinja.gov.jm. Retrieved 3 November 2025\n[1187 Jump up] [1188 \"Botswana Population Projections 2022–2038 Volume 1\"] (PDF) www.statsbots.org.bw [1189 Archived] (PDF) from the original on 2 October 2026. Retrieved 2 October 2026\n[1190 Jump up] [1191 \"Projection de la Population Gabon 2019–2025\"] (PDF) www.statgabon.ga [1192 Archived] (PDF) from the original on 29 April 2021. Retrieved 3 July 2024\n[1193 Jump up] [1194 \"2024 GPHC Preliminary Report\"] [1195 Archived] from the original on 21 May 2025. Retrieved 15 July 2025\n[1196 Jump up] [1197 \"Population\"] statistica.gov.md. Biroului Național de Statistică (BNS). Retrieved 8 June 2026\n[1198 Jump up] [1199 \"Population of Albania on 1 Jan 2025\"] [1200 Archived] from the original on 20 September 2023. Retrieved 21 June 2025\n[1201 Jump up] [1202 \"Prebivalci Slovenije\"] www.stat.si. Retrieved 1 November 2026\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 774,
+        "ms": 1041,
+        "error": false,
+        "view": true,
+        "text": "[1203 Jump up] [1204 \"2024 Labour Force Survey (LFS) Report\"] (PDF). Bureau of Statistics. 2024. p. 7. Retrieved 10 September 2025\n[1205 Jump up] [1206 \"Projecção Demográfica 2014–2063\"] (PDF) stat-guinebissau [1207 Archived] (PDF) from the original on 22 June 2025. Retrieved 4 August 2026\n[1208 Jump up] [1209 \"IRS010m. Population and main dataSw of vital statistics 1995M01 – 2026M10\"] Statistikas datubāzes. Retrieved 12 November 2026\n[1210 Jump up] [1211 \"Indicators\"]. State Statistical Office of The Republic of North Macedonia. Retrieved 13 July 2026\n[1212 Jump up] [1213 \"Población 2025 Estimación\"] www.inege.org [1214 Archived] from the original on 14 October 2026. Retrieved 31 October 2026\n[1215 Jump up] [1216 \"Population\"] bahrain.opendatasoft.com. Retrieved 8 June 2026\n[1217 Jump up] [1218 \"ReKos 2024 (pg. 32-35)\"] (PDF) www.ask.rks-gov.net (in Albanian). [1219 Kosovo Agency of Statistics] (ASK). 19 December 2024. Retrieved 20 December 2024\n[1220 Jump up] [1221 \"Analytical Report on Population Projection\"] (PDF) timor-leste.unfpa.org [1222 Archived] (PDF) from the original on 2 August 2020. Retrieved 4 August 2026\n[1223 Jump up] [1224 \"Population\"] cso.gov.tt. 15 August 2023. Retrieved 1 October 2025\n[1225 Jump up] [1226 \"Population figure\"]. Retrieved 20 January 2026\n[1227 Jump up] [1228 \"Population and Vital Statistics\"] statsmauritius.govmu.org. Statistics Mauritius. 28 August 2026. Retrieved 3 September 2026\n[1229 Jump up] [1230 \"Swaziland Population Projections 2007–2030\"] (PDF) ccm.org.sz. 1 July 2015. p20. Archived from [1231 the original] (PDF) on 23 July 2015. Retrieved 3 July 2024\n[1232 Jump up] [1233 \"RGPH-3 (2024)\"] (PDF) www.instad.dj. Institut National de la Statistique de Djibouti (INSD). Retrieved 3 December 2024\n[1234 Jump up] [1235 \"Demographic Statistics 2024\"] cystat.gov.cy. 19 December 2025. Retrieved 7 February 2026\n[1236 Jump up] [1237 \"Guyana National Population & Housing Census 2022\"] (PDF) www.statisticsguyana.gov.gy [1238 Archived] (PDF) from the original on 27 January 2026. Retrieved 7 February 2026\n[1239 Jump up] [1240 \"Population\"] www.inseed-comores.org [1241 Archived] from the original on 26 February 2026. Retrieved 13 March 2026\n[1242 Jump up] [1243 \"BULA and Welcome\"] www.statsfiji.gov.fj [1244 Archived] from the original on 8 April 2020. Retrieved 27 April\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 852,
+        "ms": 1060,
+        "error": false,
+        "view": true,
+        "text": "[1242 Jump up] [1243 \"BULA and Welcome\"] www.statsfiji.gov.fj [1244 Archived] from the original on 8 April 2020. Retrieved 27 April 2023\n[1245 Jump up] [1246 \"Population Projections Bhutan 2017–2047\"] (PDF) www.nsb.gov.bt [1247 Archived] (PDF) from the original on 28 January 2019. Retrieved 12 September 2025\n[1248 Jump up] [1249 \"Population\"] www.statistics.gov.sb [1250 Archived] from the original on 30 June 2022. Retrieved 3 July 2024\n[1251 Jump up] [1252 \"En 2024, une croissance démographique ralentie par une faible fécondité et un r…] (PDF) statistiques.public.lu (in French). 13 May 2025. Retrieved 13 May 2025\n[1253 Jump up] [1254 \"DSEC – 統計數據庫\"] www.dsec.gov.mo. Retrieved 28 November 2026\n[1255 Jump up] [1256 \"Procjene broja stanovnika na 1. januar\"] MONSTAT. Retrieved 31 May 2026\n[1257 Jump up] [1258 \"Population Statistics\"]. Statistics-Suriname.org. 15 August 2019. [1259 Archived] from the original on 28 March 2020. Retrieved 20 April 2023\n[1260 Jump up] [1261 \"World Population Day: 11 July 2026\"] nso.gov.mt. 9 July 2026. Retrieved 4 August 2026\n[1262 Jump up] [1263 \"Census 2022: Combined Summary\"] (PDF) census.gov.mv. 11 July 2022. Retrieved 14 March 2024\n[1264 Jump up] [1265 \"Censo 2021\"]. ine.cv. [1266 Archived] from the original on 27 March 2023. Retrieved 23 September 2023\n[1267 Jump up] [1268 \"Population Projections 2019–2023\"] stat.gov.ct.tr. 11 November 2024. Retrieved 12 November 2024\n[1269 Jump up] [1270 \"Population\"] www.deps.mofe.gov.bn. Retrieved 24 April 2026\n[1271 Jump up] [1272 \"Population (July 2026)\"] Statistical Institute of Belize. Retrieved 4 August 2026\n[1273 Jump up] [1274 \"Census of Population and Housing 2022 – Official Census Results and Data Highli…] (PDF). Retrieved 12 November 2024\n[1275 Jump up] [1276 \"The population grew by 1,450 in the second quarter of 2026\"] www.statice.is. Statistics Iceland (Hagstofa Íslands). 31 July 2026. Retrieved 28 November 2026\n[1277 Jump up] [1278 \"Peste 358 mii de locuitori din regiunea transnistreană sunt cetățeni ai Republi…] (in Romanian). Government of Moldova. 17 April 2025. Retrieved 25 October 2025\n[1279 Jump up] [1280 \"Population\"]. Vanuatu National Statistics Office (VNSO). [1281 Archived] from the original on 19 October 2026. Retrieved 28 November 2026\n[1282 Jump up] [1283 \"Population\"] www.ispf.pf/. Retrieved 20 October 2026\n[1284 Jump up] [1285 \"Bilan démographique 2022 : la Nouvelle-Calédonie perd 1 300 habitants\"] www.isee.nc/ [1286 Archived] from the original on 13 November 2022. Retrieved 30 September 2023\n[1287 Jump up] [1288 \"Key Indicators\"]. Retrieved 15 May 2026\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 751,
+        "ms": 1053,
+        "error": false,
+        "view": true,
+        "text": "[1289 Jump up] [1290 \"Управление государственной статистики Республики Абхазия\"] ugsra.org [1291 Archived] from the original on 29 March 2023. Retrieved 27 October 2023\n[1292 Jump up] [1293 \"Instituto Nacional de Estatística\"] ine.st. Retrieved 15 July 2025\n[1294 Jump up] [1295 \"Population & Housing Census 2016–2021\"] www.sbs.gov.ws [1296 Archived] from the original on 22 March 2020. Retrieved 27 April 2023\n[1297 Jump up] [1298 \"Home\"] The Central Statistical Office of Saint Lucia. Retrieved 23 June 2024\n[1299 Jump up] [1300 \"Population\"]. Retrieved 19 September 2026\n[1301 Jump up] [1302 \"Population of Guam: 2010 and 2020\"] (PDF) www2.census.gov [1303 Archived] (PDF) from the original on 3 November 2021. Retrieved 29 January 2022\n[1304 Jump up] [1305 \"2026\"] www.nbs.gov.sc. Retrieved 12 September 2026\n[1306 Jump up] [1307 \"Pacific Data Hub Explorer\"] stats.pacificdata.org [1308 Archived] from the original on 21 July 2023. Retrieved 4 August 2024\n[1309 Jump up] [1310 \"Population: 2025\"] cbs.aw. Central Bureau of Statistics Aruba. Retrieved 21 May 2026\n[1311 Jump up] [1312 \"Saint Vincent and the Grenadines Population and Housing Census Report 2023\"] (PDF) stats.gov.vc. Statistical Office, Government of Saint Vincent and the Grenadines. Retrieved 8 June 2026\n[1313 Jump up] [1314 \"2021 Grenada, Carriacou and Petite Martinque National Housing and Population Ce…] (PDF). Central Statistical Office. Retrieved 12 September 2025\n[1315 Jump up] [1316 \"National Annual estimate – Antigua and Barbuda; 2022\"] statistics.gov.ag. Archived from [1317 the original] on 31 October 2026. Retrieved 1 November 2026\n[1318 Jump up] Jersey, States of. [1319 \"Bulletin 1: Population characteristics\"] (PDF) gov.je [1320 Archived] (PDF) from the original on 13 April 2022. Retrieved 23 September 2023\n[1321 Jump up] [1322 \"Tonga Statistics Department | The official statistics provider for Tonga\"] [1323 Archived] from the original on 25 September 2021. Retrieved 16 November 2022\n[1324 Jump up] [1325 \"End of Year Population 2025\"] www.eso.ky. Retrieved 21 November 2026\n[1326 Jump up] [1327 \"Departament d'Estadística\"] www.estadistica.ad. Retrieved 12 November 2026\n[1328 Jump up] [1329 \"Population of the United States Virgin Islands: 2010 and 2020\"] (PDF) www2.census.gov [1330 Archived] (PDF) from the original on 14 March 2023. Retrieved 29 January 2022\n[1331 Jump up] [1332 \"Isle of Man Population Report 2023\"] (PDF) www.gov.im. Retrieved 29 November 2024\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 806,
+        "ms": 1044,
+        "error": false,
+        "view": true,
+        "text": "from the original on 25 September 2021. Retrieved 16 November 2022\n[1333 Jump up] [1334 \"Population Statistics\"]. FSM Statistics. Retrieved 21 March 2026\n[1335 Jump up] [1336 \"Dominica Population\"] worldometers.info. Worldometer. Retrieved 12 December 2026\n[1337 Jump up] [1338 \"Population, Employment and Earnings\"] www.gov.gg. 29 October 2024. Retrieved 9 December 2024\n[1339 Jump up] [1340 \"Bermuda Population Projections 2016–2026\"] (PDF) www.gov.bm [1341 Archived] (PDF) from the original on 12 April 2019. Retrieved 11 March 2019\n[1342 Jump up] [1343 \"Population increased by 96 in second quarter of 2025\"] bank.stat.gl. Statistics Greenland. Retrieved 19 December 2025\n[1344 Jump up] [1345 \"В Цхинвале прошла пресс-конференция начальника Управления государственной стати…] ugosstat.ru. 29 March 2022. [1346 Archived] from the original on 28 January 2023. Retrieved 11 February 2023\n[1347 Jump up] [1348 \"Population\"] [1349 Statistics Faroe Islands]. 18 August 2026. Retrieved 12 November 2026\n[1350 Jump up] [1351 \"2025 Indicators\"] www.gov.tc. Retrieved 6 August 2026\n[1352 Jump up] [1353 \"The Population and Housing Census Summary\"]. Retrieved 16 July 2024\n[1354 Jump up] [1355 \"Population of American Samoa: 2010 and 2020\"] (PDF) www2.census.gov [1356 Archived] (PDF) from the original on 6 February 2022. Retrieved 29 January 2022\n[1357 Jump up] [1358 \"Population of Commonwealth of the Northern Mariana Islands: 2010 and 2020\"] (PDF) www2.census.gov [1359 Archived] (PDF) from the original on 25 January 2022. Retrieved 29 January 2022\n[1360 Jump up] [1361 \"Population\"] stat.gov.sx. Retrieved 12 November 2026\n[1362 Jump up] [1363 \"Republic of the Marshall Islands 2021 Census Report, Volume 1: Basic Tables and…] (PDF) Pacific Community (SPC): Statistics for Development Division [1364 Pacific Community]. 30 May 2023. [1365 Archived] (PDF) from the original on 27 September 2023. Retrieved 27 September 2023\n[1366 Jump up] [1367 \"Bevölkerungsstand\"] statistikportal.li. Retrieved 18 October 2026\n[1368 Jump up] [1369 \"Population and employment / IMSEE – Monaco IMSEE\"] www.monacostatistics.mc [1370 Archived] from the original on 27 December 2018. Retrieved 27 December 2018\n[1371 Jump up] [1372 \"Abstract of Statistics 2016\"] (PDF) gibraltar.gov.gi [1373 Archived] (PDF) from the original on 2 July 2023. Retrieved 1 July 2023\n[1374 Jump up] [1375 \"Demographic structure\"]. Retrieved 1 November 2026\n[1376 Jump up to:] [1377 → #cite_ref-auto_266-1] [1378 → #cite_ref-auto_266-2] [1379 \"Populations de référence 2022\"] www.insee.fr [1380 Archived] from the original on 14 February 2025. Retrieved\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 843,
+        "ms": 1063,
+        "error": false,
+        "view": true,
+        "text": "[1376 Jump up to:] [1377 → #cite_ref-auto_266-1] [1378 → #cite_ref-auto_266-2] [1379 \"Populations de référence 2022\"] www.insee.fr [1380 Archived] from the original on 14 February 2025. Retrieved 24 March 2025\n[1381 Jump up] [1382 \"Health Statistics – PalauGov.pw\"] [1383 Archived] from the original on 9 June 2023. Retrieved 16 November 2022\n[1384 Jump up] [1385 \"Population\"] statistics.gov.ai. Retrieved 2 August 2025\n[1386 Jump up] [1387 \"Census 2021 – Cook Islands – Ministry of Finance and Economic Management\"] www.mfem.gov.ck. Archived from [1388 the original] on 30 June 2023. Retrieved 16 November 2022\n[1389 Jump up] [1390 \"Nauru 2021 Population and Housing Census – Analytical Report\"] (PDF). 23 August 2023. Archived from [1391 the original] (PDF) on 11 August 2026. Retrieved 7 August 2026\n[1392 Jump up] [1393 \"Résultats du recensement de la population 2023 de Wallis-et-Futuna\"]. Retrieved 16 July 2024\n[1394 Jump up] [1395 Tuvalu 2022 census on population and housing: analytical report] (PDF). Noumea Cedex, New Caledonia: Pacific Community. March 2025. [1396 ISBN] [1397 978-982-00-1617-0]\n[1398 Jump up] [1399 \"Saint Helena 2021 Population\"]. Archived from [1400 the original] on 21 November 2021.\n[1401 Jump up] [1402 \"Statistics\"] [1403 Archived] from the original on 26 July 2022. Retrieved 16 November 2022\n[1404 Jump up] [1405 \"Ascension 2021 population\"] [1406 Archived] from the original on 29 October 2019. Retrieved 16 November 2022\n[1407 Jump up] [1408 \"Key Findings of the 2023 Populaton and Housing Census\"]. Retrieved 16 July 2024\n[1409 Jump up] [1410 \"2021 Census – Preliminary Data Tables\"] falklands.gov.fk. 25 October 2022. [1411 Archived] from the original on 11 June 2023. Retrieved 1 July 2023\n[1412 Jump up] [1413 \"Statistics\"] www.tokelau.org.nz [1414 Archived] from the original on 30 August 2019. Retrieved 16 November 2022\n[1415 Jump up] [1416 \"2021 Norfolk Island, Census All persons QuickStats | Australian Bureau of Stati…] www.abs.gov.au [1417 Archived] from the original on 1 November 2022. Retrieved 16 November 2022\n[1418 Jump up] [1419 \"2021 Christmas Island, Census All persons QuickStats | Australian Bureau of Sta…] www.abs.gov.au [1420 Archived] from the original on 24 December 2022. Retrieved 16 November 2022\n[1421 Jump up] [1422 \"Niue Census of Population and Housing, 2022 Niue Statistics Office\"] niuestatistics.nu. 30 August 2023. Retrieved 6 December 2023\n[1423 Jump up to:] [1424 → #cite_ref-va_282-1] [1425 \"Population\"] www.vaticanstate.va (in Italian). Vatican City State. 31 December 2024.\n[1426 Jump up] [1427 \"2021 Cocos Islands, Census All persons QuickStats | Australian Bureau of Statis…] www.abs.gov.au\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 374,
+        "ms": 1089,
+        "error": false,
+        "view": true,
+        "text": "[1426 Jump up] [1427 \"2021 Cocos Islands, Census All persons QuickStats | Australian Bureau of Statis…] www.abs.gov.au [1428 Archived] from the original on 16 November 2022. Retrieved 16 November 2022\n[1429 Jump up] [1430 \"Life on Pitcairn — Pitcairn Island Immigration\"]. Government of the Pitcairn Islands. 2023. Archived from [1431 the original] on 27 May 2023. Retrieved 10 September 2026\n[1432 button (show)]\n[1433 v] [1434 t] [1435 e]\n[1436 Lists of countries] by [1437 population statistics]\n[1438 button (show)]\n[1439 v] [1440 t] [1441 e]\n[1442 World]\n[1443 Category] [1444 Lists of countries by population]\nThis page was last edited on 12 December 2026, at 17:14 (UTC) Page was rendered with [1445 Parsoid]\nText is available under the [1446 Creative Commons Attribution-ShareAlike 4.0 License]; additional terms may apply. By using this site, you agree to the [1447 Terms of Use] and [1448 Privacy Policy]. Wikipedia® is a registered trademark of the [1449 Wikimedia Foundation, Inc.], a non-profit organization.\n[1450 Privacy policy]\n[1451 About Wikipedia]\n[1452 Disclaimers]\n[1453 Contact Wikipedia]\n[1454 Legal & safety contacts]\n[1455 Code of Conduct]\n[1456 Developers]\n[1457 Statistics]\n[1458 Cookie statement]\n[1459 Mobile view]\n[1460 Wikimedia Foundation]\n[1461 Powered by MediaWiki]"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 995,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 475
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 194
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 75
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 759
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "navigate",
+        "ok": true,
+        "note": "",
+        "tokens": 568
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 860
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 1469
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://en.wikipedia.org/wiki/Tuvalu",
+      "about:blank"
+    ],
+    "tokens": 4983,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 583,
+        "ms": 1518,
+        "error": false,
+        "view": true,
+        "text": "session_id: UMMjbISDB8K3qNeW\nurl: https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population\ntitle: List of countries and dependencies by population - Wikipedia\n[2 button Main menu] [3 Wikipedia The Free Encyclopedia] [4 searchbox Search Wikipedia] [5 button Search]\n[6 Donate]\n[7 Create account]\n[8 Log in]\n## Contents\n[9 button Hide Contents]\n[10 (Top)]\n[11 Method]\n[12 List]\n[13 See also]\n[14 Explanatory notes]\n[15 References]\n# List of countries and dependencies by population\n[16 button 124 languages]\n[17 Article]\n[18 Talk]\n[19 Read]\n[20 View source]\n[21 View history]\n[22 Save]\n[23 button Tools]\nAppearance [24 button Hide Appearance]\nText\n[25 radio Small] [26 radio Standard (checked)] [27 radio Large]\nWidth\n[28 radio Standard (checked)] [29 radio Wide]\nColor\n[30 radio Automatic] [31 radio Light (checked)] [32 radio Dark]\n[33 Page semi-protected]\nFrom Wikipedia, the free encyclopedia\nThis article is about a list of countries and dependencies by population based on figures from official sources or, if not available, estimates and projections from the United Nations. For a list base… [34 List of countries and dependencies by population (United Nations)]\nThis article reflects continually changing information from hundreds of sources. You can help by updating items to more recent figures from [35 official sources]\nPopulation distribution by country in June–July 2025:\n[36 India] (17.3%)\n[37 China] (17.0%)\n[38 United States] (4.10%)\n[39 Indonesia] (3.50%)\n[40 Pakistan] (2.90%)\nAs of 2026, the most populous country in the world is [45 India], followed closely by [46 China], with both exceeding 1.4 billion. Over a third of the world population lives in those countries.\n## Method\nSee also: [47 List of countries and dependencies by population density] and [48 List of regional organizations by population]\nThis list includes [49 sovereign states], inhabited [50 dependent territories] and, in some cases, constituent countries of sovereign states, with inclusion within the list being primarily based on the [51 ISO] standard [52 ISO 3166-1]. For instance, the [53 United Kingdom]\nis considered a single entity, while the constituent countries of the [54 Kingdom of the Netherlands] are considered separately. In addition, this list includes certain [55 states with limited recognition] not found in ISO 3166-1. Also given in a percentage is each country's population compared with the\n[56 world population], which the [58 (1)]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "find",
+        "tokens": 475,
+        "ms": 530,
+        "error": false,
+        "view": true,
+        "text": "[36 India] (17.3%)\n[37 China] (17.0%)\n…\nAs of 2026, the most populous country in the world is [45 India], followed closely by [46 China], with both exceeding 1.4 billion. Over a third of the world population lives in those countries.\n## Method\n…\n(below) 1 [87 India] | 1,429,404,000 | 17.2% | 1 Jul 2026 | Official projection [88 (4)] | [89 (b)]\n2 [90 China] | 1,404,890,000 | 17.0% | 31 Dec 2025 | Official estimate [91 (5)] | [92 (c)]\n…\n(below) [615 Jump up] Includes the population of the [616 India-administered] [617 union territories] of [618 Jammu and Kashmir], and [619 Ladakh]\n[620 Jump up] Referring to [621 Mainland China]; excluding China's [622 special administrative regions] of [623 Hong Kong] and [624 Macau], which returned to Chinese sovereignty in 1997 and 1999, respectively.\n…\n(below) (an Antarctic territorial claim hosting only government officials and research station staff), the [654 British Indian Ocean Territory] (a military base), [655 South Georgia and the South Sandwich Islands] (hosting only government officials and research station staff), and the\n[656 Sovereign Base Areas of Akrotiri and Dhekelia] (a military base where permanent residency is limited to citizens of the [657 Republic of Cyprus]\n…\n(below) [784 Jump up] [785 \"Projected Total Population by Sex as on 1st July 2011-2036: India, States and U…] (PDF) www.main.mohfw.gov.in [786 Ministry of Health and Family Welfare]. 9 July 2020. Archived from [787 the original] (PDF) on 4 June 2023. Retrieved 3 July 2026\n[788 Jump up] [789 \"National Economy – 10. Total Population went down and Urbanization rate continu…] www.stats.gov.cn [790 National Bureau of Statistics of China] (NBSC). 19 January 2026. Retrieved 19 January 2026"
+      },
+      {
+        "step": 2,
+        "tool": "find",
+        "tokens": 194,
+        "ms": 504,
+        "error": false,
+        "view": true,
+        "text": "(below) 139 [396 Botswana] | 2,515,633 | 0.03% | 1 Jul 2026 | Official estimate [397 (156)]\n140 [398 Gabon] | 2,469,296 | 0.03% | 1 Jul 2025 | National annual projection [399 (157)]\n…\n(below) [1172 Jump up] [1173 \"Botswana Population Projections 2022–2038 Volume 1\"] (PDF) www.statsbots.org.bw [1174 Archived] (PDF) from the original on 2 October 2026. Retrieved 2 October 2026\n[1175 Jump up] [1176 \"Projection de la Population Gabon 2019–2025\"] (PDF) www.statgabon.ga [1177 Archived] (PDF) from the original on 29 April 2021. Retrieved 3 July 2024"
+      },
+      {
+        "step": 3,
+        "tool": "find",
+        "tokens": 75,
+        "ms": 559,
+        "error": false,
+        "view": true,
+        "text": "(below) [587 Falkland Islands] (UK) | 3,662 | 0% | 10 Oct 2021 | 2021 census result [588 (244)]\n[589 Tokelau] (New Zealand) | 2,608 | 0% | 1 Jan 2025 | 2025 Census [590 (245)]"
+      },
+      {
+        "step": 4,
+        "tool": "find",
+        "tokens": 194,
+        "ms": 526,
+        "error": false,
+        "view": true,
+        "text": "(below) 139 [396 Botswana] | 2,515,633 | 0.03% | 1 Jul 2026 | Official estimate [397 (156)]\n140 [398 Gabon] | 2,469,296 | 0.03% | 1 Jul 2025 | National annual projection [399 (157)]\n…\n(below) [1172 Jump up] [1173 \"Botswana Population Projections 2022–2038 Volume 1\"] (PDF) www.statsbots.org.bw [1174 Archived] (PDF) from the original on 2 October 2026. Retrieved 2 October 2026\n[1175 Jump up] [1176 \"Projection de la Population Gabon 2019–2025\"] (PDF) www.statgabon.ga [1177 Archived] (PDF) from the original on 29 April 2021. Retrieved 3 July 2024"
+      },
+      {
+        "step": 4,
+        "tool": "click",
+        "tokens": 565,
+        "ms": 938,
+        "error": false,
+        "view": true,
+        "text": "url: https://en.wikipedia.org/wiki/Demographics_of_Botswana\ntitle: Demographics of Botswana - Wikipedia\n[2 button Main menu] [3 Wikipedia The Free Encyclopedia] [4 searchbox Search Wikipedia] [5 button Search]\n[6 Donate]\n[7 Create account]\n[8 Log in]\n[9 button Close]\nThe internet is changing.\n15 December: An important update for readers in the UK\nThank you for visiting Wikipedia this Tuesday 15 December. This year, because more people are relying on AI for answers, Wikipedia is seeing fewer visitors—and fewer new readers. You only had a small chance of seeing our message. We have just a few seconds …\nLike public libraries and food banks, we exist to serve everyone, not profit from your attention. That's why we don't run ads here or put knowledge behind a paywall. Wikipedia is here to satisfy your …\nWikipedia is free to use, but not free to provide. An unprecedented rise in hardware costs is making the essential equipment needed to keep Wikipedia available to everyone much more expensive. Your do…\n(image: Wikimedia Foundation) Proud host of Wikipedia and other free knowledge projects\nPlease select an amount ( GBP The average donation in the UK is around £6. Many first-time donors give less. If you've never given, all that matters is that you're choosing to stand up for free, open information. For that, you have our gratitude.\n[10 button £3.25]\n[11 button £15]\n[12 button 💝 £25]\n[13 button £50]\n[14 button £100]\n[15 button £250]\n[16 button £500]\n[17 button Other]\n[18 button Maybe later]\n[19 Problems donating?] [20 Frequently asked questions] [21 Where your donation goes] [22 Other ways to give] [23 I already donated]\n## Contents\n[24 button Hide Contents]\n[25 (Top)]\n[26 Census results] [27 button Toggle Census results subsection (expanded)]\n[28 Bechuanaland Protectorate]\n[29 Post-independence]\n[30 UN estimates]\n# Demographics of Botswana\n[42 button 12 languages]\n[43 Article]\n[44 Talk]\n[45 Read]\n[46 Edit]\n[47 View history]\n[48 Save]\n[49 button Tools]\nAppearance [50 button Hide Appearance]\nText\n[51 radio Small] [52 radio Standard (checked)] [53 radio Large]\nWidth\nFrom Wikipedia, the free encyclopedia\nDemographics of [59 Botswana]\n[66 Demographic] features of the [67 population] of [68 Botswana] include [69 population density] [70 ethnicity], education level, health of the populace, economic status, religious affiliations and other aspects. [71 (2)] [72 (3)]\n↓ more below"
+      },
+      {
+        "step": 6,
+        "tool": "navigate",
+        "tokens": 568,
+        "ms": 1358,
+        "error": false,
+        "view": true,
+        "text": "url: https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population\ntitle: List of countries and dependencies by population - Wikipedia\n[2 button Main menu] [3 Wikipedia The Free Encyclopedia] [4 searchbox Search Wikipedia] [5 button Search]\n[6 Donate]\n[7 Create account]\n[8 Log in]\n## Contents\n[9 button Hide Contents]\n[10 (Top)]\n[11 Method]\n[12 List]\n[13 See also]\n[14 Explanatory notes]\n[15 References]\n# List of countries and dependencies by population\n[16 button 124 languages]\n[17 Article]\n[18 Talk]\n[19 Read]\n[20 View source]\n[21 View history]\n[22 Save]\n[23 button Tools]\nAppearance [24 button Hide Appearance]\nText\n[25 radio Small] [26 radio Standard (checked)] [27 radio Large]\nWidth\n[28 radio Standard (checked)] [29 radio Wide]\nColor\n[30 radio Automatic] [31 radio Light (checked)] [32 radio Dark]\n[33 Page semi-protected]\nFrom Wikipedia, the free encyclopedia\nThis article is about a list of countries and dependencies by population based on figures from official sources or, if not available, estimates and projections from the United Nations. For a list base… [34 List of countries and dependencies by population (United Nations)]\nThis article reflects continually changing information from hundreds of sources. You can help by updating items to more recent figures from [35 official sources]\nPopulation distribution by country in June–July 2025:\n[36 India] (17.3%)\n[37 China] (17.0%)\n[38 United States] (4.10%)\n[39 Indonesia] (3.50%)\n[40 Pakistan] (2.90%)\nAs of 2026, the most populous country in the world is [45 India], followed closely by [46 China], with both exceeding 1.4 billion. Over a third of the world population lives in those countries.\n## Method\nSee also: [47 List of countries and dependencies by population density] and [48 List of regional organizations by population]\nThis list includes [49 sovereign states], inhabited [50 dependent territories] and, in some cases, constituent countries of sovereign states, with inclusion within the list being primarily based on the [51 ISO] standard [52 ISO 3166-1]. For instance, the [53 United Kingdom]\nis considered a single entity, while the constituent countries of the [54 Kingdom of the Netherlands] are considered separately. In addition, this list includes certain [55 states with limited recognition] not found in ISO 3166-1. Also given in a percentage is each country's population compared with the\n[56 world population], which the [58 (1)]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "type",
+        "tokens": 860,
+        "ms": 1912,
+        "error": false,
+        "view": true,
+        "text": "url: https://en.wikipedia.org/wiki/Tuvalu\ntitle: Tuvalu - Wikipedia\n[2 button Main menu] [3 Wikipedia The Free Encyclopedia] [4 searchbox Search Wikipedia] [5 button Search]\n[6 Donate]\n[7 Create account]\n[8 Log in]\n## Contents\n[9 button Hide Contents]\n[10 (Top)]\n[11 History] [12 button Toggle History subsection]\n[13 Geography and environment] [14 button Toggle Geography and environment subsection]\n[15 Government] [16 button Toggle Government subsection]\n[17 Society] [18 button Toggle Society subsection]\n[19 Culture] [20 button Toggle Culture subsection]\n[21 Sport and leisure]\n[22 Economy] [23 button Toggle Economy subsection]\n[24 Transport] [25 button Toggle Transport subsection]\n[26 Telecommunications and media] [27 button Toggle Telecommunications and media subsection]\n[28 See also]\n[29 References] [30 button Toggle References subsection]\n[31 Further reading]\n[32 External links]\n# Tuvalu\n[33 button 221 languages]\n[34 Article]\n[35 Talk]\n[36 Read]\n[37 Edit]\n[38 View history]\n[39 Save]\n[40 button Tools]\nAppearance [41 button Hide Appearance]\nText\n[42 radio Small] [43 radio Standard (checked)] [44 radio Large]\nWidth\n[45 radio Standard (checked)] [46 radio Wide]\nColor\n[47 radio Automatic] [48 radio Light (checked)] [49 radio Dark]\n[50 Coordinates] [51 Show location on an interactive map] [52 8°31′15″S 179°11′55″E]\nFrom Wikipedia, the free encyclopedia\nThis article is about the country. For other uses, see [53 Tuvalu (disambiguation)]\n\"Ellice Islands\" redirects here. For Ellis Island in New York, see [54 Ellis Island]\nNot to be confused with [55 Tuva] or [56 Tuval]\nTuvalu\n[57 Flag of Tuvalu] [58 Flag] [59 Coat of arms of Tuvalu] [60 Coat of arms]\nMotto: [61 Tuvalu mo te Atua] [62 Tuvaluan] \"Tuvalu for the Almighty\"\nAnthem: [63 Tuvalu mo te Atua] [64 Tuvaluan] \"Tuvalu for the Almighty\" [65 button Play audio] Duration: 1 minute and 4 seconds.\n[66 Location of Tuvalu]\nTuvalu [120 /tuːˈvɑːluː/] [121 button Play audio] [122 ⓘ] [123 too-VAH-loo] [124 (6)] is an [125 archipelagic country] in the [126 Polynesian] sub-region of [127 Oceania] in the [128 Pacific Ocean], about midway between [129 Hawaii] and [130 Australia]. It lies east-northeast of the [131 Santa Cruz Islands]\n(which belong to [132 Solomon Islands]), northeast of [133 Vanuatu], southeast of [134 Nauru], south of [135 Kiribati], west of [136 Tokelau], northwest of [137 Samoa] and [138 Wallis and Futuna], and north of [139 Fiji]\nTuvalu is composed of three [140 reef] islands and six [141 atolls] spread out between the [142 latitude] of [143 5°] and [144 10° south] and between the [145 longitude] of [146 176°] and [147 180°]. They lie west of the [148 International Date Line] [149 (7)]\nThe 2022 census determined that Tuvalu had a population of 10,643, [150 (8)] 5 making it [151 the 2nd least populated country in the United Nations], exceeding only [152 Niue] and the [153 Vatican City] in population. Tuvalu's total land area is 25.14 square kilometres (9.71 sq mi) [154 (8)]\nIt is the 4th smallest country in the world, [155 (9)] the only smaller nations being Monaco, Nauru, and Vatican City. [156 (9)]\n↓ more below"
+      },
+      {
+        "step": 8,
+        "tool": "find",
+        "tokens": 1469,
+        "ms": 777,
+        "error": false,
+        "view": true,
+        "text": "(below) Capital and largest city | [67 Funafuti] [68 Show location on an interactive map] [69 8°31′S 179°12′E]\nOfficial languages\n…\n(below) became the first European known to sail through the archipelago, sighting the island of [169 Nui] during an expedition he was making in search of [170 Terra Australis]. The island of [171 Funafuti]\n, currently serving as the capital, was named Ellice's Island in 1819, with the islands later known collectively as the Ellice Islands. In 1892, a [172 British protectorate] was proclaimed over the islands and the nearby [173 Gilbert Islands]. They were incorporated into the [174 Gilbert and Ellice Islands Colony]\n…\n(below) [206 coconut] palms that are important in the lives of Tuvaluans. The stories of the ancestors of the Tuvaluans vary from island to island. On [207 Niutao] [208 (18)] Funafuti and [209 Vaitupu], the founding ancestor is described as being from Samoa, [210 (19)] [211 (20)] whereas on [212 Nanumea]\n, the founding ancestor is described as being from [213 Tonga] [214 (19)]\n…\n(below) , sailing under British colours, [244 (29)] [245 (30)] passed through the southern Tuvaluan waters. De Peyster sighted [246 Nukufetau], and Funafuti which he named Ellice's Island after an English politician, [247 Edward Ellice], the Member of Parliament for Coventry and the owner of the Rebecca s cargo. [248 (28)]\n[249 (31)] [250 (32)] The name Ellice was applied to all nine islands after the work of English [251 hydrographer] [252 Alexander George Findlay] [253 (33)]\n…\n(below) in the eastern Pacific to Tuvalu and the southern atolls of the Gilbert Islands (now Kiribati). They sought recruits to fill the extreme labour shortage in Peru. [299 (46)] On Funafuti and Nukulaelae, the resident traders facilitated the recruiting of the islanders by the \"blackbirders\". [300 (47)]\n(below) The Rev. Archibald Wright Murray, [301 (48)] the earliest European missionary in Tuvalu, reported that in 1863 about 170 people were taken from Funafuti and about 250 were taken from Nukulaelae, [302 (28)] as there were fewer than 100 of the 300 recorded in 1861 as living on Nukulaelae. [303 (49)] [304 (50)]\n### Trading firms and traders\n…\n(below) ) traders who lived on the islands. John (also known as Jack) O'Brien was the first European to settle in Tuvalu; he became a trader on Funafuti in the 1850s. He married Salai, the daughter of the paramount chief of Funafuti. [309 Louis Becke], who later found success as a writer, was a trader on [310 Nanumanga]\nfrom April 1880 until the trading station was destroyed later that year in a [311 cyclone] [312 (51)] He then became a trader on [313 Nukufetau] [314 (52)] [315 (53)] [316 (54)]\n(below) In 1892, Captain [317 Edward Davis] of [318 HMS Royalist] reported on trading activities and traders on each of the islands visited. Captain Davis identified the following traders in the Ellice Group: Edmund Duffy ( [319 Nanumea] [320 Jack Buckland] [321 Niutao]); Harry Nitz ( [322 Vaitupu]); Jack O'Brien (Funafuti);\n[323 Alfred Restieaux] and Emile Fenisot ( [324 Nukufetau]); and [325 Martin Kleis] [326 Nui] [327 (55)] [328 (56)]\n…\n(below) The [346 United States Exploring Expedition] under [347 Charles Wilkes] visited [348 Funafuti] [349 Nukufetau], and [350 Vaitupu] in 1841. [351 (60)] During this expedition, engraver and illustrator [352 Alfred Thomas Agate] recorded the dress and tattoo patterns of the men of Nukufetau. [353 (61)]\n(below) In 1885 or 1886, the New Zealand photographer [354 Thomas Andrew] visited Funafuti [355 (62)] and [356 Nui] [357 (63)] [358 (64)]\nIn 1890, [359 Robert Louis Stevenson], his wife [360 Fanny Vandegrift Stevenson] and her son [361 Lloyd Osbourne] sailed on the Janet Nicoll, a trading steamer owned by [362 Henderson and Macfarlane] of Auckland, New Zealand, which operated between Sydney and Auckland and into the central Pacific. [363 (65)] The\n(below) Janet Nicoll visited three of the Ellice Islands; [364 (66)] while Fanny records that they made landfall at Funafuti, Niutao and [365 Nanumea], Jane Resture suggests that it was more likely they landed at Nukufetau rather than Funafuti, [366 (67)] as Fanny describes meeting [367 Alfred Restieaux]\nand his wife Litia; however, they had been living on Nukufetau since the 1880s. [368 (57)] [369 (58)] An account of this voyage was written by Fanny Stevenson and published under the title The Cruise of the Janet Nichol [370 (68)] together with photographs taken by Robert Louis Stevenson and Lloyd Osbourne.\n(below) In 1894, Count Rudolf [371 Festetics] de Tolna, his wife Eila ( née Haggin) and her daughter Blanche Haggin visited Funafuti aboard the yacht Le Tolna [372 (69)] The Count spent several days photographing men and women on Funafuti. [373 (70)] [374 (71)]\n(below) [375 1900, Woman on Funafuti, Tuvalu, then known as Ellice Islands]\n(below) Woman on Funafuti (1900) Photograph by [376 Harry Clifford Fassett]\n(below) The boreholes on Funafuti, at the site now called Darwin's Drill [377 (72)] are the result of drilling conducted by the [378 Royal Society of London] for the purpose of investigating the [379 formation of coral reefs] to determine whether traces of shallow water organisms could be found at depth in the [380 coral]\nof Pacific atolls. This investigation followed the work on [381 The Structure and Distribution of Coral Reefs] conducted by [382 Charles Darwin] in the Pacific. Drilling occurred in 1896, 1897 and 1898. [383 (73)] Professor [384 Edgeworth David] of the [385 University of Sydney]\n… and 93 more lines; add words to narrow it down."
+      }
+    ]
+  }
+}

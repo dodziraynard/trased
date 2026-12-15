@@ -1,0 +1,905 @@
+{
+  "coverage": {
+    "firstLook": 920,
+    "served": [
+      {
+        "url": "https://github.com/microsoft/playwright-mcp",
+        "title": "GitHub - microsoft/playwright-mcp: Playwright MCP server · GitHub"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Playwright MCP",
+        "found": true
+      },
+      {
+        "fact": "Playwright MCP vs Playwright CLI",
+        "found": true
+      },
+      {
+        "fact": "Requirements",
+        "found": true
+      },
+      {
+        "fact": "Getting started",
+        "found": true
+      },
+      {
+        "fact": "User profile",
+        "found": true
+      },
+      {
+        "fact": "Configuration file",
+        "found": true
+      },
+      {
+        "fact": "Standalone MCP server",
+        "found": true
+      },
+      {
+        "fact": "Tools",
+        "found": true
+      },
+      {
+        "fact": "About",
+        "found": true
+      },
+      {
+        "fact": "Contributors 72 (72)",
+        "found": false
+      },
+      {
+        "fact": "chore(docker): base the image on ubuntu:noble (",
+        "found": true
+      },
+      {
+        "fact": ": MCP remains relevant for specialized agentic loops",
+        "found": true
+      },
+      {
+        "fact": "Add new MCP Server",
+        "found": false
+      },
+      {
+        "fact": "bind the browser, so that the Playwright dashboard",
+        "found": true
+      },
+      {
+        "fact": "run browser in headless mode, headed by default",
+        "found": true
+      },
+      {
+        "fact": "name of the profile directory in the user",
+        "found": true
+      },
+      {
+        "fact": "You can run Playwright MCP with persistent profile",
+        "found": true
+      },
+      {
+        "fact": "Or If you prefer to run the container",
+        "found": false
+      },
+      {
+        "fact": "Title: Drop files or data onto an element",
+        "found": false
+      },
+      {
+        "fact": "Description: Fill multiple form fields",
+        "found": false
+      },
+      {
+        "fact": "Description: Returns full details (headers and body) of",
+        "found": false
+      },
+      {
+        "fact": "(string, optional): A JavaScript function containing Playwright code",
+        "found": false
+      },
+      {
+        "fact": "(boolean, optional): Whether to type one character at",
+        "found": false
+      },
+      {
+        "fact": "(string, optional): Abort matching requests with this error",
+        "found": false
+      },
+      {
+        "fact": "Description: Get a specific cookie by name",
+        "found": false
+      },
+      {
+        "fact": "(string): Key to get",
+        "found": false
+      },
+      {
+        "fact": "Description: Save storage state (cookies, local storage) to",
+        "found": false
+      },
+      {
+        "fact": "(object, optional): Video size",
+        "found": false
+      },
+      {
+        "fact": "Description: Click mouse button at a given position",
+        "found": false
+      },
+      {
+        "fact": "(string, optional): File name to save the pdf",
+        "found": false
+      },
+      {
+        "fact": ".azure-pipelines",
+        "found": true
+      },
+      {
+        "fact": "src",
+        "found": true
+      },
+      {
+        "fact": ".npmignore",
+        "found": true
+      },
+      {
+        "fact": "LICENSE",
+        "found": true
+      },
+      {
+        "fact": "config.d.ts",
+        "found": true
+      },
+      {
+        "fact": "package.json",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "microsoft"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Actions"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "main branch"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "chore: roll Playwright to 1.67.0-alpha-2026-12-14 ("
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "chore(docker): base the image on ubuntu:noble"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "fix: readme typo, update devcontainer playwright"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "tests, (Directory)"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "devops(docker): add .dockerignore for the Docker"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": ".npmignore, (File)"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "#1660"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "README.md, (File)"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "index.d.ts, (File)"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "server.json, (File)"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "README"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Playwright"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Amp"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Cline"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "hint": "https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "hint": "https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md#configure-the-mcp-server-in-settingsjson"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "hint": "https://junie.jetbrains.com/docs/junie-cli-mcp-configuration.html"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "opencode"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Warp"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "here"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Programmatic usage"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Network (opt-in via --caps=network)"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Test assertions (opt-in via --caps=testing)"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "3.6k forks"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "@pavelfeldman"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "@dgozman"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "@yyoshiki41"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": ".azure-pipelines"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": ".github"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "utils/docker"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "AGENTS.md"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "LICENSE"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "SECURITY.md"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "index.js"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "playwright.config.ts"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 4937,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 920,
+        "ms": 1286,
+        "error": false,
+        "view": true,
+        "text": "session_id: TCtFpdlSeAqmcBSy\nurl: https://github.com/microsoft/playwright-mcp\ntitle: GitHub - microsoft/playwright-mcp: Playwright MCP server · GitHub\n[1 Skip to content]\n## Navigation Menu\n[2 Homepage]\n[3 button Products]\n[4 button Developers]\n[5 button Businesses]\n[6 button Resources]\n[7 Pricing]\n[8 button Search or jump to, type / to search] [9 Sign in] [10 Sign up] [11 button Appearance settings]\n[12 microsoft]\n[13 playwright-mcp]\n## Repository navigation\n[14 Code]\n[15 Issues]\n[16 Pull requests]\n[17 Actions]\n[18 Security and quality]\n[19 Insights]\n(image: microsoft) [20 playwright-mcp] Public\n[21 You must be signed in to change notification settings]\n[22 You must be signed in to fork a repository]\n[23 Star (41k)]\n[24 button main branch] [25 19 Branches] [26 81 Tags]\n[27 combobox Go to file] [28 button Code]\n## Latest commit\n[29 microsoft-playwright-automation(bot)] [30 commits by microsoft-playwright-automation(bot)] [31 chore: roll Playwright to 1.67.0-alpha-2026-12-14 (] [32 #1903] [33 )]\n[34 button Open commit details] [35 button success] [36 Commit 6d2551e] 13 hours ago\n## History\n[37 649 Commits]\n## Folders and files\nName | Last commit message | Last commit date\n[38 .azure-pipelines, (Directory)] | [39 chore(docker): base the image on ubuntu:noble (] [40 #1866] [41 )] | last month\n[42 .claude/skills, (Directory)] | [43 docs: say in AGENTS.md how this repo depends on Playwright (] [44 #1853] [45 )] | last month\n[46 .devcontainer, (Directory)] | [47 fix: readme typo, update devcontainer playwright version, remove sheb…] | 5 months ago\n[48 .github, (Directory)] | [49 chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 in the githu…] | 3 days ago\n[50 src, (Directory)] | [51 chore: flatten repo to single-package layout (] [52 #1567] [53 )] | 8 months ago\n[54 tests, (Directory)] | [55 chore: roll Playwright to 1.66.0-alpha-2026-12-10 (] [56 #1897] [57 )] | 4 days ago\n[58 utils/docker, (Directory)] | [59 devops(docker): pass the Node.js version to the Dockerfile as a build…] | 5 days ago\n[60 .dockerignore, (File)] | [61 devops(docker): add .dockerignore for the Docker build context (] [62 #1819] [63 )] | last month\n[64 .gitignore, (File)] | [65 chore: monorepo (] [66 #1325] [67 )] | 11 months ago\n[68 .npmignore, (File)] | [69 chore: flatten repo to single-package layout (] [70 #1567] [71 )] | 8 months ago\n[72 AGENTS.md, (File)] | [73 devops: keep the Docker Node.js version in the NODE_VERSION file (] [74 #1893] [75 )] | 5 days ago\n## About\nPlaywright MCP server\n[204 www.npmjs.com/package/@playwright/mcp]\n### Topics\n[205 mcp] [206 playwright]\n### Resources\n[207 Readme]\n[208 Apache-2.0 license]\n[209 Code of conduct]\n[210 Contributing]\n[211 Security policy]\n[212 Activity]\n[213 Custom properties]\n### Stars\n41.0k stars\n### Watchers\n151 watching\n### Forks\n[214 3.6k forks]\n[215 Report repository]\n## Releases (77)\n[216 Releases]\n[217 v0.0.87 Latest 4 days ago]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 824,
+        "ms": 655,
+        "error": false,
+        "view": true,
+        "text": "last month\n[76 CONTRIBUTING.md, (File)] | [77 docs: update MCP contribution setup (] [78 #1660] [79 )] | 6 months ago\n[80 Dockerfile, (File)] | [81 devops(docker): pass the Node.js version to the Dockerfile as a build…] | 5 days ago\n[82 LICENSE, (File)] | [83 chore: split mcp into mcp and cli (] [84 #1346] [85 )] | 11 months ago\n[86 NODE_VERSION, (File)] | [87 devops: keep the Docker Node.js version in the NODE_VERSION file (] [88 #1893] [89 )] | 5 days ago\n[90 README.md, (File)] | [91 chore: roll Playwright to 1.67.0-alpha-2026-12-14 (] [92 #1903] [93 )] | 13 hours ago\n[94 SECURITY.md, (File)] | [95 Adding Microsoft SECURITY.MD (] [96 #1] [97 )] | last year\n[98 cli.js, (File)] | [99 chore: flatten repo to single-package layout (] [100 #1567] [101 )] | 8 months ago\n[102 config.d.ts, (File)] | [103 chore: roll Playwright to 1.67.0-alpha-2026-12-14 (] [104 #1903] [105 )] | 13 hours ago\n[106 index.d.ts, (File)] | [107 fix: readme typo, update devcontainer playwright version, remove sheb…] | 5 months ago\n[108 index.js, (File)] | [109 chore: flatten repo to single-package layout (] [110 #1567] [111 )] | 8 months ago\n[112 package-lock.json, (File)] | [113 chore: roll Playwright to 1.67.0-alpha-2026-12-14 (] [114 #1903] [115 )] | 13 hours ago\n[116 package.json, (File)] | [117 chore: roll Playwright to 1.67.0-alpha-2026-12-14 (] [118 #1903] [119 )] | 13 hours ago\n[120 playwright.config.ts, (File)] | [121 chore: flatten repo to single-package layout (] [122 #1567] [123 )] | 8 months ago\n[124 roll.js, (File)] | [125 devops: keep the Docker Node.js version in the NODE_VERSION file (] [126 #1893] [127 )] | 5 days ago\n[128 server.json, (File)] | [129 chore: mark v0.0.87 (] [130 #1898] [131 )] | 4 days ago\n[132 update-readme.js, (File)] | [133 docs(readme): align documented PLAYWRIGHT_MCP_* env vars with runtime (] [134 …] | last month\n[218 + 76 releases]\n## Contributors (72)\n[219 Contributors]\n[220 @pavelfeldman]\n[221 @yury-s]\n[222 @Skn0tt]\n[223 @dependabot(bot)]\n[224 @mxschmitt]\n[225 @microsoft-playwright-automation(bot)]\n[226 @dgozman]\n[227 @Copilot]\n[228 @zzxwill]\n[229 @oleksii-tumanov]\n[230 @ogadra]\n[231 @Copilot]\n[232 @joelverhagen]\n[233 @yyoshiki41]\n[234 + 58 contributors]\n## Languages\n[235 TypeScript 49.5%] [236 JavaScript 28.5%] [237 Shell 12%] [238 Dockerfile 10%]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 276,
+        "ms": 642,
+        "error": false,
+        "view": true,
+        "text": "## Repository files navigation\n[135 README]\n[136 Code of conduct]\n[137 Contributing]\n[138 Apache-2.0 license]\n[139 Security]\n[140 button Outline]\n## Playwright MCP\n[141 Permalink: Playwright MCP]\nA Model Context Protocol (MCP) server that provides browser automation capabilities using [142 Playwright]. This server enables LLMs to interact with web pages through structured accessibility snapshots, bypassing the need for screenshots or visually-tuned models.\n### Playwright MCP vs Playwright CLI\n[143 Permalink: Playwright MCP vs Playwright CLI]\nThis package provides MCP interface into Playwright. If you are using a coding agent, you might benefit from using the [144 CLI+SKILLS] instead.\nCLI: Modern coding agents increasingly favor CLI–based workflows exposed as SKILLs over MCP because CLI invocations are more token-efficient: they avoid loading large tool schemas and verbose accessibility trees into the model… Learn more about [145 Playwright CLI with SKILLS]\nMCP: MCP remains relevant for specialized agentic loops that benefit from persistent state, rich introspection, and iterative reasoning over page structure, such as exploratory automation, self-healing t…\n### Key Features\n[146 Permalink: Key Features]\nFast and lightweight. Uses Playwright's accessibility tree, not pixel-based input.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 204,
+        "ms": 643,
+        "error": false,
+        "view": true,
+        "text": ": MCP remains relevant for specialized agentic loops that benefit from persistent state, rich introspection, and iterative reasoning over page structure, such as exploratory automation, self-healing t…\nLLM-friendly. No vision models needed, operates purely on structured data.\nDeterministic tool application. Avoids ambiguity common with screenshot-based approaches.\n### Requirements\n[147 Permalink: Requirements]\nNode.js 20 or newer\nVS Code, Cursor, Windsurf, Claude Desktop, Goose, Grok, Junie or any other MCP client\n### Getting started\n[148 Permalink: Getting started]\nFirst, install the Playwright MCP server with your client.\nStandard config works in most of the tools:\n\"mcpServers\" \"playwright\" \"command\" \"npx\" \"args\" \"@playwright/mcp@latest\" [149 button Copy code to clipboard]\n[150 Install in VS Code] [151 Install in VS Code Insiders]\n[152 Amp] [153 Antigravity]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 95,
+        "ms": 665,
+        "error": false,
+        "view": true,
+        "text": "[152 Amp] [153 Antigravity] [154 Claude Code] [155 Claude Desktop] [156 Cline] [157 Codex] [158 Copilot] [159 Cursor] [160 Factory] [161 Gemini CLI] [162 Goose] [163 Grok] [164 Junie] [165 Kiro] [166 LM Studio] [167 opencode] [168 Qodo Gen] [169 VS Code] [170 Warp]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 179,
+        "ms": 660,
+        "error": false,
+        "view": true,
+        "text": "[168 Qodo Gen] [169 VS Code] [170 Warp] [171 Windsurf]\n### Configuration\n[172 Permalink: Configuration]\nPlaywright MCP server supports following arguments. They can be provided in the JSON configuration above, as a part of the \"args\" list:\nOption | Description\n--allowed-hosts <hosts...> | comma-separated list of hosts this server is allowed to serve from. Defaults to …\n--allowed-origins | semicolon-separated list of TRUSTED origins to allow the browser to request. Def…\n--allow-unrestricted-file-access | allow access to files outside of the workspace roots. Also allows unrestricted a…\n--bind [name] | bind the browser, so that the Playwright dashboard and other Playwright clients …\n--blocked-origins | semicolon-separated list of origins to block the browser from requesting. Blockl…\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 184,
+        "ms": 652,
+        "error": false,
+        "view": true,
+        "text": "--block-service-workers | block service workers env PLAYWRIGHT_MCP_BLOCK_SERVICE_WORKERS\n--browser | browser or chrome channel to use, possible values: chrome, firefox, webkit, msed…\n--caps | comma-separated list of additional capabilities to enable, possible values: visi…\n--cdp-endpoint | CDP endpoint to connect to. Also a URL such as remote-debugging://chrome, or ext…\n--cdp-header <headers...> | CDP headers to send with the connect request, multiple can be specified. env PLA…\n--cdp-timeout | timeout in milliseconds for connecting to CDP endpoint, defaults to 30000ms env …\n--close-tabs-on-disconnect | only with --extension: close the tabs of the session when the client disconnects…\n--codegen | specify the language to use for code generation, possible values: \"typescript\", …\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 198,
+        "ms": 647,
+        "error": false,
+        "view": true,
+        "text": "--config | path to the configuration file. env PLAYWRIGHT_MCP_CONFIG\n--console-level | level of console messages to return: \"error\", \"warning\", \"info\", \"debug\". Each l…\n--device | device to emulate, for example: \"iPhone 15\" env PLAYWRIGHT_MCP_DEVICE\n--mobile | emulate a generic mobile device (Pixel 10 for Chromium, iPhone 17 for WebKit). M…\n--executable-path | path to the browser executable. env PLAYWRIGHT_MCP_EXECUTABLE_PATH\n--extension | Connect to a running browser instance (Edge/Chrome only). Requires the \"Playwrig…\n--endpoint | Bound browser endpoint to connect to.\n--file-paths | how file paths are rendered in tool results, \"relative\" to the workspace root or…\n--grant-permissions <permissions...> | List of permissions to grant to the browser context, for example \"geolocation\", …\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 195,
+        "ms": 645,
+        "error": false,
+        "view": true,
+        "text": "--headless | run browser in headless mode, headed by default env PLAYWRIGHT_MCP_HEADLESS\n--host | host to bind server to. Default is localhost. Use 0.0.0.0 to bind to all interfa…\n--idle-timeout | close the browser after this many milliseconds without a completed tool call, th…\n--ignore-https-errors | ignore https errors env PLAYWRIGHT_MCP_IGNORE_HTTPS_ERRORS\n--ignore-roots | do not ask the client for its workspace roots, use the current working directory…\n--init-page <path...> | path to TypeScript file to evaluate on Playwright page object env PLAYWRIGHT_MCP…\n--init-script <path...> | path to JavaScript file to add as an initialization script. The script will be e…\n--isolated | keep the browser profile in memory, do not save it to disk. env PLAYWRIGHT_MCP_I…\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 213,
+        "ms": 649,
+        "error": false,
+        "view": true,
+        "text": "--image-responses | whether to send image responses to the client. Can be \"allow\", \"omit\" or \"only\".…\n--no-sandbox | disable the sandbox for all process types that are normally sandboxed. env PLAYW…\n--background | do not activate controlled tabs or focus the browser window when using --extensi…\n--no-tab-group | do not group controlled tabs when using --extension. env PLAYWRIGHT_MCP_NO_TAB_G…\n--session-name | name of the session. With --extension, it is the title of the tab group for cont…\n--resume-session | only with --extension and a token: resume the only free gray tab group with the …\n--session-color | color of the session: blue, red, yellow, green, pink, purple, cyan or orange. Wi…\n--no-webmcp | do not collect or expose the tools that a page registers through the WebMCP API.…\n--output-dir | path to the directory for automatically named output files, for example a screen…\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 235,
+        "ms": 648,
+        "error": false,
+        "view": true,
+        "text": "--output-max-size | Threshold for evicting old output files, in bytes. env PLAYWRIGHT_MCP_OUTPUT_MAX…\n--port | port to listen on for SSE transport. env PLAYWRIGHT_MCP_PORT\n--profile-dir-name | name of the profile directory in the user data dir to connect to with --extensio…\n--proxy-bypass | comma-separated domains to bypass proxy, for example \".com,chromium.org,.domain.…\n--proxy-server | specify proxy server, for example \" [173 http://myproxy:3128] [174 http://user:password@myproxy:3128] \" or \"socks5://myproxy:8080\" env PLAYWRIGHT_MCP_PROXY_SERVER\n--redact-url-params | comma-separated list of URL query and fragment parameter names, for example \"acc…\n--sandbox | enable the sandbox for all process types that are normally not sandboxed. env PL…\n--save-session | Whether to save the Playwright MCP session into the output directory.\n--secrets | path to a file containing secrets in the dotenv format env PLAYWRIGHT_MCP_SECRET…\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 246,
+        "ms": 657,
+        "error": false,
+        "view": true,
+        "text": "--shared-browser-context | reuse the same browser context between all connected HTTP clients.\n--snapshot-boxes | include each element's bounding box as [box=x,y,width,height] in snapshots. Coor…\n--snapshot-mode | when taking snapshots for responses, specifies the mode to use. Can be \"full\" or…\n--storage-state | path to the storage state file for isolated sessions. env PLAYWRIGHT_MCP_STORAGE…\n--test-id-attribute | specify the attribute to use for test ids, defaults to \"data-testid\" env PLAYWRI…\n--timeout-action | specify action timeout in milliseconds, defaults to 5000ms env PLAYWRIGHT_MCP_TI…\n--timeout-navigation | specify navigation timeout in milliseconds, defaults to 60000ms env PLAYWRIGHT_M…\n--timeout-settle | how long to wait after each action for triggered work to settle, in milliseconds…\n--user-agent | specify user agent string env PLAYWRIGHT_MCP_USER_AGENT\n--user-data-dir | path to the user data directory. If not specified, a temporary directory will be…\n--viewport-size | specify browser viewport size in pixels, for example \"1280x720\" env PLAYWRIGHT_M…\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 236,
+        "ms": 649,
+        "error": false,
+        "view": true,
+        "text": "### User profile\n[175 Permalink: User profile]\nYou can run Playwright MCP with persistent profile like a regular browser (default), in isolated contexts for testing sessions, or connect to your existing browser using the browser extension.\nPersistent profile\nAll the logged-in information will be stored in the persistent profile; you can delete it between sessions if you'd like to clear the offline state. Persistent profile is located at the following loca… --user-data-dir argument.\nWindows%USERPROFILE% \\A ppData \\L ocal \\m s-playwright \\m cp-{channel}-{workspace-hash} macOS /Library/Caches/ms-playwright/mcp-{channel}-{workspace-hash} Linux /.cache/ms-playwright/mcp-{channel}-{workspace-hash} [176 button Copy code to clipboard]\n{workspace-hash} is derived from the MCP client's workspace root, so different projects get separate profiles automatically.\nImportant\nA persistent profile can only be used by one browser instance at a time, so concurrent MCP clients sharing the same workspace will conflict. To run several clients in parallel, start each additional c… --isolated or point it at a distinct\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 259,
+        "ms": 651,
+        "error": false,
+        "view": true,
+        "text": "is derived from the MCP client's workspace root, so different projects get separate profiles automatically.\nA persistent profile can only be used by one browser instance at a time, so concurrent MCP clients sharing the same workspace will conflict. To run several clients in parallel, start each additional c… --isolated or point it at a distinct --user-data-dir\nIsolated\nIn the isolated mode, each session is started in the isolated profile. Every time you ask MCP to close the browser, the session is closed and all the storage state for this session is lost. You can pr… contextOptions or via the --storage-state argument. Learn more about the storage state [177 here]\n\"mcpServers\" \"playwright\" \"command\" \"npx\" \"args\" \"@playwright/mcp@latest\" \"--isolated\" \"--storage-state={path/to/storage.json}\" [178 button Copy code to clipboard]\nBrowser Extension\nThe Playwright MCP Chrome Extension allows you to connect to existing browser tabs and leverage your logged-in sessions and browser state. See [179 microsoft/playwright › packages/extension] for installation and setup instructions.\n### Initial state\n[180 Permalink: Initial state]\nThere are multiple ways to provide the initial state to the browser context or a page.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 260,
+        "ms": 639,
+        "error": false,
+        "view": true,
+        "text": "For the storage state, you can either:\nStart with a user data directory using the --user-data-dir argument. This will persist all browser data between the sessions.\nStart with a storage state file using the --storage-state argument. This will load cookies and local storage from the file into an isolated browser context.\nFor the page state, you can use:\n--init-page to point to a TypeScript file that will be evaluated on the Playwright page object. This allows you to run arbitrary code to set up the page.\n// init-page.ts export default async page await page context grantPermissions 'geolocation' await page context setGeolocation latitude 37.7749 longitude 122.4194 await page setViewportSize width 1280 height 720 [181 button Copy code to clipboard]\n--init-script to point to a JavaScript file that will be added as an initialization script. The script will be evaluated in every page before any of the page's scripts. This is useful for overriding browser APIs or…\n// init-script.js window isPlaywrightMCP true [182 button Copy code to clipboard]\n### Configuration file\n[183 Permalink: Configuration file]\nThe Playwright MCP server can be configured using a JSON configuration file. You can specify the configuration file using the\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 217,
+        "ms": 651,
+        "error": false,
+        "view": true,
+        "text": "The Playwright MCP server can be configured using a JSON configuration file. You can specify the configuration file using the --config command line option:\nnpx @playwright/mcp@latest --config path/to/config.json [184 button Copy code to clipboard] [185 Configuration file schema]\n### Standalone MCP server\n[186 Permalink: Standalone MCP server]\nWhen running a headed browser on a system without a display or from worker processes of the IDEs, run the MCP server from environment with the DISPLAY and pass the --port flag to enable HTTP transport.\nnpx @playwright/mcp@latest --port 8931 [187 button Copy code to clipboard]\nAnd then in MCP client config, set the url to the HTTP endpoint:\n\"mcpServers\" \"playwright\" \"url\" \"http://localhost:8931/mcp\" [188 button Copy code to clipboard]\n## Security\n[189 Permalink: Security]\nPlaywright MCP is not a security boundary. See [190 MCP Security Best Practices] for guidance on securing your deployment.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 126,
+        "ms": 643,
+        "error": false,
+        "view": true,
+        "text": "[191 Docker] [192 Programmatic usage]\n### Tools\n[193 Permalink: Tools] [194 Core automation] [195 Tab management] [196 Browser installation] [197 Configuration (opt-in via --caps=config)] [198 Network (opt-in via --caps=network)] [199 Storage (opt-in via --caps=storage)] [200 DevTools (opt-in via --caps=devtools)] [201 Coordinate-based (opt-in via --caps=vision)]\n[202 PDF generation (opt-in via --caps=pdf)] [203 Test assertions (opt-in via --caps=testing)]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 66,
+        "ms": 636,
+        "error": false,
+        "view": true,
+        "text": "## Footer\n[239 GitHub Homepage] © 2026 GitHub, Inc.\n### Footer navigation\n[240 Terms]\n[241 Privacy]\n[242 Security]\n[243 Status]\n[244 Community]\n[245 Docs]\n[246 Contact]\n[247 button Manage cookies]\n[248 button Do not share my personal information]"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 598,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 300
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 5521
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "navigate",
+        "ok": true,
+        "note": "",
+        "tokens": 1007
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 348
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 298
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://github.com/microsoft/playwright-mcp/pulls",
+      "about:blank"
+    ],
+    "tokens": 8396,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 922,
+        "ms": 1236,
+        "error": false,
+        "view": true,
+        "text": "session_id: 6Ct3W6YnSzwXFRwo\nurl: https://github.com/microsoft/playwright-mcp\ntitle: GitHub - microsoft/playwright-mcp: Playwright MCP server · GitHub\n[1 Skip to content]\n## Navigation Menu\n[2 Homepage]\n[3 button Products]\n[4 button Developers]\n[5 button Businesses]\n[6 button Resources]\n[7 Pricing]\n[8 button Search or jump to, type / to search] [9 Sign in] [10 Sign up] [11 button Appearance settings]\n[12 microsoft]\n[13 playwright-mcp]\n## Repository navigation\n[14 Code]\n[15 Issues]\n[16 Pull requests]\n[17 Actions]\n[18 Security and quality]\n[19 Insights]\n(image: microsoft) [20 playwright-mcp] Public\n[21 You must be signed in to change notification settings]\n[22 You must be signed in to fork a repository]\n[23 Star (41k)]\n[24 button main branch] [25 19 Branches] [26 81 Tags]\n[27 combobox Go to file] [28 button Code]\n## Latest commit\n[29 microsoft-playwright-automation(bot)] [30 commits by microsoft-playwright-automation(bot)] [31 chore: roll Playwright to 1.67.0-alpha-2026-12-14 (] [32 #1903] [33 )]\n[34 button Open commit details] [35 button success] [36 Commit 6d2551e] 13 hours ago\n## History\n[37 649 Commits]\n## Folders and files\nName | Last commit message | Last commit date\n[38 .azure-pipelines, (Directory)] | [39 chore(docker): base the image on ubuntu:noble (] [40 #1866] [41 )] | last month\n[42 .claude/skills, (Directory)] | [43 docs: say in AGENTS.md how this repo depends on Playwright (] [44 #1853] [45 )] | last month\n[46 .devcontainer, (Directory)] | [47 fix: readme typo, update devcontainer playwright version, remove sheb…] | 5 months ago\n[48 .github, (Directory)] | [49 chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 in the githu…] | 3 days ago\n[50 src, (Directory)] | [51 chore: flatten repo to single-package layout (] [52 #1567] [53 )] | 8 months ago\n[54 tests, (Directory)] | [55 chore: roll Playwright to 1.66.0-alpha-2026-12-10 (] [56 #1897] [57 )] | 4 days ago\n[58 utils/docker, (Directory)] | [59 devops(docker): pass the Node.js version to the Dockerfile as a build…] | 5 days ago\n[60 .dockerignore, (File)] | [61 devops(docker): add .dockerignore for the Docker build context (] [62 #1819] [63 )] | last month\n[64 .gitignore, (File)] | [65 chore: monorepo (] [66 #1325] [67 )] | 11 months ago\n[68 .npmignore, (File)] | [69 chore: flatten repo to single-package layout (] [70 #1567] [71 )] | 8 months ago\n[72 AGENTS.md, (File)] | [73 devops: keep the Docker Node.js version in the NODE_VERSION file (] [74 #1893] [75 )] | 5 days ago\n## About\nPlaywright MCP server\n[204 www.npmjs.com/package/@playwright/mcp]\n### Topics\n[205 mcp] [206 playwright]\n### Resources\n[207 Readme]\n[208 Apache-2.0 license]\n[209 Code of conduct]\n[210 Contributing]\n[211 Security policy]\n[212 Activity]\n[213 Custom properties]\n### Stars\n41.0k stars\n### Watchers\n151 watching\n### Forks\n[214 3.6k forks]\n[215 Report repository]\n## Releases (77)\n[216 Releases]\n[217 v0.0.87 Latest 4 days ago]\n↓ more below"
+      },
+      {
+        "step": 2,
+        "tool": "find",
+        "tokens": 300,
+        "ms": 156,
+        "error": false,
+        "view": true,
+        "text": "(below) ### Configuration\n(below) [172 Permalink: Configuration]\n(below) Playwright MCP server supports following arguments. They can be provided in the JSON configuration above, as a part of the \"args\" list:\nOption | Description\n…\n(below) --config | path to the configuration file. env PLAYWRIGHT_MCP_CONFIG\n--console-level | level of console messages to return: \"error\", \"warning\", \"info\", \"debug\". Each l…\n…\n(below) ### Configuration file\n(below) [183 Permalink: Configuration file]\n(below) The Playwright MCP server can be configured using a JSON configuration file. You can specify the configuration file using the --config command line option:\n(below) npx @playwright/mcp@latest --config path/to/config.json [184 button Copy code to clipboard] [185 Configuration file schema]\n### Standalone MCP server\n…\n(below) [193 Permalink: Tools] [194 Core automation] [195 Tab management] [196 Browser installation] [197 Configuration (opt-in via --caps=config)] [198 Network (opt-in via --caps=network)] [199 Storage (opt-in via --caps=storage)] [200 DevTools (opt-in via --caps=devtools)] [201 Coordinate-based (opt-in via --caps=vision)]\n[202 PDF generation (opt-in via --caps=pdf)] [203 Test assertions (opt-in via --caps=testing)]"
+      },
+      {
+        "step": 3,
+        "tool": "find",
+        "tokens": 83,
+        "ms": 161,
+        "error": false,
+        "view": true,
+        "text": "[50 src, (Directory)] | [51 chore: flatten repo to single-package layout (] [52 #1567] [53 )] | 8 months ago\n[54 tests, (Directory)] | [55 chore: roll Playwright to 1.66.0-alpha-2026-12-10 (] [56 #1897] [57 )] | 4 days ago"
+      },
+      {
+        "step": 3,
+        "tool": "observe",
+        "tokens": 906,
+        "ms": 154,
+        "error": false,
+        "view": true,
+        "text": "url: https://github.com/microsoft/playwright-mcp\ntitle: GitHub - microsoft/playwright-mcp: Playwright MCP server · GitHub\n[1 Skip to content]\n## Navigation Menu\n[2 Homepage]\n[3 button Products]\n[4 button Developers]\n[5 button Businesses]\n[6 button Resources]\n[7 Pricing]\n[8 button Search or jump to, type / to search] [9 Sign in] [10 Sign up] [11 button Appearance settings]\n[12 microsoft]\n[13 playwright-mcp]\n## Repository navigation\n[14 Code]\n[15 Issues]\n[16 Pull requests]\n[17 Actions]\n[18 Security and quality]\n[19 Insights]\n(image: microsoft) [20 playwright-mcp] Public\n[21 You must be signed in to change notification settings]\n[22 You must be signed in to fork a repository]\n[23 Star (41k)]\n[24 button main branch] [25 19 Branches] [26 81 Tags]\n[27 combobox Go to file] [28 button Code]\n## Latest commit\n[29 microsoft-playwright-automation(bot)] [30 commits by microsoft-playwright-automation(bot)] [31 chore: roll Playwright to 1.67.0-alpha-2026-12-14 (] [32 #1903] [33 )]\n[34 button Open commit details] [35 button success] [36 Commit 6d2551e] 13 hours ago\n## History\n[37 649 Commits]\n## Folders and files\nName | Last commit message | Last commit date\n[38 .azure-pipelines, (Directory)] | [39 chore(docker): base the image on ubuntu:noble (] [40 #1866] [41 )] | last month\n[42 .claude/skills, (Directory)] | [43 docs: say in AGENTS.md how this repo depends on Playwright (] [44 #1853] [45 )] | last month\n[46 .devcontainer, (Directory)] | [47 fix: readme typo, update devcontainer playwright version, remove sheb…] | 5 months ago\n[48 .github, (Directory)] | [49 chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 in the githu…] | 3 days ago\n[50 src, (Directory)] | [51 chore: flatten repo to single-package layout (] [52 #1567] [53 )] | 8 months ago\n[54 tests, (Directory)] | [55 chore: roll Playwright to 1.66.0-alpha-2026-12-10 (] [56 #1897] [57 )] | 4 days ago\n[58 utils/docker, (Directory)] | [59 devops(docker): pass the Node.js version to the Dockerfile as a build…] | 5 days ago\n[60 .dockerignore, (File)] | [61 devops(docker): add .dockerignore for the Docker build context (] [62 #1819] [63 )] | last month\n[64 .gitignore, (File)] | [65 chore: monorepo (] [66 #1325] [67 )] | 11 months ago\n[68 .npmignore, (File)] | [69 chore: flatten repo to single-package layout (] [70 #1567] [71 )] | 8 months ago\n[72 AGENTS.md, (File)] | [73 devops: keep the Docker Node.js version in the NODE_VERSION file (] [74 #1893] [75 )] | 5 days ago\n## About\nPlaywright MCP server\n[204 www.npmjs.com/package/@playwright/mcp]\n### Topics\n[205 mcp] [206 playwright]\n### Resources\n[207 Readme]\n[208 Apache-2.0 license]\n[209 Code of conduct]\n[210 Contributing]\n[211 Security policy]\n[212 Activity]\n[213 Custom properties]\n### Stars\n41.0k stars\n### Watchers\n151 watching\n### Forks\n[214 3.6k forks]\n[215 Report repository]\n## Releases (77)\n[216 Releases]\n[217 v0.0.87 Latest 4 days ago]\n↓ more below"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 824,
+        "ms": 630,
+        "error": false,
+        "view": true,
+        "text": "last month\n[76 CONTRIBUTING.md, (File)] | [77 docs: update MCP contribution setup (] [78 #1660] [79 )] | 6 months ago\n[80 Dockerfile, (File)] | [81 devops(docker): pass the Node.js version to the Dockerfile as a build…] | 5 days ago\n[82 LICENSE, (File)] | [83 chore: split mcp into mcp and cli (] [84 #1346] [85 )] | 11 months ago\n[86 NODE_VERSION, (File)] | [87 devops: keep the Docker Node.js version in the NODE_VERSION file (] [88 #1893] [89 )] | 5 days ago\n[90 README.md, (File)] | [91 chore: roll Playwright to 1.67.0-alpha-2026-12-14 (] [92 #1903] [93 )] | 13 hours ago\n[94 SECURITY.md, (File)] | [95 Adding Microsoft SECURITY.MD (] [96 #1] [97 )] | last year\n[98 cli.js, (File)] | [99 chore: flatten repo to single-package layout (] [100 #1567] [101 )] | 8 months ago\n[102 config.d.ts, (File)] | [103 chore: roll Playwright to 1.67.0-alpha-2026-12-14 (] [104 #1903] [105 )] | 13 hours ago\n[106 index.d.ts, (File)] | [107 fix: readme typo, update devcontainer playwright version, remove sheb…] | 5 months ago\n[108 index.js, (File)] | [109 chore: flatten repo to single-package layout (] [110 #1567] [111 )] | 8 months ago\n[112 package-lock.json, (File)] | [113 chore: roll Playwright to 1.67.0-alpha-2026-12-14 (] [114 #1903] [115 )] | 13 hours ago\n[116 package.json, (File)] | [117 chore: roll Playwright to 1.67.0-alpha-2026-12-14 (] [118 #1903] [119 )] | 13 hours ago\n[120 playwright.config.ts, (File)] | [121 chore: flatten repo to single-package layout (] [122 #1567] [123 )] | 8 months ago\n[124 roll.js, (File)] | [125 devops: keep the Docker Node.js version in the NODE_VERSION file (] [126 #1893] [127 )] | 5 days ago\n[128 server.json, (File)] | [129 chore: mark v0.0.87 (] [130 #1898] [131 )] | 4 days ago\n[132 update-readme.js, (File)] | [133 docs(readme): align documented PLAYWRIGHT_MCP_* env vars with runtime (] [134 …] | last month\n[218 + 76 releases]\n## Contributors (72)\n[219 Contributors]\n[220 @pavelfeldman]\n[221 @yury-s]\n[222 @Skn0tt]\n[223 @dependabot(bot)]\n[224 @mxschmitt]\n[225 @microsoft-playwright-automation(bot)]\n[226 @dgozman]\n[227 @Copilot]\n[228 @zzxwill]\n[229 @oleksii-tumanov]\n[230 @ogadra]\n[231 @Copilot]\n[232 @joelverhagen]\n[233 @yyoshiki41]\n[234 + 58 contributors]\n## Languages\n[235 TypeScript 49.5%] [236 JavaScript 28.5%] [237 Shell 12%] [238 Dockerfile 10%]\n↓ more below"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 276,
+        "ms": 630,
+        "error": false,
+        "view": true,
+        "text": "## Repository files navigation\n[135 README]\n[136 Code of conduct]\n[137 Contributing]\n[138 Apache-2.0 license]\n[139 Security]\n[140 button Outline]\n## Playwright MCP\n[141 Permalink: Playwright MCP]\nA Model Context Protocol (MCP) server that provides browser automation capabilities using [142 Playwright]. This server enables LLMs to interact with web pages through structured accessibility snapshots, bypassing the need for screenshots or visually-tuned models.\n### Playwright MCP vs Playwright CLI\n[143 Permalink: Playwright MCP vs Playwright CLI]\nThis package provides MCP interface into Playwright. If you are using a coding agent, you might benefit from using the [144 CLI+SKILLS] instead.\nCLI: Modern coding agents increasingly favor CLI–based workflows exposed as SKILLs over MCP because CLI invocations are more token-efficient: they avoid loading large tool schemas and verbose accessibility trees into the model… Learn more about [145 Playwright CLI with SKILLS]\nMCP: MCP remains relevant for specialized agentic loops that benefit from persistent state, rich introspection, and iterative reasoning over page structure, such as exploratory automation, self-healing t…\n### Key Features\n[146 Permalink: Key Features]\nFast and lightweight. Uses Playwright's accessibility tree, not pixel-based input.\n↓ more below"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 204,
+        "ms": 642,
+        "error": false,
+        "view": true,
+        "text": ": MCP remains relevant for specialized agentic loops that benefit from persistent state, rich introspection, and iterative reasoning over page structure, such as exploratory automation, self-healing t…\nLLM-friendly. No vision models needed, operates purely on structured data.\nDeterministic tool application. Avoids ambiguity common with screenshot-based approaches.\n### Requirements\n[147 Permalink: Requirements]\nNode.js 20 or newer\nVS Code, Cursor, Windsurf, Claude Desktop, Goose, Grok, Junie or any other MCP client\n### Getting started\n[148 Permalink: Getting started]\nFirst, install the Playwright MCP server with your client.\nStandard config works in most of the tools:\n\"mcpServers\" \"playwright\" \"command\" \"npx\" \"args\" \"@playwright/mcp@latest\" [149 button Copy code to clipboard]\n[150 Install in VS Code] [151 Install in VS Code Insiders]\n[152 Amp] [153 Antigravity]\n↓ more below"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 95,
+        "ms": 653,
+        "error": false,
+        "view": true,
+        "text": "[152 Amp] [153 Antigravity] [154 Claude Code] [155 Claude Desktop] [156 Cline] [157 Codex] [158 Copilot] [159 Cursor] [160 Factory] [161 Gemini CLI] [162 Goose] [163 Grok] [164 Junie] [165 Kiro] [166 LM Studio] [167 opencode] [168 Qodo Gen] [169 VS Code] [170 Warp]\n↓ more below"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 179,
+        "ms": 658,
+        "error": false,
+        "view": true,
+        "text": "[168 Qodo Gen] [169 VS Code] [170 Warp] [171 Windsurf]\n### Configuration\n[172 Permalink: Configuration]\nPlaywright MCP server supports following arguments. They can be provided in the JSON configuration above, as a part of the \"args\" list:\nOption | Description\n--allowed-hosts <hosts...> | comma-separated list of hosts this server is allowed to serve from. Defaults to …\n--allowed-origins | semicolon-separated list of TRUSTED origins to allow the browser to request. Def…\n--allow-unrestricted-file-access | allow access to files outside of the workspace roots. Also allows unrestricted a…\n--bind [name] | bind the browser, so that the Playwright dashboard and other Playwright clients …\n--blocked-origins | semicolon-separated list of origins to block the browser from requesting. Blockl…\n↓ more below"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 184,
+        "ms": 646,
+        "error": false,
+        "view": true,
+        "text": "--block-service-workers | block service workers env PLAYWRIGHT_MCP_BLOCK_SERVICE_WORKERS\n--browser | browser or chrome channel to use, possible values: chrome, firefox, webkit, msed…\n--caps | comma-separated list of additional capabilities to enable, possible values: visi…\n--cdp-endpoint | CDP endpoint to connect to. Also a URL such as remote-debugging://chrome, or ext…\n--cdp-header <headers...> | CDP headers to send with the connect request, multiple can be specified. env PLA…\n--cdp-timeout | timeout in milliseconds for connecting to CDP endpoint, defaults to 30000ms env …\n--close-tabs-on-disconnect | only with --extension: close the tabs of the session when the client disconnects…\n--codegen | specify the language to use for code generation, possible values: \"typescript\", …\n↓ more below"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 198,
+        "ms": 647,
+        "error": false,
+        "view": true,
+        "text": "--config | path to the configuration file. env PLAYWRIGHT_MCP_CONFIG\n--console-level | level of console messages to return: \"error\", \"warning\", \"info\", \"debug\". Each l…\n--device | device to emulate, for example: \"iPhone 15\" env PLAYWRIGHT_MCP_DEVICE\n--mobile | emulate a generic mobile device (Pixel 10 for Chromium, iPhone 17 for WebKit). M…\n--executable-path | path to the browser executable. env PLAYWRIGHT_MCP_EXECUTABLE_PATH\n--extension | Connect to a running browser instance (Edge/Chrome only). Requires the \"Playwrig…\n--endpoint | Bound browser endpoint to connect to.\n--file-paths | how file paths are rendered in tool results, \"relative\" to the workspace root or…\n--grant-permissions <permissions...> | List of permissions to grant to the browser context, for example \"geolocation\", …\n↓ more below"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 195,
+        "ms": 646,
+        "error": false,
+        "view": true,
+        "text": "--headless | run browser in headless mode, headed by default env PLAYWRIGHT_MCP_HEADLESS\n--host | host to bind server to. Default is localhost. Use 0.0.0.0 to bind to all interfa…\n--idle-timeout | close the browser after this many milliseconds without a completed tool call, th…\n--ignore-https-errors | ignore https errors env PLAYWRIGHT_MCP_IGNORE_HTTPS_ERRORS\n--ignore-roots | do not ask the client for its workspace roots, use the current working directory…\n--init-page <path...> | path to TypeScript file to evaluate on Playwright page object env PLAYWRIGHT_MCP…\n--init-script <path...> | path to JavaScript file to add as an initialization script. The script will be e…\n--isolated | keep the browser profile in memory, do not save it to disk. env PLAYWRIGHT_MCP_I…\n↓ more below"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 213,
+        "ms": 663,
+        "error": false,
+        "view": true,
+        "text": "--image-responses | whether to send image responses to the client. Can be \"allow\", \"omit\" or \"only\".…\n--no-sandbox | disable the sandbox for all process types that are normally sandboxed. env PLAYW…\n--background | do not activate controlled tabs or focus the browser window when using --extensi…\n--no-tab-group | do not group controlled tabs when using --extension. env PLAYWRIGHT_MCP_NO_TAB_G…\n--session-name | name of the session. With --extension, it is the title of the tab group for cont…\n--resume-session | only with --extension and a token: resume the only free gray tab group with the …\n--session-color | color of the session: blue, red, yellow, green, pink, purple, cyan or orange. Wi…\n--no-webmcp | do not collect or expose the tools that a page registers through the WebMCP API.…\n--output-dir | path to the directory for automatically named output files, for example a screen…\n↓ more below"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 235,
+        "ms": 641,
+        "error": false,
+        "view": true,
+        "text": "--output-max-size | Threshold for evicting old output files, in bytes. env PLAYWRIGHT_MCP_OUTPUT_MAX…\n--port | port to listen on for SSE transport. env PLAYWRIGHT_MCP_PORT\n--profile-dir-name | name of the profile directory in the user data dir to connect to with --extensio…\n--proxy-bypass | comma-separated domains to bypass proxy, for example \".com,chromium.org,.domain.…\n--proxy-server | specify proxy server, for example \" [173 http://myproxy:3128] [174 http://user:password@myproxy:3128] \" or \"socks5://myproxy:8080\" env PLAYWRIGHT_MCP_PROXY_SERVER\n--redact-url-params | comma-separated list of URL query and fragment parameter names, for example \"acc…\n--sandbox | enable the sandbox for all process types that are normally not sandboxed. env PL…\n--save-session | Whether to save the Playwright MCP session into the output directory.\n--secrets | path to a file containing secrets in the dotenv format env PLAYWRIGHT_MCP_SECRET…\n↓ more below"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 246,
+        "ms": 649,
+        "error": false,
+        "view": true,
+        "text": "--shared-browser-context | reuse the same browser context between all connected HTTP clients.\n--snapshot-boxes | include each element's bounding box as [box=x,y,width,height] in snapshots. Coor…\n--snapshot-mode | when taking snapshots for responses, specifies the mode to use. Can be \"full\" or…\n--storage-state | path to the storage state file for isolated sessions. env PLAYWRIGHT_MCP_STORAGE…\n--test-id-attribute | specify the attribute to use for test ids, defaults to \"data-testid\" env PLAYWRI…\n--timeout-action | specify action timeout in milliseconds, defaults to 5000ms env PLAYWRIGHT_MCP_TI…\n--timeout-navigation | specify navigation timeout in milliseconds, defaults to 60000ms env PLAYWRIGHT_M…\n--timeout-settle | how long to wait after each action for triggered work to settle, in milliseconds…\n--user-agent | specify user agent string env PLAYWRIGHT_MCP_USER_AGENT\n--user-data-dir | path to the user data directory. If not specified, a temporary directory will be…\n--viewport-size | specify browser viewport size in pixels, for example \"1280x720\" env PLAYWRIGHT_M…\n↓ more below"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 236,
+        "ms": 649,
+        "error": false,
+        "view": true,
+        "text": "### User profile\n[175 Permalink: User profile]\nYou can run Playwright MCP with persistent profile like a regular browser (default), in isolated contexts for testing sessions, or connect to your existing browser using the browser extension.\nPersistent profile\nAll the logged-in information will be stored in the persistent profile; you can delete it between sessions if you'd like to clear the offline state. Persistent profile is located at the following loca… --user-data-dir argument.\nWindows%USERPROFILE% \\A ppData \\L ocal \\m s-playwright \\m cp-{channel}-{workspace-hash} macOS /Library/Caches/ms-playwright/mcp-{channel}-{workspace-hash} Linux /.cache/ms-playwright/mcp-{channel}-{workspace-hash} [176 button Copy code to clipboard]\n{workspace-hash} is derived from the MCP client's workspace root, so different projects get separate profiles automatically.\nImportant\nA persistent profile can only be used by one browser instance at a time, so concurrent MCP clients sharing the same workspace will conflict. To run several clients in parallel, start each additional c… --isolated or point it at a distinct\n↓ more below"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 259,
+        "ms": 636,
+        "error": false,
+        "view": true,
+        "text": "is derived from the MCP client's workspace root, so different projects get separate profiles automatically.\nA persistent profile can only be used by one browser instance at a time, so concurrent MCP clients sharing the same workspace will conflict. To run several clients in parallel, start each additional c… --isolated or point it at a distinct --user-data-dir\nIsolated\nIn the isolated mode, each session is started in the isolated profile. Every time you ask MCP to close the browser, the session is closed and all the storage state for this session is lost. You can pr… contextOptions or via the --storage-state argument. Learn more about the storage state [177 here]\n\"mcpServers\" \"playwright\" \"command\" \"npx\" \"args\" \"@playwright/mcp@latest\" \"--isolated\" \"--storage-state={path/to/storage.json}\" [178 button Copy code to clipboard]\nBrowser Extension\nThe Playwright MCP Chrome Extension allows you to connect to existing browser tabs and leverage your logged-in sessions and browser state. See [179 microsoft/playwright › packages/extension] for installation and setup instructions.\n### Initial state\n[180 Permalink: Initial state]\nThere are multiple ways to provide the initial state to the browser context or a page.\n↓ more below"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 260,
+        "ms": 626,
+        "error": false,
+        "view": true,
+        "text": "For the storage state, you can either:\nStart with a user data directory using the --user-data-dir argument. This will persist all browser data between the sessions.\nStart with a storage state file using the --storage-state argument. This will load cookies and local storage from the file into an isolated browser context.\nFor the page state, you can use:\n--init-page to point to a TypeScript file that will be evaluated on the Playwright page object. This allows you to run arbitrary code to set up the page.\n// init-page.ts export default async page await page context grantPermissions 'geolocation' await page context setGeolocation latitude 37.7749 longitude 122.4194 await page setViewportSize width 1280 height 720 [181 button Copy code to clipboard]\n--init-script to point to a JavaScript file that will be added as an initialization script. The script will be evaluated in every page before any of the page's scripts. This is useful for overriding browser APIs or…\n// init-script.js window isPlaywrightMCP true [182 button Copy code to clipboard]\n### Configuration file\n[183 Permalink: Configuration file]\nThe Playwright MCP server can be configured using a JSON configuration file. You can specify the configuration file using the\n↓ more below"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 217,
+        "ms": 643,
+        "error": false,
+        "view": true,
+        "text": "The Playwright MCP server can be configured using a JSON configuration file. You can specify the configuration file using the --config command line option:\nnpx @playwright/mcp@latest --config path/to/config.json [184 button Copy code to clipboard] [185 Configuration file schema]\n### Standalone MCP server\n[186 Permalink: Standalone MCP server]\nWhen running a headed browser on a system without a display or from worker processes of the IDEs, run the MCP server from environment with the DISPLAY and pass the --port flag to enable HTTP transport.\nnpx @playwright/mcp@latest --port 8931 [187 button Copy code to clipboard]\nAnd then in MCP client config, set the url to the HTTP endpoint:\n\"mcpServers\" \"playwright\" \"url\" \"http://localhost:8931/mcp\" [188 button Copy code to clipboard]\n## Security\n[189 Permalink: Security]\nPlaywright MCP is not a security boundary. See [190 MCP Security Best Practices] for guidance on securing your deployment.\n↓ more below"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 126,
+        "ms": 639,
+        "error": false,
+        "view": true,
+        "text": "[191 Docker] [192 Programmatic usage]\n### Tools\n[193 Permalink: Tools] [194 Core automation] [195 Tab management] [196 Browser installation] [197 Configuration (opt-in via --caps=config)] [198 Network (opt-in via --caps=network)] [199 Storage (opt-in via --caps=storage)] [200 DevTools (opt-in via --caps=devtools)] [201 Coordinate-based (opt-in via --caps=vision)]\n[202 PDF generation (opt-in via --caps=pdf)] [203 Test assertions (opt-in via --caps=testing)]\n↓ more below"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 66,
+        "ms": 622,
+        "error": false,
+        "view": true,
+        "text": "## Footer\n[239 GitHub Homepage] © 2026 GitHub, Inc.\n### Footer navigation\n[240 Terms]\n[241 Privacy]\n[242 Security]\n[243 Status]\n[244 Community]\n[245 Docs]\n[246 Contact]\n[247 button Manage cookies]\n[248 button Do not share my personal information]"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 598,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 638,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 26,
+        "ms": 662,
+        "error": false,
+        "view": true,
+        "text": "npx @playwright/mcp@latest --config path/to/config.json [184 button Copy code to clipboard]\n↑ more above"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 633,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 3,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 637,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 462,
+        "ms": 15439,
+        "error": false,
+        "view": true,
+        "text": "url: https://github.com/microsoft/playwright-mcp/tree/main/src\ntitle: playwright-mcp/src at main · microsoft/playwright-mcp · GitHub\n↑ more above\n[249 button Collapse file tree (expanded)]\n## Files\n[250 button main branch] [251 button Search this repository ( forward slash )]\n[252 combobox Go to file]\n[253 treeitem .azure-pipelines]\n[254 treeitem .claude]\n[255 treeitem .devcontainer]\n[256 treeitem .github]\n[257 treeitem src (expanded)] [258 treeitem README.md]\n[259 treeitem tests]\n[260 treeitem utils]\n[261 treeitem .dockerignore]\n[262 treeitem .gitignore]\n[263 treeitem .npmignore]\n[264 treeitem AGENTS.md]\n[265 treeitem CONTRIBUTING.md]\n[266 treeitem Dockerfile]\n[267 treeitem LICENSE]\n[268 treeitem NODE_VERSION]\n[269 treeitem README.md]\n[270 treeitem SECURITY.md]\n[271 treeitem cli.js]\n[272 treeitem config.d.ts]\n[273 treeitem index.d.ts]\n[281 slider Draggable pane splitter]\n## Breadcrumbs\n[282 playwright-mcp]\n# src\n[283 button Copy path]\n## Directory actions\n[284 button More options]\n## Latest commit\n[285 yury-s] [286 commits by yury-s] [287 chore: flatten repo to single-package layout (] [288 #1567] [289 )] [290 button Open commit details] [291 button success]\n[292 Commit 9a1eaa6] 8 months ago\n## History\n[293 History]\n## Folders and files\nName | Last commit message | Last commit date\n### parent directory\n[294 Parent directory]\n[295 README.md, (File)] | [296 chore: flatten repo to single-package layout (] [297 #1567] [298 )] | 8 months ago\n[299 README.md]\n# Where is the source?\n[300 Permalink: Where is the source?]\nPlaywright MCP source code is located in the [301 Playwright monorepo]. Please refer to the contributor's guide in [302 CONTRIBUTING.md] for more details."
+      },
+      {
+        "step": 5,
+        "tool": "navigate",
+        "tokens": 1007,
+        "ms": 728,
+        "error": false,
+        "view": true,
+        "text": "url: https://github.com/microsoft/playwright-mcp\ntitle: GitHub - microsoft/playwright-mcp: Playwright MCP server · GitHub\n↑ more above\n[14 Code]\n[15 Issues]\n[16 Pull requests]\n[17 Actions]\n[18 Security and quality]\n[19 Insights]\n(image: microsoft) [20 playwright-mcp] Public\n[21 You must be signed in to change notification settings]\n[22 You must be signed in to fork a repository]\n[23 Star (41k)]\n[24 button main branch] [25 19 Branches] [26 81 Tags]\n[27 combobox Go to file] [28 button Code]\n## Latest commit\n[29 microsoft-playwright-automation(bot)] [30 commits by microsoft-playwright-automation(bot)] [31 chore: roll Playwright to 1.67.0-alpha-2026-12-14 (] [32 #1903] [33 )]\n[34 button Open commit details] [35 button success] [36 Commit 6d2551e] 13 hours ago\n## History\n[37 649 Commits]\n## Folders and files\nName | Last commit message | Last commit date\n[38 .azure-pipelines, (Directory)] | [39 chore(docker): base the image on ubuntu:noble (] [40 #1866] [41 )] | last month\n[42 .claude/skills, (Directory)] | [43 docs: say in AGENTS.md how this repo depends on Playwright (] [44 #1853] [45 )] | last month\n[46 .devcontainer, (Directory)] | [47 fix: readme typo, update devcontainer playwright version, remove sheb…] | 5 months ago\n[48 .github, (Directory)] | [49 chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 in the githu…] | 3 days ago\n[50 src, (Directory)] | [51 chore: flatten repo to single-package layout (] [52 #1567] [53 )] | 8 months ago\n[54 tests, (Directory)] | [55 chore: roll Playwright to 1.66.0-alpha-2026-12-10 (] [56 #1897] [57 )] | 4 days ago\n[58 utils/docker, (Directory)] | [59 devops(docker): pass the Node.js version to the Dockerfile as a build…] | 5 days ago\n[60 .dockerignore, (File)] | [61 devops(docker): add .dockerignore for the Docker build context (] [62 #1819] [63 )] | last month\n[64 .gitignore, (File)] | [65 chore: monorepo (] [66 #1325] [67 )] | 11 months ago\n[68 .npmignore, (File)] | [69 chore: flatten repo to single-package layout (] [70 #1567] [71 )] | 8 months ago\n[72 AGENTS.md, (File)] | [73 devops: keep the Docker Node.js version in the NODE_VERSION file (] [74 #1893] [75 )] | 5 days ago\n[76 CONTRIBUTING.md, (File)] | [77 docs: update MCP contribution setup (] [78 #1660] [79 )] | 6 months ago\n[80 Dockerfile, (File)] | [81 devops(docker): pass the Node.js version to the Dockerfile as a build…] | 5 days ago\n[82 LICENSE, (File)] | [83 chore: split mcp into mcp and cli (] [84 #1346] [85 )] | 11 months ago\n5 days ago\n## About\nPlaywright MCP server\n[204 www.npmjs.com/package/@playwright/mcp]\n### Topics\n[205 mcp] [206 playwright]\n### Resources\n[207 Readme]\n[208 Apache-2.0 license]\n[209 Code of conduct]\n[210 Contributing]\n[211 Security policy]\n[212 Activity]\n[213 Custom properties]\n### Stars\n41.0k stars\n### Watchers\n151 watching\n### Forks\n[214 3.6k forks]\n[215 Report repository]\n## Releases (77)\n[216 Releases]\n[217 v0.0.87 Latest 4 days ago]\n[218 + 76 releases]\n## Contributors (72)\n[219 Contributors]\n[220 @pavelfeldman]\n[221 @yury-s]\n[222 @Skn0tt]\n[223 @dependabot(bot)]\n[224 @mxschmitt]\n[225 @microsoft-playwright-automation(bot)]\n↓ more below"
+      },
+      {
+        "step": 6,
+        "tool": "click",
+        "tokens": 348,
+        "ms": 1177,
+        "error": false,
+        "view": true,
+        "text": "url: https://github.com/microsoft/playwright-mcp/issues\ntitle: Issues · microsoft/playwright-mcp · GitHub\n[1 Skip to content]\n## Navigation Menu\n[2 Homepage]\n[3 button Products]\n[4 button Developers]\n[5 button Businesses]\n[6 button Resources]\n[7 Pricing]\n[8 button Search or jump to, type / to search] [9 Sign in] [10 Sign up] [11 button Appearance settings]\n[12 microsoft]\n[13 playwright-mcp]\n## Repository navigation\n[14 Code]\n[15 Issues]\n[16 Pull requests]\n[17 Actions]\n[18 Security and quality]\n[19 Insights]\n[20 Issues]\n[21 Assigned to me]\n[22 Created by me]\n[23 Mentioned]\n[24 Recent activity]\n[25 Views]\n[26 Milestones]\n[27 Labels]\n[28 button Collapse sidebar (expanded)]\n# Issues\n[29 New issue]\n[30 combobox Search issues = \"is:issue state:open\"] [31 button Clear filter] [32 button Search]\n## Issues\n[33 Open (0)]\n[34 Active (0)]\n[35 Closed (954)]\n[36 button Filter by author] [37 button Filter by labels] [38 button Filter by projects] [39 button Filter by milestones] [40 button Filter by assignees] [41 button More Issue list controls]\n[42 button Comfortable display density]\n[43 button Compact display density]\n## No results matched your search\nTry a different search query. [44 Learn more about searching and filtering issues and pull requests.]\nProTip! What’s not been updated in a month: [45 updated:<2026-11-15]\n↓ more below"
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 298,
+        "ms": 1066,
+        "error": false,
+        "view": true,
+        "text": "url: https://github.com/microsoft/playwright-mcp/pulls\ntitle: Pull requests · microsoft/playwright-mcp · GitHub\n[1 Skip to content]\n## Navigation Menu\n[2 Homepage]\n[3 button Products]\n[4 button Developers]\n[5 button Businesses]\n[6 button Resources]\n[7 Pricing]\n[8 button Search or jump to, type / to search] [9 Sign in] [10 Sign up] [11 button Appearance settings]\n[12 microsoft]\n[13 playwright-mcp]\n## Repository navigation\n[14 Code]\n[15 Issues]\n[16 Pull requests]\n[17 Actions]\n[18 Security and quality]\n[19 Insights]\n# All pull requests\n[20 Labels (8)] [21 Milestones (0)] [22 New pull request]\n[23 combobox Search pull requests = \"is:pr state:open\"] [24 button Clear filter] [25 button Search]\n## Pull requests\n[26 Open (0)] [27 Closed (906)]\n[28 button Filter by author] [29 button Filter by label] [30 button Filter by projects] [31 button Filter by milestones] [32 button Filter by reviews] [33 button Filter by assignee] [34 button Sort by Newest descending]\n[35 button Comfortable display density]\n[36 button Compact display density]\n## No pull requests matched your search\nTry a different search query. [37 Learn more about searching and filtering pull requests.]\n↓ more below"
+      }
+    ]
+  }
+}

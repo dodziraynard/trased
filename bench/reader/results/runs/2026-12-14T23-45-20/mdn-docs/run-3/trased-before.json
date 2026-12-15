@@ -1,0 +1,464 @@
+{
+  "coverage": {
+    "firstLook": 749,
+    "served": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details",
+        "title": "&lt;details&gt; HTML details disclosure element - HTML | MDN"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "<details> HTML details disclosure element",
+        "found": true
+      },
+      {
+        "fact": "Try it",
+        "found": true
+      },
+      {
+        "fact": "OUTPUT",
+        "found": true
+      },
+      {
+        "fact": "Usage notes",
+        "found": true
+      },
+      {
+        "fact": "Events",
+        "found": false
+      },
+      {
+        "fact": "Result",
+        "found": false
+      },
+      {
+        "fact": "Multiple named disclosure boxes",
+        "found": false
+      },
+      {
+        "fact": "HTML",
+        "found": true
+      },
+      {
+        "fact": "Technical summary",
+        "found": true
+      },
+      {
+        "fact": "Browser compatibility",
+        "found": true
+      },
+      {
+        "fact": "This feature is well established and works across",
+        "found": false
+      },
+      {
+        "fact": "* Some parts of this feature may have",
+        "found": false
+      },
+      {
+        "fact": "A disclosure widget is typically presented onscreen using",
+        "found": true
+      },
+      {
+        "fact": "This element includes the",
+        "found": false
+      },
+      {
+        "fact": "You have to remove this attribute entirely to",
+        "found": false
+      },
+      {
+        "fact": "attribute specifies a group name — give multiple",
+        "found": false
+      },
+      {
+        "fact": "elements don't have to be adjacent to one",
+        "found": false
+      },
+      {
+        "fact": "When the user clicks on the widget or",
+        "found": false
+      },
+      {
+        "fact": "You can programmatically open and close the widget",
+        "found": false
+      },
+      {
+        "fact": "element is automatically given a",
+        "found": false
+      },
+      {
+        "fact": "In addition to the usual events supported by",
+        "found": false
+      },
+      {
+        "fact": "You can use an event listener for the",
+        "found": false
+      },
+      {
+        "fact": "box in its open state, add the Boolean",
+        "found": false
+      },
+      {
+        "fact": "boxes, all with the same name so only",
+        "found": false
+      },
+      {
+        "fact": "This example uses CSS to customize the appearance",
+        "found": false
+      },
+      {
+        "fact": "In browsers that don't support the",
+        "found": false
+      },
+      {
+        "fact": "example of customizing the disclosure widget",
+        "found": false
+      },
+      {
+        "fact": "None, both the starting and ending tag are",
+        "found": false
+      },
+      {
+        "fact": "Any element that accepts",
+        "found": false
+      },
+      {
+        "fact": "Has more compatibility info.",
+        "found": false
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Baseline WIDELY AVAILABLE *"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "HTML"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "accessible description"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Usage notes"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Technical summary"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "See also"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "AD"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "global attributes"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "name"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Styling the <details> element"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "list-style-type"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "::marker"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Events"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "A basic disclosure example"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "hint": "https://developer.mozilla.org/en-US/play?uuid=9e6054cb53c627da9dfa8903c3720b292cb87d7d&state=TZDBasNADER%2FZdA5te%2FBBPoLbY%2B5LF7F3naldVfaFFP678VOQnsaxMw8GH3T7JLpSENkDykbysJ6OiswWBMJdT29ruYseOHPlioLq9vQP8w9ueyCR8QQMBZZmnNFbapJJwTd0DX4dtiO7PA2819SmjnmcGVYEb4RhaXUFUEjUuSQ87qb%2BEgaUS7IRacn5yowLzVM3OFZkXRpjsjXNDKC4YtzvvGC3fqXUmXrl%2Bb%2FoslQeSwirJFjt2%2Frt3FDf3%2FP6ax0oNGMjkQHer%2BrzyxMR8ppmp1%2BfgE%3D&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "hint": "https://developer.mozilla.org/en-US/play?uuid=2290bee577f24928e4689df44ddc2eddeb2d7148&state=rVLBjhMxDP0VK%2Bdsy4FTVVZCHEAr9kL32IubeGdMkzjYmVYD4t%2FRpK3YC4dKnJ6jPD%2F7PfmXG1tObuO2kRpyMiiY6cPeKf2YWClTabZ3j%2FsCsLUpZ9T58bNinLCxFPj2hrZd3widXTvAjWLw%2Fh0EpcjNPHAJaYpcBkCoaLZUg2Ik4AIjYWqjh4FkUKzj7C9KI1sTnT1QkCKZg3nAEuEsEsFGqas%2BeL1M3q6vhpb6Dm%2B72Rrlu3whBMl1aqSgUyndVAGppNiWh3XJFbyM9JeZJ2sw4onAJNNFMVMWnbsljoQpzf0TjlwiyCskKcNDI82w5IADreBjAS51ahDpxIEADc6U0kUP7dL%2FKpqXfpnaGyobKAXJmUqk%2BB%2Bie5LDXbkdi5wTxYGW3b68PH%2F18Gm38%2FCEJ9wF5do8YAhkxgdO3GYPZzpAJV0MYQl0vYuqfMIwezAKk3Ziz7A00tLvFBP%2F7IW%2FJbQgQmRLfFwWuCgdVEKQxP9Iw3kXzNzGOe%2B%2BX7GNlMltXOJhbO73Hw%3D%3D&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "hint": "https://developer.mozilla.org/en-US/play?uuid=f7f618f79c8383e780f35ff74b0d8c9cac183ded&state=jVHBbtswDP0VQrvGidNtOahBgGEfMGDd0RdFom0tEqWJUuOg6L8PlpO22HqoAEkg%2Bfj4SD6JMXsnpNgbzMo6PnQEsOfivUqXw8OFM3r4iX%2BKTeiRMu83t2BFxvrBDcKgQAcfS8YEqRBZGkARhIhJ5dngSrmGXyO%2BIn3hDKN6RODgcWH06EO6gCID1qBy7lKDcLJkIPTgAg1NxuSBc0hqwDV8I7AUSwaDj1YjKIYzOrfwKV7y%2B5D8nB9KfgO1DAl18B7JoFnX3jZzc%2FvN62TESmhmIcXVBU8zrg%2BU5VJju4sTdOJHRIIHRdyJ1RLoxHfl7DHZFw8r4oYx2f5%2BdpytyaOE3V0bp%2FuOnjvq6FblANeRL%2FWiMsbSIOEuTrCr8Jf87Vf01T4qfRpSKGQaHVxIEj6ZepZoSAaTBAqEV8fU8KhMOEv4HKd6v8QJjk7pU0XoknimicFSxvS%2FxrioW6ibpIwtLKGFFrZtnOrzAWXvNudVGixJaD%2Bk9a0uGeZV%2FDPAdxRorXXfL8liJX7PSxYrkUf0KKRwdhizeP4L&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Content categories"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "group"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Report problems with this compatibility data"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "12"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "15"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "18"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "1"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "130"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "17.2"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "49"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "148 more"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "68"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "MDN contributors"
+        },
+        "found": false
+      }
+    ],
+    "tokens": 749,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 749,
+        "ms": 1750,
+        "error": false,
+        "view": true,
+        "text": "session_id: 17TNkqStNI5jzyOS\nurl: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details\ntitle: <details> HTML details disclosure element - HTML | MDN\n\n  image \"Otari\"\n  text \"Meet Otari, the open source LLM Control Plane that helps developers control LLM … Discover Otari\"\n[175] link \"AD\"\n[177] link \"Don't want to see ads?\"\n[181] link \"MDN\"\n  image \"MDN\"\n[203] button \"HTML\"\n[248] button \"CSS\"\n[299] button \"JavaScript\"\n[339] button \"Web APIs\"\n[382] button \"All\"\n[425] button \"Learn\"\n[468] button \"Tools\"\n[498] button \"About\"\n[514] link \"Blog\"\n[518] button \"Search the site\"\n[524] link \"Log in\"\n[561] link \"Web\"\n[565] link \"HTML\"\n[569] link \"Reference\"\n[573] link \"Elements\"\n[577] link \"<details>\"\n[588] button \"Switch color theme\"\n[605] button \"English (US)\"\n  heading \"<details> HTML details disclosure element\"\n  image \"Baseline Check\"\n  text \"Baseline WIDELY AVAILABLE\"\n  image \"Chrome check\"\n  image \"Edge check\"\n  image \"Firefox check\"\n  image \"Safari check\"\n  text \"The\"\n[682] link \"HTML\"\n  text \"element creates a disclosure widget in which information is visible only when th…\"\n[683] link \"<summary>\"\n  text \"element. A disclosure widget is typically presented onscreen using a small triangle that … element are used as the label for the disclosure widget. The contents of the provide the\"\n[688] link \"accessible description\"\n  text \"for the\"\n  heading \"In this article\"\n[695] link \"Try it\"\n[697] link \"Attributes\"\n[699] link \"Usage notes\"\n[701] link \"Examples\"\n[703] link \"Technical summary\"\n[705] link \"Specifications\"\n[707] link \"Browser compatibility\"\n[709] link \"See also\"\n[713] link \"Otari Control Your LLM Infrastructure Meet Otari, the open source LLM Control Pl…\"\n  image \"Otari\"\n[720] link \"AD\"\n[726] link \"Try it\"\n  heading \"HTML Demo: <details>\"\n[733] button \"Reset\"\n[740] tab \"HTML\" selected\n[773] tab \"CSS\"\n  heading \"OUTPUT\"\n  text \"Filter sidebar\"\n[39] textbox \"Filter sidebar\"\n[2460] link \"<caption>\"\n[2463] link \"<center> Deprecated\"\n  image \"Deprecated\"\n[2467] link \"<cite>\"\n[2470] link \"<code>\"\n[2473] link \"<col>\"\n[2476] link \"<colgroup>\"\n[2479] link \"<data>\"\n[2482] link \"<datalist>\"\n[2485] link \"<dd>\"\n[2488] link \"<del>\"\n[2492] link \"<details>\"\n[2495] link \"<dfn>\"\n[2498] link \"<dialog>\"\n[2501] link \"<dir> Deprecated\"\n  image \"Deprecated\"\n[2505] link \"<div>\"\n[2508] link \"<dl>\"\n[2511] link \"<dt>\"\n[2514] link \"<em>\"\n[2517] link \"<embed>\"\n[2520] link \"<fencedframe> Deprecated, pending removal\"\n  image \"Deprecated, pending removal\"\n[2524] link \"<fieldset>\""
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 18944
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 624
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 61
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 705
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 797
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary",
+      "about:blank"
+    ],
+    "tokens": 21881,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 750,
+        "ms": 968,
+        "error": false,
+        "view": true,
+        "text": "session_id: OigI7RrL3hirIcVh\nurl: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details\ntitle: <details> HTML details disclosure element - HTML | MDN\n\n  image \"Otari\"\n  text \"Meet Otari, the open source LLM Control Plane that helps developers control LLM … Discover Otari\"\n[177] link \"AD\"\n[179] link \"Don't want to see ads?\"\n[183] link \"MDN\"\n  image \"MDN\"\n[205] button \"HTML\"\n[250] button \"CSS\"\n[301] button \"JavaScript\"\n[341] button \"Web APIs\"\n[384] button \"All\"\n[427] button \"Learn\"\n[470] button \"Tools\"\n[500] button \"About\"\n[37] link \"Blog\"\n[519] button \"Search the site\"\n[525] link \"Log in\"\n[562] link \"Web\"\n[566] link \"HTML\"\n[570] link \"Reference\"\n[574] link \"Elements\"\n[578] link \"<details>\"\n[589] button \"Switch color theme\"\n[606] button \"English (US)\"\n  heading \"<details> HTML details disclosure element\"\n  image \"Baseline Check\"\n  text \"Baseline WIDELY AVAILABLE\"\n  image \"Chrome check\"\n  image \"Edge check\"\n  image \"Firefox check\"\n  image \"Safari check\"\n  text \"The\"\n[683] link \"HTML\"\n  text \"element creates a disclosure widget in which information is visible only when th…\"\n[684] link \"<summary>\"\n  text \"element. A disclosure widget is typically presented onscreen using a small triangle that … element are used as the label for the disclosure widget. The contents of the provide the\"\n[689] link \"accessible description\"\n  text \"for the\"\n  heading \"In this article\"\n[696] link \"Try it\"\n[698] link \"Attributes\"\n[700] link \"Usage notes\"\n[702] link \"Examples\"\n[704] link \"Technical summary\"\n[706] link \"Specifications\"\n[708] link \"Browser compatibility\"\n[710] link \"See also\"\n[714] link \"Otari Control Your LLM Infrastructure Meet Otari, the open source LLM Control Pl…\"\n  image \"Otari\"\n[721] link \"AD\"\n[727] link \"Try it\"\n  heading \"HTML Demo: <details>\"\n[734] button \"Reset\"\n[741] tab \"HTML\" selected\n[774] tab \"CSS\"\n  heading \"OUTPUT\"\n  text \"Filter sidebar\"\n[40] textbox \"Filter sidebar\"\n[2461] link \"<caption>\"\n[2464] link \"<center> Deprecated\"\n  image \"Deprecated\"\n[2468] link \"<cite>\"\n[2471] link \"<code>\"\n[2474] link \"<col>\"\n[2477] link \"<colgroup>\"\n[2480] link \"<data>\"\n[2483] link \"<datalist>\"\n[2486] link \"<dd>\"\n[2489] link \"<del>\"\n[2493] link \"<details>\"\n[2496] link \"<dfn>\"\n[2499] link \"<dialog>\"\n[2502] link \"<dir> Deprecated\"\n  image \"Deprecated\"\n[2506] link \"<div>\"\n[2509] link \"<dl>\"\n[2512] link \"<dt>\"\n[2515] link \"<em>\"\n[2518] link \"<embed>\"\n[2521] link \"<fencedframe> Deprecated, pending removal\"\n  image \"Deprecated, pending removal\"\n[2525] link \"<fieldset>\""
+      },
+      {
+        "step": 2,
+        "tool": "observe",
+        "tokens": 750,
+        "ms": 189,
+        "error": false,
+        "view": true,
+        "text": "session_id: OigI7RrL3hirIcVh\nurl: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details\ntitle: <details> HTML details disclosure element - HTML | MDN\n\n  image \"Otari\"\n  text \"Meet Otari, the open source LLM Control Plane that helps developers control LLM … Discover Otari\"\n[177] link \"AD\"\n[179] link \"Don't want to see ads?\"\n[183] link \"MDN\"\n  image \"MDN\"\n[205] button \"HTML\"\n[250] button \"CSS\"\n[301] button \"JavaScript\"\n[341] button \"Web APIs\"\n[384] button \"All\"\n[427] button \"Learn\"\n[470] button \"Tools\"\n[500] button \"About\"\n[37] link \"Blog\"\n[519] button \"Search the site\"\n[525] link \"Log in\"\n[562] link \"Web\"\n[566] link \"HTML\"\n[570] link \"Reference\"\n[574] link \"Elements\"\n[578] link \"<details>\"\n[589] button \"Switch color theme\"\n[606] button \"English (US)\"\n  heading \"<details> HTML details disclosure element\"\n  image \"Baseline Check\"\n  text \"Baseline WIDELY AVAILABLE\"\n  image \"Chrome check\"\n  image \"Edge check\"\n  image \"Firefox check\"\n  image \"Safari check\"\n  text \"The\"\n[683] link \"HTML\"\n  text \"element creates a disclosure widget in which information is visible only when th…\"\n[684] link \"<summary>\"\n  text \"element. A disclosure widget is typically presented onscreen using a small triangle that … element are used as the label for the disclosure widget. The contents of the provide the\"\n[689] link \"accessible description\"\n  text \"for the\"\n  heading \"In this article\"\n[696] link \"Try it\"\n[698] link \"Attributes\"\n[700] link \"Usage notes\"\n[702] link \"Examples\"\n[704] link \"Technical summary\"\n[706] link \"Specifications\"\n[708] link \"Browser compatibility\"\n[710] link \"See also\"\n[714] link \"Otari Control Your LLM Infrastructure Meet Otari, the open source LLM Control Pl…\"\n  image \"Otari\"\n[721] link \"AD\"\n[727] link \"Try it\"\n  heading \"HTML Demo: <details>\"\n[734] button \"Reset\"\n[741] tab \"HTML\" selected\n[774] tab \"CSS\"\n  heading \"OUTPUT\"\n  text \"Filter sidebar\"\n[40] textbox \"Filter sidebar\"\n[2461] link \"<caption>\"\n[2464] link \"<center> Deprecated\"\n  image \"Deprecated\"\n[2468] link \"<cite>\"\n[2471] link \"<code>\"\n[2474] link \"<col>\"\n[2477] link \"<colgroup>\"\n[2480] link \"<data>\"\n[2483] link \"<datalist>\"\n[2486] link \"<dd>\"\n[2489] link \"<del>\"\n[2493] link \"<details>\"\n[2496] link \"<dfn>\"\n[2499] link \"<dialog>\"\n[2502] link \"<dir> Deprecated\"\n  image \"Deprecated\"\n[2506] link \"<div>\"\n[2509] link \"<dl>\"\n[2512] link \"<dt>\"\n[2515] link \"<em>\"\n[2518] link \"<embed>\"\n[2521] link \"<fencedframe> Deprecated, pending removal\"\n  image \"Deprecated, pending removal\"\n[2525] link \"<fieldset>\""
+      },
+      {
+        "step": 2,
+        "tool": "read",
+        "tokens": 18194,
+        "ms": 48,
+        "error": false,
+        "view": true,
+        "text": "url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details\ntitle: <details> HTML details disclosure element - HTML | MDN\n\n- Skip to main content\n\n- Skip to search\n\n[&#10;&#10;![Otari](https://developer.mozilla.org/pimg/aHR0cHM6Ly9zdGF0aWM0LmJ1eXNlbGxhZHMubmV0L3V1LzIvMTc2NDc2LzE3ODM2MTI1NDEtb3RhcmktdG9wLWJhci1sb2dvLTEucG5n.%2BcniFZmdtAKYaUnGyWpE3VuPBMJeXeT%2FQsNbLnzixoM%3D)&#10;&#10;Meet Otari, the open source LLM Control Plane that helps developers control LLM infrastructure.&#10;&#10;Discover Otari&#10;&#10;](https://developer.mozilla.org/pong/click?code=aHR0cHM6Ly9zcnYuYnV5c2VsbGFkcy5jb20vYWRzL2NsaWNrL3gvR1RORDQyNzdDQTdENTJKWUNBQjRZS1FVRjZTSUUySkpDRUFJQ1ozSkNBQUlFSzNFQzY3RFZLUUtDVkJENTUzTUNZWURWMkpKQ1lZSVZLM0xDS1lJNkszS0M2U0lMMjdMRjY3REVLM0VISk5DTFNJWg%3D%3D.Pud6KwwQWHjKw7mvXtfrmhu2oR4v4kfDL9vMpK4ogx8%3D\\&version=2)\n\n[Ad](https://developer.mozilla.org/en-US/advertising)\n\n[ Don't want to see ads? ](https://developer.mozilla.org/en-US/plus?ref=nope)\n\n[ ](https://developer.mozilla.org/en-US/)\n\n[HTML: Markup language](https://developer.mozilla.org/en-US/docs/Web/HTML) \n\nHTML reference\n\n- [Elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements)\n- [Global attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes)\n- [Attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes)\n- [See all…](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference)\n\nHTML guides\n\n- [Responsive images](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images)\n- [HTML cheatsheet](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Cheatsheet)\n- [Date \\& time formats](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Date_and_time_formats)\n- [See all…](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides)\n\nMarkup languages\n\n- [SVG](https://developer.mozilla.org/en-US/docs/Web/SVG)\n- [MathML](https://developer.mozilla.org/en-US/docs/Web/MathML)\n- [XML](https://developer.mozilla.org/en-US/docs/Web/XML) \n\n[CSS: Styling language](https://developer.mozilla.org/en-US/docs/Web/CSS) \n\nCSS reference\n\n- [Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties)\n- [Selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors)\n- [At-rules](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules)\n- [Values](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values)\n- [See all…](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference)\n\nCSS guides\n\n- [Box model](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction)\n- [Animations](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using)\n- [Flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts)\n- [Colors](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Applying_color)\n- [See all…](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides)\n\nLayout cookbook\n\n- [Column layouts](https://developer.mozilla.org/en-US/docs/Web/CSS/How_to/Layout_cookbook/Column_layouts)\n- [Centering an element](https://developer.mozilla.org/en-US/docs/Web/CSS/How_to/Layout_cookbook/Center_an_element)\n- [Card component](https://developer.mozilla.org/en-US/docs/Web/CSS/How_to/Layout_cookbook/Card)\n- [See all…](https://developer.mozilla.org/en-US/docs/Web/CSS/How_to/Layout_cookbook) \n\n[JavaScript: Scripting language](https://developer.mozilla.org/en-US/docs/Web/JavaScript) \n\nJS reference\n\n- [Standard built-in objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects)\n- [Expressions \\& operators](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators)\n- [Statements \\& declarations](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements)\n- [Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions)\n- [See all…](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference)\n\nJS guides\n\n- [Control flow \\& error handling](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling)\n- [Loops and iteration](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration)\n- [Working with objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects)\n- [Using classes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_classes)\n- [See all…](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide) \n\n[Web APIs: Programming interfaces](https://developer.mozilla.org/en-US/docs/Web/API) \n\nWeb API reference\n\n- [File system API](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API)\n- [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)\n- [Geolocation API](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API)\n- [HTML DOM API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API)\n- [Push API](https://developer.mozilla.org/en-US/docs/Web/API/Push_API)\n- [Service worker API](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API)\n- [See all…](https://developer.mozilla.org/en-US/docs/Web/API)\n\nWeb API guides\n\n- [Using the Web animation API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API/Using_the_Web_Animations_API)\n- [Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)\n- [Working with the History API](https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API)\n- [Using the Web speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API)\n- [Using web workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) \n\n[All web technology](https://developer.mozilla.org/en-US/docs/Web) \n\nTechnologies\n\n- [Accessibility](https://developer.mozilla.org/en-US/docs/Web/Accessibility)\n- [HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP)\n- [URI](https://developer.mozilla.org/en-US/docs/Web/URI)\n- [Web extensions](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions)\n- [WebAssembly](https://developer.mozilla.org/en-US/docs/WebAssembly)\n- [WebDriver](https://developer.mozilla.org/en-US/docs/Web/WebDriver)\n- [See all…](https://developer.mozilla.org/en-US/docs/Web)\n\nTopics\n\n- [Media](https://developer.mozilla.org/en-US/docs/Web/Media)\n- [Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)\n- [Privacy](https://developer.mozilla.org/en-US/docs/Web/Privacy)\n- [Security](https://developer.mozilla.org/en-US/docs/Web/Security)\n- [Progressive web apps](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps) \n\n[Learn web development](https://developer.mozilla.org/en-US/docs/Learn_web_development) \n\nFrontend developer course\n\n- [Getting started modules](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started)\n- [Core modules](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core)\n- [MDN Curriculum](https://developer.mozilla.org/en-US/curriculum/)\n- [Check out the video course from Scrimba, our partner](https://scrimba.com/frontend-path-c0j?via=mdn-learn-navbar)\n\nLearn HTML\n\n- [Structuring content with HTML module](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content)\n\nLearn CSS\n\n- [CSS styling basics module](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics)\n- [CSS layout module](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout)\n\nLearn JavaScript\n\n- [Dynamic scripting with JavaScript module](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting) \n\nDiscover our tools \n\n- [MCP server](https://developer.mozilla.org/en-US/mcp)\n- [Playground](https://developer.mozilla.org/en-US/play)\n- [HTTP Observatory](https://developer.mozilla.org/en-US/observatory)\n\n- [Border-image generator](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Backgrounds_and_borders/Border-image_generator)\n- [Border-radius generator](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Backgrounds_and_borders/Border-radius_generator)\n- [Box-shadow generator](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Backgrounds_and_borders/Box-shadow_generator)\n- [Color format converter](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Color_format_converter)\n- [Color mixer](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Color_mixer)\n- [Shape generator](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Shapes/Shape_generator) \n\nGet to know MDN better \n\n- [About MDN](https://developer.mozilla.org/en-US/about)\n- [Advertise with us](https://developer.mozilla.org/en-US/advertising)\n\n- [Community](https://developer.mozilla.org/en-US/community)\n- [MDN on GitHub](https://github.com/mdn) \n\n[Blog](https://developer.mozilla.org/en-US/blog/) \n\n Log in\n\n[&#10;&#10;&#10;&#10;](https://developer.mozilla.org/users/fxa/login/authenticate/?next=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails) \n\n1. [Web](https://developer.mozilla.org/en-US/docs/Web)\n\n2. [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML)\n\n3. [Reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference)\n\n4. [Elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements)\n\n5. [\\<details>](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details)\n\n-\n-\n- \n\nRemember language\n\n \n\nLearn more\n\n[ ](https://github.com/orgs/mdn/discussions/739)\n\n- [Deutsch](https://developer.mozilla.org/de/docs/Web/HTML/Reference/Elements/details)\n\n- [English (US)](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details)\n\n- [Español](https://developer.mozilla.org/es/docs/Web/HTML/Reference/Elements/details)\n\n- [Français](https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements/details)\n\n- [日本語](https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/details)\n\n- [한국어](https://developer.mozilla.org/ko/docs/Web/HTML/Reference/Elements/details)\n\n- [Português (do Brasil)](https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/details)\n\n- [Русский](https://developer.mozilla.org/ru/docs/Web/HTML/Reference/Elements/details)\n\n- [中文 (简体)](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/details)\n\n- [正體中文 (繁體)](https://developer.mozilla.org/zh-TW/docs/Web/HTML/Reference/Elements/details) \n\n# `<details>` HTML details disclosure element\n\nBaseline \n\nWidely available\n\n\\*\n\nThis feature is well established and works across many devices and browser versions. It’s been available across browsers since January 2020.\n\n\\* Some parts of this feature may have varying levels of support. \n\n- See full compatibility\n- [ Learn more ](https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility)\n\nThe **`<details>`** [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML) element creates a disclosure widget in which information is visible only when the widget is toggled into an open state. A summary or label must be provided using the [`<summary>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary) element.\n\nA disclosure widget is typically presented onscreen using a small triangle that rotates (or twists) to indicate open/closed state, with a label next to the triangle. The contents of the `<summary>` element are used as the label for the disclosure widget. The contents of the `<details>` provide the [accessible description](https://developer.mozilla.org/en-US/docs/Glossary/Accessible_description) for the `<summary>`.\n\n## In this article\n\n- Try it\n- Attributes\n- Usage notes\n- Examples\n- Technical summary\n- Specifications\n- Browser compatibility\n- See also\n\n[![Otari](https://developer.mozilla.org/pimg/aHR0cHM6Ly9zdGF0aWM0LmJ1eXNlbGxhZHMubmV0L3V1LzIvMTc2NDc2LzE3ODM2MTIyMzUtb3Rhcmktc2lkZWJhci5wbmc%3D.9LtXOhZk35YI%2BduXCnCdWycPjP9iHXSpt6Y1BTDwOF4%3D)&#10;&#10;**Control Your LLM Infrastructure**&#10;&#10;Meet Otari, the open source LLM Control Plane built by Mozilla AI.&#10;&#10;Discover Otari&#10;&#10;](https://developer.mozilla.org/pong/click?code=aHR0cHM6Ly9zcnYuYnV5c2VsbGFkcy5jb20vYWRzL2NsaWNrL3gvR1RORDQyNzdDQTdENTJKWUNBN0xZS1FVRjZTSUUySkpDRUFJNlozSkNBQUlFSzNFQzY3RFZLM0tDVzdENDUzSkM2QURDNVFVRlRCSVRLSk1DV0FJNjI3S0M2U0lMMjdMRjY3REVLM0VISk5DTFNJWg%3D%3D.pWVrF59TmBqugmOT%2BApwNILhgjzH5nyglWdWJ6pdFCc%3D\\&version=2)\n\n[Ad](https://developer.mozilla.org/en-US/advertising)\n\n[ Don't want to see ads? ](https://developer.mozilla.org/en-US/plus?ref=nope)\n\n## Try it\n\n#### HTML Demo: \\<details>\n\nReset \n\nHTML\n\n\\<details>\n\n\\<summary\\>Details\\</summary\\>\n\nSomething small enough to escape casual notice.\n\n\\</details\\>\n\n  \n\nCSS\n\ndetails\n\n{\n\nborder\n\n:\n\n1\n\npx\n\nsolid\n\n#aaaaaa\n\n;\n\nborder-radius\n\n:\n\n4\n\npx\n\n;\n\npadding\n\n:\n\n0.5\n\nem\n\n0.5\n\nem\n\n0\n\n;\n\n}\n\n  \n\nsummary\n\n{\n\nfont-weight\n\n:\n\nbold\n\n;\n\nmargin\n\n:\n\n-0.5\n\nem\n\n-0.5\n\nem\n\n0\n\n;\n\npadding\n\n:\n\n0.5\n\nem\n\n;\n\n}\n\n  \n\ndetails\n\n\\[\n\nopen\n\n\\] {\n\npadding\n\n:\n\n0.5\n\nem\n\n;\n\n}\n\n  \n\ndetails\n\n\\[\n\nopen\n\n\\]\n\nsummary\n\n{\n\nborder-bottom\n\n:\n\n1\n\npx\n\nsolid\n\n#aaaaaa\n\n;\n\nmargin-bottom\n\n:\n\n0.5\n\nem\n\n;\n\n}\n\n  \n\n#### Output\n\n \n\n## Attributes\n\nThis element includes the [global attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes).\n\n`open`\n\nThis Boolean attribute indicates whether the details — that is, the contents of the `<details>` element — are currently visible. The details are shown when this attribute exists, or hidden when this attribute is absent. By default this attribute is absent which means the details are not visible.\n\n**Note:** You have to remove this attribute entirely to make the details hidden. `open=\"false\"` makes the details visible because this attribute is Boolean.\n\n`name`\n\nThis attribute enables multiple `<details>` elements to be connected, with only one open at a time. This allows developers to easily create UI features such as accordions without scripting.\n\nThe `name` attribute specifies a group name — give multiple `<details>` elements the same `name` value to group them. Only one of the grouped `<details>` elements can be open at a time — opening one will cause another to close. If multiple grouped `<details>` elements are given the `open` attribute, only the first one in the source order will be rendered open.\n\n**Note:** `<details>` elements don't have to be adjacent to one another in the source to be part of the same group.\n\n## Usage notes\n\nA `<details>` widget can be in one of two states. The default *closed* state displays only the triangle and the label inside `<summary>` (or a [user agent](https://developer.mozilla.org/en-US/docs/Glossary/User_agent)-defined default string if no `<summary>`).\n\nWhen the user clicks on the widget or focuses it then presses the space bar, it \"twists\" open, revealing its contents. The common use of a triangle which rotates or twists around to represent opening or closing the widget is why these are sometimes called \"twisty\".\n\nYou can programmatically open and close the widget by setting/removing its `open` attribute.\n\n### Styling the `<details>` element\n\nThe `<details>` element can be thought of as a container of two elements: the `<summary>` element, which is visible both when expanded and collapsed; and the [`::details-content`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content) pseudo-element, whose contents are hidden when collapsed.\n\nThe `<summary>` element is automatically given a [`display`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display) value of `list-item`. You can style the marker just like a list marker, using [`list-style-type`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style-type), [`list-style-position`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style-position), [`::marker`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::marker), etc. See also [Changing the summary's icon](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary#changing_the_summarys_icon).\n\nThe [`::details-content`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content) pseudo-element enables you to animate the transition between open and closed. See the [`::details-content` reference page](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content#transition_example) for an example.\n\n### Events\n\nIn addition to the usual events supported by HTML elements, the `<details>` element supports the [`toggle`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/toggle_event) event, which is dispatched to the `<details>` element whenever its state changes between open and closed. It is sent *after* the state is changed, although if the state changes multiple times before the browser can dispatch the event, the events are coalesced so that only one is sent.\n\nYou can use an event listener for the `toggle` event to detect when the widget changes state:\n\njs\n\nCopy \n\n```\ndetails.addEventListener(\"toggle\", (event) => {\n  if (details.open) {\n    /* the element was toggled open */\n  } else {\n    /* the element was toggled closed */\n  }\n});\n```\n\n## Examples\n\n### A basic disclosure example\n\nThis example shows a basic `<details>` element with a `<summary>`.\n\nhtml\n\nCopy \n\nPlay\n\n[&#10;&#10;&#10;&#10;](https://developer.mozilla.org/en-US/play?uuid=678fd962c80df32ac0c3e685092aeb97405568c5\\&state=TZDBasNADER%2FZdA5te%2FGBPoLbY%2B9CK9ib7PSuqvdFFP67yVOQ3oaxLwZGH3TUjXRQGOQyjH58d2A0Zsql%2B34unkVxYt8tlhExaqP%2Fd3cyXUX3BEHY8q6tioFpZlFm8GGvErhej18r%2BzwtsiD1OYVC18EnlVujSqaywa2gBiEU9p2E%2BdoAfmElG1%2BqlIUXnPhWTo8G6KtrSLIJU4CdnxJSrc%2B9lv%2BlIte87nVf2h0FJmyqliQ0O3b%2Buu4sX98hg40udNAdKCPP62LqNBAgcuZfn4B\\&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F)\n\n```\n<details>\n  <summary>System Requirements</summary>\n  <p>\n    Requires a computer running an operating system. The computer must have some\n    memory and ideally some kind of long-term storage. An input device as well\n    as some form of output device is recommended.\n  </p>\n</details>\n```\n\n#### Result\n\nPlay\n\n[&#10;&#10;&#10;&#10;](https://developer.mozilla.org/en-US/play?uuid=678fd962c80df32ac0c3e685092aeb97405568c5\\&state=TZDBasNADER%2FZdA5te%2FGBPoLbY%2B9CK9ib7PSuqvdFFP67yVOQ3oaxLwZGH3TUjXRQGOQyjH58d2A0Zsql%2B34unkVxYt8tlhExaqP%2Fd3cyXUX3BEHY8q6tioFpZlFm8GGvErhej18r%2BzwtsiD1OYVC18EnlVujSqaywa2gBiEU9p2E%2BdoAfmElG1%2BqlIUXnPhWTo8G6KtrSLIJU4CdnxJSrc%2B9lv%2BlIte87nVf2h0FJmyqliQ0O3b%2Buu4sX98hg40udNAdKCPP62LqNBAgcuZfn4B\\&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F)\n\n### Creating an open disclosure box\n\nTo start the `<details>` box in its open state, add the Boolean `open` attribute:\n\nhtml\n\nCopy \n\nPlay\n\n[&#10;&#10;&#10;&#10;](https://developer.mozilla.org/en-US/play?uuid=ec6115c1a4847ed74356a5f56d4964ee77011b4e\\&state=TZDBasNADER%2FReic2ndjDP2FtsdchFext1lp3ZU2wZT%2Be7Gd0J4GMTMPRt84uyTssA%2FsFJNBXliHswL0VkWorMP7as4Cb%2FxVY2Fhdevbp7knl13gGTEgGLMs1blAqapRJyDd0IV8O2xHNvAx819SqjnMdGOwLHwQhSWXFUgDxMCU0rqbcI0aIF8gZZ1enIuAeS40cQOvClGX6hD4FkcGMrhzSgeP7OhfcpGtn6v%2Fi0aDwmMWYQ0cmn1bu43r28d7hrPiCUcz7BBP%2BPlQn1kYOwxUrvjzCw%3D%3D\\&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F)\n\n```\n<details open>\n  <summary>System Requirements</summary>\n  <p>\n    Requires a computer running an operating system. The computer must have some\n    memory and ideally some kind of long-term storage. An input device as well\n    as some form of output device is recommended.\n  </p>\n</details>\n```\n\n#### Result\n\nPlay\n\n[&#10;&#10;&#10;&#10;](https://developer.mozilla.org/en-US/play?uuid=ec6115c1a4847ed74356a5f56d4964ee77011b4e\\&state=TZDBasNADER%2FReic2ndjDP2FtsdchFext1lp3ZU2wZT%2Be7Gd0J4GMTMPRt84uyTssA%2FsFJNBXliHswL0VkWorMP7as4Cb%2FxVY2Fhdevbp7knl13gGTEgGLMs1blAqapRJyDd0IV8O2xHNvAx819SqjnMdGOwLHwQhSWXFUgDxMCU0rqbcI0aIF8gZZ1enIuAeS40cQOvClGX6hD4FkcGMrhzSgeP7OhfcpGtn6v%2Fi0aDwmMWYQ0cmn1bu43r28d7hrPiCUcz7BBP%2BPlQn1kYOwxUrvjzCw%3D%3D\\&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F)\n\n### Multiple named disclosure boxes\n\nWe include several `<details>` boxes, all with the same name so only one can be open at a time:\n\nhtml\n\nCopy \n\nPlay\n\n[&#10;&#10;&#10;&#10;](https://developer.mozilla.org/en-US/play?uuid=5a4af27498d058db67838614f8b89c1e9f425145\\&state=rVLBjhMxDP0VK%2Bdsy4FTVVZCHEAr9kL32IubeGdMEyfYmVYD4t%2FRpK3YC4dKnJ6jPD%2F7PfmXG1tObuO2kRpyMhDM9GHvlH5MrJRJmu3d414AtjbljDo%2FflaMEzYuAt%2Fe0LbrG6Gzawe4UQzev4OgFLmZB5aQpsgyAEJFs6UaFCMBC4yEqY0eBiqDYh1nf1Ea2VrR2QOFIiVzMA8oEc6lRLCx1FUfvF4mb9dXQ0t9h7fdbI3yXb4QQsl1aqSgk0g3JVAqKbblYV1yBS8j%2FWXmyRqMeCKwkumimCkXnbsljoQpzf0TjiwRyiukIsNDI82w5IADreCjAEudGkQ6cSBAgzOldNFDu%2FS%2FFs1Lf5naGyobKIWSM0mk%2BB%2BieyqHu3I7SjknigMtu315ef7q4dNu5%2BEJT7gLyrV5wBDIjA%2BcuM0eznSASroYQgl0vYuqfMIwezAKk3Ziz1AaqfQ7xcQ%2Fe%2BFvCS2IENkSH5cFLkoHLSGUxP9Iw3kXzNzGOe%2B%2BX7GNlMltXEQ9ut9%2FAA%3D%3D\\&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F)\n\n```\n<details name=\"requirements\">\n  <summary>Graduation Requirements</summary>\n  <p>\n    Requires 40 credits, including a passing grade in health, geography,\n    history, economics, and wood shop.\n  </p>\n</details>\n<details name=\"requirements\">\n  <summary>System Requirements</summary>\n  <p>\n    Requires a computer running an operating system. The computer must have some\n    memory and ideally some kind of long-term storage. An input device as well\n    as some form of output device is recommended.\n  </p>\n</details>\n<details name=\"requirements\">\n  <summary>Job Requirements</summary>\n  <p>\n    Requires knowledge of HTML, CSS, JavaScript, accessibility, web performance,\n    privacy, security, and internationalization, as well as a dislike of\n    broccoli.\n  </p>\n</details>\n```\n\n#### Result\n\nPlay\n\n[&#10;&#10;&#10;&#10;](https://developer.mozilla.org/en-US/play?uuid=5a4af27498d058db67838614f8b89c1e9f425145\\&state=rVLBjhMxDP0VK%2Bdsy4FTVVZCHEAr9kL32IubeGdMEyfYmVYD4t%2FRpK3YC4dKnJ6jPD%2F7PfmXG1tObuO2kRpyMhDM9GHvlH5MrJRJmu3d414AtjbljDo%2FflaMEzYuAt%2Fe0LbrG6Gzawe4UQzev4OgFLmZB5aQpsgyAEJFs6UaFCMBC4yEqY0eBiqDYh1nf1Ea2VrR2QOFIiVzMA8oEc6lRLCx1FUfvF4mb9dXQ0t9h7fdbI3yXb4QQsl1aqSgk0g3JVAqKbblYV1yBS8j%2FWXmyRqMeCKwkumimCkXnbsljoQpzf0TjiwRyiukIsNDI82w5IADreCjAEudGkQ6cSBAgzOldNFDu%2FS%2FFs1Lf5naGyobKIWSM0mk%2BB%2BieyqHu3I7SjknigMtu315ef7q4dNu5%2BEJT7gLyrV5wBDIjA%2BcuM0eznSASroYQgl0vYuqfMIwezAKk3Ziz1AaqfQ7xcQ%2Fe%2BFvCS2IENkSH5cFLkoHLSGUxP9Iw3kXzNzGOe%2B%2BX7GNlMltXEQ9ut9%2FAA%3D%3D\\&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F)\n\nTry opening all the disclosure widgets. When you open one, all the others automatically close.\n\n### Customizing the appearance\n\nThis example uses CSS to customize the appearance of the disclosure box.\n\n#### HTML\n\nhtml\n\nCopy \n\nPlay\n\n[&#10;&#10;&#10;&#10;](https://developer.mozilla.org/en-US/play?uuid=07deff558f3e19e47c27d53229d890fc62cb3ca7\\&state=jVHBbtswDP0VQrvGidNtOahBgGEfMGDd0RdFom0tFqWRcuOg6L8PlpO22HqoAEkg%2Bfj4SD6pPodBabV3mI0f5NAQwF7GEAxfDg8XyRjgJ%2F4ZPWNAyrLf3IIFmcoHN4iAARtDGjMy8EjkqQNDEBOyybMhhXINv3p8RYZRMvTmEUFiwIUxYIh8AUMOvEMzDJcShJMnB7GFIVJXZeQAkiObDtfwjcBTGjM4fPQWwQiccRgWPiNLfhs5zPlxzG%2BgXoDRxhCQHLp16W0zN7ffvE5GrZQVUVpdXfA049pIWS81trs0QaN%2BJCR4MCSNWi2BRn03gz%2Byf%2FGIIakE2bf3s%2BPsXe417O7qNN039NxQQ7cqB7iOfKmXjHOeOg13aYJdgb%2Fkb79iKPbR2FPHcSRX2ThE1vDJlbNEIztkDRQJr46pkt64eNbwOU3lfkkTHAdjTwVhR5aZJkVPGfl%2FjWlRt1BXbJwfRUMNNWzrNJXnA8rebS4Y7jxpqD%2Bk9a0uHedV%2FDPAdxRYa23bLslqpX7PS1YrlXsMOO%2Fb8Ek9%2FwU%3D\\&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F)\n\n```\n<details>\n  <summary>System Requirements</summary>\n  <p>\n    Requires a computer running an operating system. The computer must have some\n    memory and ideally some kind of long-term storage. An input device as well\n    as some form of output device is recommended.\n  </p>\n</details>\n```\n\n#### CSS\n\ncss\n\nCopy \n\nPlay\n\n[&#10;&#10;&#10;&#10;](https://developer.mozilla.org/en-US/play?uuid=07deff558f3e19e47c27d53229d890fc62cb3ca7\\&state=jVHBbtswDP0VQrvGidNtOahBgGEfMGDd0RdFom0tFqWRcuOg6L8PlpO22HqoAEkg%2Bfj4SD6pPodBabV3mI0f5NAQwF7GEAxfDg8XyRjgJ%2F4ZPWNAyrLf3IIFmcoHN4iAARtDGjMy8EjkqQNDEBOyybMhhXINv3p8RYZRMvTmEUFiwIUxYIh8AUMOvEMzDJcShJMnB7GFIVJXZeQAkiObDtfwjcBTGjM4fPQWwQiccRgWPiNLfhs5zPlxzG%2BgXoDRxhCQHLp16W0zN7ffvE5GrZQVUVpdXfA049pIWS81trs0QaN%2BJCR4MCSNWi2BRn03gz%2Byf%2FGIIakE2bf3s%2BPsXe417O7qNN039NxQQ7cqB7iOfKmXjHOeOg13aYJdgb%2Fkb79iKPbR2FPHcSRX2ThE1vDJlbNEIztkDRQJr46pkt64eNbwOU3lfkkTHAdjTwVhR5aZJkVPGfl%2FjWlRt1BXbJwfRUMNNWzrNJXnA8rebS4Y7jxpqD%2Bk9a0uHedV%2FDPAdxRYa23bLslqpX7PS1YrlXsMOO%2Fb8Ek9%2FwU%3D\\&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F)\n\n```\ndetails {\n  font:\n    16px \"Open Sans\",\n    \"Calibri\",\n    sans-serif;\n  width: 620px;\n}\n\ndetails > summary {\n  padding: 2px 6px;\n  width: 15em;\n  background-color: #dddddd;\n  border: none;\n  box-shadow: 3px 3px 4px black;\n  cursor: pointer;\n}\n\ndetails > p {\n  border-radius: 0 0 10px 10px;\n  background-color: #dddddd;\n  padding: 2px 6px;\n  margin: 0;\n  box-shadow: 3px 3px 4px black;\n}\n\ndetails:open > summary {\n  background-color: #ccccff;\n}\n```\n\nThis CSS creates a look similar to a tabbed interface, where clicking the tab opens it to reveal its contents.\n\n**Note:** In browsers that don't support the [`:open`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:open) pseudo-class, you can use the attribute selector `details[open]` to style the `<details>` element when it is in the open state.\n\n#### Result\n\nPlay\n\n[&#10;&#10;&#10;&#10;](https://developer.mozilla.org/en-US/play?uuid=07deff558f3e19e47c27d53229d890fc62cb3ca7\\&state=jVHBbtswDP0VQrvGidNtOahBgGEfMGDd0RdFom0tFqWRcuOg6L8PlpO22HqoAEkg%2Bfj4SD6pPodBabV3mI0f5NAQwF7GEAxfDg8XyRjgJ%2F4ZPWNAyrLf3IIFmcoHN4iAARtDGjMy8EjkqQNDEBOyybMhhXINv3p8RYZRMvTmEUFiwIUxYIh8AUMOvEMzDJcShJMnB7GFIVJXZeQAkiObDtfwjcBTGjM4fPQWwQiccRgWPiNLfhs5zPlxzG%2BgXoDRxhCQHLp16W0zN7ffvE5GrZQVUVpdXfA049pIWS81trs0QaN%2BJCR4MCSNWi2BRn03gz%2Byf%2FGIIakE2bf3s%2BPsXe417O7qNN039NxQQ7cqB7iOfKmXjHOeOg13aYJdgb%2Fkb79iKPbR2FPHcSRX2ThE1vDJlbNEIztkDRQJr46pkt64eNbwOU3lfkkTHAdjTwVhR5aZJkVPGfl%2FjWlRt1BXbJwfRUMNNWzrNJXnA8rebS4Y7jxpqD%2Bk9a0uHedV%2FDPAdxRYa23bLslqpX7PS1YrlXsMOO%2Fb8Ek9%2FwU%3D\\&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F)\n\nSee the [`<summary>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary) page for an [example of customizing the disclosure widget](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary#changing_the_summarys_icon).\n\n## Technical summary\n\n| [Content categories](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories)                                                                                                                             |\n| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| One [`<summary>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary) element followed by [flow content](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories#flow_content). |\n| None, both the starting and ending tag are mandatory.                                                                                                                                                                         |\n| Any element that accepts [flow content](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories#flow_content).                                                                                            |\n| [`group`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/group_role)                                                                                                                         |\n| No `role` permitted                                                                                                                                                                                                           |\n| [`HTMLDetailsElement`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDetailsElement)                                                                                                                                   |\n\n## Specifications\n\n| Specification                                                                                                             |\n| ------------------------------------------------------------------------------------------------------------------------- |\n| [HTML  &#10;\\# the-details-element](https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element) |\n\n## Browser compatibility\n\n[ Report problems with this compatibility data](https://github.com/mdn/browser-compat-data/issues/new?mdn-url=https%3A%2F%2Fdeveloper.mozilla.org%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails\\&metadata=%3C%21--+Do+not+make+changes+below+this+line+--%3E%0A%3Cdetails%3E%0A%3Csummary%3EMDN+page+report+details%3C%2Fsummary%3E%0A%0A*+Query%3A+%60html.elements.details%60%0A*+Report+started%3A+2026-12-15T00%3A58%3A29.307Z%0A%0A%3C%2Fdetails%3E\\&title=html.elements.details+-+%3CSUMMARIZE+THE+PROBLEM%3E\\&template=data-problem.yml) • [ View data on GitHub ](https://github.com/mdn/browser-compat-data/tree/main/html/elements/details.json) \n\nSettings \n\nSelect the browsers to show in compatibility tables. Your selection is saved in this browser. \n\n### Desktop\n\n### Mobile\n\n### Server\n\n### XR\n\n### Legend\n\nBrowser not available for current feature. No support data available.\n\nRestore defaults \n\nCancel \n\nSave \n\n| desktop | mobile |   |   |   |   |   |   |   |   |   |   |\n| ------- | ------ | - | - | - | - | - | - | - | - | - | - |\n|         |        |   |   |   |   |   |   |   |   |   |   |\n|         |        |   |   |   |   |   |   |   |   |   |   |\n|         |        |   |   |   |   |   |   |   |   |   |   |\n|         |        |   |   |   |   |   |   |   |   |   |   |\n\n### Legend\n\nTip: you can click/tap on a cell for more information. \n\n \n\nFull support\n\n \n\nFull support\n\n \n\nPartial support\n\n \n\nPartial support\n\nSee implementation notes.\n\nHas more compatibility info. \n\n## See also\n\n- [`<summary>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary)\n- [`::details-content`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content)\n\n## Help improve MDN\n\nWas this page helpful to you? \n\nYes \n\nNo [Learn how to contribute](https://developer.mozilla.org/en-US/docs/MDN/Community/Getting_started)\n\nThis page was last modified on Nov 12, 2026 by [MDN contributors](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details/contributors.txt). \n\n[View this page on GitHub](https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/details/index.md?plain=1) • [Report a problem with this content](https://github.com/mdn/content/issues/new?template=page-report.yml\\&mdn-url=https%3A%2F%2Fdeveloper.mozilla.org%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails\\&metadata=%3C%21--+Do+not+make+changes+below+this+line+--%3E%0A%3Cdetails%3E%0A%3Csummary%3EPage+report+details%3C%2Fsummary%3E%0A%0A*+Folder%3A+%60en-us%2Fweb%2Fhtml%2Freference%2Felements%2Fdetails%60%0A*+MDN+URL%3A+https%3A%2F%2Fdeveloper.mozilla.org%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%0A*+GitHub+URL%3A+https%3A%2F%2Fgithub.com%2Fmdn%2Fcontent%2Fblob%2Fmain%2Ffiles%2Fen-us%2Fweb%2Fhtml%2Freference%2Felements%2Fdetails%2Findex.md%0A*+Last+commit%3A+https%3A%2F%2Fgithub.com%2Fmdn%2Fcontent%2Fcommit%2F7484d45816002fbf082a59c5d95c38a1eb2b2e4b%0A*+Document+last+modified%3A+2026-11-12T05%3A38%3A54.000Z%0A%0A%3C%2Fdetails%3E) \n\nFilter sidebar\n\n1.  [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML)\n2.  [Guides](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides)\n\n    1.  [Cheatsheet](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Cheatsheet)\n    2.  [Comments](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Comments)\n    3.  [Constraint validation](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation)\n    4.  [Content categories](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories)\n    5.  [Date and time formats](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Date_and_time_formats)\n    6.  [Microdata](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Microdata)\n    7.  [Microformats](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Microformats)\n    8.  [Permission elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Permission_elements)\n    9.  [Quirks and standards modes](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Quirks_mode_and_standards_mode)\n    10. [Responsive images](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images)\n\n3.  [How to](https://developer.mozilla.org/en-US/docs/Web/HTML/How_to)\n4.  [Define terms with HTML](https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/Define_terms_with_HTML)\n5.  [Use data attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/Use_data_attributes)\n6.  [Use cross-origin images](https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/CORS_enabled_image)\n7.  [Add a hitmap on top of an image](https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/Add_a_hit_map_on_top_of_an_image)\n8.  [Author fast-loading HTML pages](https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/Author_fast-loading_HTML_pages)\n9.  [Add JavaScript](https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/Add_JavaScript_to_your_web_page)\n10. [Reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference)\n11. [Elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements)\n\n    1.   [`<a>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a)\n    2.   [`<abbr>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/abbr)\n    3.   [`<acronym>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/acronym)\n    4.   [`<address>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/address)\n    5.   [`<area>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/area)\n    6.   [`<article>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article)\n    7.   [`<aside>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/aside)\n    8.   [`<audio>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/audio)\n    9.   [`<b>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/b)\n    10.  [`<base>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/base)\n    11.  [`<bdi>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/bdi)\n    12.  [`<bdo>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/bdo)\n    13.  [`<big>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/big)\n    14.  [`<blockquote>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/blockquote)\n    15.  [`<body>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/body)\n    16.  [`<br>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/br)\n    17.  [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button)\n    18.  [`<canvas>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/canvas)\n    19.  [`<caption>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/caption)\n    20.  [`<center>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/center)\n    21.  [`<cite>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/cite)\n    22.  [`<code>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/code)\n    23.  [`<col>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/col)\n    24.  [`<colgroup>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/colgroup)\n    25.  [`<data>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/data)\n    26.  [`<datalist>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/datalist)\n    27.  [`<dd>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dd)\n    28.  [`<del>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/del)\n    29.  *[`<details>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details)*\n\n    30.  [`<dfn>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dfn)\n    31.  [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog)\n    32.  [`<dir>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dir)\n    33.  [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div)\n    34.  [`<dl>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dl)\n    35.  [`<dt>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dt)\n    36.  [`<em>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/em)\n    37.  [`<embed>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/embed)\n    38.  [`<fencedframe>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/fencedframe)\n    39.  [`<fieldset>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/fieldset)\n    40.  [`<figcaption>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/figcaption)\n    41.  [`<figure>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/figure)\n    42.  [`<font>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/font)\n    43.  [`<footer>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/footer)\n    44.  [`<form>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form)\n    45.  [`<frame>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/frame)\n    46.  [`<frameset>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/frameset)\n    47.  [`<geolocation>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/geolocation)\n    48.  [`<h1>–<h6>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements)\n    49.  [`<head>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/head)\n    50.  [`<header>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/header)\n    51.  [`<hgroup>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/hgroup)\n    52.  [`<hr>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/hr)\n    53.  [`<html>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/html)\n    54.  [`<i>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/i)\n    55.  [`<iframe>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe)\n    56.  [`<img>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img)\n    57.  [`<input>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input)\n    58.  [`<ins>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ins)\n    59.  [`<install>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/install)\n    60.  [`<kbd>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/kbd)\n    61.  [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label)\n    62.  [`<legend>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/legend)\n    63.  [`<li>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/li)\n    64.  [`<link>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/link)\n    65.  [`<main>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/main)\n    66.  [`<map>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/map)\n    67.  [`<mark>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/mark)\n    68.  [`<marquee>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/marquee)\n    69.  [`<menu>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/menu)\n    70.  [`<meta>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta)\n    71.  [`<meter>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meter)\n    72.  [`<nav>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav)\n    73.  [`<nobr>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nobr)\n    74.  [`<noembed>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/noembed)\n    75.  [`<noframes>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/noframes)\n    76.  [`<noscript>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/noscript)\n    77.  [`<object>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/object)\n    78.  [`<ol>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ol)\n    79.  [`<optgroup>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/optgroup)\n    80.  [`<option>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/option)\n    81.  [`<output>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/output)\n    82.  [`<p>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/p)\n    83.  [`<param>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/param)\n    84.  [`<picture>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture)\n    85.  [`<plaintext>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/plaintext)\n    86.  [`<pre>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/pre)\n    87.  [`<progress>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress)\n    88.  [`<q>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/q)\n    89.  [`<rb>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/rb)\n    90.  [`<rp>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/rp)\n    91.  [`<rt>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/rt)\n    92.  [`<rtc>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/rtc)\n    93.  [`<ruby>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ruby)\n    94.  [`<s>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/s)\n    95.  [`<samp>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/samp)\n    96.  [`<script>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script)\n    97.  [`<search>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/search)\n    98.  [`<section>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/section)\n    99.  [`<select>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select)\n    100. [`<selectedcontent>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/selectedcontent)\n    101. [`<slot>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/slot)\n    102. [`<small>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/small)\n    103. [`<source>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/source)\n    104. [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span)\n    105. [`<strike>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/strike)\n    106. [`<strong>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/strong)\n    107. [`<style>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/style)\n    108. [`<sub>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/sub)\n    109. [`<summary>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary)\n    110. [`<sup>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/sup)\n    111. [`<table>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table)\n    112. [`<tbody>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/tbody)\n    113. [`<td>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/td)\n    114. [`<template>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template)\n    115. [`<textarea>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/textarea)\n    116. [`<tfoot>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/tfoot)\n    117. [`<th>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/th)\n    118. [`<thead>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/thead)\n    119. [`<time>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/time)\n    120. [`<title>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/title)\n    121. [`<tr>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/tr)\n    122. [`<track>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track)\n    123. [`<tt>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/tt)\n    124. [`<u>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/u)\n    125. [`<ul>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ul)\n    126. [`<var>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/var)\n    127. [`<video>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video)\n    128. [`<wbr>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/wbr)\n    129. [`<xmp>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/xmp)\n\n12. [Attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes)\n\n    1.  [`accept`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/accept)\n    2.  [`autocomplete`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete)\n    3.  [`capture`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/capture)\n    4.  [`content`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/content)\n    5.  [`crossorigin`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/crossorigin)\n    6.  [`dirname`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/dirname)\n    7.  [`disabled`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/disabled)\n    8.  [`elementtiming`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/elementtiming)\n    9.  [`fetchpriority`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/fetchpriority)\n    10. [`for`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/for)\n    11. [`form`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/form)\n    12. [`integrity`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/integrity)\n    13. [`max`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/max)\n    14. [`maxlength`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/maxlength)\n    15. [`min`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/min)\n    16. [`minlength`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/minlength)\n    17. [`multiple`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/multiple)\n    18. [`pattern`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/pattern)\n    19. [`placeholder`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/placeholder)\n    20. [`readonly`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/readonly)\n    21. [`rel`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel)\n    22. [`required`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/required)\n    23. [`size`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/size)\n    24. [`step`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/step)\n\n13. [Global attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes)\n\n    1.  [`accesskey`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/accesskey)\n    2.  [`anchor`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/anchor)\n    3.  [`autocapitalize`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/autocapitalize)\n    4.  [`autocorrect`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/autocorrect)\n    5.  [`autofocus`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/autofocus)\n    6.  [`class`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/class)\n    7.  [`containertiming`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/containertiming)\n    8.  [`containertimingignore`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/containertimingignore)\n    9.  [`contenteditable`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/contenteditable)\n    10. [`data-*`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/data-*)\n    11. [`dir`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir)\n    12. [`draggable`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/draggable)\n    13. [`enterkeyhint`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/enterkeyhint)\n    14. [`exportparts`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/exportparts)\n    15. [`headingoffset`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/headingoffset)\n    16. [`headingreset`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/headingreset)\n    17. [`hidden`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden)\n    18. [`id`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/id)\n    19. [`inert`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert)\n    20. [`inputmode`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode)\n    21. [`is`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/is)\n    22. [`itemid`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/itemid)\n    23. [`itemprop`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/itemprop)\n    24. [`itemref`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/itemref)\n    25. [`itemscope`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/itemscope)\n    26. [`itemtype`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/itemtype)\n    27. [`lang`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang)\n    28. [`nonce`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce)\n    29. [`part`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/part)\n    30. [`popover`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover)\n    31. [`slot`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/slot)\n    32. [`spellcheck`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/spellcheck)\n    33. [`style`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/style)\n    34. [`tabindex`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex)\n    35. [`title`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/title)\n    36. [`translate`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/translate)\n    37. [`virtualkeyboardpolicy`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/virtualkeyboardpolicy)\n    38. [`writingsuggestions`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/writingsuggestions)\n\n14. Attributes by element\n\n    1. `<input type>`\n\n       1.  [`<input type=\"button\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/button)\n       2.  [`<input type=\"checkbox\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/checkbox)\n       3.  [`<input type=\"color\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/color)\n       4.  [`<input type=\"date\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/date)\n       5.  [`<input type=\"datetime-local\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/datetime-local)\n       6.  [`<input type=\"email\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/email)\n       7.  [`<input type=\"file\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file)\n       8.  [`<input type=\"hidden\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/hidden)\n       9.  [`<input type=\"image\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/image)\n       10. [`<input type=\"month\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/month)\n       11. [`<input type=\"number\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number)\n       12. [`<input type=\"password\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/password)\n       13. [`<input type=\"radio\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio)\n       14. [`<input type=\"range\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range)\n       15. [`<input type=\"reset\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/reset)\n       16. [`<input type=\"search\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/search)\n       17. [`<input type=\"submit\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/submit)\n       18. [`<input type=\"tel\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/tel)\n       19. [`<input type=\"text\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/text)\n       20. [`<input type=\"time\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/time)\n       21. [`<input type=\"url\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/url)\n       22. [`<input type=\"week\">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/week)\n\n    2. [`<script type>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type)\n\n       1. [`importmap`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap)\n       2. [`speculationrules`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/speculationrules)\n\n    3. [\\<meta name>](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name)\n\n       1. [`color-scheme`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/color-scheme)\n       2. [`referrer`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/referrer)\n       3. [`responsive-embedded-sizing`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/responsive-embedded-sizing)\n       4. [`robots`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/robots)\n       5. [`text-scale`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/text-scale)\n       6. [`theme-color`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/theme-color)\n       7. [`viewport`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport)\n\n    4. [\\<meta http-equiv>](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/http-equiv)\n\n15. Attribute values\n\n    1. `<link rel>` keywords\n\n       1.  [`alternate stylesheet`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/alternate_stylesheet)\n       2.  [`compression-dictionary`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/compression-dictionary)\n       3.  [`dns-prefetch`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/dns-prefetch)\n       4.  [`manifest`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/manifest)\n       5.  [`me`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/me)\n       6.  [`modulepreload`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/modulepreload)\n       7.  [`noopener`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/noopener)\n       8.  [`noreferrer`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/noreferrer)\n       9.  [`preconnect`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preconnect)\n       10. [`prefetch`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/prefetch)\n       11. [`preload`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload)\n       12. [`prerender`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/prerender)\n\n[ ![Descope](https://developer.mozilla.org/pimg/aHR0cHM6Ly9zdGF0aWM0LmJ1eXNlbGxhZHMubmV0L3V1LzIvMTgyODA3LzE3OTU0NzMyNjktRGVzY29wZV9NRE5fQm90dG9tX0Jhbm5lcl9SdW5fb2ZfU2l0ZV8xNDU2XzE4MF8ucG5n.uZ32snZrDOjXK9pste4IIjplw%2FxBs06BA8bwpQnHD%2FU%3D) ](https://developer.mozilla.org/pong/click?code=aHR0cHM6Ly9zcnYuYnV5c2VsbGFkcy5jb20vYWRzL2NsaWNrL3gvR1RORDQyNzdDQTdENTUzV0NBU0xZS1FVRjZTSUUyN0lDQTdJVFozSkNBQUlFSzNZQ1dCSTUyUUtDQUJJNUszSkNWWUlWS1FXQ1Q3SUtLSk5DVFlJRTIzS0M2U0lMMjdMRjY3REVLM0VISk5DTFNJWg%3D%3D.0tDpQhWbU4XL9NvCh8JNpLoiBA0gfeFLMSS6Cx44lHw%3D\\&version=2)\n\n[Ad](https://developer.mozilla.org/en-US/advertising)\n\n[](https://developer.mozilla.org/)\n\nYour blueprint for a better internet. \n\n- [](https://github.com/mdn/)\n- [](https://bsky.app/profile/developer.mozilla.org)\n- [](https://x.com/mozdevnet)\n- [](https://mastodon.social/@mdn)\n- [](https://developer.mozilla.org/en-US/blog/rss.xml)\n\nMDN\n\n- [ About ](https://developer.mozilla.org/en-US/about)\n- [ Blog ](https://developer.mozilla.org/en-US/blog/)\n- [ Mozilla careers ](https://www.mozilla.org/en-US/careers/listings/)\n- [ Advertise with us ](https://developer.mozilla.org/en-US/advertising)\n- [ MDN Plus ](https://developer.mozilla.org/en-US/plus)\n- [ Product help ](https://support.mozilla.org/products/mdn-plus)\n\nContribute\n\n- [\n\n… the page continues; this is the first 60,000 characters."
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 624,
+        "ms": 15667,
+        "error": false,
+        "view": true,
+        "text": "session_id: OigI7RrL3hirIcVh\nurl: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#examples\ntitle: <details> HTML details disclosure element - HTML | MDN\n\n[183] link \"MDN\"\n  image \"MDN\"\n[205] button \"HTML\"\n[250] button \"CSS\"\n[301] button \"JavaScript\"\n[341] button \"Web APIs\"\n[384] button \"All\"\n[427] button \"Learn\"\n[470] button \"Tools\"\n[500] button \"About\"\n[37] link \"Blog\"\n[519] button \"Search the site\"\n[525] link \"Log in\"\n[562] link \"Web\"\n[566] link \"HTML\"\n[570] link \"Reference\"\n[574] link \"Elements\"\n[578] link \"<details>\"\n[589] button \"Switch color theme\"\n[606] button \"English (US)\"\n  heading \"In this article\"\n[696] link \"Try it\"\n[698] link \"Attributes\"\n[700] link \"Usage notes\"\n[702] link \"Examples\"\n[704] link \"Technical summary\"\n[706] link \"Specifications\"\n[708] link \"Browser compatibility\"\n[710] link \"See also\"\n[714] link \"Otari Control Your LLM Infrastructure Meet Otari, the open source LLM Control Pl…\"\n  image \"Otari\"\n[721] link \"AD\"\n[723] link \"Don't want to see ads?\"\n  text \"/* the element was toggled closed */\"\n[1087] link \"Examples\"\n[1090] link \"A basic disclosure example\"\n  text \"This example shows a basic element with a <summary>\"\n[1100] button \"Copy\"\n[1104] link \"Play\"\n  text \"details summary System Requirements p Requires a computer running an operating system. The computer must have some mem…\"\n  heading \"Result\"\n[1138] link \"Play\"\n  text \"Filter sidebar\"\n[40] textbox \"Filter sidebar\"\n[2468] link \"<cite>\"\n[2471] link \"<code>\"\n[2474] link \"<col>\"\n[2477] link \"<colgroup>\"\n[2480] link \"<data>\"\n[2483] link \"<datalist>\"\n[2486] link \"<dd>\"\n[2489] link \"<del>\"\n[2493] link \"<details>\"\n[2496] link \"<dfn>\"\n[2499] link \"<dialog>\"\n[2502] link \"<dir> Deprecated\"\n  image \"Deprecated\"\n[2506] link \"<div>\"\n[2509] link \"<dl>\"\n[2512] link \"<dt>\"\n[2515] link \"<em>\"\n[2518] link \"<embed>\"\n[2521] link \"<fencedframe> Deprecated, pending removal\"\n  image \"Deprecated, pending removal\"\n[2525] link \"<fieldset>\"\n[2528] link \"<figcaption>\"\n[2531] link \"<figure>\""
+      },
+      {
+        "step": 5,
+        "tool": "click",
+        "tokens": 61,
+        "ms": 478,
+        "error": false,
+        "view": true,
+        "text": "session_id: OigI7RrL3hirIcVh\nurl: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#examples\ntitle: <details> HTML details disclosure element - HTML | MDN\n\n[39] combobox \"Search\" focused"
+      },
+      {
+        "step": 6,
+        "tool": "type",
+        "tokens": 705,
+        "ms": 1184,
+        "error": false,
+        "view": true,
+        "text": "session_id: OigI7RrL3hirIcVh\nurl: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary\ntitle: <summary> HTML disclosure summary element - HTML | MDN\n\n[4899] link \"MDN\"\n  image \"MDN\"\n[4921] button \"HTML\"\n[4966] button \"CSS\"\n[5017] button \"JavaScript\"\n[5057] button \"Web APIs\"\n[5100] button \"All\"\n[5143] button \"Learn\"\n[5186] button \"Tools\"\n[5216] button \"About\"\n[5232] link \"Blog\"\n[5236] button \"Search the site\"\n[5242] link \"Log in\"\n[5279] link \"Web\"\n[5283] link \"HTML\"\n[5287] link \"Reference\"\n[5291] link \"Elements\"\n[5295] link \"<summary>\"\n[5306] button \"Switch color theme\"\n[5323] button \"English (US)\"\n  heading \"<summary> HTML disclosure summary element\"\n  image \"Baseline Check\"\n  text \"Baseline WIDELY AVAILABLE\"\n  image \"Chrome check\"\n  image \"Edge check\"\n  image \"Firefox check\"\n  image \"Safari check\"\n  text \"The\"\n[5394] link \"HTML\"\n  text \"element specifies a summary, caption, or legend for a\"\n[5395] link \"<details>\"\n  text \"element's disclosure box. Clicking the element toggles the state of the parent element open and closed.\"\n  heading \"In this article\"\n[5404] link \"Try it\"\n[5406] link \"Attributes\"\n[5408] link \"Usage notes\"\n[5410] link \"Examples\"\n[5412] link \"Technical summary\"\n[5414] link \"Specifications\"\n[5416] link \"Browser compatibility\"\n[5418] link \"See also\"\n[5423] link \"Try it\"\n  heading \"HTML Demo: <summary>\"\n[5431] button \"Reset\"\n[5438] tab \"HTML\" selected\n[5476] tab \"CSS\"\n[5458] textbox \"\" value=\"<details> <summary> I have keys but no doors. I have space but no room. You can …\"\n  heading \"OUTPUT\"\n  text \"Filter sidebar\"\n[4766] textbox \"Filter sidebar\"\n[7180] link \"<select>\"\n[7183] link \"<selectedcontent>\"\n[7186] link \"<slot>\"\n[7189] link \"<small>\"\n[7192] link \"<source>\"\n[7195] link \"<span>\"\n[7198] link \"<strike> Deprecated\"\n  image \"Deprecated\"\n[7202] link \"<strong>\"\n[7205] link \"<style>\"\n[7208] link \"<sub>\"\n[7212] link \"<summary>\"\n[7215] link \"<sup>\"\n[7218] link \"<table>\"\n[7221] link \"<tbody>\"\n[7224] link \"<td>\"\n[7227] link \"<template>\"\n[7230] link \"<textarea>\"\n[7233] link \"<tfoot>\"\n[7236] link \"<th>\"\n[7239] link \"<thead>\"\n[7242] link \"<time>\"\n  frame \"embedded frame\"\n  text \"I have keys but no doors. I have space but no room. You can enter but can't leav…\""
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 797,
+        "ms": 1132,
+        "error": false,
+        "view": true,
+        "text": "session_id: OigI7RrL3hirIcVh\nurl: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary\ntitle: <summary> HTML disclosure summary element - HTML | MDN\n\n  image \"MongoDB Atlas\"\n  text \"Atlas handles sharding and failover so you can ship AI apps faster on any cloud. Start Building Free\"\n[9125] link \"AD\"\n[9127] link \"Don't want to see ads?\"\n[9131] link \"MDN\"\n  image \"MDN\"\n[9153] button \"HTML\"\n[9198] button \"CSS\"\n[9249] button \"JavaScript\"\n[9289] button \"Web APIs\"\n[9332] button \"All\"\n[9375] button \"Learn\"\n[9418] button \"Tools\"\n[9448] button \"About\"\n[9464] link \"Blog\"\n[9468] button \"Search the site\"\n[9474] link \"Log in\"\n[9511] link \"Web\"\n[9515] link \"HTML\"\n[9519] link \"Reference\"\n[9523] link \"Elements\"\n[9527] link \"<summary>\"\n[9538] button \"Switch color theme\"\n[9555] button \"English (US)\"\n  heading \"<summary> HTML disclosure summary element\"\n  image \"Baseline Check\"\n  text \"Baseline WIDELY AVAILABLE\"\n  image \"Chrome check\"\n  image \"Edge check\"\n  image \"Firefox check\"\n  image \"Safari check\"\n  text \"The\"\n[9626] link \"HTML\"\n  text \"element specifies a summary, caption, or legend for a\"\n[9627] link \"<details>\"\n  text \"element's disclosure box. Clicking the element toggles the state of the parent element open and closed.\"\n  heading \"In this article\"\n[9636] link \"Try it\"\n[9638] link \"Attributes\"\n[9640] link \"Usage notes\"\n[9642] link \"Examples\"\n[9644] link \"Technical summary\"\n[9646] link \"Specifications\"\n[9648] link \"Browser compatibility\"\n[9650] link \"See also\"\n[9654] link \"Otari Control Your LLM Infrastructure Meet Otari, the open source LLM Control Pl…\"\n  image \"Otari\"\n[9661] link \"AD\"\n[9667] link \"Try it\"\n  heading \"HTML Demo: <summary>\"\n[9675] button \"Reset\"\n[9682] tab \"HTML\" selected\n[9720] tab \"CSS\"\n[9702] textbox \"\" value=\"<details> <summary> I have keys but no doors. I have space but no room. You can …\"\n  heading \"OUTPUT\"\n  text \"Filter sidebar\"\n[8994] textbox \"Filter sidebar\"\n[11423] link \"<select>\"\n[11426] link \"<selectedcontent>\"\n[11429] link \"<slot>\"\n[11432] link \"<small>\"\n[11435] link \"<source>\"\n[11438] link \"<span>\"\n[11441] link \"<strike> Deprecated\"\n  image \"Deprecated\"\n[11445] link \"<strong>\"\n[11448] link \"<style>\"\n[11451] link \"<sub>\"\n[11455] link \"<summary>\"\n[11458] link \"<sup>\"\n[11461] link \"<table>\"\n[11464] link \"<tbody>\"\n[11467] link \"<td>\"\n[11470] link \"<template>\"\n[11473] link \"<textarea>\"\n[11476] link \"<tfoot>\"\n[11479] link \"<th>\"\n[11482] link \"<thead>\"\n[11485] link \"<time>\"\n  frame \"embedded frame\"\n  text \"I have keys but no doors. I have space but no room. You can enter but can't leav…\""
+      }
+    ]
+  }
+}

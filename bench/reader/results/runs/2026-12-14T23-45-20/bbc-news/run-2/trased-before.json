@@ -1,0 +1,458 @@
+{
+  "coverage": {
+    "firstLook": 750,
+    "served": [
+      {
+        "url": "https://www.bbc.co.uk/news",
+        "title": "Home - BBC News"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Some UK defence capabilities will soon be at lowest point, military chief warns",
+        "found": true
+      },
+      {
+        "fact": "Billionaire Warren Buffett leaves millions for longtime employees",
+        "found": false
+      },
+      {
+        "fact": "More to explore",
+        "found": false
+      },
+      {
+        "fact": "Tech Decoded newsletter",
+        "found": false
+      },
+      {
+        "fact": "Israel's new cabinet approves inquiry into 7 October 2023 attack",
+        "found": false
+      },
+      {
+        "fact": "BBC News app",
+        "found": false
+      },
+      {
+        "fact": "Panorama: High Street Heroes",
+        "found": false
+      },
+      {
+        "fact": "Actor Daisy May Cooper shares her Desert Island Discs",
+        "found": false
+      },
+      {
+        "fact": "Heart and Soul: The man who climbed Everest without legs",
+        "found": false
+      },
+      {
+        "fact": "De Zerbi's January dilemma as Tottenham striker problems laid bare",
+        "found": false
+      },
+      {
+        "fact": "'We've lived the same stories,' Gisèle Pelicot tells",
+        "found": true
+      },
+      {
+        "fact": "Putin tells G20 Ukraine war is not an",
+        "found": true
+      },
+      {
+        "fact": "Two men guilty of killing teenage girl in",
+        "found": true
+      },
+      {
+        "fact": "Equality body says it will not take action",
+        "found": false
+      },
+      {
+        "fact": "Russia confirms Christmas and New Year ceasefires in",
+        "found": false
+      },
+      {
+        "fact": "'Getting Cher is better than Elvis,' organisers say,",
+        "found": false
+      },
+      {
+        "fact": "Will the Nvidia scandal help rival chip makers?",
+        "found": false
+      },
+      {
+        "fact": "The Papers: 'Burnham challenges Putin' and 'New war",
+        "found": false
+      },
+      {
+        "fact": "Follow the world’s top tech stories and trends.",
+        "found": false
+      },
+      {
+        "fact": "Israel's new cabinet approves inquiry into 7 October",
+        "found": false
+      },
+      {
+        "fact": "Ukrainian man jailed for Islamophobic attacks on east",
+        "found": false
+      },
+      {
+        "fact": "'Burnham challenges Putin' and 'New war plan'",
+        "found": false
+      },
+      {
+        "fact": "Deadly Drinks: Who Killed Greta & Arno?",
+        "found": false
+      },
+      {
+        "fact": "Andy Burnham: My plan for 'taking back control'",
+        "found": false
+      },
+      {
+        "fact": "First look: It's beginning to look a lot",
+        "found": false
+      },
+      {
+        "fact": "A Richard Curtis rom-com played out in the",
+        "found": false
+      },
+      {
+        "fact": "An injured police captain, a sunken village and",
+        "found": false
+      },
+      {
+        "fact": "What's the story behind Britain's love of pantomime?",
+        "found": false
+      },
+      {
+        "fact": "De Zerbi's January dilemma as Tottenham striker problems",
+        "found": false
+      },
+      {
+        "fact": "Lack of response to Tarling death unbearable, says",
+        "found": false
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "'We've lived the same stories,' Gisèle"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Putin tells G20 Ukraine war is"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Health"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "West Yorkshire"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Politics"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Europe"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Next, 2 to 7 of 18"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "1:42 Joanne Young: 'I saw no"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "1:13 How has Russia responded to"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "0:43 Temperatures could hit 17C in"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "0:24 House lifts off with 609"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Sign in"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "'I got a £25 dessert for"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Northern Ireland"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "What a £100m rocket part gathering"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Watch: Eamonn Holmes funeral takes place"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Scores killed as earthquake strikes mountainous"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Israel's new cabinet approves inquiry into"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Teenager pleads not guilty to murder"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Download now"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Joanne Young On Why She 'Didn't"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Andy Burnham: My plan for 'taking"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "First look: It's beginning to look"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "The godfather of all panel shows"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Sport"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "De Zerbi's January dilemma as Tottenham"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Fury does not need to fight"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "5"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Instagram"
+        },
+        "found": false
+      }
+    ],
+    "tokens": 750,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 750,
+        "ms": 2192,
+        "error": false,
+        "view": true,
+        "text": "session_id: 1U75FsC1qVeeob7c\nurl: https://www.bbc.co.uk/news\ntitle: Home - BBC News\nnote: A cookie banner was accepted for you (\"Accept additional cookies\").\n\n[294] link \"BBC Homepage\"\n[302] link \"Skip to content\"\n[304] link \"Accessibility Help\"\n[309] link \"Sign in\"\n[318] link \"Home\"\n[320] link \"News\"\n[328] link \"Sport\"\n[336] link \"Weather\"\n[344] link \"iPlayer\"\n[353] link \"Sounds\"\n[361] link \"Bitesize\"\n[375] button \"More menu\"\n[389] link \"Search BBC\"\n[467] link \"BBC News\"\n[484] link \"Home\"\n[487] link \"UK\"\n[490] link \"World\"\n[492] link \"Business\"\n[494] link \"Culture\"\n[496] link \"Politics\"\n[498] link \"Health\"\n[500] link \"Tech\"\n[502] link \"InDepth\"\n[504] link \"BBC Verify\"\n[506] link \"Climate\"\n[509] button \"More\"\n[538] link \"England\"\n[541] link \"N. Ireland\"\n[543] link \"Scotland\"\n[545] link \"Alba\"\n[547] link \"Wales\"\n[549] link \"Cymru\"\n[551] link \"Local News\"\n[553] link \"My News\"\n  heading \"BBC News\"\n[2662] link \"'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet f…\"\n  text \"The two women, brought together in Paris by BBC Newsnight, discuss why they spok…\"\n  text \"Attribution\"\n[2674] link \"UK\"\n  text \"Posted 7 hours ago\"\n  image \"Joanne Young and Gisele Pelicot stand side by side as they both smile at the cam…\"\n[23] link \"A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emo…\"\n[2712] link \"UK\"\n  image \"Gisele Pelicot and Joanne Young hugging\"\n[2742] link \"Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end kill…\"\n[2753] link \"US & Canada\"\n  text \"30 minutes ago\"\n  image \"Russian President Vladimir Putin addresses the G20 summit on 14 December 2026\"\n[2777] link \"Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40\"\n[2792] link \"US & Canada\"\n  text \"3 hours ago\"\n  image \"Split screen. Left, Tom Bateman. Right, gold statue of Donald Trump.\"\n[24] link \"Social care failings in England enough to make blood boil, says government revie…\"\n[2832] link \"Health\"\n  text \"46 minutes ago\"\n  image \"An elderly woman grips the arms of her chair. Her face is out of focus and she i…\"\n[2854] link \"Some UK defence capabilities will soon be at lowest point, military chief warns\"\n[2865] link \"UK\"\n  text \"5 hours ago Comments\"\n[2879] link \"1737\"\n  image \"Chief of the Defence Staff at the Ministry of Defence Air Chief Marshal Sir Rich…\"\n[2898] link \"Two men guilty of killing teenage girl in row over boy\"\n[2909] link \"West Yorkshire\"\n  image \"Chloe Watson Dransfield\""
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "consent",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 1266
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "navigate",
+        "ok": true,
+        "note": "",
+        "tokens": 838
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 1380
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 808
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://www.bbc.co.uk/sport",
+      "about:blank"
+    ],
+    "tokens": 5040,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 748,
+        "ms": 2172,
+        "error": false,
+        "view": true,
+        "text": "session_id: XRIP5rNI3t98BkN1\nurl: https://www.bbc.co.uk/news\ntitle: Home - BBC News\nnote: A cookie banner was accepted for you (\"Accept additional cookies\").\n\n[295] link \"BBC Homepage\"\n[303] link \"Skip to content\"\n[305] link \"Accessibility Help\"\n[310] link \"Sign in\"\n[319] link \"Home\"\n[321] link \"News\"\n[329] link \"Sport\"\n[337] link \"Weather\"\n[345] link \"iPlayer\"\n[354] link \"Sounds\"\n[362] link \"Bitesize\"\n[376] button \"More menu\"\n[390] link \"Search BBC\"\n[468] link \"BBC News\"\n[485] link \"Home\"\n[488] link \"UK\"\n[491] link \"World\"\n[493] link \"Business\"\n[495] link \"Culture\"\n[497] link \"Politics\"\n[499] link \"Health\"\n[501] link \"Tech\"\n[503] link \"InDepth\"\n[505] link \"BBC Verify\"\n[507] link \"Climate\"\n[510] button \"More\"\n[539] link \"England\"\n[542] link \"N. Ireland\"\n[544] link \"Scotland\"\n[546] link \"Alba\"\n[548] link \"Wales\"\n[550] link \"Cymru\"\n[552] link \"Local News\"\n[554] link \"My News\"\n  heading \"BBC News\"\n[2663] link \"'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet f…\"\n  text \"The two women, brought together in Paris by BBC Newsnight, discuss why they spok…\"\n  text \"Attribution\"\n[2675] link \"UK\"\n  text \"Posted 7 hours ago\"\n  image \"Joanne Young and Gisele Pelicot stand side by side as they both smile at the cam…\"\n[24] link \"A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emo…\"\n[2713] link \"UK\"\n  image \"Gisele Pelicot and Joanne Young hugging\"\n[2743] link \"Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end kill…\"\n[2754] link \"US & Canada\"\n  text \"30 minutes ago\"\n  image \"Russian President Vladimir Putin addresses the G20 summit on 14 December 2026\"\n[2778] link \"Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40\"\n[2793] link \"US & Canada\"\n  text \"3 hours ago\"\n  image \"Split screen. Left, Tom Bateman. Right, gold statue of Donald Trump.\"\n[25] link \"Social care failings in England enough to make blood boil, says government revie…\"\n[2833] link \"Health\"\n  text \"46 minutes ago\"\n  image \"An elderly woman grips the arms of her chair. Her face is out of focus and she i…\"\n[2855] link \"Some UK defence capabilities will soon be at lowest point, military chief warns\"\n[2866] link \"UK\"\n  text \"5 hours ago Comments\"\n[2880] link \"1737\"\n  image \"Chief of the Defence Staff at the Ministry of Defence Air Chief Marshal Sir Rich…\"\n[2899] link \"Two men guilty of killing teenage girl in row over boy\"\n[2910] link \"West Yorkshire\"\n  image \"Chloe Watson Dransfield\""
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 734,
+        "ms": 137,
+        "error": false,
+        "view": true,
+        "text": "session_id: XRIP5rNI3t98BkN1\nurl: https://www.bbc.co.uk/news\ntitle: Home - BBC News\n\n[295] link \"BBC Homepage\"\n[303] link \"Skip to content\"\n[305] link \"Accessibility Help\"\n[310] link \"Sign in\"\n[319] link \"Home\"\n[321] link \"News\"\n[329] link \"Sport\"\n[337] link \"Weather\"\n[345] link \"iPlayer\"\n[354] link \"Sounds\"\n[362] link \"Bitesize\"\n[376] button \"More menu\"\n[390] link \"Search BBC\"\n[468] link \"BBC News\"\n[485] link \"Home\"\n[488] link \"UK\"\n[491] link \"World\"\n[493] link \"Business\"\n[495] link \"Culture\"\n[497] link \"Politics\"\n[499] link \"Health\"\n[501] link \"Tech\"\n[503] link \"InDepth\"\n[505] link \"BBC Verify\"\n[507] link \"Climate\"\n[510] button \"More\"\n[539] link \"England\"\n[542] link \"N. Ireland\"\n[544] link \"Scotland\"\n[546] link \"Alba\"\n[548] link \"Wales\"\n[550] link \"Cymru\"\n[552] link \"Local News\"\n[554] link \"My News\"\n  heading \"BBC News\"\n[2663] link \"'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet f…\"\n  text \"The two women, brought together in Paris by BBC Newsnight, discuss why they spok…\"\n  text \"Attribution\"\n[2675] link \"UK\"\n  text \"Posted 7 hours ago\"\n  image \"Joanne Young and Gisele Pelicot stand side by side as they both smile at the cam…\"\n[24] link \"A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emo…\"\n[2713] link \"UK\"\n  image \"Gisele Pelicot and Joanne Young hugging\"\n[2743] link \"Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end kill…\"\n[2754] link \"US & Canada\"\n  text \"30 minutes ago\"\n  image \"Russian President Vladimir Putin addresses the G20 summit on 14 December 2026\"\n[2778] link \"Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40\"\n[2793] link \"US & Canada\"\n  text \"3 hours ago\"\n  image \"Split screen. Left, Tom Bateman. Right, gold statue of Donald Trump.\"\n[25] link \"Social care failings in England enough to make blood boil, says government revie…\"\n[2833] link \"Health\"\n  text \"46 minutes ago\"\n  image \"An elderly woman grips the arms of her chair. Her face is out of focus and she i…\"\n[2855] link \"Some UK defence capabilities will soon be at lowest point, military chief warns\"\n[2866] link \"UK\"\n  text \"5 hours ago Comments\"\n[2880] link \"1737\"\n  image \"Chief of the Defence Staff at the Ministry of Defence Air Chief Marshal Sir Rich…\"\n[2899] link \"Two men guilty of killing teenage girl in row over boy\"\n[2910] link \"West Yorkshire\"\n  image \"Chloe Watson Dransfield\""
+      },
+      {
+        "step": 4,
+        "tool": "click",
+        "tokens": 532,
+        "ms": 903,
+        "error": false,
+        "view": true,
+        "text": "session_id: XRIP5rNI3t98BkN1\nurl: https://www.bbc.co.uk/news/articles/cqrkgv6787k1o\ntitle: Joanne Young and Gisèle Pelicot embrace as they meet for first time - BBC News\n\n[8736] link \"BBC Homepage\"\n[8744] link \"Skip to content\"\n[8746] link \"Accessibility Help\"\n[8751] link \"Sign in\"\n[8760] link \"Home\"\n[8762] link \"News\"\n[8770] link \"Sport\"\n[8778] link \"Weather\"\n[8786] link \"iPlayer\"\n[8795] link \"Sounds\"\n[8803] link \"Bitesize\"\n[8817] button \"More menu\"\n[8831] link \"Search BBC\"\n[8909] link \"BBC News\"\n[8926] link \"Home\"\n[8929] link \"UK\"\n[8932] link \"World\"\n[8935] link \"Business\"\n[8938] link \"Culture\"\n[8941] link \"Politics\"\n[8944] link \"Health\"\n[8947] link \"Tech\"\n[8950] link \"InDepth\"\n[8953] link \"BBC Verify\"\n[8956] link \"Climate\"\n[8959] button \"More\"\n[8988] link \"UK\"\n[8991] link \"England\"\n[8994] link \"N. Ireland\"\n[8997] link \"Scotland\"\n[9000] link \"Alba\"\n[9003] link \"Wales\"\n[9006] link \"Cymru\"\n[9009] link \"Isle of Man\"\n[9012] link \"Guernsey\"\n[9015] link \"Jersey\"\n[9018] link \"Local News\"\n  heading \"'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet f…\"\n[9912] button \"Play Watch: Gisèle and Joanne embrace as they meet for the first time\"\n  heading \"Top stories\"\n[10177] link \"'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet f…\"\n  text \"Published 7 hours ago\"\n[10195] link \"A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emo…\"\n[10213] link \"Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end kill…\"\n  text \"30 minutes ago\"\n  heading \"More to explore\""
+      },
+      {
+        "step": 6,
+        "tool": "navigate",
+        "tokens": 838,
+        "ms": 1445,
+        "error": false,
+        "view": true,
+        "text": "session_id: XRIP5rNI3t98BkN1\nurl: https://www.bbc.co.uk/news\ntitle: Home - BBC News\n\n[11305] link \"BBC Homepage\"\n[11313] link \"Skip to content\"\n[11315] link \"Accessibility Help\"\n[11320] link \"Sign in\"\n[11329] link \"Home\"\n[11331] link \"News\"\n[11339] link \"Sport\"\n[11347] link \"Weather\"\n[11355] link \"iPlayer\"\n[11364] link \"Sounds\"\n[11372] link \"Bitesize\"\n[11386] button \"More menu\"\n[11400] link \"Search BBC\"\n[11478] link \"BBC News\"\n[11495] link \"Home\"\n[11498] link \"UK\"\n[11501] link \"World\"\n[11504] link \"Business\"\n[11507] link \"Culture\"\n[11510] link \"Politics\"\n[11513] link \"Health\"\n[11516] link \"Tech\"\n[11519] link \"InDepth\"\n[11522] link \"BBC Verify\"\n[11525] link \"Climate\"\n[11528] button \"More\"\n[11557] link \"England\"\n[11560] link \"N. Ireland\"\n[11563] link \"Scotland\"\n[11566] link \"Alba\"\n[11569] link \"Wales\"\n[11572] link \"Cymru\"\n[11575] link \"Local News\"\n[11578] link \"My News\"\n  heading \"BBC News\"\n[13687] link \"'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet f…\"\n  text \"The two women, brought together in Paris by BBC Newsnight, discuss why they spok…\"\n  text \"Attribution\"\n[13699] link \"UK\"\n  text \"Posted 7 hours ago\"\n  image \"Joanne Young and Gisele Pelicot stand side by side as they both smile at the cam…\"\n[11068] link \"A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emo…\"\n[13737] link \"UK\"\n  image \"Gisele Pelicot and Joanne Young hugging\"\n[13767] link \"Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end kill…\"\n[13778] link \"US & Canada\"\n  text \"30 minutes ago\"\n  image \"Russian President Vladimir Putin addresses the G20 summit on 14 December 2026\"\n[13802] link \"Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40\"\n[11066] link \"US & Canada\"\n  text \"3 hours ago\"\n  image \"Split screen. Left, Tom Bateman. Right, gold statue of Donald Trump.\"\n[11069] link \"Social care failings in England enough to make blood boil, says government revie…\"\n[13856] link \"Health\"\n  text \"46 minutes ago\"\n  image \"An elderly woman grips the arms of her chair. Her face is out of focus and she i…\"\n[13880] link \"Some UK defence capabilities will soon be at lowest point, military chief warns\"\n[13891] link \"UK\"\n  text \"5 hours ago Comments\"\n[13905] link \"1737\"\n  image \"Chief of the Defence Staff at the Ministry of Defence Air Chief Marshal Sir Rich…\"\n[13924] link \"Two men guilty of killing teenage girl in row over boy\"\n[13935] link \"West Yorkshire\"\n  image \"Chloe Watson Dransfield\"\n  text \"Watchlist Add Deadly Drinks: Who Killed Greta & Arno? to your Watchlist in iPlay…\"\n  text \"Subscribe Add Newscast to My Sounds\"\n  text \"Watchlist Add Panorama to your Watchlist in iPlayer\"\n  text \"Subscribe Add Political Thinking with Nick Robinson to My Sounds\""
+      },
+      {
+        "step": 7,
+        "tool": "observe",
+        "tokens": 770,
+        "ms": 345,
+        "error": false,
+        "view": true,
+        "text": "session_id: XRIP5rNI3t98BkN1\nurl: https://www.bbc.co.uk/news\ntitle: Home - BBC News\n\n[11305] link \"BBC Homepage\"\n[11313] link \"Skip to content\"\n[11315] link \"Accessibility Help\"\n[11320] link \"Sign in\"\n[11329] link \"Home\"\n[11331] link \"News\"\n[11339] link \"Sport\"\n[11347] link \"Weather\"\n[11355] link \"iPlayer\"\n[11364] link \"Sounds\"\n[11372] link \"Bitesize\"\n[11386] button \"More menu\"\n[11400] link \"Search BBC\"\n[11478] link \"BBC News\"\n[11495] link \"Home\"\n[11498] link \"UK\"\n[11501] link \"World\"\n[11504] link \"Business\"\n[11507] link \"Culture\"\n[11510] link \"Politics\"\n[11513] link \"Health\"\n[11516] link \"Tech\"\n[11519] link \"InDepth\"\n[11522] link \"BBC Verify\"\n[11525] link \"Climate\"\n[11528] button \"More\"\n[11557] link \"England\"\n[11560] link \"N. Ireland\"\n[11563] link \"Scotland\"\n[11566] link \"Alba\"\n[11569] link \"Wales\"\n[11572] link \"Cymru\"\n[11575] link \"Local News\"\n[11578] link \"My News\"\n  heading \"BBC News\"\n[13687] link \"'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet f…\"\n  text \"The two women, brought together in Paris by BBC Newsnight, discuss why they spok…\"\n  text \"Attribution\"\n[13699] link \"UK\"\n  text \"Posted 7 hours ago\"\n  image \"Joanne Young and Gisele Pelicot stand side by side as they both smile at the cam…\"\n[11068] link \"A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emo…\"\n[13737] link \"UK\"\n  image \"Gisele Pelicot and Joanne Young hugging\"\n[13767] link \"Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end kill…\"\n[13778] link \"US & Canada\"\n  text \"30 minutes ago\"\n  image \"Russian President Vladimir Putin addresses the G20 summit on 14 December 2026\"\n[13802] link \"Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40\"\n[11066] link \"US & Canada\"\n  text \"3 hours ago\"\n  image \"Split screen. Left, Tom Bateman. Right, gold statue of Donald Trump.\"\n[11069] link \"Social care failings in England enough to make blood boil, says government revie…\"\n[13856] link \"Health\"\n  text \"46 minutes ago\"\n  image \"An elderly woman grips the arms of her chair. Her face is out of focus and she i…\"\n[13880] link \"Some UK defence capabilities will soon be at lowest point, military chief warns\"\n[13891] link \"UK\"\n  text \"5 hours ago Comments\"\n[13905] link \"1737\"\n  image \"Chief of the Defence Staff at the Ministry of Defence Air Chief Marshal Sir Rich…\"\n[13924] link \"Two men guilty of killing teenage girl in row over boy\"\n[13935] link \"West Yorkshire\"\n  image \"Chloe Watson Dransfield\""
+      },
+      {
+        "step": 7,
+        "tool": "click",
+        "tokens": 610,
+        "ms": 1178,
+        "error": false,
+        "view": true,
+        "text": "session_id: XRIP5rNI3t98BkN1\nurl: https://www.bbc.co.uk/news/videos/c9143dddyrlno\ntitle: Watch: Diplomacy and Trump branding collide at G20 summit - BBC News\n\n[19833] link \"BBC Homepage\"\n[19841] link \"Skip to content\"\n[19843] link \"Accessibility Help\"\n[19848] link \"Sign in\"\n[19857] link \"Home\"\n[19859] link \"News\"\n[19867] link \"Sport\"\n[19875] link \"Weather\"\n[19883] link \"iPlayer\"\n[19892] link \"Sounds\"\n[19900] link \"Bitesize\"\n[19914] button \"More menu\"\n[19928] link \"Search BBC\"\n[20006] link \"BBC News\"\n[20023] link \"Home\"\n[20026] link \"UK\"\n[20029] link \"World\"\n[20032] link \"Business\"\n[20035] link \"Culture\"\n[20038] link \"Politics\"\n[20041] link \"Health\"\n[20044] link \"Tech\"\n[20047] link \"InDepth\"\n[20050] link \"BBC Verify\"\n[20053] link \"Climate\"\n[20056] button \"More\"\n[20085] link \"World\"\n[20088] link \"Africa\"\n[20091] link \"Asia\"\n[20094] link \"Australia\"\n[20097] link \"Europe\"\n[20100] link \"Latin America\"\n[20103] link \"Middle East\"\n[20106] link \"US & Canada\"\n  heading \"Diplomacy and Trump branding collide at G20 summit\"\n[21002] button \"Play Diplomacy and Trump branding collide at G20 summit\"\n  text \"01:40 The annual G20 Summit is taking place at President Donald Trump's South Florida …\"\n  heading \"Explore more\"\n[21818] link \"Up Next. Trade wars, real wars and the economics of the G20. Video, 00:03:33\"\n  text \"Subsection\"\n[21833] link \"US & Canada\"\n  text \"Published 9 hours ago\"\n  image \"A split screen. Left, a sign that reads 'Welcome to Doral, G20 Miami 2026' with …\"\n[21862] link \"Why even AI's creators don't fully understand it. Video, 00:01:27\"\n[21877] link \"US & Canada\"\n  text \"8 hours ago\"\n  image \"Split image of two men, both in suits and wearing glasses.\"\n[21904] link \"What does Israel's new leader mean for the US and Trump? Video, 00:01:09\"\n[21919] link \"US & Canada\"\n  text \"3 days ago\"\n  image \"A three-way split image with Benjamin Netanyahu on the left, Donald Trump in the…\""
+      },
+      {
+        "step": 9,
+        "tool": "click",
+        "tokens": 808,
+        "ms": 1672,
+        "error": false,
+        "view": true,
+        "text": "session_id: XRIP5rNI3t98BkN1\nurl: https://www.bbc.co.uk/sport\ntitle: BBC Sport - Scores, Fixtures, News - Live Sport\n\n[23297] link \"BBC Homepage\"\n[23305] link \"Skip to content\"\n[23307] link \"Accessibility Help\"\n[23312] link \"Sign in\"\n[23321] link \"Home\"\n[23323] link \"News\"\n[23331] link \"Sport\"\n[23339] link \"Weather\"\n[23347] link \"iPlayer\"\n[23356] link \"Sounds\"\n[23364] link \"Bitesize\"\n[23378] button \"More menu\"\n[23392] link \"Search BBC\"\n[23469] link \"BBC Sport\"\n[23486] link \"Home\"\n[23489] link \"Football\"\n[23492] link \"Cricket\"\n[23495] link \"Formula 1\"\n[23498] link \"Rugby U\"\n[23501] link \"Rugby L\"\n[23504] link \"Tennis\"\n[23507] link \"Golf\"\n[23510] link \"Boxing\"\n[23513] link \"Athletics\"\n[23516] link \"My Sport\"\n[23519] button \"More\"\n[23636] link \"Home\"\n[23642] link \"Football Scores & Fixtures\"\n[23645] link \"World Darts\"\n[23648] link \"MOTD Predictor\"\n[23651] link \"Quizzes\"\n[23654] link \"Get BBC Sport App\"\n  text \"Sign In Banner\"\n  heading \"Discover your BBC\"\n  text \"Sign in or create an account to watch, listen and join in\"\n[23668] link \"Sign in\"\n  text \"or\"\n[23675] link \"Register\"\n[23678] button \"Close sign in banner\"\n  heading \"BBC Sport\"\n[23702] link \"A 'weird' and 'chaotic' Premier League - low quality or harder than ever?\"\n  text \"Taking away Premier League leaders Arsenal, England's top-flight has rarely been…\"\n  image \"Brentford manager Keith Andrews\"\n[23038] link \"De Zerbi's January dilemma as Tottenham striker problems laid bare\"\n  text \"Attribution\"\n[23757] link \"Tottenham\"\n  text \"Posted 1 hour ago Comments\"\n[23771] link \"67\"\n  image \"Dominic Solanke misses a chance\"\n[23790] link \"Hull punish Spurs' early errors to extend unbeaten run. Video, 00:09:38\"\n[23805] link \"Premier League\"\n  text \"2 hours ago\"\n  image \"Oli McBurnie celebrates with Matt Crooks jumping on his back\"\n[23835] link \"Fury does not need to fight anymore - Warren\"\n[23846] link \"Boxing\"\n  text \"6 hours ago\"\n[23860] link \"638\"\n  image \"Frank Warren and Tyson Fury interact at a news conference\"\n  image \"Michael Smith on the left and Rob Cross on the right\"\n  image \"A black and white photograph of Finlay Tarling sitting on his bike\"\n  image \"Split picture of Troy Deeney and Nicolas Jackson\"\n  text \"Subscribe Add 5 Live Boxing with Steve Bunce to My Sounds\"\n  text \"Watchlist Add Premier League to your Watchlist in iPlayer\"\n  text \"Watchlist Add UEFA Champions League to your Watchlist in iPlayer\"\n  text \"Watchlist Add A Course Called Ireland to your Watchlist in iPlayer\"\n  text \"Subscribe Add Sporting Witness to My Sounds\"\n  text \"Watchlist Add Line of Duty to your Watchlist in iPlayer\"\n  text \"Subscribe Add More than the Score to My Sounds\"\n  text \"Watchlist Add Love Naturally to your Watchlist in iPlayer\""
+      }
+    ]
+  }
+}

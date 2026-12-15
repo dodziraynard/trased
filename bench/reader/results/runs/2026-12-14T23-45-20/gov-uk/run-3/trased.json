@@ -1,0 +1,527 @@
+{
+  "coverage": {
+    "firstLook": 176,
+    "served": [
+      {
+        "url": "https://www.gov.uk/",
+        "title": "Welcome to GOV.UK"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "The best place to find government services and information",
+        "found": true
+      },
+      {
+        "fact": "Benefits",
+        "found": true
+      },
+      {
+        "fact": "Childcare and parenting",
+        "found": true
+      },
+      {
+        "fact": "Disabled people",
+        "found": true
+      },
+      {
+        "fact": "Employing people",
+        "found": true
+      },
+      {
+        "fact": "Passports, travel and living abroad",
+        "found": true
+      },
+      {
+        "fact": "Featured",
+        "found": true
+      },
+      {
+        "fact": "Cost of living support",
+        "found": true
+      },
+      {
+        "fact": "Departments",
+        "found": true
+      },
+      {
+        "fact": "Research and statistics",
+        "found": true
+      },
+      {
+        "fact": "HMRC account: sign in or set up",
+        "found": true
+      },
+      {
+        "fact": "Universal Credit account: sign in",
+        "found": true
+      },
+      {
+        "fact": "Childcare account: sign in",
+        "found": true
+      },
+      {
+        "fact": "Includes eligibility, appeals, tax credits and Universal Credit",
+        "found": true
+      },
+      {
+        "fact": "Parenting, civil partnerships, divorce and Lasting Power of",
+        "found": true
+      },
+      {
+        "fact": "Includes giving birth, fostering, adopting, benefits for children,",
+        "found": true
+      },
+      {
+        "fact": "Voting, community participation, life in the UK, international",
+        "found": true
+      },
+      {
+        "fact": "Legal processes, courts and the police",
+        "found": true
+      },
+      {
+        "fact": "Includes vehicle tax, MOT and driving licences",
+        "found": true
+      },
+      {
+        "fact": "Includes pay, contracts, hiring and redundancies",
+        "found": true
+      },
+      {
+        "fact": "Housing and local services",
+        "found": true
+      },
+      {
+        "fact": "Includes debt and Self Assessment",
+        "found": true
+      },
+      {
+        "fact": "Includes renewing passports and travel advice by country",
+        "found": true
+      },
+      {
+        "fact": "Working, jobs and pensions",
+        "found": true
+      },
+      {
+        "fact": "Find out what the government is doing",
+        "found": true
+      },
+      {
+        "fact": "News stories, speeches, letters and notices",
+        "found": true
+      },
+      {
+        "fact": "Reports, analysis and official statistics",
+        "found": true
+      },
+      {
+        "fact": "Data, Freedom of Information releases and corporate reports",
+        "found": true
+      },
+      {
+        "fact": "Check MOT history of a vehicle",
+        "found": true
+      },
+      {
+        "fact": "Student finance: sign in",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Search GOV.UK"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "HMRC account: sign in or set"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "eVisas: access and use your online"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Personal tax account: sign in or"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Childcare account: sign in"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Benefits"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Births, deaths, marriages and care"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Business and self-employed"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Citizenship and living in the UK"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Crime, justice and the law"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Driving and transport"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Education and learning"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Employing people"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Housing and local services"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Money and tax"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Visas and immigration"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Working, jobs and pensions"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Find a job"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Cost of living support"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Get the GOV.UK app"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "News"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Guidance and regulation"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Research and statistics"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Transparency documents"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "HMRC services: sign in"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Tax your vehicle"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Universal Credit"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Foreign travel advice"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Student finance: sign in"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Self Assessment tax returns"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 1097,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 176,
+        "ms": 1079,
+        "error": false,
+        "view": true,
+        "text": "session_id: iOdgCUANsAh4Im9f\nurl: https://www.gov.uk/\ntitle: Welcome to GOV.UK\nnote: A cookie banner was accepted for you (\"Accept additional cookies\").\nYou have accepted additional cookies. You can [1 change your cookie settings] at any time.\n[2 button Hide cookie message]\n[3 Skip to main content]\n[4 Go to the GOV.UK homepage]\n## Navigation menu\n[5 button Show navigation menu] [6 button Show search menu]\n# The best place to find government services and information\n[7 combobox Search] [8 button Search GOV.UK]\n## Popular on GOV.UK\n[9 HMRC account: sign in or set up]\n[10 eVisas: access and use your online immigration status]\n[11 Universal Credit account: sign in]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 172,
+        "ms": 518,
+        "error": false,
+        "view": true,
+        "text": "[12 Personal tax account: sign in or set up]\n[13 Childcare account: sign in]\n[14 Check your State Pension forecast]\n## Services and information\n[15 Benefits]\nIncludes eligibility, appeals, tax credits and Universal Credit\n[16 Births, deaths, marriages and care]\nParenting, civil partnerships, divorce and Lasting Power of Attorney\n[17 Business and self-employed]\nTools and guidance for businesses\n[18 Childcare and parenting]\nIncludes giving birth, fostering, adopting, benefits for children, childcare and schools\n## Featured\n[31 Find a job]\nSearch and apply for jobs in England, Scotland and Wales.\n[32 National Insurance]\nCheck your record to see if you can add more contributions.\n[33 Cost of living support]\nFind out what support is available to help with the cost of living.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 124,
+        "ms": 518,
+        "error": false,
+        "view": true,
+        "text": "[19 Citizenship and living in the UK]\nVoting, community participation, life in the UK, international projects\n[20 Crime, justice and the law]\nLegal processes, courts and the police\n[21 Disabled people]\nIncludes carers, your rights, benefits and the Equality Act\n[22 Driving and transport]\nIncludes vehicle tax, MOT and driving licences\n[23 Education and learning]\nIncludes student loans, admissions and apprenticeships\n[24 Employing people]\nIncludes pay, contracts, hiring and redundancies\n[34 Get the GOV.UK app]\nYour government services and information, on the go.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 104,
+        "ms": 512,
+        "error": false,
+        "view": true,
+        "text": "[25 Environment and countryside]\nIncludes flooding, recycling, farming and wildlife\n[26 Housing and local services]\nOwning or renting and council services\n[27 Money and tax]\nIncludes debt and Self Assessment\n[28 Passports, travel and living abroad]\nIncludes renewing passports and travel advice by country\n[29 Visas and immigration]\nApply to visit, work, study, settle or seek asylum in the UK\n[30 Working, jobs and pensions]\nIncludes holidays, finding a job and redundancy\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 158,
+        "ms": 517,
+        "error": false,
+        "view": true,
+        "text": "## Government activity\nFind out what the government is doing\n[35 Departments]\nDepartments, agencies and public bodies\n[36 News]\nNews stories, speeches, letters and notices\n[37 Guidance and regulation]\nDetailed guidance, regulations and rules\n[38 Research and statistics]\nReports, analysis and official statistics\n[39 Policy papers and consultations]\nConsultations and strategy\n## More on GOV.UK\n[41 HMRC services: sign in]\n[42 Check MOT history of a vehicle]\n[43 Tax your vehicle]\n[44 Universal Credit]\n[45 Foreign travel advice]\n[46 Check your State Pension age]\n[47 Childcare account: sign in]\n[48 Student finance: sign in]\n[49 Self Assessment tax returns]\n[50 Apply for a passport]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 127,
+        "ms": 517,
+        "error": false,
+        "view": true,
+        "text": "[40 Transparency documents]\nData, Freedom of Information releases and corporate reports\n## Is this page useful?\n[51 button Yes this page is useful]\n[52 button No this page is not useful]\n[53 button Report a problem with this page]\n[54 Benefits] [55 Births, death, marriages and care] [56 Business and self-employed] [57 Childcare and parenting] [62 Education and learning] [63 Employing people] [64 Environment and countryside] [65 Housing and local services]\n[70 Departments] [71 News] [72 Guidance and regulation] [73 Research and statistics]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 232,
+        "ms": 516,
+        "error": false,
+        "view": true,
+        "text": "[54 Benefits] [55 Births, death, marriages and care] [56 Business and self-employed] [57 Childcare and parenting] [58 Citizenship and living in the UK] [59 Crime, justice and the law] [60 Disabled people] [61 Driving and transport] [62 Education and learning] [63 Employing people] [64 Environment and countryside]\n[65 Housing and local services] [66 Money and tax] [67 Passports, travel and living abroad] [68 Visas and immigration] [69 Working, jobs and pensions]\n[70 Departments] [71 News] [72 Guidance and regulation] [73 Research and statistics] [74 Policy papers and consultations] [75 Transparency] [76 How government works] [77 Get involved]\n## Support links\n[78 Help] [79 Privacy] [80 Cookies] [81 Accessibility statement] [82 Contact] [83 Terms and conditions] [84 Rhestr o Wasanaethau Cymraeg] [85 Government Digital Service]\nAll content is available under the [86 Open Government Licence v3.0], except where otherwise stated\n[87 © Crown copyright]"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 485,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "consent",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 18
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 328
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "navigate",
+        "ok": true,
+        "note": "",
+        "tokens": 143
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 258
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 241
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://www.gov.uk/renew-adult-passport",
+      "about:blank"
+    ],
+    "tokens": 1164,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 176,
+        "ms": 1088,
+        "error": false,
+        "view": true,
+        "text": "session_id: fm7wIOqHkGNrauQk\nurl: https://www.gov.uk/\ntitle: Welcome to GOV.UK\nnote: A cookie banner was accepted for you (\"Accept additional cookies\").\nYou have accepted additional cookies. You can [1 change your cookie settings] at any time.\n[2 button Hide cookie message]\n[3 Skip to main content]\n[4 Go to the GOV.UK homepage]\n## Navigation menu\n[5 button Show navigation menu] [6 button Show search menu]\n# The best place to find government services and information\n[7 combobox Search] [8 button Search GOV.UK]\n## Popular on GOV.UK\n[9 HMRC account: sign in or set up]\n[10 eVisas: access and use your online immigration status]\n[11 Universal Credit account: sign in]\n↓ more below"
+      },
+      {
+        "step": 3,
+        "tool": "find",
+        "tokens": 18,
+        "ms": 27,
+        "error": false,
+        "view": true,
+        "text": "(below) [48 Student finance: sign in]\n[49 Self Assessment tax returns]"
+      },
+      {
+        "step": 4,
+        "tool": "find",
+        "tokens": 187,
+        "ms": 23,
+        "error": false,
+        "view": true,
+        "text": "(below) [15 Benefits]\nIncludes eligibility, appeals, tax credits and Universal Credit\n…\n(below) Includes giving birth, fostering, adopting, benefits for children, childcare and schools\n[19 Citizenship and living in the UK]\n…\n(below) Includes carers, your rights, benefits and the Equality Act\n[22 Driving and transport]\n…\n(below) [54 Benefits] [55 Births, death, marriages and care] [56 Business and self-employed] [57 Childcare and parenting] [58 Citizenship and living in the UK] [59 Crime, justice and the law] [60 Disabled people] [61 Driving and transport] [62 Education and learning] [63 Employing people] [64 Environment and countryside]\n[65 Housing and local services] [66 Money and tax] [67 Passports, travel and living abroad] [68 Visas and immigration] [69 Working, jobs and pensions]"
+      },
+      {
+        "step": 4,
+        "tool": "click",
+        "tokens": 141,
+        "ms": 512,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.gov.uk/browse/benefits\ntitle: Benefits - GOV.UK\n[2 Go to the GOV.UK homepage]\n## Navigation menu\n[3 button Show navigation menu] [4 button Show search menu]\n[5 Home]\n# Benefits\nIncludes eligibility, appeals, tax credits and Universal Credit\n## Most viewed\n[6 Sign in to your Universal Credit account]\n[7 Universal Credit]\n[8 Sign in to your childcare account]\n## Topics\n[9 Manage an existing benefit, payment or claim]\nSign in to your account, report changes, find out about overpayments, or appeal a decision. Includes existing Universal Credit and tax credits claims.\n↓ more below"
+      },
+      {
+        "step": 6,
+        "tool": "navigate",
+        "tokens": 143,
+        "ms": 355,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.gov.uk/\ntitle: Welcome to GOV.UK\n[2 Go to the GOV.UK homepage]\n## Navigation menu\n[3 button Show navigation menu] [4 button Show search menu]\n# The best place to find government services and information\n[5 combobox Search] [6 button Search GOV.UK]\n## Popular on GOV.UK\n[7 HMRC account: sign in or set up]\n[8 eVisas: access and use your online immigration status]\n[9 Universal Credit account: sign in]\n[10 Personal tax account: sign in or set up]\n[11 Childcare account: sign in]\n[12 Check your State Pension forecast]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "type",
+        "tokens": 258,
+        "ms": 399,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.gov.uk/search/all?keywords=renew+passport\ntitle: renew passport - Search - GOV.UK\n[2 Go to the GOV.UK homepage]\n## Navigation menu\n[3 button Show navigation menu] [4 button Show search menu]\n[5 Home]\n# Search all content on GOV.UK\n[6 combobox Search all content on GOV.UK = \"renew passport\"] [7 button Search]\n[8 button Filter and sort]\n## 4,179 results\n[9 Renew or replace your adult passport]\nHow to apply, how long it takes, how much it costs, track your application, unexpired visas, replacing a damaged passport.\n[10 Overview]\nIt costs £102 to renew or replace your passport if you apply online or…\n[11 Renew]\nYou must renew your passport before you can travel if either: your…\n[12 Replace a lost, stolen or damaged passport]\nIf your passport has been lost or stolen, you must cancel it before…\n[13 Get a passport urgently]\nRenew or replace a passport urgently with the 1 day Premium service or the 1 week Fast Track service.\n[14 Renew your passport online in 3 easy steps (accessible)]\nUpdated: 18 May 2022\n↓ more below"
+      },
+      {
+        "step": 9,
+        "tool": "click",
+        "tokens": 241,
+        "ms": 404,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.gov.uk/renew-adult-passport\ntitle: Renew or replace your adult passport: Overview - GOV.UK\n[2 Go to the GOV.UK homepage]\n## Navigation menu\n[3 button Show navigation menu] [4 button Show search menu]\n[5 Home]\n[6 Passports, travel and living abroad]\n[7 Passports]\n# Renew or replace your adult passport\n[8 Skip contents]\n## Contents\nOverview\n[9 Renew]\n[10 Replace a lost, stolen or damaged passport]\n# Overview\nIt costs £102 to renew or replace your passport if you apply online or £115.50 if you fill in a paper form.\nYou must be aged 16 or over (or turning 16 in the next 3 weeks) to get an adult passport. There’s a different process to [11 get a passport for a child]\nThere are different ways to [12 renew or replace your passport if you’re outside the UK]\n## How long it takes\n## Related content\n[18 Getting your first adult passport]\n[19 Get a passport urgently]\n[20 Get a passport for your child]\n[21 Passport fees]\n↓ more below"
+      }
+    ]
+  }
+}

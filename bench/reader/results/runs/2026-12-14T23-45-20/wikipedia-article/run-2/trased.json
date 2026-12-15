@@ -1,0 +1,977 @@
+{
+  "coverage": {
+    "firstLook": 762,
+    "served": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Alan_Turing",
+        "title": "Alan Turing - Wikipedia"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Early life and education",
+        "found": true
+      },
+      {
+        "fact": "Christopher Morcom",
+        "found": true
+      },
+      {
+        "fact": "Bombe",
+        "found": true
+      },
+      {
+        "fact": "Turingery",
+        "found": true
+      },
+      {
+        "fact": "Ratio Club and other cybernetics contacts",
+        "found": true
+      },
+      {
+        "fact": "Chess",
+        "found": true
+      },
+      {
+        "fact": "Indecency conviction",
+        "found": true
+      },
+      {
+        "fact": "Legacy and reception",
+        "found": true
+      },
+      {
+        "fact": "Articles",
+        "found": true
+      },
+      {
+        "fact": "Works cited",
+        "found": true
+      },
+      {
+        "fact": "Cryptanalysis of the Enigma",
+        "found": true
+      },
+      {
+        "fact": "Turing (seated second from left) in",
+        "found": true
+      },
+      {
+        "fact": "During the Second World War, Turing was a",
+        "found": true
+      },
+      {
+        "fact": "By late 1941, Turing and his fellow cryptanalysts",
+        "found": true
+      },
+      {
+        "fact": "In 1948, Turing, working with his former undergraduate",
+        "found": true
+      },
+      {
+        "fact": "Turing's openness and refusal to recant were regarded",
+        "found": true
+      },
+      {
+        "fact": "We ask the HM Government to grant a",
+        "found": true
+      },
+      {
+        "fact": "Turing's Vision: The Birth of Computer Science",
+        "found": true
+      },
+      {
+        "fact": "(originally published in 1959 by W. Heffer &",
+        "found": true
+      },
+      {
+        "fact": "Ultra Goes to War: The Secret Story",
+        "found": true
+      },
+      {
+        "fact": "'Alan Turing law': Thousands of gay men to",
+        "found": true
+      },
+      {
+        "fact": "Caryl, Christian (19 December 2014).",
+        "found": true
+      },
+      {
+        "fact": "\"Alan Turing and the Origins of Complexity\"",
+        "found": true
+      },
+      {
+        "fact": "Kottke, Jason (17 April 2018).",
+        "found": true
+      },
+      {
+        "fact": "\"A History of Computing in the Twentieth Century:",
+        "found": true
+      },
+      {
+        "fact": "Murray, James D. (2007). \"Chapter 6\".",
+        "found": true
+      },
+      {
+        "fact": "Peralta, René (23 June 2022).",
+        "found": true
+      },
+      {
+        "fact": "\"TURING, Ethel Sara (1881–1976, mother of Alan Turing).",
+        "found": true
+      },
+      {
+        "fact": "Pearse, Damian (13 December 2012).",
+        "found": true
+      },
+      {
+        "fact": "Sheridan, Danielle (19 July 2023).",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Alan Turing (sculpture)"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "[4]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "gross indecency"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "[24]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "[37]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "[58]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "[73]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Hanslope Park"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "hint": "https://en.wikipedia.org/wiki/File:Bombe-rebuild.jpg"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Bell Labs"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "[143]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "[156]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "[note 2]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Manchester Royal Infirmary"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "[209]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "[227]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "[245]"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "UK public library membership"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Chandler, Alfred"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Hodges, Andrew"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "978-0-7538-2200-5"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "\"Alan Mathison Turing. 1912–1954\""
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Hofstadter, Douglas R."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "\"Turing Machines\""
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Graham-Cumming, John"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "\"Did Alan Turing interrogate Konrad Zuse"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "2012Sci...338.1406V"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "978-1-4742-5530-1"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "\"Government rejects a pardon for computer"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "New Scientist"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 37984,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 762,
+        "ms": 1546,
+        "error": false,
+        "view": true,
+        "text": "session_id: 7C2JJXIOW6i3pi1Y\nurl: https://en.wikipedia.org/wiki/Alan_Turing\ntitle: Alan Turing - Wikipedia\n[2 button Main menu] [3 Wikipedia The Free Encyclopedia] [4 searchbox Search Wikipedia] [5 button Search]\n[6 Donate]\n[7 Create account]\n[8 Log in]\n## Contents\n[9 button Hide Contents]\n[10 (Top)]\n[11 Early life and education] [12 button Toggle Early life and education subsection]\n[13 Career and research] [14 button Toggle Career and research subsection]\n[15 Personal life] [16 button Toggle Personal life subsection]\n[17 Death]\n[18 Legacy and reception] [19 button Toggle Legacy and reception subsection]\n[20 Further reading] [21 button Toggle Further reading subsection]\n[22 See also] [23 button Toggle See also subsection]\n[24 Notes]\n[25 References]\n[26 External links]\n# Alan Turing\n[27 button 165 languages]\n[28 Article]\n[29 Talk]\n[30 Read]\n[31 View source]\n[32 View history]\n[33 Save]\n[34 button Tools]\nAppearance [35 button Hide Appearance]\nText\n[36 radio Small] [37 radio Standard (checked)] [38 radio Large]\nWidth\n[39 radio Standard (checked)] [40 radio Wide]\nColor\n[41 radio Automatic] [42 radio Light (checked)] [43 radio Dark]\n[44 This is a good article. Click here for more information.] [45 Page semi-protected]\nFrom Wikipedia, the free encyclopedia\nFor the Oregon artwork, see [46 Alan Turing (sculpture)]\n\"Turing\" redirects here. For other uses, see [47 Turing (disambiguation)]\nAlan Turing [48 OBE] [49 FRS]\n[50 → en.wikipedia.org/wiki/File:Alan_turing_header.jpg] Turing in 1951\nBorn | Alan Mathison Turing 23 June 1912 [51 Maida Vale], London, England\nDied | 7 June 1954 (aged 41) [52 Wilmslow], Cheshire, England\nAlan Mathison Turing [88 /ˈtjʊərɪŋ/]; 23 June 1912 – 7 June 1954) was an English mathematician and [89 logician] [90 (6)] widely regarded as the father of [91 theoretical computer science] [92 (7)] He formalised the concepts of [93 algorithm] and [94 computation] with the [95 Turing machine]\n, a model of a general-purpose computer, [96 (8)] [97 (9)] [98 (10)] and his contributions to [99 cryptanalysis] helped the [100 Allies of World War II] decipher messages encrypted by the German [101 Enigma machine]. He also contributed the [102 Turing test] to [103 philosophy of artificial intelligence] and the\n[104 Turing pattern] concept to [105 mathematical and theoretical biology]\nBorn in London and raised in [106 southern England], Turing graduated from [107 King's College, Cambridge], and earned a doctorate from [108 Princeton University] in 1938. During [109 World War II], he worked at the [110 Government Code and Cypher School] at [111 Bletchley Park], Britain's [112 codebreaking]\ncentre, and focused on decrypting German naval messages as the head of [113 Hut 8]. His techniques improved on the pre-war Polish [114 bomba] method and hastened [115 cryptanalysis of the Enigma] ciphering system. The resulting intelligence, known as [116 Ultra], proved helpful in the\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 685,
+        "ms": 1095,
+        "error": false,
+        "view": true,
+        "text": "Turing in 1951\nCause of death | Suicide by [53 cyanide poisoning] [54 (note 1)]\nEducation\n[55 University of Cambridge] [56 MA]\n[57 Princeton University] (PhD)\nKnown for\n[58 Cryptanalysis of the Enigma] [59 Turing's proof] [60 Turing machine] [61 Turing test] [62 Unorganized machine] [63 Turing pattern] [64 Turing reduction] [65 The Chemical Basis of Morphogenesis] [66 Turing paradox]\nPartner | [67 Joan Clarke] (engaged in 1941 but did not marry)\nAwards | [68 Smith's Prize] (1936)\nScientific career\nFields\n[69 Logic] mathematics [70 cryptanalysis] [71 computer science] [72 mathematical and theoretical biology] [73 (2)]\nWorkplaces\n[74 University of Manchester]\n[75 Government Code and Cypher School]\n[76 National Physical Laboratory]\n[77 Thesis] | [78 Systems of Logic Based on Ordinals] (1938)\n[79 Doctoral advisor] | [80 Alonzo Church] [81 (3)]\nDoctoral students\n[82 Robin Gandy] [83 (3)] [84 (4)]\n[85 Beatrice Worsley] [86 (5)]\nSignature\n[110 Government Code and Cypher School] at [111 Bletchley Park], Britain's [112 codebreaking] centre, and focused on decrypting German naval messages as the head of [113 Hut 8]. His techniques improved on the pre-war Polish [114 bomba] method and hastened [115 cryptanalysis of the Enigma]\nciphering system. The resulting intelligence, known as [116 Ultra], proved helpful in the [117 Battle of the Atlantic] [118 (11)] [119 (12)] After the war, Turing joined the [120 National Physical Laboratory], where he designed the [121 Automatic Computing Engine], an early stored-program computer.\nIn 1948, he joined Max Newman's [122 Computing Machine Laboratory] at the University of Manchester, contributing to the development of early [123 Manchester computers] [124 (13)] He also turned to [125 mathematical biology], working on the chemical basis of [126 morphogenesis] [127 (14)] [128 (2)] and theorizing\n[129 chemical oscillators] independently of their experimental observation. [130 (15)] In 1952, after acknowledging a sexual relationship with another man, Turing was prosecuted for [131 gross indecency]. He received probation conditional on [132 chemical castration]\nand lost his security clearance. He died on 7 June 1954, aged 41, by [133 cyanide poisoning]. The inquest ruled his death a suicide.\nTuring left a lasting legacy in mathematics, computing, and codebreaking. His wartime work, covered by the [134 Official Secrets Act], went unrecognised during his lifetime. He later received numerous honors and memorials. [135 (15)]\nHis death was examined and interpreted by his family and biographers, who variously accepted, supported, questioned, or disputed the inquest's verdict. Following a 2009 campaign, British prime ministe… [136 Gordon Brown] officially apologised for the \"appalling way [Turing] was treated\", and\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 609,
+        "ms": 1344,
+        "error": false,
+        "view": true,
+        "text": "[78 Systems of Logic Based on Ordinals] (1938)\n[87 → en.wikipedia.org/wiki/File:Alan_Turing_signature.svg]\nHis death was examined and interpreted by his family and biographers, who variously accepted, supported, questioned, or disputed the inquest's verdict. Following a 2009 campaign, British prime ministe… [136 Gordon Brown] officially apologised for the \"appalling way [Turing] was treated\", and [137 Queen Elizabeth II]\ngranted Turing a [138 pardon] in 2013. The [139 Alan Turing law] refers to part of a 2017 UK law that retroactively pardoned men cautioned or convicted under the criminalisation of homosexual acts. [140 (16)]\n## Early life and education\n### Family\n[141 → en.wikipedia.org/wiki/File:Alan_Turing_(5025990183).jpg]\n[142 English Heritage] [143 blue plaque] in [144 Maida Vale], London, marking Turing's birthplace in 1912\nTuring was born in [145 Maida Vale], London, while his father, Julius Mathison Turing, was on leave from his position with the [146 Indian Civil Service] (ICS) of the [147 British Raj government] at [148 Chatrapur], then in the [149 Madras Presidency] and presently in [150 Odisha] state, in India. [151 (17)] [152 (18)]\nTuring's father was the son of the clergyman Rev. John Robert Turing, from a Scottish family of merchants that had been based in the Netherlands and included a [153 baronet]. Turing's mother, Julius's wife, was Ethel Sara Turing (née Stoney), daughter of [154 Edward Waller Stoney], chief engineer of the\n[155 Madras Railways]. The Stoneys were a [156 Protestant] [157 Anglo-Irish] [158 gentry] family from both [159 County Tipperary] and [160 County Longford], while Ethel herself had spent much of her childhood in [161 County Clare] [162 (19)] Julius and Ethel married on 1 October 1907 at the Church of Ireland\n[163 St. Bartholomew's Church] on [164 Clyde Road] in [165 Ballsbridge], Dublin. [166 (20)]\nJulius's work with the ICS brought the family to British India, where his grandfather had been a general in the [167 Bengal Army]. However, both Julius and Ethel wanted their children to be brought up in Britain, so they moved to [168 Maida Vale] [169 (21)]\nLondon, where Alan Turing was born on 23 June 1912, as recorded by a [170 blue plaque] on the outside of the nursing home where he was born, [171 (22)] [172 (23)] which later became the [173 Colonnade Hotel]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 581,
+        "ms": 1042,
+        "error": false,
+        "view": true,
+        "text": "[164 Clyde Road] in [165 Ballsbridge], Dublin.\nLondon, where Alan Turing was born on 23 June 1912, as recorded by a [170 blue plaque] on the outside of the nursing home where he was born, [171 (22)] [172 (23)] which later became the [173 Colonnade Hotel] [174 (17)] [175 (24)] Turing had an elder brother, John Ferrier Turing, father of [176 Dermot Turing]\n, 12th Baronet of the [177 Turing baronets] [178 (25)] In 1922, he discovered Natural Wonders Every Child Should Know by [179 Edwin Tenney Brewster]. He credited it with opening his eyes to science. [180 (26)]\nTuring's father's civil service commission was still active during Turing's childhood years, and his parents travelled between [181 Hastings] in the United Kingdom [182 (27)] and India, leaving their two sons to stay with a retired [183 Army] couple. At Hastings, Turing stayed at [184 Baston Lodge], Upper Maze Hill,\n[185 St Leonards-on-Sea], now marked with a blue plaque. [186 (28)] The plaque was unveiled on 23 June 2012, the centenary of Turing's birth. [187 (29)]\nVery early in life, Turing's parents purchased a house in [188 Guildford] in 1927, and Turing lived there during school holidays. The location is also marked with a blue plaque. [189 (30)]\n### School\n[190 mw w]\nTuring at age 16, c. 1928 – c. 1929\nTuring's parents enrolled him at St Michael's, a primary school at 20 Charles Road, [191 St Leonards-on-Sea], from the age of six to nine. The headmistress recognised his talent, noting that she \"...had clever boys and hardworking boys, but Alan is a genius\". [192 (31)]\nBetween January 1922 and 1926, Turing was educated at Hazelhurst Preparatory School, an independent school in the village of [193 Frant] in Sussex (now [194 East Sussex] [195 (32)] In 1926, at the age of 13, he went on to [196 Sherborne School] [197 (33)] an independent boarding school in the market town of\n[198 Sherborne] in Dorset, where he boarded at Westcott House. The first day of term coincided with the [199 1926 General Strike], in Britain, but Turing was so determined to attend that he rode his bicycle unaccompanied 60 miles (97 km) from [200 Southampton] to Sherborne, stopping overnight at an inn.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 550,
+        "ms": 1028,
+        "error": false,
+        "view": true,
+        "text": "[196 Sherborne School] [197 (33)] an independent boarding school in the market town of [198 Sherborne] in Dorset, where he boarded at Westcott House. The first day of term coincided with the [199 1926 General Strike], in Britain, but Turing was so determined to attend that he rode his bicycle unaccompanied 60 miles (97\nkm) from [200 Southampton] to Sherborne, stopping overnight at an inn. [201 (34)]\n[202 → en.wikipedia.org/wiki/File:Alan_Turing_in_Cornwall_April_1930_with_Peter_Hogg,…]\nTuring (seated second from left) in [203 Cornwall], with fellow Shirburnians: Edwin Davis, John Bennett, Peter White, [204 Peter Hogg] (seated second from right), and Duncan Carse, in April 1930.\nTuring's natural inclination towards mathematics and science did not earn him respect from some of the teachers at Sherborne, whose [205 definition of education] placed more emphasis on the [206 classics]\n. His headmaster wrote to his parents: \"I hope he will not fall between two stools. If he is to stay at public school, he must aim at becoming educated. If he is to be solely a Scientific Specialist, he is wasting his time at a public school\". [207 (26)]\nDespite this, Turing continued to show remarkable ability in the studies he loved, solving advanced problems in 1927 without having studied even elementary [208 calculus]. In 1928, aged 16, Turing encountered [209 Albert Einstein]\n's work; not only did he grasp it, but it is possible that he managed to deduce Einstein's questioning of [210 Newton's laws of motion] from a text in which this was never made explicit. [211 (35)]\n### Christopher Morcom\nMain article: [212 Christopher Morcom]\nAt Sherborne, Turing formed a significant friendship with fellow pupil Christopher Collan Morcom (13 July 1911 – 13 February 1930), [213 (36)] who has been described as Turing's first love. [214 (37)] [215 (38)] [216 (39)] Morcom was a student athlete, photographer, music collector, [217 (40)] [218 (41)]\nand astronomer, notable for [219 his elaborate school pranks] [220 (42)]\nTheir relationship, particularly in discussion of science and astronomy, is collected in letters. The Enigma details how Morcom \"used to tease Alan a good deal\", with various running [221 in-jokes] and pranks to inconvenience Turing.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 604,
+        "ms": 1005,
+        "error": false,
+        "view": true,
+        "text": "At Sherborne, Turing formed a significant friendship with fellow pupil Christopher Collan Morcom (13 July 1911 – 13 February 1930), who has been described as Turing's first love. Morcom was a student athlete, photographer, music collector, [217 (40)] [218 (41)] and astronomer, notable for\n[219 his elaborate school pranks] [220 (42)]\nTheir relationship, particularly in discussion of science and astronomy, is collected in letters. The Enigma details how Morcom \"used to tease Alan a good deal\", with various running [221 in-jokes] and pranks to inconvenience Turing. [222 (43)]\nNevertheless, their intellectual correspondences provided inspiration in Turing's future endeavours.\nIn February 1930, shortly before graduation, their relationship was cut short by Morcom's death. Months prior, the two had had a weeklong tour of [223 Trinity College, Cambridge] to sit [224 scholarship] examinations. [225 (44)] Days after attending a [226 Salisbury Singers] concert, Morcom died of complications of\n[227 bovine tuberculosis], which he had contracted earlier in life. [228 (45)] [229 (46)] [230 (47)]\nMorcom's death caused Turing great sorrow. He accepted multiple prizes on Morcom's behalf, choosing books in Morcom's memory as prizes; and Turing also won the posthumous Christopher Morcom Science Pr…\nI am sure I could not have found anywhere another companion so brilliant and yet so charming and unconceited. I regarded my interest in my work, and in such things as astronomy (to which he introduced…\n... I know I must put as much energy if not as much interest into my work as if he were alive, because that is what he would like me to do. [231 (48)]\nTuring's relationship with Morcom's mother continued long after Morcom's death, with her sending gifts to Turing, and him sending letters, typically on Morcom's birthday. [232 (49)] A day before the third anniversary of Morcom's death (13 February 1933), he wrote to Frances Morcom:\nI expect you will be thinking of Chris when this reaches you. I shall too, and this letter is just to tell you that I shall be thinking of Chris and of you tomorrow. I am sure that he is as happy now … [233 (50)]\nIt has been speculated that Morcom's death was the cause of Turing's [234 atheism] and \"the conviction that all phenomena must have [235 materialistic] explanations\". [236 (51)] Circa 1932, Turing wrote The Nature of Spirit\nwhile visiting Morcom's family home. His writings show a belief in such concepts as a spirit surviving death independent of the body. In a later letter, also written to Morcom's mother, Turing wrote:\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 373,
+        "ms": 1027,
+        "error": false,
+        "view": true,
+        "text": "Personally, I believe that spirit is really eternally connected with matter but certainly not by the same kind of body... as regards the actual connection between spirit and body I consider that the body can hold on to a 'spirit', whilst the body is alive and awake the two are firmly connected. When the body is aslee…\n[237 (52)] [238 (53)]\n### University and work on computability\n[239 → en.wikipedia.org/wiki/File:Alan_Turing_az_1930-as_években.jpg]\nTuring in the 1930s\nIn 1929 Turing and his friend [240 Christopher Morcom] applied for scholarships at [241 Trinity College, Cambridge]. Morcom, who was successful, had various advantages over Turing – he was nearly a year older, and both his father and brother had studied at Trinity. However, he died three months after the offer was…\n[242 King's College, Cambridge] Scholarship Examination in Mathematics in 1930. King's reserved most of its places for [243 Etonians]\n(there is a historic link with Eton as a feeder institution), making the exam very competitive for candidates from other schools. However, its examiners had a slightly different slant from those in ot… [244 (54)]\nHodges describes the King's examiners as looking for \"a spark of originality\" and notes that the papers were \"notorious for their unorthodox questions\". [245 citation needed]\nTuring was awarded an [246 exhibition] (a lower-value scholarship) worth £80 per annum (equivalent to about £4,300 as of 2023). [247 (55)] [248 (56)] His undergraduate studies at Cambridge were from February 1931 to November 1934. He studied \"Schedule B\" of the\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 727,
+        "ms": 1054,
+        "error": false,
+        "view": true,
+        "text": "(there is a historic link with Eton as a feeder institution), making the exam very competitive for candidates from other schools. However, its examiners had a slightly different slant from those in ot…\nTuring was awarded an [246 exhibition] (a lower-value scholarship) worth £80 per annum (equivalent to about £4,300 as of 2023). [247 (55)] [248 (56)] His undergraduate studies at Cambridge were from February 1931 to November 1934. He studied \"Schedule B\" of the [249 Mathematical Tripos] course. [250 (57)]\nHe was awarded first-class honours in mathematics. His dissertation, On the Gaussian error function, written during his senior year and delivered in November 1934, proved a version of the [251 central limit theorem]\n. It was finally accepted on 16 March 1935. By early that same year, Turing started his master's course ( [252 Part III])—which he completed in 1937—and, at the same time, he published his first paper, a one-page article called Equivalence of left and right almost periodicity\n(sent on 23 April), featured in the tenth volume of the [253 Journal of the London Mathematical Society] [254 (58)] Later that year, Turing was elected a [255 Fellow] of King's College on the strength of his dissertation, [256 (59)] and served as a lecturer there. [257 (60)]\nHowever, unknown to Turing, the version of the theorem he proved in his paper had already been proven by [258 Jarl Waldemar Lindeberg] in 1922. Despite this, the committee found Turing's methods original and so regarded the work as worthy of consideration for the fellowship. [259 Abram Besicovitch]\n's report for the committee went so far as to say that if Turing's work had been published before Lindeberg's, it would have been \"an important event in the mathematical literature of that year\". [260 (61)] [261 (62)] [262 (63)]\nBetween early 1935 and early 1936, at the same time as [263 Alonzo Church], Turing worked on the decidability of problems, starting from [264 Gödel's incompleteness theorems]. In mid-April 1936, Turing sent [265 Max Newman] the first draft typescript of his investigations. That same month, Church published his\nAn Unsolvable Problem of Elementary Number Theory, with similar conclusions to Turing's then unpublished work. Finally, on 28 May of that year, he finished and delivered his 36-page paper for publication called \" [266 On Computable Numbers, with an Application to the Entscheidungsproblem] [267 (64)] [268 (65)]\nIt was published in the Proceedings of the London Mathematical Society journal in two parts, the first on 30 November and the second on 23 December. [269 (66)] In this paper, Turing proved results on the limits of computation, introducing the formal and simple hypothetical devices that became known as\n[270 Turing machines]. The [271 Entscheidungsproblem] (decision problem) was originally posed by German mathematician [272 David Hilbert]\nin 1928, and consists of seeking a computational procedure for proving or disproving theorems in the logical calculus employed by Hilbert. Turing argued that his \"computing machine\" would be capable o… [273 finitary] (i.e., in a sense,\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 670,
+        "ms": 1061,
+        "error": false,
+        "view": true,
+        "text": "journal in two parts, the first on 30 November and the second on 23 December. [269 (66)] In this paper, Turing proved results on the limits of computation, introducing the formal and simple hypothetical devices that became known as [270 Turing machines]. The [271 Entscheidungsproblem]\n(decision problem) was originally posed by German mathematician [272 David Hilbert] in 1928, and consists of seeking a computational procedure for proving or disproving theorems in the logical calculus employed by Hilbert. Turing argued that his \"computing machine\" would be capable o… [273 finitary] (i.e., in a sense,\n[274 algorithmic]) means. He went on to prove that there was no solution to the decision problem by first showing that some variants of the [275 halting problem] for Turing machines are [276 undecidable]\n: in particular, it is not possible to decide algorithmically whether a Turing machine will produce an infinite output. This paper has been called \"easily the most influential math paper in history\". [277 (67)]\n[278 → en.wikipedia.org/wiki/File:20130808_Kings_College_Front_Court_Fountain_Crop_03…]\n[279 King's College, Cambridge], where Turing was an undergraduate in 1931 and became a Fellow in 1935. The computer room is named after him.\nAlthough [280 Turing's proof] was published shortly after Church's equivalent proof using his [281 lambda calculus] [282 (68)] Turing's approach is considerably more accessible and intuitive than Church's. [283 (69)] It also included a notion of a 'Universal Machine' (now known as a [284 universal Turing machine]\n), with the idea that such a machine could perform the tasks of any other computation machine (as indeed could Church's lambda calculus). According to the [285 Church–Turing thesis], Turing machines and the lambda calculus are capable of computing anything that is computable. [286 John von Neumann]\nacknowledged that the central concept of the modern computer was due to Turing's paper. [287 (70)] To this day, Turing machines are a central object of study in [288 theory of computation] [289 (71)]\nFrom September 1936 to July 1938, Turing spent most of his time studying under Church at [290 Princeton University] [291 (5)] in the second year as a [292 Jane Eliza Procter Visiting Fellow]. In addition to his purely mathematical work, he studied cryptology and also built three of four stages of an electro-mechanical\n[293 binary multiplier] [294 (72)] In June 1938, he obtained his PhD from the [295 Department of Mathematics] at Princeton; [296 (73)] [297 (74)] his dissertation, [298 Systems of Logic Based on Ordinals] [299 (75)] [300 (76)] introduced the concept of [301 ordinal logic] and the notion of [302 relative computing]\n, in which Turing machines are augmented with so-called [303 oracles], allowing the study of problems that cannot be solved by Turing machines. Von Neumann wanted to hire him as his [305 (77)]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 658,
+        "ms": 1022,
+        "error": false,
+        "view": true,
+        "text": ". In addition to his purely mathematical work, he studied cryptology and also built three of four stages of an electro-mechanical [293 binary multiplier] [294 (72)] In June 1938, he obtained his PhD from the [295 Department of Mathematics] at Princeton; [296 (73)] [297 (74)] his dissertation,\n[298 Systems of Logic Based on Ordinals] [299 (75)] [300 (76)] introduced the concept of [301 ordinal logic] and the notion of [302 relative computing], in which Turing machines are augmented with so-called [303 oracles]\n, allowing the study of problems that cannot be solved by Turing machines. Von Neumann wanted to hire him as his [304 postdoctoral assistant], but he went back to the United Kingdom. [305 (77)] His thesis was republished in the journal Proceedings of the London Mathematical Society in 1939. [306 (78)]\n## Career and research\nWhen Turing returned to Cambridge, he attended lectures given in 1939 by [307 Ludwig Wittgenstein] about the [308 foundations of mathematics] [309 (79)] The lectures have been reconstructed verbatim, including interjections from Turing and other students, from students' notes. [310 (80)]\nTuring and Wittgenstein argued and disagreed, with Turing defending [311 formalism] and Wittgenstein propounding his view that mathematics does not discover any absolute truths, but rather invents them. [312 (81)]\n### Cryptanalysis\nDuring the Second World War, Turing was a leading participant in the breaking of German ciphers at [313 Bletchley Park]. The historian and wartime codebreaker [314 Asa Briggs] has said, \"You needed exceptional talent, you needed genius at Bletchley and Turing's was that genius.\" [315 (82)]\nFrom September 1938, Turing worked part-time with the [316 Government Code and Cypher School] (GC&CS), the British codebreaking organisation. He concentrated on [317 cryptanalysis of the Enigma cipher machine] used by [318 Nazi Germany], together with [319 Dilly Knox], a senior GC&CS codebreaker. [320 (83)]\nSoon after the July 1939 meeting near [321 Warsaw] at which the [322 Polish Cipher Bureau] gave the British and French details of the wiring of [323 Enigma machine's rotors] and their method of decrypting [324 Enigma machine] 's messages, Turing and Knox developed a broader solution. [325 (84)]\nThe Polish method relied on an insecure [326 indicator] procedure that the Germans were likely to change, which they in fact did in May 1940. Turing's approach was more general, using [327 crib-based decryption] for which he produced the functional specification of the [328 bombe] (an improvement on the Polish\n[329 Bomba] [330 (85)]\n[331 → en.wikipedia.org/wiki/File:Turing_flat.jpg]\nOn 4 September 1939, the day after the UK declared war on Germany, Turing reported to Bletchley Park, the wartime station of GC&CS.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 585,
+        "ms": 1127,
+        "error": false,
+        "view": true,
+        "text": "'s messages, Turing and Knox developed a broader solution. The Polish method relied on an insecure [326 indicator] procedure that the Germans were likely to change, which they in fact did in May 1940. Turing's approach was more general, using [327 crib-based decryption]\nfor which he produced the functional specification of the [328 bombe] (an improvement on the Polish [329 Bomba] [330 (85)]\nTwo cottages in the stable yard at [332 Bletchley Park]. Turing worked here in 1939 and 1940, before moving to [333 Hut 8]\nOn 4 September 1939, the day after the UK declared war on Germany, Turing reported to Bletchley Park, the wartime station of GC&CS. [334 (86)] Like all others who came to Bletchley, he was required to sign the [335 Official Secrets Act]\n, in which he agreed not to disclose anything about his work at Bletchley, with severe legal penalties for violating the Act. [336 (87)]\nSpecifying the bombe was the first of five major cryptanalytical advances that Turing made during the war. The others were: deducing the indicator procedure used by the German navy; developing a stati… [337 Banburismus] for making much more efficient use of the bombes; developing a procedure dubbed [338 Turingery]\nfor working out the cam settings of the wheels of the [339 Lorenz SZ 40/42] Tunny) cipher machine and, towards the end of the war, the development of a portable [340 secure voice] scrambler at [341 Hanslope Park] that was codenamed Delilah. [342 (88)] [343 (89)]\nBy using statistical techniques to optimise the trial of different possibilities in the code breaking process, Turing made an innovative contribution to the subject. He wrote two papers discussing mat… The Applications of Probability to Cryptography [344 (90)] and Paper on Statistics of Repetitions [345 (91)]\nwhich were of such value to GC&CS and its successor [346 GCHQ] that they were not released to the [347 UK National Archives]\nuntil April 2012, shortly before the centenary of his birth. A GCHQ mathematician, \"who identified himself only as Richard,\" said at the time that the fact that the contents had been restricted under … [348 (92)]\n[He] said the fact that the contents had been restricted \"shows what a tremendous importance it has in the foundations of our subject\". ... The papers detailed using \"mathematical analysis to try and …\n[2059 → /wiki/Secure_voice]\n[2060 Secure voice is a term in cryptography for the encryption of voice communication…]\n[2061] Change page preview settings\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 221,
+        "ms": 1317,
+        "error": false,
+        "view": true,
+        "text": "Turing had a reputation for eccentricity at Bletchley Park. He was known to his colleagues as \"Prof\" and his treatise on Enigma was known as the \"Prof's Book\". [349 (93)] [350 (94)] According to historian [351 Ronald Lewin] [352 Jack Good], a cryptanalyst who worked with Turing, said of his colleague:\nIn the first week of June each year he would get a bad attack of hay fever, and he would cycle to the office wearing a service gas mask to keep the pollen off. His bicycle had a fault: the chain would… [353 (95)] [354 page needed]\n[355 Peter Hilton] recounted his experience working with Turing in [356 Hut 8] in his \"Reminiscences of Bletchley Park\" from A Century of Mathematics in America: [357 (96)]\nIt is a rare experience to meet an authentic genius. Those of us privileged to inhabit the world of scholarship are familiar with the intellectual stimulation furnished by talented colleagues. We can …\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 532,
+        "ms": 1064,
+        "error": false,
+        "view": true,
+        "text": "While working at Bletchley, Turing, who was a talented [358 long-distance runner], occasionally ran the 40 miles (64 km) to London when he was needed for meetings, [359 (97)] and he was capable of world-class marathon standards. [360 (98)] [361 (99)] Turing tried out for the [362 1948 British Olympic team]\n, but he was hampered by an injury. His tryout time for the marathon was only 11 minutes slower than British silver medallist [363 Thomas Richards] ' Olympic race time of 2 hours 35 minutes. He was Walton Athletic Club's best runner, a fact discovered when he passed the group while running alone. [364 (100)]\n[365 (101)] [366 (102)] When asked why he ran so hard in training he replied:\nI have such a stressful job that the only way I can get it out of my mind is by running hard; it's the only way I can get some release. [367 (103)]\nDue to the challenges in answering questions concerning what an outcome would have been if a historical event did or did not occur (the realm of [368 counterfactual history]), it is hard to estimate the precise effect Ultra intelligence had on the war. [369 (104)] However, official war historian [370 Harry Hinsley]\nestimated that this work shortened the war in Europe by more than two years. He added the caveat that this did not account for the use of the atomic bomb and other eventualities. [371 (105)]\nAt the end of the war, a memo was sent to all those who had worked at Bletchley Park, reminding them that the code of silence dictated by the Official Secrets Act did not end with the war but would co… [372 (87)] Thus, even though Turing was appointed an [373 Officer of the Order of the British Empire]\n(OBE) in 1946 by King [374 George VI] for his wartime services, his work remained secret for many years. [375 (106)] [376 (107)]\n### Bombe\nWithin weeks of arriving at Bletchley Park, [377 (86)] Turing had specified an electromechanical machine called the [378 bombe], which could break Enigma more effectively than the Polish [379 bomba kryptologiczna], from which its name was derived. The bombe, with an enhancement suggested by mathematician\n[380 Gordon Welchman], became one of the primary tools, and the major automated one, used to attack Enigma-enciphered messages.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 341,
+        "ms": 1058,
+        "error": false,
+        "view": true,
+        "text": "[380 Gordon Welchman], became one of the primary tools, and the major automated one, used to attack Enigma-enciphered messages. [381 (108)]\n[382 → en.wikipedia.org/wiki/File:Bombe-rebuild.jpg]\nA working replica of a [383 bombe] now at [384 The National Museum of Computing] on Bletchley Park\nThe bombe searched for possible correct settings used for an Enigma message (i.e., rotor order, rotor settings and plugboard settings) using a suitable [385 crib]: a fragment of probable [386 plaintext]. For each possible setting of the rotors (which had on the order of 10 19 states, or 10 22\nstates for the four-rotor U-boat variant), [387 (109)] the bombe performed a chain of logical deductions based on the crib, implemented [388 electromechanically] [389 (110)]\nThe bombe detected when a contradiction had occurred and ruled out that setting, moving on to the next. Most of the possible settings would cause contradictions and be discarded, leaving only a few to… [390 (111)]\n#### Action This Day\nMain article: [391 Action This Day (memo)]\nBy late 1941, Turing and his fellow cryptanalysts Welchman, [392 Hugh Alexander] and [393 Stuart Milner-Barry] were frustrated. Building on the [394 work of the Poles]\n, they had set up a good working system for decrypting Enigma signals, but their limited staff and bombes meant they could not translate all the signals. In the summer, they had considerable success, … [395 (112)]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 525,
+        "ms": 1063,
+        "error": false,
+        "view": true,
+        "text": "On 28 October they wrote directly to [396 Winston Churchill] explaining their difficulties, with Turing as the first named. They emphasised how small their need was compared with the vast expenditure of men and money by the forces and compared with the level of… [397 (112)] As [398 Andrew Hodges]\n, biographer of Turing, later wrote, \"This letter had an electric effect.\" [399 (113)] Churchill wrote a memo to [400 General Ismay]\n, which read: \"ACTION THIS DAY. Make sure they have all they want on extreme priority and report to me that this has been done.\" On 18 November, the chief of the secret service reported that every pos… [401 (113)]\nThe cryptographers at Bletchley Park did not know of the Prime Minister's response, but as Milner-Barry recalled, \"All that we did notice was that almost from that day the rough ways began miraculousl… [402 (114)] More than two hundred bombes were in operation by the end of the war. [403 (115)]\n### Hut 8 and the naval Enigma\n[404 → en.wikipedia.org/wiki/File:Turing-statue-Bletchley_14.jpg]\nStatue of Turing holding an Enigma machine by [405 Stephen Kettle] at Bletchley Park, commissioned by\nTuring decided to tackle the particularly difficult problem of cracking the [408 German naval use of Enigma] \"because no one else was doing anything about it and I could have it to myself\". [409 (117)] In December 1939, Turing solved the essential part of the naval [410 indicator]\nsystem, which was more complex than the indicator systems used by the other services. [411 (117)] [412 (118)]\nThat same night, he also conceived of the idea of [413 Banburismus], a sequential statistical technique (what [414 Abraham Wald] later called [415 sequential analysis]\n) to assist in breaking the naval Enigma, \"though I was not sure that it would work in practice, and was not, in fact, sure until some days had actually broken\". [416 (117)] For this, he invented a measure of weight of evidence that he called the [417 ban] Banburismus\ncould rule out certain sequences of the Enigma rotors, substantially reducing the time needed to test settings on the bombes. [418 (119)] Later this sequential process of accumulating sufficient weight of evidence using decibans (one tenth of a ban) was used in\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 407,
+        "ms": 1107,
+        "error": false,
+        "view": true,
+        "text": "Statue of Turing holding an Enigma machine by [405 Stephen Kettle] at Bletchley Park, commissioned by [406 Sidney Frank], built from half a million pieces of Welsh slate [407 (116)]\ncould rule out certain sequences of the Enigma rotors, substantially reducing the time needed to test settings on the bombes. [418 (119)] Later this sequential process of accumulating sufficient weight of evidence using decibans (one tenth of a ban) was used in [419 cryptanalysis of the Lorenz cipher] [420 (120)]\nTuring travelled to the United States in November 1942 and worked with US Navy cryptanalysts on the naval Enigma and bombe construction in Washington. [421 (121)] [422 (122)] He also visited their [423 Computing Machine Laboratory] in [424 Dayton, Ohio] [425 (123)]\nTuring's reaction to the American bombe design was far from enthusiastic:\nThe American Bombe programme was to produce 336 Bombes, one for each wheel order. I used to smile inwardly at the conception of Bombe hut routine implied by this programme, but thought that no particu… [426 (124)]\nDuring this trip, he also assisted at [427 Bell Labs] with the development of [428 secure speech] devices. [429 (125)] He returned to Bletchley Park in March 1943. During his absence, [430 Hugh Alexander] had officially assumed the position of head of Hut 8, although Alexander had been de facto\nhead for some time (Turing having little interest in the day-to-day running of the section). Turing became a general consultant for cryptanalysis at Bletchley Park. [431 (126)]\nAlexander wrote of Turing's contribution:\nThere should be no question in anyone's mind that Turing's work was the biggest factor in Hut 8's success. In the early days, he was the only cryptographer who thought the problem worth tackling and n…\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 510,
+        "ms": 1047,
+        "error": false,
+        "view": true,
+        "text": "There should be no question in anyone's mind that Turing's work was the biggest factor in Hut 8's success. In the early days, he was the only cryptographer who thought the problem worth tackling and n… [432 (127)]\n### Turingery\nIn July 1942, Turing devised a technique termed [433 Turingery] (or jokingly Turingismus [434 (128)]) for use against the [435 Lorenz cipher] messages produced by the Germans' new Geheimschreiber (secret writer) machine. This was a [436 teleprinter] [437 rotor cipher attachment] codenamed Tunny\nat Bletchley Park. Turingery was a method of wheel-breaking, i.e., a procedure for working out the cam settings of Tunny's wheels. [438 (129)] He also introduced the Tunny team to [439 Tommy Flowers] who, under the guidance of [440 Max Newman], went on to build the [441 Colossus computer]\n, the world's first programmable digital electronic computer, which replaced a simpler prior machine (the [442 Heath Robinson]), and whose superior speed allowed the statistical decryption techniques to be applied usefully to the messages. [443 (130)]\nSome have mistakenly said that Turing was a key figure in the design of the Colossus computer. Turingery and the statistical approach of Banburismus undoubtedly fed into the thinking about [444 cryptanalysis of the Lorenz cipher] [445 (131)] [446 (132)] but he was not directly involved in the Colossus development.\n[447 (133)]\n### Delilah\nFollowing his work at [448 Bell Labs] in the US, [449 (134)] Turing pursued the idea of electronic enciphering of speech in the telephone system. In the latter part of the war, he moved to work for the Secret Service's Radio Security Service (later [450 HMGCC]) at [451 Hanslope Park] [452 (135)] [453 (136)]\nAt the park, he further developed his knowledge of electronics with the assistance of [454 REME] officer Donald Bayley. Together they undertook the design and construction of a portable [455 secure voice] communications machine codenamed [456 Delilah] [457 (137)]\nThe machine was intended for different applications, but it lacked the capability for use with long-distance radio transmissions. In any case, Delilah was completed too late to be used during the war.…\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 570,
+        "ms": 1050,
+        "error": false,
+        "view": true,
+        "text": "Turing pursued the idea of electronic enciphering of speech in the telephone system. In the latter part of the war, he moved to work for the Secret Service's Radio Security Service (later [450 HMGCC]) at [451 Hanslope Park] [452 (135)] [453 (136)]\nThe machine was intended for different applications, but it lacked the capability for use with long-distance radio transmissions. In any case, Delilah was completed too late to be used during the war.… [458 Winston Churchill] speech, Delilah was not adopted for use. [459 (138)]\nTuring also consulted with Bell Labs on the development of [460 SIGSALY], a secure voice system that was used in the later years of the war.\n### Early computers and the Turing test\n[461 mwA Q]\nPlaque, 78 High Street, [462 Hampton]\nBetween 1945 and 1947, Turing lived in [463 Hampton], London, [464 (139)] while he worked on the design of the [465 ACE] (Automatic Computing Engine) at the [466 National Physical Laboratory (NPL)]. He presented a paper on 19 February 1946, which was the first detailed design of a [467 stored-program computer]\n[468 (140)] [469 Von Neumann] 's incomplete [470 First Draft of a Report on the EDVAC] had predated Turing's paper, but it was much less detailed and, according to [471 John R. Womersley], Superintendent of the NPL Mathematics Division, it \"contains a number of ideas which are Dr. Turing's own\". [472 (141)]\nAlthough ACE was a feasible design, the effect of the [473 Official Secrets Act] surrounding the wartime work at Bletchley Park made it impossible for Turing to explain the basis of his analysis of how a computer installation involving human operators would work. [474 (142)]\nThis led to delays in starting the project and he became disillusioned. In late 1947 he returned to Cambridge for a sabbatical year during which he produced a seminal work on Intelligent Machinery that was not published in his lifetime. [475 (143)] While he was at Cambridge, the [476 Pilot ACE]\nwas being built in his absence. It executed its first program on 10 May 1950, and a number of later computers around the world owe much to it, including the [477 English Electric DEUCE] and the American [478 Bendix G-15]. The full version of Turing's ACE was not built until after his death. [479 (144)]\nAccording to the memoirs of the German computer pioneer [480 Heinz Billing] from the [481 Max Planck Institute for Physics] [483 (145)]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 683,
+        "ms": 1072,
+        "error": false,
+        "view": true,
+        "text": "While he was at Cambridge, the [476 Pilot ACE] was being built in his absence. It executed its first program on 10 May 1950, and a number of later computers around the world owe much to it, including the [477 English Electric DEUCE] and the American [478 Bendix G-15]\n. The full version of Turing's ACE was not built until after his death. [479 (144)]\nAccording to the memoirs of the German computer pioneer [480 Heinz Billing] from the [481 Max Planck Institute for Physics], published by Genscher, Düsseldorf, there was a meeting between Turing and [482 Konrad Zuse] [483 (145)] It took place in [484 Göttingen]\nin 1947. The interrogation had the form of a colloquium. Participants were Womersley, Turing, Porter from England and a few German researchers like Zuse, Walther, and Billing (for more details see Her… Konrad Zuse und die Schweiz\n[485 → en.wikipedia.org/wiki/File:Alan_Turing_Blue_Plaque,_University_of_Manchester.j…]\nA [486 blue plaque] commemorating Alan Turing's work at the [487 University of Manchester] where he was a [488 Reader] from 1948 to 1954\nIn 1948, Turing was appointed [489 reader] in the [490 Mathematics Department] at the [491 University of Manchester]. He lived at \"Copper Folly\", 43 Adlington Road, in [492 Wilmslow] [493 (146)]\nA year later, he became deputy director of the Computing Machine Laboratory, where he worked on software for one of the earliest [494 stored-program] computers—the [495 Manchester Mark 1]. Turing wrote the first version of the Programmer's Manual for this machine, was elected to membership of the\n[496 Manchester Literary and Philosophical Society] [497 (147)] [498 (148)] and was recruited by Ferranti as a consultant in the development of their commercialised machine, the Ferranti Mark 1. He continued to be paid consultancy fees by Ferranti until his death. [499 (149)]\nDuring this time, he continued to do more abstract work in mathematics. [500 (150)] In 1950 Turing published in the philosophy journal [501 Mind] his paper \" [502 Computing Machinery and Intelligence] [503 (151)] in this he addressed the problem of [504 artificial intelligence]\n, and proposed an experiment that became known as the [505 Turing test], an attempt to define a standard for a machine to be called \"intelligent\". The idea was that a computer could be said to \"think\" if a human interrogator could not tell it apart, through conversation,… [506 (152)]\nIn the paper, Turing suggested that rather than building a program to simulate the adult mind, it would be better to produce a simpler one to simulate a child's mind and then to subject it to a course… [507 reversed] form of the Turing test is widely used on the Internet; the [508 CAPTCHA]\ntest is intended to determine whether the user is a human or a computer. In 1951 and early 1952, after the publication of \"Computing Machinery and Intelligence\", Turing made a number of\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 593,
+        "ms": 1074,
+        "error": false,
+        "view": true,
+        "text": ", an attempt to define a standard for a machine to be called \"intelligent\". The idea was that a computer could be said to \"think\" if a human interrogator could not tell it apart, through conversation,… [506 (152)]\ntest is intended to determine whether the user is a human or a computer. In 1951 and early 1952, after the publication of \"Computing Machinery and Intelligence\", Turing made a number of [509 BBC radio]\nappearances (two talks and one panel-debate appearance) to promote and defend his ideas about human minds and artificial intelligence. [510 (153)] 307-310 [511 (154)] 72\nIn 1948, Turing, working with his former undergraduate colleague, [512 D.G. Champernowne], began writing a [513 chess] program for a computer that did not yet exist. By 1950, the program was completed and dubbed the [514 Turochamp] [515 (85)] In 1952, he tried to implement it on a [516 Ferranti Mark 1]\n, but lacking enough power, the computer was unable to execute the program. Instead, Turing \"ran\" the program by flipping through the pages of the algorithm and carrying out its instructions on a ches… [517 (155)] According to [518 Garry Kasparov], Turing's program \"played a recognizable game of chess\". [519 (156)]\nThe program lost to Turing's colleague [520 Alick Glennie], although it is said that it won a game against Champernowne's wife, Isabel. [521 (157)]\nHis Turing test was a significant, characteristically provocative, and lasting contribution to the debate regarding artificial intelligence, which continues after more than half a century. [522 (158)]\n### Pattern formation and mathematical biology\nMain article: [523 Turing pattern]\nWhen Turing was 39 years old in 1951, he turned to [524 mathematical and theoretical biology], finally publishing his masterpiece \" [525 The Chemical Basis of Morphogenesis] \" in January 1952. He was interested in [526 morphogenesis]\n, the development of patterns and shapes in biological organisms. He suggested that a system of chemicals reacting with each other and diffusing across space, termed a [527 reaction–diffusion system], could account for \"the main phenomena of morphogenesis\". [528 (159)] He used systems of\n[529 partial differential equations] to model catalytic chemical reactions. For example, if a catalyst A is required for a certain chemical reaction to take place, and if the reaction produced more of the catalyst A, then we say that the… [530 autocatalytic]\n, and there is positive feedback that can be modelled by nonlinear differential equations. Turing discovered that patterns could be created if the chemical reaction not only produced catalyst A, but a…\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 463,
+        "ms": 1083,
+        "error": false,
+        "view": true,
+        "text": ", and there is positive feedback that can be modelled by nonlinear differential equations. Turing discovered that patterns could be created if the chemical reaction not only produced catalyst A, but a… [531 Boris Belousov] had experimentally observed a chemical oscillator, the [532 Belousov–Zhabotinsky reaction]\n, but could not publish amid the prejudice that it violated the [533 second law of thermodynamics]. He was unaware of Turing's paper in the [534 Philosophical Transactions of the Royal Society] [535 (160)]\nAlthough published before the structure and role of [536 DNA] was understood, Turing's work on morphogenesis remains relevant today and is considered a seminal piece of work in mathematical biology. [537 (161)] Some of this work aimed to understand plant [538 phyllotaxy], specifically how plant [539 primordia]\nform in a ring around the apical [540 meristem] during plant growth and development, forming Fibonacci series. [541 (162)] One of the early applications of Turing's paper was the work by James Murray explaining spots and stripes on the fur of cats, large and small. [542 (163)] [543 (164)] [544 (165)]\nFurther research in the area suggests that Turing's work can partially explain the growth of \"feathers, hair follicles, the branching pattern of lungs, and even the left-right asymmetry that puts the … [545 (166)] In 2012, Sheth, et al. found that in mice, removal of [546 Hox genes]\ncauses an increase in the number of digits without an increase in the overall size of the limb, suggesting that Hox genes control digit formation by tuning the wavelength of a Turing-type mechanism. [547 (167)] Later papers were not available until Collected Works of A. M. Turing was published in 1992. [548 (168)]\nA study conducted in 2023 confirmed Turing's mathematical model hypothesis. Presented by the [549 American Physical Society], the experiment involved growing [550 chia seeds]\nin even layers within trays, later adjusting the available moisture. Researchers experimentally tweaked the factors which appear in the Turing equations, and, as a result, patterns resembling those se…\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 488,
+        "ms": 1039,
+        "error": false,
+        "view": true,
+        "text": "causes an increase in the number of digits without an increase in the overall size of the limb, suggesting that Hox genes control digit formation by tuning the wavelength of a Turing-type mechanism. Later papers were not available until Collected Works of A. M. Turing was published in 1992. [548 (168)]\nin even layers within trays, later adjusting the available moisture. Researchers experimentally tweaked the factors which appear in the Turing equations, and, as a result, patterns resembling those se… [551 (169)] [552 (170)]\n### Ratio Club and other cybernetics contacts\nThe [553 Ratio Club] was a London [554 dining club] for researchers (mostly biologists) with interests in [555 cybernetics] (which encompassed [556 neuroscience], artificial intelligence and computing), \"undoubtedly the most intellectually powerful grouping of British scientists interested in cybernetics\" according to\n[557 Phil Husbands] and [558 Owen Holland] [559 (171)] At the first meeting on 4 September 1949 it was agreed to invite Turing to join. He accepted, giving his introductory talk at the 21 April 1950 meeting. [560 (note 2)] [561 (153)]\nHe gave later talks based on both his \"Computing Machinery and Intelligence\" and \"Chemical Basis of Morphogenesis\" papers. [562 (172)]\nOn a 1949 visit to Britain to attend a conference on psychiatry American cybernetician [563 Warren McCulloch] made a trip to Manchester to meet Turing (who may have been unimpressed). [564 (171)]\n## Personal life\n### Treasure\nIn the 1940s, Turing became worried about losing his savings in the event of a German invasion. To protect it, he bought two [565 silver bars] weighing 3,200 oz (99.5 kg) and worth £250 (in 2022, £8,000 [566 adjusted for inflation], £48,000 at spot price) and buried them in a wood near Bletchley Park. [567 (173)]\nUpon planning to return to dig them up, Turing found that he was unable to break his own code describing where exactly he had hidden them. This, along with the fact that the area had been renovated, m… [568 (174)]\n### Chess\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 484,
+        "ms": 1065,
+        "error": false,
+        "view": true,
+        "text": "[566 adjusted for inflation], £48,000 at spot price) and buried them in a wood near Bletchley Park. Upon planning to return to dig them up, Turing found that he was unable to break his own code describing where exactly he had hidden them. This, along with the fact that the area had been renovated, m… [568 (174)]\nTuring invented a hybrid chess sport, earlier than [569 chess boxing], referred to as round-the-house chess, one player makes a chess move, then that player runs around the house, and the other player must make a chess move before the first player returns. [570 (175)]\n[571 → en.wikipedia.org/wiki/File:Turing's_teddy_bear.jpg]\nPorgy, Turing's teddy bear, wearing a 1945 Christmas outfit sewn by Turing\n### Porgy\nFor Christmas 1934, the college graduate Turing asked his mother for a teddy bear, saying he never had one as a child. He received a [572 Chad Valley] teddy bear, which he named Porgy. [573 (176)]\nIn 1935, while the 22-year-old Turing supervised graduates in Cambridge's Trinity Hall, students sometimes returned to find that Turing had rigged Porgy to sit by the fireplace, in front of an open bo… studious this morning.\" [574 (176)] Turing also employed Porgy as an audience to practise maths lectures. [575 (177)]\nIn 1945, Turing sewed an outfit for the bear as a Christmas surprise for his niece, Shuna Turing, then 5 years of age. [576 (177)]\nShuna had just been gifted a new outfit for herself, consisting of a plaid skirt with red buttons. The following morning, she arose to find Porgy wearing the same outfit (crafted by Turing). This surp… [577 (178)] [578 page needed] By 2012, Shuna Turing's memories and the corresponding bear was exhibited by the\n[579 Bletchley Park] museum. [580 (177)]\nTuring's relationship to Porgy was lampooned in the 2015 dramatic play Lovesong of the Electric Bear, in which Porgy was a protagonist [581 (179)] [582 (180)]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 387,
+        "ms": 1039,
+        "error": false,
+        "view": true,
+        "text": "[578 page needed] By 2012, Shuna Turing's memories and the corresponding bear was exhibited by the [579 Bletchley Park] museum. [580 (177)]\n### Homosexuality\n#### Engagement\nIn 1941, Turing proposed marriage to Hut 8 colleague [583 Joan Clarke], a fellow mathematician and cryptanalyst, but their engagement was short-lived. After admitting his homosexuality to his fiancée, who was reportedly \"unfazed\" by the revelation, Turing decided that h… [584 (181)]\n#### Indecency conviction\n[585 → en.wikipedia.org/wiki/File:Dancehouse.jpg]\nThe [586 Dancehouse Theatre], formerly the Regal Cinema, pictured in 2006, outside of which Turing met Arnold Murray\n[587 → en.wikipedia.org/wiki/File:Alan_Turing's_House_from_1950_to_1954.jpg]\nIn December 1951, Turing met Arnold Murray, a 19-year-old unemployed man. Turing was walking along Manchester's [589 Oxford Road] when he met Murray just outside the [590 Regal Cinema] and invited him to lunch. The two agreed to meet again and in January 1952 began an intimate relationship. [591 (182)]\nOn 23 January, Turing's house in Wilmslow was burgled. Murray told Turing that he and the burglar were acquainted, and Turing reported the crime to the police. During the investigation, he acknowledge… [592 (183)]\nTuring's openness and refusal to recant were regarded as unusual, including by the detectives and his friends and family. [593 (183)]\nHe acknowledged his sexuality to his brother John, who said he had always thought of Turing as somewhat \"misogynist\" (insofar as he did not flirt with women). John viewed the entire situation as the o…\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 515,
+        "ms": 1054,
+        "error": false,
+        "view": true,
+        "text": "The house where Alan Turing lived in his final years from 1950 to 1954 at 43 Adlington Road in [588 Wilmslow]\nHe acknowledged his sexuality to his brother John, who said he had always thought of Turing as somewhat \"misogynist\" (insofar as he did not flirt with women). John viewed the entire situation as the o… [594 (184)]\nMurray and Turing were charged with \" [595 gross indecency] \" under [596 Section 11] of the [597 Criminal Law Amendment Act 1885] [598 (185)] Initial [599 committal proceedings]\nfor the trial were held on 27 February during which Turing's solicitor \"reserved his defence\", i.e., did not argue or provide evidence against the allegations. The proceedings were held at the [600 Sessions House] in [601 Knutsford] [602 (186)] The case, [603 Regina] v. Turing and Murray,\nwas brought to trial on 31 March 1952. [604 (187)] Murray was given a conditional discharge. [605 (188)]\nTuring kept his composure but confided in friends that he was nervous. Convinced by the advice of his brother and his own solicitor, he entered a plea of guilty. [606 (189)] Turing's barrister pushed for him not to be incarcerated, and he was sentenced to 12 months' probation conditional on his agreement to undergo\n[607 chemical castration] via [608 organotherapy] at the [609 Manchester Royal Infirmary] [610 (190)] [611 (191)] (Physical castration, as practised in parts of the US, had not reliably decreased libido and was illegal in Britain.) [612 (192)]\nIn a letter signed \"in distress\", Turing wrote that \"no doubt I shall emerge from it all a different man, but quite who I've not found out\", and worried that his work would be dismissed on the basis o… [613 (193)] [614 (194)] After injections of [615 diethylstilbestrol], a synthetic [616 oestrogen] then called\n[617 stilboestrol] [618 clarification needed] he developed [619 impotence] and [620 gynaecomastia], finding the latter somewhat amusing according to his friends. [621 (190)] [622 (195)] The injections did not appear to work as intended, as he remained attracted to men. [623 (190)]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 538,
+        "ms": 1072,
+        "error": false,
+        "view": true,
+        "text": "Turing's conviction led to the removal of his security clearance and barred him from continuing with his cryptographic consultancy for [624 GCHQ], the British [625 signals intelligence]\nagency that had evolved from GC&CS in 1946, though he kept his academic post. His trial took place only months after the defection to the Soviet Union of [626 Guy Burgess] and [627 Donald Maclean]\n, in summer 1951, after which the Foreign Office started to consider anyone known to be homosexual as a potential security risk. [628 (196)]\nTuring was denied US entry in 1952 [629 (197)] and visited Norway that summer. It was more tolerant. Among the men he met there was Kjell Carlson. When Kjell tried to visit Turing, authorities intercepted Kjell's postcard detailing his travel arra… [630 (198)]\nAround this time, Turing began consulting a psychiatrist, Franz Greenbaum, with whom he got on well and who subsequently became a family friend. [631 (198)] [632 (199)]\n#### \"Pryce's Buoy\"\nCirca 1953, Turing wrote an unfinished, three-page short story titled \"Pryce's Buoy\". It has [633 Angus Wilson] 's candid, cynical, and socially aware style, much after [634 E. M. Forster] [635 (200)] while also revealing Turing's \"playful side\". [636 (201)] [637 (202)]\nLargely autobiographical, it details an erotic encounter between a male youth in need of money and a wealthy older theoretical scientist looking for casual sex. [638 (203)] The title is a sexual [639 pun] on a fictional math equation related to the [640 Turing test] [641 (204)]\nThe story was later examined by a literary scholar and covered by the press in 2026. Scene Magazine reported Turing was \"cheeky, funny, and really liked sex\". [642 (205)] [643 (206)]\n## Death\n[644 → en.wikipedia.org/wiki/File:Alan_Turing_Blue_Plaque_Wilmslow.jpg]\nTuring outwardly maintained a generally cheerful manner. [648 (1)] He prepared his will in February 1954, removing his brother as executor and naming [649 P. N. Furbank], a close friend. [650 (208)]\nBarbara Greenbaum, the daughter of Turing's psychiatrist, recalled an episode that May in which Turing emerged \"pale, shaking, [and] horror-stricken\" from a fortune teller's tent at\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 580,
+        "ms": 1027,
+        "error": false,
+        "view": true,
+        "text": "A [645 blue plaque] on the house at 43 Adlington Road, [646 Wilmslow], where Turing lived and died [647 (207)]\nBarbara Greenbaum, the daughter of Turing's psychiatrist, recalled an episode that May in which Turing emerged \"pale, shaking, [and] horror-stricken\" from a fortune teller's tent at [651 Blackpool Pleasure Beach]\n. She did not know what he had been told, only that he suddenly seemed \"deeply unhappy\" after beginning the day cheerfully. Turing had believed in [652 fortune telling] since his youth, when he had been told he would be a genius. [653 (209)] [654 (199)]\nOn 8 June, Turing's housekeeper found him dead at his home at 43 Adlington Road, [655 Wilmslow] [656 (207)] A post-mortem that evening determined that he had died on 7 June, aged 41, from [657 cyanide poisoning] [658 (210)] [659 (211)] A half-eaten apple lay beside his bed, [660 (212)]\nand there was a list of tasks to complete after the public holiday. [661 (213)] [662 (1)] On 9 June, the [663 inquest] returned a verdict of death by suicide. [664 (191)]\nTuring's brother, John, identified the body and, on the advice of Turing's psychiatrist, accepted that an accidental death would be difficult to establish. [665 (214)] Turing was cremated at [666 Woking Crematorium] on 12 June, attended by his mother, brother, and [667 Lyn Newman] [668 (215)] [669 (216)]\nHis ashes were scattered in the crematorium gardens, as his father's had been. [670 (209)]\nThe circumstances and nature of Turing's death have been disputed and interpreted in different ways. [671 (213)] [672 (217)] The apple was never tested, but some biographers speculated that it had been laced with cyanide. [673 Andrew Hodges] [674 David Leavitt]\nsuggested that Turing may have been re-enacting a scene from the 1937 Disney film [675 Snow White and the Seven Dwarfs], in which the Wicked Queen poisons an apple. Turing liked the scene [676 (218)] and often ate an apple before bed, leaving it half-eaten. [677 (213)] [678 (1)]\nIn his diaries, he wrote about his homosexuality and criticized his mother. His brother John kept these from her. [679 (208)]\nShe returned from holiday in Italy after the inquest and never accepted the verdict, [680 (214)] believing the poisoning had been from careless storage of laboratory chemicals.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 509,
+        "ms": 1033,
+        "error": false,
+        "view": true,
+        "text": "She returned from holiday in Italy after the inquest and never accepted the verdict, [680 (214)] believing the poisoning had been from careless storage of laboratory chemicals. [681 (219)] [682 John W. Dawson Jr.]\ncalled this explanation \"barely plausible\" while speculating about Turing's \"vulnerable position in the Cold War political climate\" and stressing that he was found \"lying neatly\" in bed, not \"fighting… [683 Jack Copeland] broached the possibility of murder, [684 (220)] [685 (1)]\nand Copeland argued that the evidence was more consistent with accidental cyanide inhalation, perhaps during an [686 electroplating] experiment. [687 (1)] Hodges proposed that Turing may have made his death appear accidental to spare his mother, a scenario that Turing had mentioned to Furbank. [688 (1)] [689 (221)]\nIn 2020, his nephew Dermot said of Turing's last years, \"The [court-ordered] treatment he received was the result of the rather bizarre way that homosexuality was regarded as a disease in 1950s Britain\". [690 (note 3)]\n\"I reckon he took all that in his stride,\" Dermot added, calling it \"quite hard to find any causal links between his treatment, which finished in 1953, and his death in 1954\". [691 (87)]\nBased on \"documentary evidence\", he said in 2021, he thought \"there may have been some boyfriend trouble\", adding that he struggled with the psychological effect of Turing's treatment as causally expl… [692 agency] [693 (note 4)]\nsaid he did not want Turing to be \"cast as a victim\", and urged the removal of anti-gay laws worldwide. [694 (217)]\n## Legacy and reception\nMain article: [695 Legacy of Alan Turing]\n[696 → en.wikipedia.org/wiki/File:Alan_Turing_OBE.jpg]\nTuring left an extensive legacy in mathematics and computing which has become widely recognised with statues and [698 many things named after him], including [699 an annual award] for computing innovation. His portrait appears on the [700 Bank of England £50 note]\n, first released on 23 June 2021 to coincide with his birthday. The audience vote in a [701 2019 BBC series] named Turing the greatest scientist of the 20th century. [702 (222)]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 441,
+        "ms": 1039,
+        "error": false,
+        "view": true,
+        "text": "Turing's OBE currently held in [697 Sherborne School] archives\n[698 many things named after him], including [699 an annual award] for computing innovation. His portrait appears on the [700 Bank of England £50 note], first released on 23 June 2021 to coincide with his birthday. The audience vote in a [701 2019 BBC series] named Turing the greatest scientist of the 20th century.\n[702 (222)]\nThe cognitive scientist [703 Douglas Hofstadter] writes: [704 (223)]\nAtheist, homosexual, eccentric, marathon-running mathematician, A. M. Turing was in large part responsible not only for the concept of computers, incisive theorems about their powers, and a clear vision of the possibility of computer minds, but also for the cracking of German …\n### Government apology and pardon\nIn August 2009, British programmer [705 John Graham-Cumming] started a petition urging the British government to apologise for Turing's prosecution as a homosexual. [706 (224)] [707 (225)] The petition received more than 30,000 signatures. [708 (226)] [709 (227)] The prime minister, [710 Gordon Brown]\n, acknowledged the petition, releasing a statement on 10 September 2009 apologising and describing the treatment of Turing as \"appalling\": [711 (226)] [712 (228)]\nThousands of people have come together to demand justice for Alan Turing and recognition of the appalling way he was treated. While Turing was dealt with under the law of the time and we can't put the…\n... So on behalf of the British government, and all those who live freely thanks to Alan's work I am very proud to say: we're sorry, you deserved so much better. [713 (226)] [714 (229)]\nIn December 2011, William Jones and his member of Parliament, [715 John Leech], created an [716 e-petition] [717 (230)] requesting that the British government [718 pardon] Turing for his conviction of \"gross indecency\": [719 (231)]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 283,
+        "ms": 1037,
+        "error": false,
+        "view": true,
+        "text": "We ask the HM Government to grant a pardon to Alan Turing for the conviction of \"gross indecency\". In 1952, he was convicted of \"gross indecency\" with another man and was forced to undergo so-called \"… [720 (230)]\nThe petition gathered over 37,000 signatures, [721 (230)] [722 (232)] and was submitted to Parliament by the Manchester MP John Leech but the request was discouraged by Justice Minister [723 Lord McNally], who said: [724 (233)]\nA posthumous pardon was not considered appropriate as Alan Turing was properly convicted of what at the time was a criminal offence. He would have known that his offence was against the law and that h… [725 (234)]\nJohn Leech, the MP for [726 Manchester Withington] (2005–15), submitted several bills to Parliament [727 (235)] and led a high-profile campaign to secure the pardon. Leech made the case in the House of Commons that Turing's contribution to the war made him a national hero and that it was \"ultimately just embarr…\n[728 (236)] Leech continued to take the bill through Parliament and campaigned for several years, gaining the public support of numerous leading scientists, including the physicist [729 Stephen Hawking] [730 (237)] [731 (238)]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 628,
+        "ms": 1052,
+        "error": false,
+        "view": true,
+        "text": "On 25 July 2012, a bill was introduced in the [732 House of Lords] by [733 Lord Sharkey] to grant a statutory pardon to Turing for offences under section 11 of the Criminal Law Amendment Act 1885, of which he was convicted on 31 March 1952. [734 (239)] In December of that year, in a letter to [735 The Daily Telegraph]\n, Hawking and 10 other signatories including the [736 Astronomer Royal] [737 Lord Rees] [738 President of the Royal Society] Sir [739 Paul Nurse] [740 Lady Trumpington] (who worked for Turing during the war) and Lord Sharkey (the bill's sponsor) called on Prime Minister [741 David Cameron] to act on the pardon request.\n[742 (240)] Lord Sharkey's bill did not progress past the 1st reading stage in the House of Lords during the 2012–2013 parliamentary session, [743 (239)] and was subsequently reintroduced at the start of the next session on 9 May 2013, co-sponsored by Leech. [744 (241)]\nOn 19 July 2013, the day of the second reading in the Lords, the government indicated that it would support the bill. [745 (242)] It passed its third reading in the Lords on 30 October, [746 (241)] [747 (243)] [748 (244)] with its first reading in the [749 House of Commons] occurring on the same day. [750 (241)]\nAt the bill's second reading in the Commons on 29 November 2013, Conservative MP [751 Christopher Chope] objected to the bill, delaying its passage. [752 (243)] The bill was due to return to the Commons on 28 February 2014, [753 (243)]\nbut before the bill could be debated, the government elected to proceed instead under the [754 royal prerogative of mercy]. On 24 December 2013, [755 Queen Elizabeth II] signed a [756 royal warrant] [757 pardoning] for Turing's conviction for \"gross indecency\", with immediate effect. [758 (245)] [759 (246)]\nAnnouncing the pardon, Lord Chancellor [760 Chris Grayling] said Turing deserved to be \"remembered and recognised for his fantastic contribution to the war effort\" and not for his later criminal conviction. [761 (232)] [762 (247)] It was only the fourth royal pardon granted since the conclusion of the Second World War.\n[763 (248)] Pardons are normally granted only when the person is technically innocent, and a request has been made by the family or other interested party; neither condition was met in regard to Turing's convicti… [764 (249)]\n### Alan Turing law and subsequent recognition\nIn September 2016, the government announced its intention to expand this retroactive exoneration to other men convicted of similar historical indecency offences. Described informally as the\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 599,
+        "ms": 1031,
+        "error": false,
+        "view": true,
+        "text": "Pardons are normally granted only when the person is technically innocent, and a request has been made by the family or other interested party; neither condition was met in regard to Turing's convicti… [764 (249)]\nIn September 2016, the government announced its intention to expand this retroactive exoneration to other men convicted of similar historical indecency offences. Described informally as the [765 Alan Turing law], it is the part of the [766 Policing and Crime Act 2017]\nthat retroactively pardoned men cautioned or convicted under historical legislation that outlawed homosexual acts. [767 (250)] [768 (251)] [769 (252)]\nDue to his repeated attempts to bring attention to the issue, Leech is now regularly described as the \"architect\" of Turing's pardon and subsequently the Alan Turing law, which went on to secure pardo… [770 (253)] [771 (254)] [772 (255)] At the British premiere of a film based on Turing's life, [773 The Imitation Game]\n, the producers thanked Leech for bringing the topic to public attention and securing Turing's pardon. [774 (256)]\nIn 2021, naming Turing as an example, the [775 Government Equalities Office] described court-ordered hormone therapy, or chemical castration, as a form of [776 conversion therapy]. Additionally, it documented how such practices may involve coercion and [777 abuse of authority], undermine [778 informed consent]\n, and cause psychological harm through self-rejection and [779 internalised stigma] [780 (257)] On 19 July 2023, following [781 an apology to LGBT veterans] from the UK Government, [782 Defence Secretary] [783 Ben Wallace] suggested Turing should be honoured with a permanent statue on the\n[784 fourth plinth of Trafalgar Square], describing Turing as \"probably the greatest war hero, in my book, of the Second World War, [whose] achievements shortened the war, saved thousands of lives, helped defeat the Nazis. And his story is… [785 (258)] [786 (259)] [787 (260)]\n## Further reading\n### Articles\n[788 Copeland, B. Jack] (ed.). [789 \"The Mind and the Computing Machine: Alan Turing and others\"] [790 The Rutherford Journal] [791 Archived] from the original on 18 March 2012. Retrieved 6 April 2009\nCopeland, B. Jack (ed.). [792 \"Alan Turing: Father of the Modern Computer\"] [793 The Rutherford Journal] [794 Archived] from the original on 24 January 2022. Retrieved 19 November 2013\nHodges, Andrew (2004). \"Turing, Alan Mathison\". [795 Oxford Dictionary of National Biography] (online ed.). Oxford University Press.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 636,
+        "ms": 1012,
+        "error": false,
+        "view": true,
+        "text": "Hodges, Andrew (2004). \"Turing, Alan Mathison\". [795 Oxford Dictionary of National Biography] (online ed.). Oxford University Press. [796 doi] [797 10.1093/ref:odnb/36578] (Subscription, [798 Wikipedia Library] access or [799 UK public library membership] required.)\nHodges, Andrew (2007). [800 \"Alan Turing\"]. In Edward N. Zalta (ed.). [801 Stanford Encyclopedia of Philosophy] (Winter 2009 ed.). [802 Stanford University]. Retrieved 10 January 2011\nGray, Paul (29 March 1999). [803 \"Computer Scientist: Alan Turing\"] Time. Archived from [804 the original] on 16 October 2007.\nO'Connell, H; Fitzgerald, M (2003). \"Did Alan Turing have Asperger's syndrome?\". Irish Journal of Psychological Medicine 20 (1). Irish Institute of Psychological Medicine: 28– 31. [805 doi] [806 10.1017/s0790966700007503] [807 ISSN] [808 0790-9667] [809 PMID] [810 30440230] [811 S2CID] [812 53563123]\nO'Connor, John J.; [813 Robertson, Edmund F.] [814 \"Alan Mathison Turing\"] [815 MacTutor History of Mathematics Archive] [816 University of St Andrews]\n### Books\nAgar, Jon (2001). Turing and the Universal Machine. Duxford: Icon. [817 ISBN] [818 978-1-84046-250-0]\nAgar, Jon (2003). The government machine: a revolutionary history of the computer. Cambridge, Massachusetts: MIT Press. [819 ISBN] [820 978-0-262-01202-7]\n[821 Babbage, Charles] (2016) [1864]. Campbell-Kelly, Martin (ed.). The Works of Charles Babbage: Passages from the Life of a Philosopher. Oxford: Routledge. [822 ISBN] [823 978-1-138-76370-8]\n[824 Beniger, James] (1986). [825 The control revolution: technological and economic origins of the information so…]. Cambridge, Massachusetts: Harvard University Press. [826 ISBN] [827 978-0-674-16986-9]\nBernhardt, Chris (2017). Turing's Vision: The Birth of Computer Science. MIT Press. [828 ISBN] [829 978-0-262-53351-5]\n[830 Bodanis, David] (2005). Electric Universe: How Electricity Switched on the Modern World. New York: Three Rivers Press. [831 ISBN] [832 978-0-307-33598-2] [833 OCLC] [834 61684223]\nBruderer, Herbert (2012). \"Die Maschinen von Charles Babbage, Alan Turing und John von Neumann\".\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 724,
+        "ms": 1069,
+        "error": false,
+        "view": true,
+        "text": "Bruderer, Herbert (2012). \"Die Maschinen von Charles Babbage, Alan Turing und John von Neumann\". Konrad Zuse und die Schweiz. Wer hat den Computer erfunden? (in German). München: Oldenbourg Wissenschaftsverlag. [835 doi] [836 10.1524/9783486716658] [837 ISBN] [838 978-3-486-71366-4]\n[839 Campbell-Kelly, Martin]; Aspray, William (1996). [840 Computer: A History of the Information Machine]. New York: Basic Books. [841 ISBN] [842 978-0-465-02989-1]\n[843 Ceruzzi, Paul E.] (1998). A History of Modern Computing. Cambridge, Massachusetts, and London: MIT Press. [844 ISBN] [845 978-0-262-53169-6]\n[846 Chandler, Alfred] (1977). [847 The Visible Hand: The Managerial Revolution in American Business]. Cambridge, Massachusetts: Belknap Press. [848 ISBN] [849 978-0-674-94052-9]\nCooper, S. Barry; van Leeuwen, Jan (2013). Alan Turing: His Work and Impact. New York: Elsevier. [850 ISBN] [851 978-0-12-386980-7]\n[852 Copeland, B. Jack], ed. (2005). [853 Alan Turing's Automatic Computing Engine]. Oxford: Oxford University Press. [854 ISBN] [855 978-0-19-856593-2] [856 OCLC] [857 224640979]\nCopeland, B. Jack; [858 Bowen, Jonathan P.] [859 Wilson, Robin]; Sprevak, Mark (2017). [860 The Turing Guide] [861 Oxford University Press] [862 ISBN] [863 978-0-19-874783-3]\n[864 Dyson, George] (2012). Turing's Cathedral: The Origins of the Digital Universe. Vintage. [865 ISBN] [866 978-1-4000-7599-7]\nEdwards, Paul N (1996). The closed world: computers and the politics of discourse in Cold War America. Cambridge, Massachusetts: MIT Press. [867 ISBN] [868 978-0-262-55028-4]\n[869 Gleick, James] (2011). [870 The Information: A History, a Theory, a Flood]. New York: Pantheon. [871 ISBN] [872 978-0-375-42372-7]\n[873 Hochhuth, Rolf] (1988). Alan Turing: en berättelse. Symposion. [874 ISBN] [875 978-91-7868-109-9]\n[876 Levin, Janna] (2006). A Madman Dreams of Turing Machines. New York: Knopf. [877 ISBN] [878 978-1-4000-3240-2]\nLubar, Steven (1993). [879 Infoculture]. Boston, Massachusetts and New York: Houghton Mifflin. [880 ISBN] [881 978-0-395-57042-5]\nPetzold, Charles (2008). [882 The Annotated Turing]: A Guided Tour through Alan Turing's Historic Paper on Computability and the Turing Machine\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 625,
+        "ms": 1268,
+        "error": false,
+        "view": true,
+        "text": "Petzold, Charles (2008). [882 The Annotated Turing]: A Guided Tour through Alan Turing's Historic Paper on Computability and the Turing Machine [883 Indianapolis]: Wiley Publishing. [884 ISBN] [885 978-0-470-22905-7]\n[886 Smith, Michael] (1998). The Secrets of Station X: How the Bletchley Park codebreakers helped win the war [887 Boxtree] [888 ISBN] [889 978-0752221892]\nSmith, Roger (1997). Fontana History of the Human Sciences. London: Fontana.\nTuring, Sara Stoney (1959). Alan M Turing. W Heffer. Turing's mother, who survived him by many years, wrote this 157-page biography of her son, glorifying his life. It was published in 1959, and so could not cover his war work. Scarcely 300 copies were … [890 St John's College, Cambridge]). The six-page foreword by\n[891 Lyn Irvine] includes reminiscences and is more frequently quoted. It was re-published by Cambridge University Press in 2012, to honour the centenary of his birth, and included a new foreword by [892 Martin Davis], as well as a never-before-published memoir by Turing's older brother John F. Turing.\nTuring, Sara (2012). Alan M. Turing [893 Cambridge University Press] [894 ISBN] [895 978-1-107-02058-0] (originally published in 1959 by W. Heffer & Sons, Ltd)\nWeizenbaum, Joseph (1976). Computer Power and Human Reason. London: W.H. Freeman. [896 ISBN] [897 0-7167-0463-3]\n[898 Whitemore, Hugh] [899 Hodges, Andrew] (1988). Breaking the code. S. French. This 1986 Hugh Whitemore play tells the story of Turing's life and death. In the original West End and Broadway runs, [900 Derek Jacobi]\nplayed Turing and he recreated the role in a 1997 television film based on the play made jointly by the BBC and [901 WGBH, Boston]. The play is published by Amber Lane Press, [902 Oxford], ASIN: B000B7TM0Q\nWilliams, Michael R. (1985). A History of Computing Technology [903 Englewood Cliffs, New Jersey] [904 Prentice-Hall] [905 ISBN] [906 0-8186-7739-2]\nYates, David M. (1997). Turing's Legacy: A history of computing at the National Physical Laboratory 1945–1995. London: [907 London Science Museum] [908 ISBN] [909 978-0-901805-94-2] [910 OCLC] [911 123794619]\n## See also\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 672,
+        "ms": 1018,
+        "error": false,
+        "view": true,
+        "text": "[912 List of things named after Alan Turing]\n[913 List of suicides of LGBTQ people]\n[914 List of pioneers in computer science]\n[915 Peter Hogg], Turing's friend from Sherborne\n[916 Thought § Computationalism]\n### Works cited\nAlexander, C. Hugh O'D. [917 \"Cryptographic History of Work on the German Naval Enigma\"]. The National Archives, Kew, Reference HW 25/1. [918 Archived] from the original on 17 February 2022. Retrieved 15 November 2010\nBeavers, Anthony (2013). [919 \"Alan Turing: Mathematical Mechanist\"]. In Cooper, S. Barry; van Leeuwen, Jan (eds.). Alan Turing: His Work and Impact. Waltham: Elsevier. pp. 481– 485. [920 ISBN] [921 978-0-12-386980-7]\n[922 Church, Alonzo] (1936). [923 \"An Unsolvable Problem of Elementary Number Theory\"] [924 American Journal of Mathematics] 58 (2): 345– 363. [925 doi] [926 10.2307/2371045] [927 ISSN] [928 0002-9327] [929 JSTOR] [930 2371045]\n[931 Copeland, B. Jack] (2004a). \"Colossus: Its Origins and Originators\". [932 IEEE Annals of the History of Computing] 26 (4): 38– 45. [933 Bibcode] [934 2004IAHC...26d..38C] [935 doi] [936 10.1109/MAHC.2004.26] [937 S2CID] [938 20209254]\nCopeland, B. Jack, ed. (2004b). The Essential Turing. Oxford: Oxford University Press. [939 ISBN] [940 978-0-19-825079-1] [941 OCLC] [942 156728127]\nCopeland, B. Jack (2006). Colossus: The secrets of Bletchley Park's code-breaking computers. Oxford University Press. [943 ISBN] [944 978-0-19-284055-4]\n[945 Hilton, Peter] (2006). \"Living with Fish: Breaking Tunny in the Newmanry and Testery\". Colossus in [946 Copeland 2006], pp. 189–203\nGannon, Paul (2007) [2006]. Colossus: Bletchley Park's Greatest Secret. London: Atlantic Books. [947 ISBN] [948 978-1-84354-331-2]\n[949 Hodges, Andrew] (1983). [950 Alan Turing: The Enigma]. London: Burnett Books Ltd. [951 ISBN] [952 978-0-09-152130-1]; basis of the film [953 The Imitation Game]\n[954 Hodges, Andrew] (2012). Alan Turing: The Enigma. Vintage. [955 ISBN] [956 978-0-09-911641-7]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 788,
+        "ms": 1052,
+        "error": false,
+        "view": true,
+        "text": "[957 Leavitt, David] (2007). The man who knew too much: Alan Turing and the invention of the computer. Phoenix. [958 ISBN] [959 978-0-7538-2200-5]\n[960 Lewin, Ronald] (2008) [1978]. Ultra Goes to War: The Secret Story. Barnsley: Pen & Sword. [961 ISBN] [962 978-1-84415-663-4]\n[963 Mahon, A. P.] (June 1945). [964 The History of Hut Eight, 1939 - 1945] [965 National Archives, Kew]: United Kingdom. Archived from [966 the original] on 20 February 2007. Retrieved 10 December 2009 via ellsbury.com. Reference HW 25/2\nIn 1996, a copy was released to the [967 National Archives and Records Administration] [968 (261)] Then a copy was released to [969 National Archives, Kew] [970 (262)] Mahon's account is first-hand from October 1941. Also published as a book chapter ( [971 doi] [972 10.1093/oso/9780198250791.003.0010]\n), and a volume in a series. [973 (263)]\n[974 Oakley, Brian], ed. (2006). The Bletchley Park War Diaries: July 1939 – August 1945 (2.6 ed.). Wynne Press.\nSipser, Michael (2006). Introduction to the Theory of Computation. PWS Publishing. [975 ISBN] [976 978-0-534-95097-2]\nTuring, A. M. (1937) [Delivered to the Society November 1936]. [977 \"On Computable Numbers, with an Application to the Entscheidungsproblem\"] (PDF) Proceedings of the London Mathematical Society. 2. Vol. 42, no. 1. pp. 230– 65. [978 doi] [979 10.1112/plms/s2-42.1.230] [980 Archived] (PDF)\nfrom the original on 6 May 2011. Retrieved 15 July 2009\n## Notes\n[981 Jump up] Turing's death was officially determined as a suicide by an [982 inquest]. Sometimes this verdict has been accepted or supported, and sometimes it has been questioned or disputed. [983 (1)]\n[984 Jump up] This was likely not Turing's first meeting: there was a sizeable backlog of introductory member talks after the first meeting. He likely attended some or all of the intervening six meetings from 18 Oc… [985 (172)]\n[986 Jump up] Dermot continued, \" Alan was handed over by the court to the medics and psychiatrists\". [987 (87)]\n[988 Jump up] Dermot said, \"I am reasonably sure Alan Turing was going to leave the world on his own terms at the time of his own choosing. What decided him that that was the time to do it? I don't know.\" [989 (217)]\n## References\n[990 Jump up to:] [991 → #cite_ref-Copeland_1-1] [992 → #cite_ref-Copeland_1-2] [993 → #cite_ref-Copeland_1-3] [994 → #cite_ref-Copeland_1-4] [995 → #cite_ref-Copeland_1-5] [996 → #cite_ref-Copeland_1-6] Pease, Roland (23 June 2012). [997 \"Alan Turing: Inquest's suicide verdict 'not supportable'\"] [998 BBC News]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 964,
+        "ms": 1056,
+        "error": false,
+        "view": true,
+        "text": "[999 Archived] from the original on 23 June 2012. Retrieved 23 June 2012\n[1000 Jump up to:] [1001 → #cite_ref-googlescholar_3-1] Publications of [1002 Alan Turing] indexed by [1003 Google Scholar] [1004 Edit this at Wikidata]\n[1005 Jump up to:] [1006 → #cite_ref-mathgene_4-1] [1007 Alan Turing] at the [1008 Mathematics Genealogy Project]\n[1009 Jump up] Gandy, Robin Oliver (1953). [1010 On axiomatic systems in mathematics and theories in physics] (PhD thesis). University of Cambridge. [1011 doi] [1012 10.17863/CAM.16125] [1013 EThOS] [1014 uk.bl.ethos.590164] [1015 Archived] from the original on 9 December 2017. Retrieved 9 December 2017\n[1016 Free access icon]\n[1017 Jump up to:] [1018 → #cite_ref-bowen19_6-1] [1019 Bowen, Jonathan P.] (2019). \"The Impact of Alan Turing: Formal Methods and Beyond\". In Bowen, Jonathan P.; [1020 Liu, Zhiming]; Zhang, Zili (eds.). [1021 Engineering Trustworthy Software Systems] (PDF) [1022 Lecture Notes in Computer Science]. Vol. 11430. Cham:\n[1023 Springer]. pp. 202– 235. [1024 doi] [1025 10.1007/978-3-030-17601-3_5] [1026 ISBN] [1027 978-3-030-17600-6] [1028 S2CID] [1029 121295850] [1030 Archived] (PDF) from the original on 9 October 2022.\n[1031 Jump up] [1032 \"Alan Turing\"]. The British Library. Archived from [1033 the original] on 23 July 2019. Retrieved 29 July 2019\n[1034 Jump up] [1035 Beavers 2013], p. 481\n[1036 Jump up] [1037 Newman, M.H.A.] (1955). [1038 \"Alan Mathison Turing. 1912–1954\"] [1039 Biographical Memoirs of Fellows of the Royal Society] 1 253– 263. [1040 doi] [1041 10.1098/rsbm.1955.0019] [1042 ISSN] [1043 0080-4606] [1044 JSTOR] [1045 769256] [1046 S2CID] [1047 711366]\n[1048 Jump up] Gray, Paul (29 March 1999). [1049 \"Computer Scientist: Alan Turing\"] Time. Archived from [1050 the original] on 19 January 2011. Retrieved 10 January 2011\nProviding a blueprint for the electronic digital computer. The fact remains that everyone who taps at a keyboard, opening a spreadsheet or a word-processing program, is working on an incarnation of a …\n[1051 Jump up] [1052 Sipser 2006], p. 137\n[1053 Jump up] [1054 Copeland, Jack] (18 June 2012). [1055 \"Alan Turing: The codebreaker who saved 'millions of lives'\"]. BBC News Technology. [1056 Archived] from the original on 11 October 2014. Retrieved 26 October 2014\n[1057 Jump up] A number of sources state that Winston Churchill said that Turing made the single biggest contribution to Allied victory in the war against Nazi Germany. Whilst it may be a defensible claim, both the [1058 Churchill Centre] and Turing's biographer [1059 Andrew Hodges]\nhave stated they know of no documentary evidence to support it, nor the date or context in which Churchill supposedly made it, and the Churchill Centre lists it among their Churchill 'Myths', see Schilling, Jonathan (8 January 2015).\n[1060 \"Myths > Churchill Said Turing Made the Single Biggest Contribution to Allied Vi…] International Churchill Society. The Churchill Centre. Archived from [1061 the original] on 17 February 2015. Retrieved 9 January 2015 and [1062 Hodges, Andrew] [1063 \"Part 4: The Relay Race\"]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 914,
+        "ms": 1059,
+        "error": false,
+        "view": true,
+        "text": "A number of sources state that Winston Churchill said that Turing made the single biggest contribution to Allied victory in the war against Nazi Germany. Whilst it may be a defensible claim, both the [1058 Churchill Centre] and Turing's biographer [1059 Andrew Hodges]\n[1060 \"Myths > Churchill Said Turing Made the Single Biggest Contribution to Allied Vi…] International Churchill Society. The Churchill Centre. Archived from [1061 the original] on 17 February 2015. Retrieved 9 January 2015 and [1062 Hodges, Andrew] [1063 \"Part 4: The Relay Race\"]. Update to\n[1064 Alan Turing: The Enigma] [1065 Archived] from the original on 20 January 2015. Retrieved 9 January 2015 A [1066 BBC News] profile piece that repeated the Churchill claim has subsequently been amended to say there is no evidence for it. See Spencer, Clare (11 September 2009). [1067 \"Profile: Alan Turing\"] BBC News\n[1068 Archived] from the original on 13 December 2017. Retrieved 17 February 2015 Update 13 February 2015 Official war historian [1069 Harry Hinsley] estimated that this work shortened the war in Europe by more than two years but added the caveat that this did not account for the [1070 use of the atomic bomb]\nand other eventualities. [1071 Hinsley, Harry] (1996) [1993]. [1072 The Influence of ULTRA in the Second World War]. Keith Lockstone's home page. [1073 Archived] from the original on 15 October 2022. Retrieved 26 August 2024 Transcript of a lecture given on Tuesday 19 October 1993 at Cambridge University\n[1074 Jump up] [1075 Leavitt 2007], pp. 231–233\n[1076 Jump up] Milinkovitch, Michel C.; Jahanbakhsh, Ebrahim; Zakany, Szabolcs (16 October 2023). [1077 \"The Unreasonable Effectiveness of Reaction Diffusion in Vertebrate Skin Color P…] Annual Review of Cell and Developmental Biology 39 (1): 145– 174. [1078 doi] [1079 10.1146/annurev-cellbio-120319-024414] [1080 ISSN]\n[1081 1081-0706] [1082 PMID] [1083 37843926]\n[1084 Jump up to:] [1085 → #cite_ref-Auto6D-6_16-1] Olinick, Michael (2021). \"Chapter 15\". Simply Turing. United States: Simply Charly.\n[1086 Jump up] [1087 \"'Alan Turing law': Thousands of gay men to be pardoned\"] BBC News. 20 October 2016. [1088 Archived] from the original on 20 October 2016. Retrieved 20 October 2016\n[1089 Jump up to:] [1090 → #cite_ref-FOOTNOTEHodges19835_18-1] [1091 Hodges 1983], p. 5.\n[1092 Jump up] [1093 \"The Alan Turing Internet Scrapbook\"] [1094 Alan Turing: The Enigma] [1095 Archived] from the original on 14 June 2012. Retrieved 2 January 2012\n[1096 Jump up] Maguire, Phil (23 June 2012). \"An Irishman's Diary\". [1097 The Irish Times]. p. 5.\n[1098 Jump up] Irish Marriages 1845–1958 / Dublin South, Dublin, Ireland / Group Registration ID 1990366, SR District/Reg Area, Dublin South\n[1099 Jump up] [1100 \"London Blue Plaques\"] English Heritage [1101 Archived] from the original on 3 September 2009. Retrieved 10 February 2007\n[1102 Jump up] [1103 \"The Scientific Tourist In London: #17 Alan Turing's Birth Place\"] Nature London Blog. Archived from [1104 the original] on 21 September 2013.\n[1105 Jump up] [1106 Plaque #381 on Open Plaques]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 897,
+        "ms": 1080,
+        "error": false,
+        "view": true,
+        "text": "Irish Marriages 1845–1958 / Dublin South, Dublin, Ireland / Group Registration ID 1990366, SR District/Reg Area, Dublin South\n[1107 Jump up] [1108 \"The Alan Turing Internet Scrapbook\"] [1109 Archived] from the original on 20 July 2011. Retrieved 26 September 2006\n[1110 Jump up] [1111 \"Sir John Dermot Turing\"] Bletchley Park. Archived from [1112 the original] on 18 October 2017.\n[1113 Jump up to:] [1114 → #cite_ref-FOOTNOTEHodges198316_27-1] [1115 Hodges 1983], p. 16.\n[1116 Jump up] [1117 Hodges 1983], p. 6.\n[1118 Jump up] [1119 \"Plaque unveiled at Turing's home in St Leonards\"] [1120 Hastings & St. Leonards Observer]. 29 June 2012. Archived from [1121 the original] on 12 September 2017. Retrieved 3 July 2017\n[1122 Jump up] [1123 \"St Leonards plaque marks Alan Turing's early years\"] [1124 BBC News]. 25 June 2012. [1125 Archived] from the original on 3 December 2017. Retrieved 3 July 2017\n[1126 Jump up] [1127 \"Guildford Dragon NEWS\"] The Guildford Dragon. 29 November 2012. Archived from [1128 the original] on 19 October 2013. Retrieved 31 October 2013\n[1129 Jump up] Cawthorne, Nigel (2014). Alan Turing: the enigma man. London: Arcturus Publishing. p. 18. [1130 ISBN] [1131 978-1-78404-535-7] [1132 OCLC] [1133 890938716]\n[1134 Jump up] Alan Mathison (April 2016). [1135 \"Alan Turing Archive – Sherborne School (ARCHON CODE: GB1949)\"] (PDF) Sherborne School, Dorset. Archived from [1136 the original] (PDF) on 26 December 2016. Retrieved 5 February 2017\n[1137 Jump up] [1138 \"Alan Turing OBE, PhD, FRS (1912–1954)\"] The Old Shirburnian Society. 1 September 2016. [1139 Archived] from the original on 4 November 2020. Retrieved 10 October 2020\n[1140 Jump up] [1141 Hofstadter, Douglas R.] (1985). Metamagical Themas: Questing for the Essence of Mind and Pattern. Basic Books. p. [1142 484] [1143 ISBN] [1144 978-0-465-04566-2] [1145 OCLC] [1146 230812136]\n[1147 Jump up] [1148 Hodges 1983], p. 34.\n[1149 Jump up] [1150 \"The Shirburnian\"] (PDF) [1151 Archived] (PDF) from the original on 9 October 2022.\n[1152 Jump up] [1153 The Alyson Almanac: A Treasury of Information for the Gay and Lesbian Community]. Alyson Publications. 1989. p. 192. [1154 ISBN] [1155 978-0-932870-19-3] [1156 Archived] from the original on 7 November 2023. Retrieved 26 August 2024 After his first love, Christopher Morcom, died of tuberculosis ...\n[1157 Jump up] Hodges, Andrew (1992). [1158 Alan Turing: The Enigma]. Vintage. p. 35. [1159 ISBN] [1160 978-0-09-911641-7] [1161 Archived] from the original on 8 September 2023. Retrieved 26 August 2024 This was first love, which Alan would himself come to regard as the first of many for others of his own sex.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 726,
+        "ms": 1028,
+        "error": false,
+        "view": true,
+        "text": "[1162 Jump up] [1163 Tekhnema: Journal of Philosophy and Technology]. American University of Paris. 1995. p. 57.... Turing's first platonic love, Christopher Morcom ...\n[1164 Jump up] Hassall, Rachel (8 February 2023). [1165 \"Christopher Morcom (1911–1930)\"] The Old Shirburnian Society. Retrieved 28 March 2026\n[1166 Jump up] [1167 Hodges 2012], pp. 43, 47.\n[1168 Jump up] [1169 Hodges 2012], p. 56.\n[1170 Jump up] [1171 Hodges 2012], p. 55.\n[1172 Jump up] [1173 Hodges 2012], pp. 54–55.\n[1174 Jump up] Caryl, Christian (19 December 2014). [1175 \"Poor Imitation of Alan Turing\"] [1176 New York Review of Books] [1177 Archived] from the original on 7 January 2015. Retrieved 9 January 2015\n[1178 Jump up] Hassall, Rachel (2012–2013). [1179 \"The Sherborne Formula: The Making of Alan Turing\"] (PDF) Vivat!. Archived from [1180 the original] (PDF) on 15 April 2014.\n[1181 Jump up] [1182 Teuscher, Christof], ed. (2004). Alan Turing: Life and Legacy of a Great Thinker [1183 Springer-Verlag] [1184 ISBN] [1185 978-3-540-20020-8] [1186 OCLC] [1187 53434737]\n[1188 Jump up] [1189 Hodges 1983], p. 61.\n[1190 Jump up] [1191 Hodges 1983], p. 87.\n[1192 Jump up] [1193 Hodges 1983], p. 90.\n[1194 Jump up] Gray, Paul. [1195 \"Alan Turing\"] Time Magazine's Most Important People of the Century. p. 2. Archived from [1196 the original] on 11 August 2010.\n[1197 Jump up] [1198 Hodges 1983], p. 82-83.\n[1199 Jump up] [1200 \"Alan Turing and the 'Nature of Spirit'\"] oldshirburnian.org.uk. 15 August 2020. [1201 Archived] from the original on 20 December 2017. Retrieved 26 August 2024\n[1202 Jump up] [1203 Hodges 1983], pp. 57, 58.\n[1204 Jump up] [1205 Hodges 1983], p. 74–75.\n[1206 Jump up] [1207 \"Inflation calculator\"] [1208 Archived] from the original on 5 October 2018. Retrieved 26 August 2024\n[1209 Jump up] (Schedule B was a three-year scheme consisting of Parts I and II, of the [1210 Mathematical Tripos], with extra courses at the end of the third year, as Part III only emerged as a separate degree in 1934\n[1211 Jump up] [1212 \"AMT-B-10 | the Turing Digital Archive\"]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 812,
+        "ms": 1057,
+        "error": false,
+        "view": true,
+        "text": "[1213 Jump up] Aldrich, John (December 2009). [1214 \"England and Continental Probability in the Inter-War Years\"] (PDF) Electronic Journ@l for History of Probability and Statistics 5 (2): 7– 11.\n[1215 Jump up] Turing, Alan (1939). [1216 \"Letter From Alan Turing to his mother, Sara Turing, 1939-01-23\"] cam.ac.uk My lectures are going off rather well. There are 14 people coming to them at present. No doubt the attendance will drop off as the term advances.\n[1217 Jump up] [1218 Turing, Dermot] (2015). [1219 Prof: Alan Turing Decoded] [1220 The History Press]. p. 69. [1221 ISBN] [1222 9781841656434]\n[1223 Jump up] [1224 Hodges 1983], p. 113.\n[1225 Jump up] Zabell, S. L. (1995). \"Alan Turing and the Central Limit Theorem\". The American Mathematical Monthly 102 (6): 483– 494. [1226 doi] [1227 10.1080/00029890.1995.12004608]\n[1228 Jump up] Turing, A. M. (1938). \"On Computable Numbers, with an Application to the Entscheidungsproblem: A correction\". Proceedings of the London Mathematical Society. 2. 43 (1): 544– 46. [1229 doi] [1230 10.1112/plms/s2-43.6.544]\n[1231 Jump up] [1232 Turing 1937]\n[1233 Jump up] B. Jack Copeland; Carl J. Posy; Oron Shagrir (2013). [1234 Computability: Turing, Gödel, Church, and Beyond]. MIT Press. p. 211. [1235 ISBN] [1236 978-0-262-01899-9]\n[1237 Jump up] Avi Wigderson (2019). Mathematics and Computation. Princeton University Press. p. 15. [1238 ISBN] [1239 978-0-691-18913-0]\n[1240 Jump up] [1241 Church 1936]\n[1242 Jump up] Grime, James (February 2012). [1243 \"What Did Turing Do for Us?\"] [1244 NRICH] [1245 University of Cambridge] [1246 Archived] from the original on 4 March 2016. Retrieved 28 February 2016\n[1247 Jump up] \"von Neumann... firmly emphasised to me, and to others I am sure, that the fundamental conception is owing to Turing—insofar as not anticipated by Babbage, Lovelace and others.\" Letter by [1248 Stanley Frankel] to [1249 Brian Randell], 1972, quoted in [1250 Jack Copeland] (2004) The Essential Turing, p.\n22.\n[1251 Jump up] De Mol, Liesbeth (2021). [1252 \"Turing Machines\"]. In Zalta, Edward N. (ed.). The Stanford Encyclopedia of Philosophy (Winter 2021 ed.). Metaphysics Research Lab, Stanford University. [1253 Archived] from the original on 16 October 2022. Retrieved 12 July 2023\n[1254 Jump up] [1255 Hodges 1983], p. 138.\n[1256 Jump up] Urquhart, Conal (22 June 2012). [1257 \"Alan Turing honoured with Google doodle\"] The Guardian [1258 ISSN] [1259 0261-3077]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 914,
+        "ms": 1033,
+        "error": false,
+        "view": true,
+        "text": "[1249 Brian Randell], 1972, quoted in [1250 Jack Copeland] (2004) The Essential Turing, p. 22.\n[1256 Jump up] Urquhart, Conal (22 June 2012). [1257 \"Alan Turing honoured with Google doodle\"] The Guardian [1258 ISSN] [1259 0261-3077]. Retrieved 7 October 2026\n[1260 Jump up] [1261 \"Alan Turing and the Origins of Complexity\"] (PDF) Notices of the AMS 53 (10): 1190– 1195. November 2006. Retrieved 8 October 2026\n[1262 Jump up] [1263 Turing, Alan] (1938). Systems of Logic Based on Ordinals (PhD thesis). Princeton University. [1264 ProQuest] [1265 301792588]\n[1266 Jump up] [1267 Turing, A.M.] (1938). [1268 \"Systems of Logic Based on Ordinals\"] (PDF). Archived from [1269 the original] (PDF) on 23 October 2012. Retrieved 4 February 2012\n[1270 Jump up] John Von Neumann: The Scientific Genius Who Pioneered the Modern Computer, Game Theory, Nuclear Deterrence, and Much More, Norman MacRae, 1999, American Mathematical Society, Chapter 8\n[1271 Jump up] [1272 Turing, A.M.] (1939). \"Systems of Logic Based on Ordinals\". Proceedings of the London Mathematical Society. s2-45 (1): 161– 228. [1273 doi] [1274 10.1112/plms/s2-45.1.161] [1275 hdl] [1276 21.11116/0000-0001-91CE-3]\n[1277 Jump up] [1278 Hodges 1983], p. 152.\n[1279 Jump up] [1280 Diamond, Cora], ed. (1976). Wittgenstein's Lectures on the Foundations of Mathematics. University of Chicago Press.\n[1281 Jump up] [1282 Hodges 1983], p. 153-154.\n[1283 Jump up] [1284 Briggs, Asa] (21 November 2011). Britain's Greatest Codebreaker (TV broadcast). [1285 UK Channel 4]\n[1286 Jump up] [1287 Copeland, Jack] (2001). \"Colossus and the Dawning of the Computer Age\". In Smith, Michael; Erskine, Ralph (eds.). Action This Day. Bantam. p. 352. [1288 ISBN] [1289 978-0-593-04910-5]\n[1290 Jump up] [1291 Copeland 2004a], p. 217\n[1292 Jump up to:] [1293 → #cite_ref-wired_20120618_turing_86-1] Clark, Liat; Steadman, Ian (18 June 2012). [1294 \"Turing's achievements: codebreaking, AI and the birth of computer science\"] [1295 Wired UK]. Archived from [1296 the original] on 2 November 2013. Retrieved 31 October 2013\n[1297 Jump up to:] [1298 → #cite_ref-Copeland2006p378_87-1] Copeland, 2006 p. 378.\n[1299 Jump up to:] [1300 → #cite_ref-Collins_88-1] [1301 → #cite_ref-Collins_88-2] [1302 → #cite_ref-Collins_88-3] Collins, Jeremy (24 June 2020). [1303 \"Alan Turing and the Hidden Heroes of Bletchley Park: A Conversation with Sir Jo…]. New Orleans: The National WWII Museum. [1304 Archived]\nfrom the original on 2 December 2021. Retrieved 24 August 2021\n[1305 Jump up] [1306 \"How Alan Turing Cracked The Enigma Code\"] Imperial War Museums [1307 Archived] from the original on 24 January 2022. Retrieved 12 July 2023\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 799,
+        "ms": 1019,
+        "error": false,
+        "view": true,
+        "text": "[1308 Jump up] Turing, Alan M.; Bayley, D. (2012). [1309 \"Report on Speech Secrecy System DELILAH, a Technical Description Compiled by A.…] Cryptologia 36 (4): 295– 340. [1310 doi] [1311 10.1080/01611194.2012.713803] [1312 ISSN] [1313 0161-1194] [1314 S2CID] [1315 205488183] [1316 Archived]\nfrom the original on 12 July 2023. Retrieved 26 August 2024\n[1317 Jump up] Turing, Alan (c. 1941). [1318 \"The Applications of Probability to Cryptography\"]. The National Archives (United Kingdom): HW 25/37. [1319 Archived] from the original on 7 April 2015. Retrieved 25 March 2015\n[1320 Jump up] Turing, Alan (c. 1941). [1321 \"Paper on Statistics of Repetitions\"]. The National Archives (United Kingdom): HW 25/38. [1322 Archived] from the original on 8 April 2015. Retrieved 25 March 2015\n[1323 Jump up] Vallance, Chris (19 April 2012). [1324 \"Alan Turing papers on code breaking released by GCHQ\"] BBC News [1325 Archived] from the original on 4 October 2012. Retrieved 20 April 2012\n[1326 Jump up] [1327 Hodges 1983], p. 208.\n[1328 Jump up] Turing, Alan M. (1940). [1329 The Prof's Book: Turing's Treatise on the Enigma] In late 1940 Alan Turing wrote a report describing the methods he and his colleagues at Bletchley Park had used to break into the German Enigma cipher systems. At Bletchley it was known as 'the Prof's…\nTuring's Treatise on the Enigma. Subsequently, a much better original copy was released by the (British) National Archives, box HW 25/3. This also revealed a title which had been lost in the American copy: Mathematical theory of ENIGMA machine\n. (Though, oddly, the report does not actually have any mathematical theory.)\n[1330 Jump up] [1331 Lewin 2008]\n[1332 Jump up] Hilton, Peter. [1333 \"A Century of Mathematics in America, Part 1, Reminiscences of Bletchley Park\"] (PDF) [1334 Archived] (PDF) from the original on 29 August 2019.\n[1335 Jump up] [1336 Brown, Anthony Cave] (1975). [1337 Bodyguard of Lies: The Extraordinary True Story Behind D-Day]. The Lyons Press. p. 19. [1338 ISBN] [1339 978-1-59921-383-5]\n[1340 Jump up] Graham-Cumming, John (10 March 2010). [1341 \"An Olympic honour for Alan Turing\"] The Guardian. London. [1342 Archived] from the original on 1 December 2016. Retrieved 10 December 2016\n[1343 Jump up] Butcher, Pat (14 September 2009). [1344 \"In Praise of Great Men\"]. Globe Runner. Archived from [1345 the original] on 18 August 2013. Retrieved 23 June 2012\n[1346 Jump up] [1347 Hodges, Andrew] [1348 \"Alan Turing: a short biography\"]. Alan Turing: The Enigma. Archived from [1349 the original]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 932,
+        "ms": 1065,
+        "error": false,
+        "view": true,
+        "text": "[1346 Jump up] [1347 Hodges, Andrew] [1348 \"Alan Turing: a short biography\"]. Alan Turing: The Enigma. Archived from [1349 the original] on 14 September 2013. Retrieved 12 June 2014\n[1350 Jump up] [1351 Graham-Cumming, John] (10 March 2010). [1352 \"Alan Turing: a short biography\"] The Guardian [1353 Archived] from the original on 8 November 2014. Retrieved 12 June 2014\n[1354 Jump up] Butcher, Pat (December 1999). [1355 \"Turing as a runner\"] Maths History at St. Andrews. The MacTutor History of Mathematics archive. [1356 Archived] from the original on 13 November 2014. Retrieved 13 June 2026\n[1357 Jump up] Kottke, Jason (17 April 2018). [1358 \"Turing was an excellent runner\"] kottke.org [1359 Archived] from the original on 9 June 2021. Retrieved 26 August 2024\n[1360 Jump up] See for example [1361 Richelson, Jeffery T.] (1997). A Century of Spies: Intelligence in the Twentieth Century. New York: Oxford University Press. p. 296. and [1362 Hartcup, Guy] (2000). The Effect of Science on the Second World War. Basingstoke, Hampshire: Macmillan Press. pp. 96– 99.\n[1363 Jump up] [1364 Hinsley, Harry] (1996) [1993]. [1365 The Influence of ULTRA in the Second World War] [1366 Archived] from the original on 15 October 2022. Retrieved 26 August 2024 Transcript of a lecture given on Tuesday 19 October 1993 at Cambridge University\n[1367 Jump up] [1368 \"Alan Turing: Colleagues share their memories\"] BBC News. 23 June 2012. [1369 Archived] from the original on 7 July 2018. Retrieved 21 June 2018\n[1370 Jump up] [1371 \"This month in history: Alan Turing and the Enigma code\"] thegazette.co.uk [1372 Archived] from the original on 26 June 2019. Retrieved 6 February 2019\n[1373 Jump up] [1374 Welchman, Gordon] (1997) [1982]. The Hut Six story: Breaking the Enigma codes. Cleobury Mortimer, England: M&M Baldwin. p. 81. [1375 ISBN] [1376 978-0-947712-34-1]\n[1377 Jump up] Jack Good in \"The Men Who Cracked Enigma\", 2003: with his caveat: \"if my memory is correct\".\n[1378 Jump up] [1379 \"The Turing-Welchman Bombe\"] The National Museum of Computing [1380 Archived] from the original on 24 January 2022. Retrieved 18 March 2021\n[1381 Jump up] [1382 Oakley 2006], p. 40/03B\n[1383 Jump up to:] [1384 → #cite_ref-FOOTNOTEHodges1983218_113-1] [1385 Hodges 1983], p. 218.\n[1386 Jump up to:] [1387 → #cite_ref-FOOTNOTEHodges1983221_114-1] [1388 Hodges 1983], p. 221.\n[1389 Jump up] Copeland, The Essential Turing [1390 pp. 336–337] [1391 Archived] 18 February 2015 at the [1392 Wayback Machine]\n[1393 Jump up] [1394 Copeland, Jack]; Proudfoot, Diane (May 2004). [1395 \"Alan Turing, Codebreaker and Computer Pioneer\"]. alanturing.net. [1396 Archived] from the original on 9 July 2007. Retrieved 27 July 2007\n[1397 Jump up] [1398 \"Bletchley Park Unveils Statue Commemorating Alan Turing\"]. Archived from [1399 the original] on 30 June 2007\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 790,
+        "ms": 1024,
+        "error": false,
+        "view": true,
+        "text": "[1397 Jump up] [1398 \"Bletchley Park Unveils Statue Commemorating Alan Turing\"]. Archived from [1399 the original] on 30 June 2007. Retrieved 30 June 2007\n[1400 Jump up to:] [1401 → #cite_ref-FOOTNOTEMahon194514_118-1] [1402 → #cite_ref-FOOTNOTEMahon194514_118-2] [1403 Mahon 1945], p. 14.\n[1404 Jump up] [1405 Leavitt 2007], pp. 184–186\n[1406 Jump up] Gladwin, Lee (Fall 1997). [1407 \"Alan Turing, Enigma, and the Breaking of German Machine Ciphers in World War II…] (PDF) Prologue Magazine. Fall 1997: 202– 217. [1408 Archived] (PDF) from the original on 26 June 2019. Retrieved 13 April 2019 via National Archives.\n[1409 Jump up] [1410 Good, Jack] [1411 Michie, Donald]; Timms, Geoffrey (1945). [1412 General Report on Tunny: With Emphasis on Statistical Methods]. Part 3 Organisation: 38 Wheel-breaking from Key, Page 293. UK Public Record Office HW 25/4 and HW 25/5. [1413 Archived] from the original on 21 April 2019. Retrieved\n13 April 2019\n[1414 Jump up] [1415 Hodges 1983], p. 204-245.\n[1416 Jump up] [1417 \"Alan Turing's Report from Washington, 1942\"] www.turing.org.uk [1418 Archived] from the original on 12 July 2023. Retrieved 12 July 2023\n[1419 Jump up] [1420 \"Alan Turing's Dayton Report, 1942\"] www.turing.org.uk. Retrieved 12 July 2023\n[1421 Jump up] Turing, Alan M. (2001). \"Visit to National Cash Register Corporation of Dayton, Ohio\". Cryptologia 25 (1): 1– 10. [1422 doi] [1423 10.1080/0161-110191889734] [1424 S2CID] [1425 14207094]\n[1426 Jump up] [1427 Hodges 1983], p. 245-253.\n[1428 Jump up] [1429 \"Marshall Legacy Series: Codebreaking – Events\"] marshallfoundation.org [1430 Archived] from the original on 7 April 2019. Retrieved 7 April 2019\n[1431 Jump up] [1432 Alexander & circa 1945], p. 42\n[1433 Jump up] [1434 Copeland 2006], p. 380\n[1435 Jump up] [1436 Copeland 2006], p. 381\n[1437 Jump up] [1438 Copeland 2006], p. 72\n[1439 Jump up] [1440 Gannon 2007], p. 230\n[1441 Jump up] [1442 Hilton 2006], pp. 197–199\n[1443 Jump up] [1444 Copeland 2006], pp. 382, 383\n[1445 Jump up] [1446 Hodges 1983], p. 245-250.\n[1447 Jump up] [1448 Harper, John] (Spring 2023). [1449 \"Delilah Voice Secrecy System\"] Resurrection: The Journal of the Computer Conservation Society\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 857,
+        "ms": 1061,
+        "error": false,
+        "view": true,
+        "text": "[1447 Jump up] [1448 Harper, John] (Spring 2023). [1449 \"Delilah Voice Secrecy System\"] Resurrection: The Journal of the Computer Conservation Society (101). The Computer Conservation Society: 8– 9. Retrieved 28 June 2023\n[1450 Jump up] [1451 Harper, John] (Summer 2023). [1452 \"Delilah Voice Secrecy System (part 2): The Design, Development and Commissionin…] Resurrection: The Journal of the Computer Conservation Society (102). The Computer Conservation Society: 16– 19. [1453 Archived] from the original on 3 July 2023. Retrieved 28 June\n2023\n[1454 Jump up] [1455 Hodges 1983], p. 273.\n[1456 Jump up] [1457 Hodges 1983], p. 346.\n[1458 Jump up] [1459 Plaque #1619 on Open Plaques]\n[1460 Jump up] [1461 Copeland 2006], p. 108\n[1462 Jump up] [1463 Randell, Brian] (1980). [1464 \"A History of Computing in the Twentieth Century: Colossus\"] (PDF) [1465 Archived] (PDF) from the original on 27 January 2012. Retrieved 27 January 2012 citing [1466 Womersley, J.R.] (13 February 1946). \" 'ACE' Machine Project\".\nExecutive Committee, National Physical Laboratory, Teddington, Middlesex\n[1467 Jump up] [1468 Hodges 1983], p. 416.\n[1469 Jump up] See [1470 Copeland 2004b], pp. 410–432\n[1471 Jump up] [1472 \"Turing at NPL\"] [1473 Archived] from the original on 5 July 2015. Retrieved 3 July 2015\n[1474 Jump up] Bruderer, Herbert. [1475 \"Did Alan Turing interrogate Konrad Zuse in Göttingen in 1947?\"] (PDF). Archived from [1476 the original] (PDF) on 21 May 2013. Retrieved 7 February 2013\n[1477 Jump up] Dobson, Charlotte (28 June 2021). [1478 \"Alan Turing's home could be yours – for £1.1m\"] Manchester Evening News\n[1479 Jump up] Minute Book of the Manchester Lit & Phil, 1954\n[1480 Jump up] Swinton, Jonathan (2 October 2019). [1481 \"If I walked that Way I'd get arrested: the birth of the Alan Turing Way\"] manturing.net. Retrieved 13 September 2025\n[1482 Jump up] Swinton, Jonathan (2019). [1483 Alan Turing's Manchester]. Manchester: Infang Publishing. [1484 ISBN] [1485 978-0-9931789-2-4] [1486 Archived] from the original on 17 February 2019. Retrieved 18 March 2019\n[1487 Jump up] Turing, A.M. (1948). [1488 \"Rounding-Off Errors in Matrix Processes\"] The Quarterly Journal of Mechanics and Applied Mathematics 1 (1): 287– 308. [1489 doi] [1490 10.1093/qjmam/1.1.287] [1491 hdl] [1492 10338.dmlcz/103139]\n[1493 Jump up] [1494 Turing, Alan Mathison] (1950). [1495 \"Computing Machinery and Intelligence\"] [1496 Mind] LIX (253): 433– 460. [1497 doi] [1498 10.1093/mind/lix.236.433] [1499 OCLC] [1500 8091504888] [1501 Wikidata] [1502 Q772056]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 1030,
+        "ms": 1023,
+        "error": false,
+        "view": true,
+        "text": "[1485 978-0-9931789-2-4] [1486 Archived] from the original on 17 February 2019. Retrieved 18 March 2019\n[1503 Jump up] [1504 Harnad, Stevan] (2008). [1505 \"The Annotation Game: On Turing (1950) on Computing, Machinery and Intelligence\"]. In Epstein, Robert; Peters, Grace (eds.). Parsing the Turing Test: Philosophical and Methodological Issues in the Quest for the Thinking Computer. Springer. [1506 ISBN]\n[1507 9781402067082]. Archived from [1508 the original] on 18 October 2017.\n[1509 Jump up to:] [1510 → #cite_ref-Williams_GB_cybernetics_thesis_154-1] Williams, Colin (2024). [1511 A serendipity of mavericks: the Ratio Club and the British experience of cyberne…] (DPhil thesis). [1512 University of Oxford] [1513 doi] [1514 10.5287/ora-e9zqdbpy4]. Retrieved 18 June 2026\n[1515 Jump up] Williams, Colin (2024). [1516 A serendipity of mavericks: the Ratio Club and the British experience of cyberne…] (DPhil thesis). Vol. Annex. [1517 University of Oxford] [1518 doi] [1519 10.5287/ora-e9zqdbpy4]. Retrieved 18 June 2026\n[1520 Jump up] [1521 \"Alan Turing vs Alick Glennie (1952) \"Turing Test\"\"] Chessgames.com. Archived from [1522 the original] on 19 February 2006.\n[1523 Jump up] Kasparov, Garry (15–16 April 2017). \"Smart machines will free us all\". The Wall Street Journal. p. c3.\n[1524 Jump up] O'Connor, John J.; [1525 Robertson, Edmund F.] [1526 \"David Gawen Champernowne\"] [1527 MacTutor History of Mathematics Archive] [1528 University of St Andrews]\n[1529 Jump up] Pinar Saygin, A.; Cicekli, I.; Akman, V. (2000). \"Turing Test: 50 Years Later\". Minds and Machines 10 (4): 463– 518. [1530 doi] [1531 10.1023/A:1011288000451] [1532 hdl] [1533 11693/24987] [1534 S2CID] [1535 990084]\n[1536 Jump up] [1537 Turing, Alan Mathison] (1952). [1538 \"The chemical basis of morphogenesis\"] [1539 Philosophical Transactions of the Royal Society B] 237 (641): 37– 72. [1540 doi] [1541 10.1098/rstb.1952.0012] [1542 Zbl] [1543 1403.92034] [1544 Wikidata] [1545 Q769913]\n[1546 Jump up] Gribbin, John (2004). Deep Simplicity. Random House. p. 126.\n[1547 Jump up] [1548 \"Turing's Last, Lost work\"]. Archived from [1549 the original] on 23 August 2003. Retrieved 28 November 2011\n[1550 Jump up] Douady, Stéphane; Dumais, Jacques; Golé, Christophe; [1551 Pick, Nancy] (2024). Do plants know math? unwinding the story of plant spirals, from Leonardo da Vinci to now. Princeton University Press. Princeton, New Jersey: Princeton University Press. [1552 ISBN] [1553 978-0-691-15865-5]\n[1554 Jump up] Murray, James D. (March 1988). \"How the Leopard Gets Its Spots\". Scientific American 258 (3): 80– 87. [1555 Bibcode] [1556 1988SciAm.258c..80M] [1557 doi] [1558 10.1038/scientificamerican0388-80] [1559 JSTOR] [1560 24989019]\n[1561 Jump up] Murray, James D. (2007). \"Chapter 6\". Mathematical Biology I. Springer Verlag.\n[1562 Jump up] Gribbin, John (2004). Deep Simplicity. Random House. p. 134.\n[1563 Jump up] Vogel, G. (2012). \"Turing Pattern Fingered for Digit Formation\". Science 338 (6113): 1406.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 1125,
+        "ms": 1038,
+        "error": false,
+        "view": true,
+        "text": ". Princeton University Press. Princeton, New Jersey: Princeton University Press. [1552 ISBN] [1553 978-0-691-15865-5]\n[1563 Jump up] Vogel, G. (2012). \"Turing Pattern Fingered for Digit Formation\". Science 338 (6113): 1406. [1564 Bibcode] [1565 2012Sci...338.1406V] [1566 doi] [1567 10.1126/science.338.6113.1406] [1568 PMID] [1569 23239707]\n[1570 Jump up] Sheth, R.; Marcon, L.; Bastida, M.F.; Junco, M.; Quintana, L.; Dahn, R.; Kmita, M.; Sharpe, J.; Ros, M.A. (2012). [1571 \"Hox Genes Regulate Digit Patterning by Controlling the Wavelength of a Turing-T…] Science 338 (6113): 1476– 1480. [1572 Bibcode] [1573 2012Sci...338.1476S] [1574 doi]\n[1575 10.1126/science.1226804] [1576 PMC] [1577 4486416] [1578 PMID] [1579 23239739]\n[1580 Jump up] Andrew Hodges. [1581 \"The Alan Turing Bibliography\"]. turing.org.uk. p. morphogenesis. [1582 Archived] from the original on 5 September 2015. Retrieved 27 July 2015\n[1583 Jump up] James R. Riordon (26 March 2023). [1584 \"Chia seedlings verify Alan Turing's ideas about patterns in nature\"] Science News [1585 Archived] from the original on 2 July 2024. Retrieved 26 August 2024\n[1586 Jump up] Brendan D'Aquino (7 March 2023). [1587 \"Abstract: F46.00003 : Studying Turing patterns in vegetation\"] American Physical Society [1588 Archived] from the original on 2 July 2024. Retrieved 26 August 2024\n[1589 Jump up to:] [1590 → #cite_ref-Husb&Hol_McCulloch_Britain_172-1] [1591 Husbands, Phil] [1592 Holland, Owen] (September 2012). [1593 \"Warren McCulloch and the British Cyberneticians\"] (PDF) Interdisciplinary Science Reviews 37 (3): 237– 253. [1594 Bibcode] [1595 2012ISRv...37..237H] [1596 doi]\n[1597 10.1179/0308018812Z.00000000019] [1598 S2CID] [1599 145563943]. Retrieved 17 May 2026 After Bristol McCulloch travelled to Manchester University to visit Turing. Although there is no record of what was discussed, their meeting does not seem to have gone well as Turing later remarked th… [1600 Hodges 1983]\n, p. 411), perhaps for the same reason that the Ratio members disliked his talk.\n[1601 Jump up to:] [1602 → #cite_ref-Hol&Husb_Ratio_2008_173-1] [1603 Husbands, Phil] [1604 Holland, Owen] (2008). [1605 \"The Ratio Club: A Hub of British Cybernetics\"] (PDF). In [1606 Husbands, Phil]; Wheeler, M.; [1607 Holland, Owen] (eds.). [1608 The mechanical mind in history]. Cambridge, Mass. [u.a.]: MIT Press.\n[1609 ISBN] [1610 978-0-262-08377-5] [1611 OCLC] [1612 181142511]. Retrieved 17 May 2026\n[1613 Jump up] Myrberg Burström, Nanouschka (2015). [1614 A tale of buried treasure, some good estimations, and golden unicorns: The numis…]. Stockholm: Svenska Numismatiska Föreningen. pp. 226– 230. [1615 ISBN] [1616 9789197942720] [1617 Archived] from the original on 2 July 2024. Retrieved 26 August 2024\n[1618 Jump up] [1619 Hodges 1983], p. 643.\n[1620 Jump up] Łupkowski, Paweł (22 June 2019). [1621 \"Turinga propozycja testu dla \"papierowej maszyny szachowej\" z 1948 roku jako pr…] Turing's 1948 'Paper Chess Machine' Test as a Prototype of the Turing Test [1622 Ruch Filozoficzny] [1623 pl] [The Philosophical Movement] 75 (2).\n[1624 Adam Mickiewicz University in Poznań]: 117. [1625 doi] [1626 10.12775/rf.2019.024]. Retrieved 19 November 2025 [1627 PDF] [1628 Open access icon]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 913,
+        "ms": 1052,
+        "error": false,
+        "view": true,
+        "text": ". Stockholm: Svenska Numismatiska Föreningen. pp. 226– 230. [1615 ISBN] [1616 9789197942720] [1617 Archived] from the original on 2 July 2024. Retrieved 26 August 2024\n[1629 Jump up to:] [1630 → #cite_ref-HodgesHofstadter2014-1_178-1] Hodges, Andrew; Hofstadter, Douglas R. (2014). [1631 Alan Turing: the enigma: the book that inspired the film The imitation game] (PDF). Princeton, New Jersey: Princeton University Press. pp. 114, 121. [1632 ISBN] [1633 978-0-691-16472-4]\n[1634 Jump up to:] [1635 → #cite_ref-:1_179-1] [1636 → #cite_ref-:1_179-2] Matthews, Christine (27 March 2015). [1637 English: Alan Turing's Teddy Bear and Watch, Bletchley Park, Milton Keynes, Buck…]. Retrieved 12 October 2026\n[1638 Jump up] Turing, Sara; Davis, Martin; Turing, John (2015). Alan M. Turing (Centenary, first paperback ed.). Cambridge: Cambridge University Press. [1639 ISBN] [1640 978-1-107-52422-4]\n[1641 Jump up] [1642 \"Theater Review: Lovesong of the Electric Bear – The Bagel And The Rat\"]. 6 August 2010. Retrieved 12 October 2026\n[1643 Jump up] Wilson, Snoo (17 March 2015). [1644 Lovesong of the Electric Bear]. Bloomsbury Academic. [1645 ISBN] [1646 978-1-4742-5530-1]\n[1647 Jump up] [1648 Leavitt 2007], pp. 176–178\n[1649 Jump up] [1650 \"Alan Turing\"] Spartacus Educational [1651 Archived] from the original on 25 November 2021. Retrieved 22 July 2023\n[1652 Jump up to:] [1653 → #cite_ref-FOOTNOTEHodges1983458,_581–582,_585–586,_594–595_185-1] [1654 Hodges 1983], pp. 458, 581–582, 585–586, 594–595.\n[1655 Jump up] [1656 Hodges 1983], p. 583–584.\n[1657 Jump up] [1658 Leavitt 2007], p. 268\n[1659 Jump up] [1660 \"Historic courthouse near Manchester where famous trial took place unrecognisabl…] Manchester Evenings News. 20 February 2023. [1661 Archived] from the original on 5 April 2023. Retrieved 5 April 2023\n[1662 Jump up] [1663 Hodges 1983], p. 471.\n[1664 Jump up] [1665 Hodges 1983], p. 473.\n[1666 Jump up] [1667 Hodges 1983], p. 463.\n[1668 Jump up to:] [1669 → #cite_ref-:0_192-1] [1670 → #cite_ref-:0_192-2] Copeland, Jack; Bowen, Jonathan; Sprevak, Mark; Wilson, Robin (26 January 2017). [1671 The Turing Guide]. Oxford University Press. pp. 36– 37. [1672 doi] [1673 10.1093/oso/9780198747826.001.0001] [1674 ISBN] [1675 978-0-19-874782-6]\n[1676 Jump up to:] [1677 → #cite_ref-:2_193-1] Peralta, René (23 June 2022). [1678 \"Alan Turing's Everlasting Contributions to Computing, AI and Cryptography\"] NIST [1679 Archived] from the original on 23 August 2024. Retrieved 26 August 2024\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 851,
+        "ms": 1080,
+        "error": false,
+        "view": true,
+        "text": "[1680 Jump up] [1681 Hodges 1983], pp. 590–593.\n[1682 Jump up] Turing, Alan (1952). [1683 \"Letters of Note: Yours in distress, Alan\"]. Archived from [1684 the original] on 20 January 2013. Retrieved 16 December 2012\n[1685 Jump up] [1686 Hodges 1983], p. xxviii.\n[1687 Jump up] Hodges, Andrew (2012). Alan Turing: The Enigma The Centenary Edition. Princeton University. p. xvi.\n[1688 Jump up] [1689 \"The Panic that followed the defection of the Cambridge spies\"] The Conversation. 23 October 2015. [1690 Archived] from the original on 13 August 2023. Retrieved 12 August 2023\n[1691 Jump up] [1692 Copeland 2006], p. 143\n[1693 Jump up to:] [1694 mwE w] Olinick, Michael (2021). \"Chapter 13\". Simply Turing. United States: Simply Charly.\n[1695 Jump up to:] [1696 → #cite_ref-dowd_201-1] Vincent Dowd (6 June 2014). [1697 \"What was Alan Turing really like?\"]. BBC. [1698 Archived] from the original on 17 January 2019. Retrieved 16 January 2019\n[1699 Jump up] [1700 Hodges 1983], pp. 564–565, 673, 707–708n60.\n[1701 Jump up] Brown, Mark (24 July 2026). [1702 \"Racy short story by Alan Turing offers glimpse of 'playful, funny, cheeky' side…] The Guardian [1703 ISSN] [1704 0261-3077]. Retrieved 1 August 2026\n[1705 Jump up] Dexter, Aimee (24 July 2026). [1706 \"Novel analysis reveals playful side of Alan Turing\"] www.bbc.com. Retrieved 1 August 2026\n[1707 Jump up] Paul, Andrew (24 July 2026). [1708 \"Long-lost love story by Alan Turing rediscovered in archive\"] Popular Science. Retrieved 1 August 2026\n[1709 Jump up] [1710 \"Alan Turing's gay short story reveals 'fun, cheeky' man who loved sex and liter…]\n[1711 Jump up] posts, Graham Robson-View all (24 July 2026). [1712 \"Forget the shy boffin: Alan Turing was cheeky, funny and loved sex\"] Scene Magazine. Retrieved 1 August 2026\n[1713 Jump up] [1714 \"Story by 'father of modern computing' reveals his true self | National | caledo…] www.caledonianrecord.com. Retrieved 1 August 2026\n[1715 Jump up to:] [1716 → #cite_ref-copperfolly_209-1] Anon (2021). [1717 \"Turing's House: Copper Folly, 43 Adlington Road, Wilmslow, Cheshire, SK9 2BJ\"] (PDF) savills.com. Archived from [1718 the original] (PDF) on 3 July 2021.\n[1719 Jump up to:] [1720 → #cite_ref-FOOTNOTEHodges1983618–619_210-1] [1721 Hodges 1983], pp. 618–619.\n[1722 Jump up to:] [1723 → #cite_ref-FOOTNOTEHodges198350_211-1] [1724 Hodges 1983], p. 50.\n[1725 Jump up] [1726 \"Post Mortem Examination\"] Turing Digital Archive [1727 Archived] from the original on 15 July 2024. Retrieved\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 901,
+        "ms": 1034,
+        "error": false,
+        "view": true,
+        "text": "www.caledonianrecord.com. Retrieved 1 August 2026\n[1725 Jump up] [1726 \"Post Mortem Examination\"] Turing Digital Archive [1727 Archived] from the original on 15 July 2024. Retrieved 26 August 2024\n[1728 Jump up] [1729 \"Alan Turing. Biography, Facts, & Education\"] Encyclopædia Britannica [1730 Archived] from the original on 11 October 2017. Retrieved 11 October 2017\n[1731 Jump up] [1732 Hodges 1983], p. 488.\n[1733 Jump up to:] [1734 → #cite_ref-:3_215-1] [1735 → #cite_ref-:3_215-2] Stewart, Ian (12 September 2017). Significant Figures: The Lives and Work of Great Mathematicians. New York: Basic Books. p. 254. [1736 ISBN] [1737 9780465096121] [1738 OCLC] [1739 1030547312]\n[1740 Jump up to:] [1741 → #cite_ref-reflections_216-1] Turing, Dermot (2021). Reflections of Alan Turing. The History Press. [1742 ISBN] [1743 9781803990125]\n[1744 Jump up] Backhouse, Paul (2016). Alan Turing: Guildford's best kept secret. Guildford Town Guides.\n[1745 Jump up] [1746 Hodges 1983], p. 529.\n[1747 Jump up to:] [1748 → #cite_ref-Auto6D-102_219-1] [1749 → #cite_ref-Auto6D-102_219-2] McDonald, Sally. [1750 Family of acclaimed mathematician Alan Turing on why the story of his complicate…] [1751 The Sunday Post], 21 March 2021.\n[1752 Jump up] [1753 Hodges 1983], pp. 140, 149, 488–489.\n[1754 Jump up] [1755 \"TURING, Ethel Sara (1881–1976, mother of Alan Turing). Series of 11 autograph l…] christies.com [1756 Archived] from the original on 7 February 2019. Retrieved 6 February 2019\n[1757 Jump up] [1758 Dawson Jr., John W.] (December 1985). [1759 \"\"Review of Andrew Hodges. Alan Turing: the enigma\"\"] [1760 Journal of Symbolic Logic] 50 (4): 1065– 1067. [1761 doi] [1762 10.2307/2273992] [1763 JSTOR] [1764 2273992]\n[1765 Jump up] [1766 Hodges 1983], pp. 488, 489, 618–619.\n[1767 Jump up] [1768 \"Alan Turing is voted the nation's icon of the 20th century in BBC Two's Icons f…] www.bbc.co.uk. Retrieved 12 May 2026\n[1769 Jump up] [1770 Hodges 1983], p. xiii.\n[1771 Jump up] [1772 \"Thousands call for Turing apology\"] BBC News. 31 August 2009. [1773 Archived] from the original on 31 August 2009. Retrieved 31 August 2009\n[1774 Jump up] [1775 Petition seeks apology for Enigma code-breaker Turing]. CNN. 1 September 2009. [1776 Archived] from the original on 5 October 2009. Retrieved 1 September 2009\n[1777 Jump up to:] [1778 → #cite_ref-PMapology_230-1] [1779 → #cite_ref-PMapology_230-2] Davies, Caroline (11 September 2009). [1780 \"PM's apology to codebreaker Alan Turing: we were inhumane\"] The Guardian. UK. [1781 Archived] from the original on 4 February 2017. Retrieved 10 December\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 889,
+        "ms": 1084,
+        "error": false,
+        "view": true,
+        "text": "[1777 Jump up to:] [1778 → #cite_ref-PMapology_230-1] [1779 → #cite_ref-PMapology_230-2] Davies, Caroline (11 September 2009). [1780 \"PM's apology to codebreaker Alan Turing: we were inhumane\"] The Guardian. UK. [1781 Archived] from the original on 4 February 2017. Retrieved 10 December 2016\n[1782 Jump up] The petition was only open to UK citizens.\n[1783 Jump up] [1784 \"PM apology after Turing petition\"] BBC News. 11 September 2009. [1785 Archived] from the original on 31 May 2012. Retrieved 11 September 2009\n[1786 Jump up] [1787 \"Full text of the Prime Minister's apology\"]. Archived from [1788 the original] on 9 November 2012.\n[1789 Jump up to:] [1790 → #cite_ref-PardonPetition_234-1] [1791 → #cite_ref-PardonPetition_234-2] [1792 \"Grant a pardon to Alan Turing\"]. 6 December 2011. Archived from [1793 the original] on 10 January 2012.\n[1794 Jump up] [1795 \"Petition to pardon computer pioneer Alan Turing started\"] BBC News. 6 December 2011. [1796 Archived] from the original on 19 June 2018. Retrieved 21 June 2018\n[1797 Jump up to:] [1798 → #cite_ref-turingindependent24dec2013_236-1] Wright, Oliver (23 December 2013). [1799 \"Alan Turing gets his royal pardon for 'gross indecency' – 61 years after he poi…] The Independent. London. [1800 Archived] from the original on 24 December 2013. Retrieved 21 August 2017\n[1801 Jump up] Wainwright, Martin (7 February 2012). [1802 \"Government rejects a pardon for computer genius Alan Turing\"] The Guardian [1803 Archived] from the original on 4 February 2017. Retrieved 10 December 2016\n[1804 Jump up] [1805 \"hansard\"]. Parliament of the United Kingdom. 2 February 2012. [1806 Archived] from the original on 6 July 2017. Retrieved 29 August 2017\n[1807 Jump up] Stevenson, Alex (24 December 2013). [1808 \"Better late than never, Alan Turing is finally pardoned\"]. politics.co.uk. [1809 Archived] from the original on 16 August 2016. Retrieved 25 September 2016\n[1810 Jump up] Fitzgerald, Todd (24 September 2016). [1811 \"Alan Turing's court convictions go on display for the first time\"]. manchestereveningnews.co.uk. [1812 Archived] from the original on 25 September 2016. Retrieved 25 September 2016\n[1813 Jump up] Britton, Paul (24 December 2013). [1814 \"Alan Turing pardoned by The Queen for his 'unjust and discriminatory' convictio…] Manchester Evening News [1815 Archived] from the original on 24 June 2018. Retrieved 24 June 2018\n[1816 Jump up] [1817 \"MP calls for pardon for computer pioneer Alan Turing\"] BBC News. 1 February 2012. [1818 Archived] from the original on 2 July 2016. Retrieved 25 September 2016\n[1819 Jump up to:] [1820 → #cite_ref-Auto6D-105_243-1] [1821 \"Bill\"]. Parliament of the United Kingdom. 26 July 2012. [1822 Archived] from the original on 2 November 2013. Retrieved 31 October 2013\n[1823 Jump up] Pearse, Damian (13 December 2012). [1824 \"Alan Turing should be pardoned, argue Stephen Hawking and top scientists\"]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 934,
+        "ms": 1036,
+        "error": false,
+        "view": true,
+        "text": "[1823 Jump up] Pearse, Damian (13 December 2012). [1824 \"Alan Turing should be pardoned, argue Stephen Hawking and top scientists\"] The Guardian. Archived from [1825 the original] on 4 February 2017. Retrieved 15 December 2012\n[1826 Jump up to:] [1827 → #cite_ref-Auto6D-107_245-1] [1828 → #cite_ref-Auto6D-107_245-2] [1829 \"Alan Turing (Statutory Pardon) Bill\"] [1830 Archived] from the original on 2 November 2013. Retrieved 7 September 2026\n[1831 Jump up] Watt, Nicholas (19 July 2013). [1832 \"Enigma codebreaker Alan Turing to be given posthumous pardon\"] The Guardian. London. [1833 Archived] from the original on 4 January 2017. Retrieved 10 December 2016\n[1834 Jump up to:] [1835 → #cite_ref-turingpinknewsdec2013_247-1] [1836 → #cite_ref-turingpinknewsdec2013_247-2] Roberts, Scott (2 December 2013). [1837 \"Lib Dem MP John Leech disappointed at delay to Alan Turing pardon bill\"] PinkNews [1838 Archived] from the original on 12 June 2018. Retrieved 20 June 2018\n[1839 Jump up] Worth, Dan (30 October 2013). [1840 \"Alan Turing pardon sails through House of Lords\"]. V3. Archived from [1841 the original] on 24 December 2013. Retrieved 24 December 2013\n[1842 Jump up] Swinford, Steven (23 December 2013). [1843 \"Alan Turing granted Royal pardon by the Queen\"] The Daily Telegraph. Archived from [1844 the original] on 2 May 2018. Retrieved 5 April 2018\n[1845 Jump up] [1846 \"Warrants Under the Royal Sign Manual\"] [1847 The Gazette]. Retrieved 2 September 2026\n[1848 Jump up] [1849 \"Royal pardon for codebreaker Alan Turing\"] BBC News. 24 December 2013. [1850 Archived] from the original on 24 December 2013. Retrieved 24 December 2013\n[1851 Jump up] \"Pardoned: Alan Turing, Computing patriarch\". Time Magazine. Vol. 183, no. 1. 13 January 2014. p. 14.\n[1852 Jump up] Davies, Caroline (24 December 2013). \"Codebreaker Turing is given posthumous royal pardon\". The Guardian. London. pp. 1, 6.\n[1853 Jump up] [1854 \"Government 'committed' to Alan Turing gay pardon law\"] BBC News. 22 September 2016. [1855 Archived] from the original on 22 September 2016. Retrieved 22 September 2016\n[1856 Jump up] Cowburn, Ashley (21 September 2016). [1857 \"Theresa May committed to introducing the 'Alan Turing Law'\"] The Independent [1858 Archived] from the original on 22 September 2016. Retrieved 22 September 2016\n[1859 Jump up] [1860 \"Policing and Crime Act 2017\"]. Government of the United Kingdom. [1861 Archived] from the original on 5 March 2019. Retrieved 6 February 2019\n[1862 Jump up] [1863 \"Manchester computer pioneer Alan Turing announced as face of new £50 note\"]. 15 July 2019. [1864 Archived] from the original on 19 July 2019. Retrieved 19 July 2019\n[1865 Jump up] [1866 \"John Leech secures historic deal with Government on 'Alan Turing Law'\"] outnewsglobal.com. 20 October 2016. [1867 Archived] from the original on 29 January 2022. Retrieved 26 August 2024\n[1868 Jump up] Elliott, Larry; Halliday, Josh, eds. (15 July 2019). [1869 \"Alan Turing to feature on new £50 banknote\"] The Guardian\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 721,
+        "ms": 1061,
+        "error": false,
+        "view": true,
+        "text": "[1868 Jump up] Elliott, Larry; Halliday, Josh, eds. (15 July 2019). [1869 \"Alan Turing to feature on new £50 banknote\"] The Guardian [1870 Archived] from the original on 29 January 2022. Retrieved 26 August 2024\n[1871 Jump up] [1872 \"My proudest day as a Liberal Democrat\"] Liberal Democrat Voice [1873 Archived] from the original on 24 June 2018. Retrieved 24 June 2018\n[1874 Jump up] [1875 \"Conversion therapy: an evidence assessment and qualitative study\"]. UK Government Equalities Office. 2021. Archived from [1876 the original] on 5 October 2026. Retrieved 9 November 2026\n[1877 Jump up] [1878 \"Veterans Update\"] Hansard – UK Parliament [1879 Archived] from the original on 24 July 2023. Retrieved 24 July 2023\n[1880 Jump up] Sheridan, Danielle (19 July 2023). [1881 \"Alan Turing statue should be put on Trafalgar Square's fourth plinth, says Ben …] The Telegraph [1882 Archived] from the original on 24 July 2023. Retrieved 24 July 2023\n[1883 Jump up] Khomami, Nadia; Arts, Nadia Khomami (24 July 2023). [1884 \"LGBTQ+ military charity backs proposal for Alan Turing statue on fourth plinth\"] The Guardian. Retrieved 24 July 2023\n[1885 Jump up] Mahon-kings, A.P. (June 1945). [1886 \"The history of Hut Eight: 1939–1945\"] The Turing Digital Archive [1887 King's College, Cambridge]. Archived from [1888 the original] on 29 June 2022. Retrieved 19 November 2025\nAMT-B-27b: Xerox, Paper, 117 sh. in envelope. From records held at the US National Archives and Records Administration.\n[1889 Jump up] Mahon-Kew, A P (1 January 1939). [1890 \"The History of Hut 8\"] Catalogue description, The Discovery Service [1891 The National Archives (United Kingdom)]. Retrieved 19 November 2025\n[1892 Jump up] Mahon-Military-Press, A. P. (2009). Naval Enigma: The History of Hut Eight, 1939–1945. Bletchley archive. Military Press. [1893 ISBN] [1894 978-0-85420-442-7]\n## External links\nAlan Turing\nat Wikipedia's [1895 sister projects]\n[1896 Wikimedia Commons logo] [1897 Media] from Commons\n[1898 Quotations] from Wikiquote\n[1899 Wikisource logo] [1900 Texts] from Wikisource\n[1901 Alan Turing] archive on [1902 New Scientist]\n[1903 Alan Turing plaques] [1904 Archived] 24 April 2024 at the [1905 Wayback Machine] on openplaques.org\nPapers\n[1906 Alan Turing Papers] [1907 University of Manchester Library]\n[1908 Science in the Making] [1909 Archived] 4 April 2023 at the [1910 Wayback Machine]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 408,
+        "ms": 1027,
+        "error": false,
+        "view": true,
+        "text": "[1908 Science in the Making] [1909 Archived] 4 April 2023 at the [1910 Wayback Machine] Alan Turing's papers in the [1911 Royal Society] s archives\n[1912 The Turing Digital Archive] – contains scans of some unpublished documents and material – [1913 King's College, Cambridge]\n[1914 Pryce's Buoy] \", autofiction. Transcribed by Sarah Dillon. The Review of English Studies, 2026.\nInterviews\n[1915 Oral history interview with Nicholas C. Metropolis] [1916 Charles Babbage Institute], University of Minnesota. Metropolis was the first director of computing services at [1917 Los Alamos National Laboratory]; topics include the relationship between Turing and [1918 John von Neumann]\nArticles\n[1919 How Alan Turing Cracked The Enigma Code] Imperial War Museums\nJones, G. James (11 December 2001). [1920 \"Alan Turing – Towards a Digital Mind: Part 1\"] System Toolbox. The Binary Freedom Project. Archived from [1921 the original] on 3 August 2007.\nWebsites\n[1922 AlanTuring.net] – Turing Archive for the History of Computing by [1923 Jack Copeland]\n[1924 Alan Turing] site maintained by [1925 Andrew Hodges] including a [1926 short biography]\nEvents\n[1927 CiE 2012: Turing Centenary Conference]\n[1928 Alan Turing Year] [1929 Archived] 17 February 2019 at the [1930 Wayback Machine]\n[1931 Sherborne School Archives] – holds papers relating to Turing's time at Sherborne School\n[1932 Alan Turing and the 'Nature of Spirit'] (Old Shirburnian Society)\n[1933 Alan Turing OBE, PhD, FRS (1912–1954)] (Old Shirburnian Society)\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 610,
+        "ms": 1080,
+        "error": false,
+        "view": true,
+        "text": "[1934 button (show)]\n[1935 v] [1936 t] [1937 e]\n[1938 Alan Turing]\n[1939 button (show)]\n[1940 v] [1941 t] [1942 e]\n[1943 Fellows] of the [1944 Royal Society] elected [1945 in 1951]\n[1946 button (show)]\n[1947 v] [1948 t] [1949 e]\n[1950 Timelines of computing]\n[1951 button (show)]\n[1952 v] [1953 t] [1954 e]\n[1955 Early history of video games] (1947–1971)\n[1956 button (show)]\n[1957 v] [1958 t] [1959 e]\n[1960 Existential risk from artificial intelligence]\n[1961 button (show)]\n[1962 v] [1963 t] [1964 e]\n[1965 Artificial intelligence] (AI)\n[1966 button (show)] [1967 Authority control databases] [1968 Edit this at Wikidata]\n[1969 Portals]\n[1970 Biography]\n(image: flag) [1971 England]\n[1972 LGBTQ]\n[1973 icon] [1974 Greater Manchester]\n[1975 icon] [1976 Mathematics]\n[1977 icon] [1978 Computer programming]\n[1979 Categories] [1980 Alan Turing] [1981 1912 births] [1982 1954 deaths] [1983 1954 suicides] [1984 20th-century atheists] [1985 20th-century English LGBTQ people] [1986 20th-century English mathematicians] [1987 20th-century English philosophers]\n[1988 Academics of the University of Manchester Institute of Science and Technology] [1989 Academics of the University of Manchester] [1990 Alumni of King's College, Cambridge] [1991 Bayesian statisticians] [1992 Bletchley Park people] [1993 British anti-fascists] [1994 British artificial intelligence researchers]\n[1995 British cryptographers] [1996 British people of World War II] [1997 Castrated people] [1998 Computability theorists] [1999 Computer chess people] [2000 Computer designers] [2001 Early history of video games] [2002 English atheists] [2003 English computer scientists] [2004 English gay sportsmen]\n[2005 20th-century English inventors] [2006 English LGBTQ scientists] [2007 English logicians] [2008 English men long-distance runners] [2009 British men long-distance runners] [2010 English people of Irish descent] [2011 English people of Scottish descent] [2012 Enigma machine]\n[2013 Fellows of King's College, Cambridge] [2014 Foreign Office personnel of World War II] [2015 Former Protestants]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 447,
+        "ms": 1025,
+        "error": false,
+        "view": true,
+        "text": "[2013 Fellows of King's College, Cambridge] [2014 Foreign Office personnel of World War II] [2015 Former Protestants] [2016 Gay academics] [2017 Gay scientists] [2018 GCHQ people] [2019 History of computing in the United Kingdom] [2020 LGBTQ mathematicians] [2021 LGBTQ philosophers]\n[2022 LGBTQ track and field athletes] [2023 LGBTQ people who died by suicide] [2024 Officers of the Order of the British Empire] [2025 People convicted for homosexuality in the United Kingdom] [2026 People educated at Sherborne School] [2027 People from Maida Vale] [2028 People from Wilmslow]\n[2029 People who have received posthumous pardons] [2030 Princeton University alumni] [2031 Recipients of British royal pardons] [2032 Scientists of the National Physical Laboratory (United Kingdom)] [2033 Suicides by cyanide poisoning] [2034 Suicides in England] [2035 Theoretical biologists]\n[2036 British theoretical computer scientists] [2037 People from St Leonards-on-Sea] [2038 British fellows of the Royal Society] [2039 20th-century British statisticians] [2040 Ratio Club members] [2041 Stutterers]\nThis page was last edited on 5 December 2026, at 11:11 (UTC) Page was rendered with [2042 Parsoid]\nText is available under the [2043 Creative Commons Attribution-ShareAlike 4.0 License]; additional terms may apply. By using this site, you agree to the [2044 Terms of Use] and [2045 Privacy Policy]. Wikipedia® is a registered trademark of the [2046 Wikimedia Foundation, Inc.], a non-profit organization.\n[2047 Privacy policy]\n[2048 About Wikipedia]\n[2049 Disclaimers]\n[2050 Contact Wikipedia]\n[2051 Legal & safety contacts]\n[2052 Code of Conduct]\n[2053 Developers]\n[2054 Statistics]\n[2055 Cookie statement]\n[2056 Mobile view]\n[2057 Wikimedia Foundation]\n[2058 Powered by MediaWiki]"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 982,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 928
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 860
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 581
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 712
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://en.wikipedia.org/wiki/Enigma_machine",
+      "about:blank"
+    ],
+    "tokens": 3839,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 758,
+        "ms": 1948,
+        "error": false,
+        "view": true,
+        "text": "session_id: SZdpvJbtk8DfKKFe\nurl: https://en.wikipedia.org/wiki/Alan_Turing\ntitle: Alan Turing - Wikipedia\n[2 button Main menu] [3 Wikipedia The Free Encyclopedia] [4 searchbox Search Wikipedia] [5 button Search]\n[6 Donate]\n[7 Create account]\n[8 Log in]\n## Contents\n[9 button Hide Contents]\n[10 (Top)]\n[11 Early life and education] [12 button Toggle Early life and education subsection]\n[13 Career and research] [14 button Toggle Career and research subsection]\n[15 Personal life] [16 button Toggle Personal life subsection]\n[17 Death]\n[18 Legacy and reception] [19 button Toggle Legacy and reception subsection]\n[20 Further reading] [21 button Toggle Further reading subsection]\n[22 See also] [23 button Toggle See also subsection]\n[24 Notes]\n[25 References]\n[26 External links]\n# Alan Turing\n[27 button 165 languages]\n[28 Article]\n[29 Talk]\n[30 Read]\n[31 View source]\n[32 View history]\n[33 Save]\n[34 button Tools]\nAppearance [35 button Hide Appearance]\nText\n[36 radio Small] [37 radio Standard (checked)] [38 radio Large]\nWidth\n[39 radio Standard (checked)] [40 radio Wide]\nColor\n[41 radio Automatic] [42 radio Light (checked)] [43 radio Dark]\n[44 This is a good article. Click here for more information.] [45 Page semi-protected]\nFrom Wikipedia, the free encyclopedia\nFor the Oregon artwork, see [46 Alan Turing (sculpture)]\n\"Turing\" redirects here. For other uses, see [47 Turing (disambiguation)]\nAlan Turing [48 OBE] [49 FRS]\n[50 → en.wikipedia.org/wiki/File:Alan_turing_header.jpg] Turing in 1951\nBorn | Alan Mathison Turing 23 June 1912 [51 Maida Vale], London, England\nDied | 7 June 1954 (aged 41) [52 Wilmslow], Cheshire, England\nAlan Mathison Turing [88 /ˈtjʊərɪŋ/]; 23 June 1912 – 7 June 1954) was an English mathematician and [89 logician] [90 (6)] widely regarded as the father of [91 theoretical computer science] [92 (7)] He formalised the concepts of [93 algorithm] and [94 computation] with the [95 Turing machine]\n, a model of a general-purpose computer, [96 (8)] [97 (9)] [98 (10)] and his contributions to [99 cryptanalysis] helped the [100 Allies of World War II] decipher messages encrypted by the German [101 Enigma machine]. He also contributed the [102 Turing test] to [103 philosophy of artificial intelligence] and the\n[104 Turing pattern] concept to [105 mathematical and theoretical biology]\nBorn in London and raised in [106 southern England], Turing graduated from [107 King's College, Cambridge], and earned a doctorate from [108 Princeton University] in 1938. During [109 World War II], he worked at the [110 Government Code and Cypher School] at [111 Bletchley Park], Britain's [112 codebreaking]\ncentre, and focused on decrypting German naval messages as the head of [113 Hut 8]. His techniques improved on the pre-war Polish [114 bomba] method and hastened [115 cryptanalysis of the Enigma] ciphering system. The resulting intelligence, known as [116 Ultra], proved helpful in the\n↓ more below"
+      },
+      {
+        "step": 2,
+        "tool": "click",
+        "tokens": 928,
+        "ms": 15931,
+        "error": false,
+        "view": true,
+        "text": "url: https://en.wikipedia.org/wiki/Alan_Turing#Early_life_and_education\ntitle: Alan Turing - Wikipedia\n↑ more above\n## Contents\n[9 button Hide Contents]\n[10 (Top)]\n[11 Early life and education] [12 button Toggle Early life and education subsection (expanded)]\n[2059 Family]\n[2060 School]\n[2061 Christopher Morcom]\n[2062 University and work on computability]\n[13 Career and research] [14 button Toggle Career and research subsection]\n[15 Personal life] [16 button Toggle Personal life subsection]\n[17 Death]\n[18 Legacy and reception] [19 button Toggle Legacy and reception subsection]\n[20 Further reading] [21 button Toggle Further reading subsection]\n[22 See also] [23 button Toggle See also subsection]\n[24 Notes]\n[25 References]\n[26 External links]\nAppearance [35 button Hide Appearance]\nText\n[36 radio Small] [37 radio Standard (checked)] [38 radio Large]\nWidth\n[39 radio Standard (checked)] [40 radio Wide]\nColor\n[41 radio Automatic] [42 radio Light (checked)] [43 radio Dark]\nrefers to part of a 2017 UK law that retroactively pardoned men cautioned or convicted under the criminalisation of homosexual acts. [140 (16)]\n## Early life and education\n### Family\n[141 → en.wikipedia.org/wiki/File:Alan_Turing_(5025990183).jpg]\n[142 English Heritage] [143 blue plaque] in [144 Maida Vale], London, marking Turing's birthplace in 1912\nTuring was born in [145 Maida Vale], London, while his father, Julius Mathison Turing, was on leave from his position with the [146 Indian Civil Service] (ICS) of the [147 British Raj government] at [148 Chatrapur], then in the [149 Madras Presidency] and presently in [150 Odisha] state, in India. [151 (17)] [152 (18)]\nTuring's father was the son of the clergyman Rev. John Robert Turing, from a Scottish family of merchants that had been based in the Netherlands and included a [153 baronet]. Turing's mother, Julius's wife, was Ethel Sara Turing (née Stoney), daughter of [154 Edward Waller Stoney], chief engineer of the\n[155 Madras Railways]. The Stoneys were a [156 Protestant] [157 Anglo-Irish] [158 gentry] family from both [159 County Tipperary] and [160 County Longford], while Ethel herself had spent much of her childhood in [161 County Clare] [162 (19)] Julius and Ethel married on 1 October 1907 at the Church of Ireland\n[163 St. Bartholomew's Church] on [164 Clyde Road] in [165 Ballsbridge], Dublin. [166 (20)]\nJulius's work with the ICS brought the family to British India, where his grandfather had been a general in the [167 Bengal Army]. However, both Julius and Ethel wanted their children to be brought up in Britain, so they moved to [168 Maida Vale] [169 (21)]\nLondon, where Alan Turing was born on 23 June 1912, as recorded by a [170 blue plaque] on the outside of the nursing home where he was born, [171 (22)] [172 (23)] which later became the [173 Colonnade Hotel] [174 (17)] [175 (24)] Turing had an elder brother, John Ferrier Turing, father of [176 Dermot Turing]\n, 12th Baronet of the [177 Turing baronets] [178 (25)] In 1922, he discovered Natural Wonders Every Child Should Know by [179 Edwin Tenney Brewster]. He credited it with opening his eyes to science. [180 (26)]\nTuring's father's civil service commission was still active during Turing's childhood years, and his parents travelled between [181 Hastings] in the United Kingdom [182 (27)] and India, leaving their two sons to stay with a retired [183 Army] couple. At Hastings, Turing stayed at [184 Baston Lodge], Upper Maze Hill,\n[185 St Leonards-on-Sea], now marked with a blue plaque. [186 (28)] The plaque was unveiled on 23 June 2012, the centenary of Turing's birth.\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "find",
+        "tokens": 148,
+        "ms": 532,
+        "error": false,
+        "view": true,
+        "text": "(above) [2 button Main menu] [3 Wikipedia The Free Encyclopedia] [4 searchbox Search Wikipedia] [5 button Search]\n[6 Donate]\n…\n(below) The bombe searched for possible correct settings used for an Enigma message (i.e., rotor order, rotor settings and plugboard settings) using a suitable [385 crib]: a fragment of probable [386 plaintext]. For each possible setting of the rotors (which had on the order of 10 19 states, or 10 22\nstates for the four-rotor U-boat variant), [387 (109)] the bombe performed a chain of logical deductions based on the crib, implemented [388 electromechanically] [389 (110)]"
+      },
+      {
+        "step": 4,
+        "tool": "type",
+        "tokens": 712,
+        "ms": 1272,
+        "error": false,
+        "view": true,
+        "text": "url: https://en.wikipedia.org/wiki/Enigma_machine\ntitle: Enigma machine - Wikipedia\n[2 button Main menu] [3 Wikipedia The Free Encyclopedia] [4 searchbox Search Wikipedia] [5 button Search]\n[6 Donate]\n[7 Create account]\n[8 Log in]\n## Contents\n[9 button Hide Contents]\n[10 (Top)]\n[11 History] [12 button Toggle History subsection]\n[13 Design] [14 button Toggle Design subsection]\n[15 Operation] [16 button Toggle Operation subsection]\n[17 Models] [18 button Toggle Models subsection]\n[19 Surviving machines]\n[20 Derivatives]\n[21 Simulators]\n[22 See also]\n[23 Explanatory notes]\n[24 References] [25 button Toggle References subsection]\n[26 Further reading]\n[27 External links]\n# Enigma machine\n[28 button 60 languages]\n[29 Article]\n[30 Talk]\n[31 Read]\n[32 Edit]\n[33 View history]\n[34 Save]\n[35 button Tools]\nAppearance [36 button Hide Appearance]\nText\n[37 radio Small] [38 radio Standard (checked)] [39 radio Large]\nWidth\n[40 radio Standard (checked)] [41 radio Wide]\nColor\n[42 radio Automatic] [43 radio Light (checked)] [44 radio Dark]\nFrom Wikipedia, the free encyclopedia\n[45 → en.wikipedia.org/wiki/File:Enigma_(crittografia)_-_Museo_scienza_e_tecnologia_…]\nMilitary Model Enigma I, in use from 1930\nThe Enigma cipher machine\n[46 → en.wikipedia.org/wiki/File:Enigma-logo.svg]\n[47 Enigma machine]\n[48 Enigma rotors]\n[49 Breaking Enigma]\n[50 Polish Cipher Bureau] [51 Doubles] [52 Grill] [53 Clock] [54 Cyclometer] [55 Bomba] [56 Zygalski sheets] [57 Bletchley Park] [58 Banburismus] [59 Herivel tip] [60 Crib] [61 Bombe] [62 Hut 3] [63 Hut 4] [64 Hut 6] [65 Hut 8]\nThe Enigma machine is a [72 cipher] device developed and used in the early- to mid-20th century to protect [73 commercial], diplomatic, and military communication. It was employed extensively by [74 Nazi Germany] during [75 World War II], in all branches of the [76 German military]\n. The Enigma machine was considered so secure that it was used to encipher the most top-secret messages. [77 (1)]\nThe Enigma has an electromechanical [78 rotor mechanism] that scrambles the 26 letters of the Latin alphabet. In typical use, one person enters text on the Enigma's keyboard and another person writes down which of the 26 lights above the keyboard illuminate… [79 plaintext] is entered, the illuminated letters are the\n[80 ciphertext]. Entering ciphertext transforms it back into readable plaintext. The rotor mechanism changes the electrical connections between the keys and the lights with each keypress. In essence, the rotor's mot… [81 cryptographic key]\n, making it highly resistant to conventional cryptographic attacks based on patterns the keys leave in the resulting ciphertext.\nFor the system to be bidirectional, the receiving station would have to know and use the exact settings employed by the transmitting station to decrypt a message. This consisted of a series of initial…\n↓ more below"
+      },
+      {
+        "step": 6,
+        "tool": "click",
+        "tokens": 581,
+        "ms": 1052,
+        "error": false,
+        "view": true,
+        "text": "url: https://en.wikipedia.org/wiki/Talk:Enigma_machine\ntitle: Talk:Enigma machine - Wikipedia\n[2 button Main menu] [3 Wikipedia The Free Encyclopedia] [4 searchbox Search Wikipedia] [5 button Search]\n[6 Donate]\n[7 Create account]\n[8 Log in]\n## Contents\n[9 button Hide Contents]\n[10 (Top)]\n[11 Reflector] 1 comment\n[12 Issue in lead] 2 comments\n[13 Cycle length II] 1 comment\n[14 why is there no mention of Alan Turing on this page] 1 comment\n[15 Wiki Education assignment: Technology and Society in American History] 2 comments\n# Talk: Enigma machine\n[16 button Add languages] [17 Add topic]\n[18 Article]\n[19 Talk]\n[20 Read]\n[21 Edit source]\n[22 View history]\n[23 button Tools]\nAppearance [24 button Hide Appearance]\nText\n[25 radio Small] [26 radio Standard (checked)] [27 radio Large]\nWidth\n[28 radio Standard (checked)] [29 radio Wide]\nColor\n[30 radio Automatic] [31 radio Light (checked)] [32 radio Dark]\nFrom Wikipedia, the free encyclopedia\nLatest comment: [33 6 days ago] by Scope creep in topic [34 Wiki Education assignment: Technology and Society in American History]\nThis is the [35 talk page] for discussing improvements to the [36 Enigma machine] article. This is [37 not a forum] for general discussion of the subject of the article.\nAdd new text under old text.\nNew to Wikipedia? Welcome! [38 Learn to edit] [39 get help] [40 Start a new topic]\n[41 Assume good faith]\n[42 Be polite] and [43 avoid personal attacks]\n[44 Be welcoming to newcomers]\nSeek [45 dispute resolution] if needed\nArticle policies\n[46 Neutral point of view]\n[47 No original research]\n[48 Verifiability]\nFind sources: [49 Google] [50 books] [51 news] [52 scholar] [53 free images] [54 WP refs] [55 FENS] [56 JSTOR] [57 TWL]\n[58 Archives] [59 1] [60 2] [61 3]\nAuto-archiving period 12 months [62 Help:Archiving a talk page]\n[63 textbox search] [64 button Search archives]\n[65 Former featured article] Enigma machine is a [66 former featured article]. Please see the links under Article milestones below for its original nomination page (for older articles, check [67 the nomination archive]) and why it was removed.\n[68 Main Page trophy] This article appeared on Wikipedia's Main Page as [69 Today's featured article] on October 13, 2004.\n↓ more below"
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 712,
+        "ms": 1045,
+        "error": false,
+        "view": true,
+        "text": "url: https://en.wikipedia.org/wiki/Enigma_machine\ntitle: Enigma machine - Wikipedia\n[2 button Main menu] [3 Wikipedia The Free Encyclopedia] [4 searchbox Search Wikipedia] [5 button Search]\n[6 Donate]\n[7 Create account]\n[8 Log in]\n## Contents\n[9 button Hide Contents]\n[10 (Top)]\n[11 History] [12 button Toggle History subsection]\n[13 Design] [14 button Toggle Design subsection]\n[15 Operation] [16 button Toggle Operation subsection]\n[17 Models] [18 button Toggle Models subsection]\n[19 Surviving machines]\n[20 Derivatives]\n[21 Simulators]\n[22 See also]\n[23 Explanatory notes]\n[24 References] [25 button Toggle References subsection]\n[26 Further reading]\n[27 External links]\n# Enigma machine\n[28 button 60 languages]\n[29 Article]\n[30 Talk]\n[31 Read]\n[32 Edit]\n[33 View history]\n[34 Save]\n[35 button Tools]\nAppearance [36 button Hide Appearance]\nText\n[37 radio Small] [38 radio Standard (checked)] [39 radio Large]\nWidth\n[40 radio Standard (checked)] [41 radio Wide]\nColor\n[42 radio Automatic] [43 radio Light (checked)] [44 radio Dark]\nFrom Wikipedia, the free encyclopedia\n[45 → en.wikipedia.org/wiki/File:Enigma_(crittografia)_-_Museo_scienza_e_tecnologia_…]\nMilitary Model Enigma I, in use from 1930\nThe Enigma cipher machine\n[46 → en.wikipedia.org/wiki/File:Enigma-logo.svg]\n[47 Enigma machine]\n[48 Enigma rotors]\n[49 Breaking Enigma]\n[50 Polish Cipher Bureau] [51 Doubles] [52 Grill] [53 Clock] [54 Cyclometer] [55 Bomba] [56 Zygalski sheets] [57 Bletchley Park] [58 Banburismus] [59 Herivel tip] [60 Crib] [61 Bombe] [62 Hut 3] [63 Hut 4] [64 Hut 6] [65 Hut 8]\nThe Enigma machine is a [72 cipher] device developed and used in the early- to mid-20th century to protect [73 commercial], diplomatic, and military communication. It was employed extensively by [74 Nazi Germany] during [75 World War II], in all branches of the [76 German military]\n. The Enigma machine was considered so secure that it was used to encipher the most top-secret messages. [77 (1)]\nThe Enigma has an electromechanical [78 rotor mechanism] that scrambles the 26 letters of the Latin alphabet. In typical use, one person enters text on the Enigma's keyboard and another person writes down which of the 26 lights above the keyboard illuminate… [79 plaintext] is entered, the illuminated letters are the\n[80 ciphertext]. Entering ciphertext transforms it back into readable plaintext. The rotor mechanism changes the electrical connections between the keys and the lights with each keypress. In essence, the rotor's mot… [81 cryptographic key]\n, making it highly resistant to conventional cryptographic attacks based on patterns the keys leave in the resulting ciphertext.\nFor the system to be bidirectional, the receiving station would have to know and use the exact settings employed by the transmitting station to decrypt a message. This consisted of a series of initial…\n↓ more below"
+      }
+    ]
+  }
+}

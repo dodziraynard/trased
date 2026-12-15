@@ -1,0 +1,442 @@
+{
+  "coverage": {
+    "firstLook": 4403,
+    "served": [
+      {
+        "url": "https://www.ikea.com/gb/en/search/?q=desk",
+        "title": "Search - IKEA"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "262 items for \"desk\"",
+        "found": false
+      },
+      {
+        "fact": "Front",
+        "found": false
+      },
+      {
+        "fact": "MICKE Desk, white, 73x50 cm",
+        "found": false
+      },
+      {
+        "fact": "MITTZON Desk, walnut veneer/black, 160x80 cm",
+        "found": false
+      },
+      {
+        "fact": "TONSTAD Desk, oak veneer, 120x47 cm",
+        "found": false
+      },
+      {
+        "fact": "KALLAX / LINNMON Desk combination, white, 147x139x147 cm",
+        "found": false
+      },
+      {
+        "fact": "LAGKAPTEN / ALEX Desk, grey/wood effect, 140x60 cm",
+        "found": false
+      },
+      {
+        "fact": "LAGKAPTEN / ALEX Desk, white stained oak/white, 200x60 cm",
+        "found": false
+      },
+      {
+        "fact": "Design your own desk",
+        "found": false
+      },
+      {
+        "fact": "Mix & match tables, desks and other items",
+        "found": false
+      },
+      {
+        "fact": "Showing 24 of 264 results",
+        "found": false
+      },
+      {
+        "fact": "We have lowered the prices on more everyday",
+        "found": false
+      },
+      {
+        "fact": "Build Your Own Desk Planner",
+        "found": false
+      },
+      {
+        "fact": "Build Your Own Desk Chair Planner",
+        "found": false
+      },
+      {
+        "fact": "Design your own office space",
+        "found": false
+      },
+      {
+        "fact": "Desks & computer desks",
+        "found": false
+      },
+      {
+        "fact": "Desk organisers & accessories",
+        "found": false
+      },
+      {
+        "fact": "Desk and chair sets",
+        "found": false
+      },
+      {
+        "fact": "Desk & office plants",
+        "found": false
+      },
+      {
+        "fact": "Artificial desk & office plants",
+        "found": false
+      },
+      {
+        "fact": "Children's desk organisers & study accessories",
+        "found": false
+      },
+      {
+        "fact": "£165 £ 165 £135 Price £ 135",
+        "found": false
+      },
+      {
+        "fact": "£50 £ 50 £40 Price £ 40",
+        "found": false
+      },
+      {
+        "fact": "£119 Price £ 119",
+        "found": false
+      },
+      {
+        "fact": "£150 Price £ 150",
+        "found": false
+      },
+      {
+        "fact": "£90 Price £ 90",
+        "found": false
+      },
+      {
+        "fact": "£75 Price £ 75",
+        "found": false
+      },
+      {
+        "fact": "£169 £ 169 £139 Price £ 139",
+        "found": false
+      },
+      {
+        "fact": "£219 Previous price £ 219",
+        "found": false
+      },
+      {
+        "fact": "£179 £ 179 £149 Price £ 149",
+        "found": false
+      },
+      {
+        "fact": "£160 Previous price £ 160",
+        "found": false
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Design your own desk Get started"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: LAGKAPTEN / ALEX, Desk, grey/wood"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: LAGKAPTEN / ALEX, Desk, grey/wood"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: KALLAX, Desk, white stained/oak effect,"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: MICKE, Desk, black-brown, 105x50 cm"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Save \"MALM Dressing table\" to shopping"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: MALM, Dressing table, white high-gloss,"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "LINNMON white desk - modern, rectangular"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: LINNMON / ADILS, Table, white/black,"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Save \"TORALD Desk\" to shopping list"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Review: 4.5 out of 5 stars."
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Save \"MITTZON Desk\" to shopping list"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: MITTZON, Desk, oak veneer/black, 160x80"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "LAGKAPTEN / ADILS, Desk, white, 120x60"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "+3 more options are available."
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "KALLAX / LOBERGET, Desk and chair,"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Save \"TONSTAD Desk\" to shopping list"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Save \"UTESPELARE Gaming desk\" to shopping"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Add \"ALEX Desk\" to cart"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Add \"LÄNGDHOPP Pull-out desk\" to cart"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Light wood KALLAX desk unit with"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Save \"KALLAX / LAGKAPTEN Desk combination\""
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Review: 4.8 out of 5 stars."
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "LAGKAPTEN / ALEX, Desk, grey/wood effect,"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Black ikea KALLAX desk, rectangular with"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Black desk, white chair. Rectangular desk"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Category Desk organisers & accessories"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "chair(239)"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "White LAGKAPTEN desk with two 5-drawer"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: KALLAX, Desk, white, 111x39 cm"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: MALM, Dressing table, white, 120x41x78"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: LINNMON / ADILS, Desk, white"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "LAGKAPTEN / ALEX, Desk, white, 140x60"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "A LAGKAPTEN desk, white, rectangular with"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Option: KALLAX / LOBERGET, Desk and"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "LÄNGDHOPP, Pull-out desk, white, 90x39/71 cm"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "KALLAX / LAGKAPTEN, Desk combination, white/white"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "KALLAX / LAGKAPTEN, Desk combination, white,"
+        },
+        "found": false
+      }
+    ],
+    "tokens": 4403,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 143,
+        "ms": 661,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.goto('https://www.ikea.com/gb/en/search/?q=desk');\n```\n### Page\n- Page URL: https://www.ikea.com/gb/en/search/?q=desk\n- Page Title: Search - IKEA\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n- [Snapshot](.playwright-mcp/page-2026-12-15T01-56-54-958Z.yml)\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T01-56-54-331Z.log#L1-L3"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 4260,
+        "ms": 16,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: https://www.ikea.com/gb/en/search/?q=desk\n- Page Title: Search - IKEA\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n```yaml\n- generic [active] [ref=e1]:\n  - generic [ref=e2]:\n    - link \"Skip to main content\":\n      - /url: \"#hnf-content\"\n    - banner [ref=e3]:\n      - generic [ref=e5]:\n        - button \"EN GB English, Change language or country/region, current language is English\" [ref=e7] [cursor=pointer]:\n          - generic: GBEnglish\n        - group [ref=e9]:\n          - region \"Quick updates on offers, promotions and more from IKEA.\" [ref=e10]:\n            - link \"Skip updates\" [ref=e11] [cursor=pointer]:\n              - /url: \"#hnf-carousel__skip-btn-hnf-vp-carousel-desktop\"\n            - generic [ref=e12]:\n              - list \"Quick updates on offers, promotions and more from IKEA.\" [ref=e13]:\n                - listitem [ref=e14]:\n                  - link \"Delivery services available\" [ref=e16] [cursor=pointer]:\n                    - /url: /gb/en/customer-service/services/delivery/#18fc4067-0a57-11ec-912c-d5190c7baa2c\n                - listitem [ref=e20]:\n                  - link \"Discover the new IKEA Family credit card\" [ref=e22] [cursor=pointer]:\n                    - /url: /gb/en/customer-service/services/finance-options/ikea-family-credit-card-pub67b81a60/\n                - listitem [ref=e26]:\n                  - link \"Want your order before Christmas? Book delivery by 17 December to get it befo...\" [ref=e28] [cursor=pointer]:\n                    - /url: /gb/en/customer-service/services/delivery/\n                - listitem [ref=e32]:\n                  - link \"Book assembly via Taskrabbit, in store and online\" [ref=e34] [cursor=pointer]:\n                    - /url: /gb/en/customer-service/services/assembly/?itm_content=Prop&itm_element=Banner&itm_campaign=prop_banner_assembly\n                - listitem [ref=e38]:\n                  - link \"Free planning appointments, online and in store\" [ref=e40] [cursor=pointer]:\n                    - /url: /gb/en/customer-service/services/planning-consultation/?itm_content=Prop&itm_element=Banner&itm_campaign=prop_banner_planningservices\n              - button [disabled] [aria-hidden] [ref=e44]:\n                - generic: See previous items\n              - button [aria-hidden] [ref=e45] [cursor=pointer]:\n                - generic: See next items\n            - status [ref=e46]\n        - generic [ref=e47]:\n          - button \"Enter postcode\" [ref=e49] [cursor=pointer]\n          - button \"Select store\" [ref=e50] [cursor=pointer]\n      - generic [ref=e52]:\n        - link \"IKEA Home\" [ref=e54] [cursor=pointer]:\n          - /url: /gb/en/\n        - navigation \"Open the navigation menu\" [ref=e57]:\n          - button \"Products\" [ref=e58] [cursor=pointer]\n          - button \"Rooms\" [ref=e59] [cursor=pointer]\n          - button \"Offers & deals\" [ref=e60] [cursor=pointer]\n          - button \"Design\" [ref=e61] [cursor=pointer]\n          - button \"Services\" [ref=e62] [cursor=pointer]\n        - search [ref=e68]:\n          - generic [ref=e69]:\n            - combobox \"Search for products, inspiration or new arrivals\" [ref=e70]: desk\n            - button \"Clear the search input field\" [ref=e71] [cursor=pointer]\n            - button \"Search\" [ref=e73] [cursor=pointer]\n        - navigation \"Shopping links\" [ref=e74]:\n          - list [ref=e75]:\n            - listitem [ref=e76]:\n              - link \"Hej! Log in\" [ref=e78] [cursor=pointer]:\n                - /url: /gb/en/profile/login/\n            - listitem [ref=e79]:\n              - link \"Wish list\" [ref=e81] [cursor=pointer]:\n                - /url: /gb/en/favourites/\n            - listitem [ref=e82]:\n              - link \"Shopping bag\" [ref=e84] [cursor=pointer]:\n                - /url: /gb/en/shoppingcart/\n    - generic:\n      - complementary \"Floating action buttons\"\n  - main [ref=e85]:\n    - generic [ref=e86]:\n      - status [ref=e87]\n      - generic [ref=e89]:\n        - generic [aria-hidden] [ref=e91]: Loading search results\n        - generic [ref=e92]: Loading search results\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - heading \"Footer\" [level=2] [ref=e96]\n      - generic [ref=e97]:\n        - generic [ref=e98]:\n          - generic [ref=e99]:\n            - heading \"Download the IKEA app\" [level=3] [ref=e100]\n            - paragraph [ref=e102]: Get inspired, explore personalised deals and offers, visualise your dream space, and use other great features like scanning as you shop in-store.\n            - link \"Download now\" [ref=e103] [cursor=pointer]:\n              - /url: /gb/en/ikea-app/\n          - generic [ref=e104]:\n            - heading \"Join IKEA Family\" [level=3] [ref=e105]\n            - paragraph [ref=e107]: Collect points, earn rewards and get instant benefits by joining our IKEA Family club for free today.\n            - paragraph [ref=e108]:\n              - link \"Learn more\" [ref=e109] [cursor=pointer]:\n                - /url: /gb/en/ikea-family/\n            - link \"Sign up for free\" [ref=e110] [cursor=pointer]:\n              - /url: /gb/en/profile/signup/\n        - list [ref=e112]:\n          - listitem [ref=e113]:\n            - heading \"Services\" [level=3] [ref=e114]\n            - list \"Services Delivery Click and collect Van hire Assembly Financial services Planning appointments and tools Kitchen planning & installation Buy and sell pre-loved furniture Removal & recycling services See all services\" [ref=e115]:\n              - listitem [ref=e116]:\n                - link \"Delivery\" [ref=e117] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/delivery/\n              - listitem [ref=e118]:\n                - link \"Click and collect\" [ref=e119] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/click-collect/\n              - listitem [ref=e120]:\n                - link \"Van hire\" [ref=e121] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/van-rental-pubfae74391/\n              - listitem [ref=e122]:\n                - link \"Assembly\" [ref=e123] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/assembly/\n              - listitem [ref=e124]:\n                - link \"Financial services\" [ref=e125] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/finance-options/\n              - listitem [ref=e126]:\n                - link \"Planning appointments and tools\" [ref=e127] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/#f5a50fd0-7fce-11ee-9f42-8dcdce84585f\n              - listitem [ref=e128]:\n                - link \"Kitchen planning & installation\" [ref=e129] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/ikea-kitchen-services-pub3d872a81/\n              - listitem [ref=e130]:\n                - link \"Buy and sell pre-loved furniture\" [ref=e131] [cursor=pointer]:\n                  - /url: /gb/en/second-hand/#a04ec930-4318-11f1-80f6-cb2efef8aeab\n              - listitem [ref=e132]:\n                - link \"Removal & recycling services\" [ref=e133] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/#83c6dd70-7fcf-11ee-9f42-8dcdce84585f\n              - listitem [ref=e134]:\n                - link \"See all services\" [ref=e135] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/\n          - listitem [ref=e136]:\n            - heading \"Help\" [level=3] [ref=e137]\n            - list \"Help Customer services Contact us Track my order Returns FAQs Order by phone or chat Product recalls Report a product safety issue Store locator Prepare for your visit\" [ref=e138]:\n              - listitem [ref=e139]:\n                - link \"Customer services\" [ref=e140] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/\n              - listitem [ref=e141]:\n                - link \"Contact us\" [ref=e142] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/contact-us/\n              - listitem [ref=e143]:\n                - link \"Track my order\" [ref=e144] [cursor=pointer]:\n                  - /url: /gb/en/purchases/lookup/\n              - listitem [ref=e145]:\n                - link \"Returns\" [ref=e146] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/returns-claims/returns/\n              - listitem [ref=e147]:\n                - link \"FAQs\" [ref=e148] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/faq/\n              - listitem [ref=e149]:\n                - link \"Order by phone or chat\" [ref=e150] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/shopping-at-ikea/remote-shopping/\n              - listitem [ref=e151]:\n                - link \"Product recalls\" [ref=e152] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/product-support/recalls/\n              - listitem [ref=e153]:\n                - link \"Report a product safety issue\" [ref=e154] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/contact-us/#4fcbf040-d028-11f0-b0fe-9549700c5591\n              - listitem [ref=e155]:\n                - link \"Store locator\" [ref=e156] [cursor=pointer]:\n                  - /url: /gb/en/stores/\n              - listitem [ref=e157]:\n                - link \"Prepare for your visit\" [ref=e158] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/prepare-for-your-visit-pub1e6151b1/\n          - listitem [ref=e159]:\n            - heading \"About IKEA\" [level=3] [ref=e160]\n            - list \"About IKEA About us Careers with IKEA IKEA Foundation IKEA UK Newsroom IKEA for Business Swedish Restaurant & Food Product guarantees Digital Accessibility Statement\" [ref=e161]:\n              - listitem [ref=e162]:\n                - link \"About us\" [ref=e163] [cursor=pointer]:\n                  - /url: /gb/en/this-is-ikea/about-us/\n              - listitem [ref=e164]:\n                - link \"Careers with IKEA\" [ref=e165] [cursor=pointer]:\n                  - /url: /gb/en/this-is-ikea/work-with-us/\n              - listitem [ref=e166]:\n                - link \"IKEA Foundation\" [ref=e167] [cursor=pointer]:\n                  - /url: https://www.ikeafoundation.org/\n              - listitem [ref=e168]:\n                - link \"IKEA UK Newsroom\" [ref=e169] [cursor=pointer]:\n                  - /url: /gb/en/newsroom/\n              - listitem [ref=e170]:\n                - link \"IKEA for Business\" [ref=e171] [cursor=pointer]:\n                  - /url: /gb/en/ikea-business/\n              - listitem [ref=e172]:\n                - link \"Swedish Restaurant & Food\" [ref=e173] [cursor=pointer]:\n                  - /url: /gb/en/food/\n              - listitem [ref=e174]:\n                - link \"Product guarantees\" [ref=e175] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/returns-claims/guarantee/\n              - listitem [ref=e176]:\n                - link \"Digital Accessibility Statement\" [ref=e177] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/accessibility/\n          - listitem [ref=e178]:\n            - heading \"IKEA Family\" [level=3] [ref=e179]\n            - list \"IKEA Family Welcome to IKEA Family Earn rewards Offers In-store events Benefits Become a member\" [ref=e180]:\n              - listitem [ref=e181]:\n                - link \"Welcome to IKEA Family\" [ref=e182] [cursor=pointer]:\n                  - /url: /gb/en/ikea-family/\n              - listitem [ref=e183]:\n                - link \"Earn rewards\" [ref=e184] [cursor=pointer]:\n                  - /url: /gb/en/ikea-family/benefits/rewards/\n              - listitem [ref=e185]:\n                - link \"Offers\" [ref=e186] [cursor=pointer]:\n                  - /url: /gb/en/offers/?itm_campaign=footer\n              - listitem [ref=e187]:\n                - link \"In-store events\" [ref=e188] [cursor=pointer]:\n                  - /url: /gb/en/stores/ikea-store-events-pub92d571d0/\n              - listitem [ref=e189]:\n                - link \"Benefits\" [ref=e190] [cursor=pointer]:\n                  - /url: /gb/en/ikea-family/benefits/\n              - listitem [ref=e191]:\n                - link \"Become a member\" [ref=e192] [cursor=pointer]:\n                  - /url: /gb/en/profile/signup/family/\n        - generic [ref=e193]:\n          - generic [ref=e194]:\n            - list [ref=e195]:\n              - listitem [ref=e196]:\n                - link \"Follow IKEA on Facebook\" [ref=e197] [cursor=pointer]:\n                  - /url: https://www.facebook.com/IKEAUK/\n              - listitem [ref=e200]:\n                - link \"Follow IKEA on X\" [ref=e201] [cursor=pointer]:\n                  - /url: https://x.com/ikeauk/\n              - listitem [ref=e204]:\n                - link \"Follow IKEA on Pinterest\" [ref=e205] [cursor=pointer]:\n                  - /url: https://pinterest.com/IKEAUK/\n              - listitem [ref=e208]:\n                - link \"Follow IKEA on Instagram\" [ref=e209] [cursor=pointer]:\n                  - /url: https://www.instagram.com/ikeauk/\n              - listitem [ref=e212]:\n                - link \"Follow IKEA on Youtube\" [ref=e213] [cursor=pointer]:\n                  - /url: https://www.youtube.com/user/ikeauk\n            - list [ref=e216]:\n              - listitem [ref=e217]:\n                - link \"Visa\" [ref=e218] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"Visa\" [ref=e219]\n              - listitem [ref=e220]:\n                - link \"MasterCard\" [ref=e221] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"MasterCard\" [ref=e222]\n              - listitem [ref=e223]:\n                - link \"American Express\" [ref=e224] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"American Express\" [ref=e225]\n              - listitem [ref=e226]:\n                - link \"PayPal\" [ref=e227] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"PayPal\" [ref=e228]\n              - listitem [ref=e229]:\n                - link \"ApplePay\" [ref=e230] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"ApplePay\" [ref=e231]\n              - listitem [ref=e232]:\n                - link \"Google Pay\" [ref=e233] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"Google Pay\" [ref=e234]\n              - listitem [ref=e235]:\n                - link \"IKEA Gift Card\" [ref=e236] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"IKEA Gift Card\" [ref=e237]\n              - listitem [ref=e238]:\n                - link \"IKEA Finance\" [ref=e239] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"IKEA Finance\" [ref=e240]\n              - listitem [ref=e241]:\n                - link \"IKEA Family Credit Card\" [ref=e242] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"IKEA Family Credit Card\" [ref=e243]\n              - listitem [ref=e244]:\n                - link \"Pay by bank via our partner Trustly\" [ref=e245] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"Pay by bank via our partner Trustly\" [ref=e246]\n          - generic [ref=e247]:\n            - button \"Cookie settings\" [ref=e249] [cursor=pointer]\n            - button \"EN GB English, Change language or country/region, current language is English\" [ref=e251] [cursor=pointer]:\n              - generic: GBEnglish\n      - generic [ref=e252]:\n        - paragraph [ref=e254]: IKEA United Kingdom - 1 Bow Churchyard, London, EC4M 9DQ © Inter IKEA Systems B.V 1999-2026\n        - list [ref=e256]:\n          - listitem [ref=e257]:\n            - link \"Privacy policy\" [ref=e258] [cursor=pointer]:\n              - /url: /gb/en/customer-service/privacy-policy/\n          - listitem [ref=e259]:\n            - link \"Cookie policy\" [ref=e260] [cursor=pointer]:\n              - /url: /gb/en/customer-service/cookie-policy/\n          - listitem [ref=e261]:\n            - link \"Terms & Conditions\" [ref=e262] [cursor=pointer]:\n              - /url: /gb/en/customer-service/terms-conditions/\n          - listitem [ref=e263]:\n            - link \"Responsible Disclosure policy\" [ref=e264] [cursor=pointer]:\n              - /url: /gb/en/customer-service/responsible-disclosure/\n          - listitem [ref=e265]:\n            - link \"Accessibility\" [ref=e266] [cursor=pointer]:\n              - /url: /gb/en/customer-service/accessibility/\n      - link \"Right of withdrawal\" [ref=e270] [cursor=pointer]:\n        - /url: /gb/en/purchases/withdrawal/\n  - generic:\n    - generic:\n      - generic:\n        - status\n      - generic:\n        - button [aria-hidden]:\n          - generic: Close\n```"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "consent",
+        "ok": true,
+        "note": "",
+        "tokens": 4260
+      },
+      {
+        "step": "read",
+        "ok": false,
+        "note": "",
+        "tokens": 4260
+      }
+    ],
+    "success": false,
+    "finalUrls": [
+      "https://www.ikea.com/gb/en/search/?q=desk"
+    ],
+    "tokens": 8663,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 143,
+        "ms": 666,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.goto('https://www.ikea.com/gb/en/search/?q=desk');\n```\n### Page\n- Page URL: https://www.ikea.com/gb/en/search/?q=desk\n- Page Title: Search - IKEA\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n- [Snapshot](.playwright-mcp/page-2026-12-15T01-56-56-371Z.yml)\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T01-56-55-739Z.log#L1-L3"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 4260,
+        "ms": 21,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: https://www.ikea.com/gb/en/search/?q=desk\n- Page Title: Search - IKEA\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n```yaml\n- generic [active] [ref=e1]:\n  - generic [ref=e2]:\n    - link \"Skip to main content\":\n      - /url: \"#hnf-content\"\n    - banner [ref=e3]:\n      - generic [ref=e5]:\n        - button \"EN GB English, Change language or country/region, current language is English\" [ref=e7] [cursor=pointer]:\n          - generic: GBEnglish\n        - group [ref=e9]:\n          - region \"Quick updates on offers, promotions and more from IKEA.\" [ref=e10]:\n            - link \"Skip updates\" [ref=e11] [cursor=pointer]:\n              - /url: \"#hnf-carousel__skip-btn-hnf-vp-carousel-desktop\"\n            - generic [ref=e12]:\n              - list \"Quick updates on offers, promotions and more from IKEA.\" [ref=e13]:\n                - listitem [ref=e14]:\n                  - link \"Delivery services available\" [ref=e16] [cursor=pointer]:\n                    - /url: /gb/en/customer-service/services/delivery/#18fc4067-0a57-11ec-912c-d5190c7baa2c\n                - listitem [ref=e20]:\n                  - link \"Discover the new IKEA Family credit card\" [ref=e22] [cursor=pointer]:\n                    - /url: /gb/en/customer-service/services/finance-options/ikea-family-credit-card-pub67b81a60/\n                - listitem [ref=e26]:\n                  - link \"Want your order before Christmas? Book delivery by 17 December to get it befo...\" [ref=e28] [cursor=pointer]:\n                    - /url: /gb/en/customer-service/services/delivery/\n                - listitem [ref=e32]:\n                  - link \"Book assembly via Taskrabbit, in store and online\" [ref=e34] [cursor=pointer]:\n                    - /url: /gb/en/customer-service/services/assembly/?itm_content=Prop&itm_element=Banner&itm_campaign=prop_banner_assembly\n                - listitem [ref=e38]:\n                  - link \"Free planning appointments, online and in store\" [ref=e40] [cursor=pointer]:\n                    - /url: /gb/en/customer-service/services/planning-consultation/?itm_content=Prop&itm_element=Banner&itm_campaign=prop_banner_planningservices\n              - button [disabled] [aria-hidden] [ref=e44]:\n                - generic: See previous items\n              - button [aria-hidden] [ref=e45] [cursor=pointer]:\n                - generic: See next items\n            - status [ref=e46]\n        - generic [ref=e47]:\n          - button \"Enter postcode\" [ref=e49] [cursor=pointer]\n          - button \"Select store\" [ref=e50] [cursor=pointer]\n      - generic [ref=e52]:\n        - link \"IKEA Home\" [ref=e54] [cursor=pointer]:\n          - /url: /gb/en/\n        - navigation \"Open the navigation menu\" [ref=e57]:\n          - button \"Products\" [ref=e58] [cursor=pointer]\n          - button \"Rooms\" [ref=e59] [cursor=pointer]\n          - button \"Offers & deals\" [ref=e60] [cursor=pointer]\n          - button \"Design\" [ref=e61] [cursor=pointer]\n          - button \"Services\" [ref=e62] [cursor=pointer]\n        - search [ref=e68]:\n          - generic [ref=e69]:\n            - combobox \"Search for products, inspiration or new arrivals\" [ref=e70]: desk\n            - button \"Clear the search input field\" [ref=e71] [cursor=pointer]\n            - button \"Search\" [ref=e73] [cursor=pointer]\n        - navigation \"Shopping links\" [ref=e74]:\n          - list [ref=e75]:\n            - listitem [ref=e76]:\n              - link \"Hej! Log in\" [ref=e78] [cursor=pointer]:\n                - /url: /gb/en/profile/login/\n            - listitem [ref=e79]:\n              - link \"Wish list\" [ref=e81] [cursor=pointer]:\n                - /url: /gb/en/favourites/\n            - listitem [ref=e82]:\n              - link \"Shopping bag\" [ref=e84] [cursor=pointer]:\n                - /url: /gb/en/shoppingcart/\n    - generic:\n      - complementary \"Floating action buttons\"\n  - main [ref=e85]:\n    - generic [ref=e86]:\n      - status [ref=e87]\n      - generic [ref=e89]:\n        - generic [aria-hidden] [ref=e91]: Loading search results\n        - generic [ref=e92]: Loading search results\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - heading \"Footer\" [level=2] [ref=e96]\n      - generic [ref=e97]:\n        - generic [ref=e98]:\n          - generic [ref=e99]:\n            - heading \"Download the IKEA app\" [level=3] [ref=e100]\n            - paragraph [ref=e102]: Get inspired, explore personalised deals and offers, visualise your dream space, and use other great features like scanning as you shop in-store.\n            - link \"Download now\" [ref=e103] [cursor=pointer]:\n              - /url: /gb/en/ikea-app/\n          - generic [ref=e104]:\n            - heading \"Join IKEA Family\" [level=3] [ref=e105]\n            - paragraph [ref=e107]: Collect points, earn rewards and get instant benefits by joining our IKEA Family club for free today.\n            - paragraph [ref=e108]:\n              - link \"Learn more\" [ref=e109] [cursor=pointer]:\n                - /url: /gb/en/ikea-family/\n            - link \"Sign up for free\" [ref=e110] [cursor=pointer]:\n              - /url: /gb/en/profile/signup/\n        - list [ref=e112]:\n          - listitem [ref=e113]:\n            - heading \"Services\" [level=3] [ref=e114]\n            - list \"Services Delivery Click and collect Van hire Assembly Financial services Planning appointments and tools Kitchen planning & installation Buy and sell pre-loved furniture Removal & recycling services See all services\" [ref=e115]:\n              - listitem [ref=e116]:\n                - link \"Delivery\" [ref=e117] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/delivery/\n              - listitem [ref=e118]:\n                - link \"Click and collect\" [ref=e119] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/click-collect/\n              - listitem [ref=e120]:\n                - link \"Van hire\" [ref=e121] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/van-rental-pubfae74391/\n              - listitem [ref=e122]:\n                - link \"Assembly\" [ref=e123] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/assembly/\n              - listitem [ref=e124]:\n                - link \"Financial services\" [ref=e125] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/finance-options/\n              - listitem [ref=e126]:\n                - link \"Planning appointments and tools\" [ref=e127] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/#f5a50fd0-7fce-11ee-9f42-8dcdce84585f\n              - listitem [ref=e128]:\n                - link \"Kitchen planning & installation\" [ref=e129] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/ikea-kitchen-services-pub3d872a81/\n              - listitem [ref=e130]:\n                - link \"Buy and sell pre-loved furniture\" [ref=e131] [cursor=pointer]:\n                  - /url: /gb/en/second-hand/#a04ec930-4318-11f1-80f6-cb2efef8aeab\n              - listitem [ref=e132]:\n                - link \"Removal & recycling services\" [ref=e133] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/#83c6dd70-7fcf-11ee-9f42-8dcdce84585f\n              - listitem [ref=e134]:\n                - link \"See all services\" [ref=e135] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/\n          - listitem [ref=e136]:\n            - heading \"Help\" [level=3] [ref=e137]\n            - list \"Help Customer services Contact us Track my order Returns FAQs Order by phone or chat Product recalls Report a product safety issue Store locator Prepare for your visit\" [ref=e138]:\n              - listitem [ref=e139]:\n                - link \"Customer services\" [ref=e140] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/\n              - listitem [ref=e141]:\n                - link \"Contact us\" [ref=e142] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/contact-us/\n              - listitem [ref=e143]:\n                - link \"Track my order\" [ref=e144] [cursor=pointer]:\n                  - /url: /gb/en/purchases/lookup/\n              - listitem [ref=e145]:\n                - link \"Returns\" [ref=e146] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/returns-claims/returns/\n              - listitem [ref=e147]:\n                - link \"FAQs\" [ref=e148] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/faq/\n              - listitem [ref=e149]:\n                - link \"Order by phone or chat\" [ref=e150] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/shopping-at-ikea/remote-shopping/\n              - listitem [ref=e151]:\n                - link \"Product recalls\" [ref=e152] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/product-support/recalls/\n              - listitem [ref=e153]:\n                - link \"Report a product safety issue\" [ref=e154] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/contact-us/#4fcbf040-d028-11f0-b0fe-9549700c5591\n              - listitem [ref=e155]:\n                - link \"Store locator\" [ref=e156] [cursor=pointer]:\n                  - /url: /gb/en/stores/\n              - listitem [ref=e157]:\n                - link \"Prepare for your visit\" [ref=e158] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/prepare-for-your-visit-pub1e6151b1/\n          - listitem [ref=e159]:\n            - heading \"About IKEA\" [level=3] [ref=e160]\n            - list \"About IKEA About us Careers with IKEA IKEA Foundation IKEA UK Newsroom IKEA for Business Swedish Restaurant & Food Product guarantees Digital Accessibility Statement\" [ref=e161]:\n              - listitem [ref=e162]:\n                - link \"About us\" [ref=e163] [cursor=pointer]:\n                  - /url: /gb/en/this-is-ikea/about-us/\n              - listitem [ref=e164]:\n                - link \"Careers with IKEA\" [ref=e165] [cursor=pointer]:\n                  - /url: /gb/en/this-is-ikea/work-with-us/\n              - listitem [ref=e166]:\n                - link \"IKEA Foundation\" [ref=e167] [cursor=pointer]:\n                  - /url: https://www.ikeafoundation.org/\n              - listitem [ref=e168]:\n                - link \"IKEA UK Newsroom\" [ref=e169] [cursor=pointer]:\n                  - /url: /gb/en/newsroom/\n              - listitem [ref=e170]:\n                - link \"IKEA for Business\" [ref=e171] [cursor=pointer]:\n                  - /url: /gb/en/ikea-business/\n              - listitem [ref=e172]:\n                - link \"Swedish Restaurant & Food\" [ref=e173] [cursor=pointer]:\n                  - /url: /gb/en/food/\n              - listitem [ref=e174]:\n                - link \"Product guarantees\" [ref=e175] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/returns-claims/guarantee/\n              - listitem [ref=e176]:\n                - link \"Digital Accessibility Statement\" [ref=e177] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/accessibility/\n          - listitem [ref=e178]:\n            - heading \"IKEA Family\" [level=3] [ref=e179]\n            - list \"IKEA Family Welcome to IKEA Family Earn rewards Offers In-store events Benefits Become a member\" [ref=e180]:\n              - listitem [ref=e181]:\n                - link \"Welcome to IKEA Family\" [ref=e182] [cursor=pointer]:\n                  - /url: /gb/en/ikea-family/\n              - listitem [ref=e183]:\n                - link \"Earn rewards\" [ref=e184] [cursor=pointer]:\n                  - /url: /gb/en/ikea-family/benefits/rewards/\n              - listitem [ref=e185]:\n                - link \"Offers\" [ref=e186] [cursor=pointer]:\n                  - /url: /gb/en/offers/?itm_campaign=footer\n              - listitem [ref=e187]:\n                - link \"In-store events\" [ref=e188] [cursor=pointer]:\n                  - /url: /gb/en/stores/ikea-store-events-pub92d571d0/\n              - listitem [ref=e189]:\n                - link \"Benefits\" [ref=e190] [cursor=pointer]:\n                  - /url: /gb/en/ikea-family/benefits/\n              - listitem [ref=e191]:\n                - link \"Become a member\" [ref=e192] [cursor=pointer]:\n                  - /url: /gb/en/profile/signup/family/\n        - generic [ref=e193]:\n          - generic [ref=e194]:\n            - list [ref=e195]:\n              - listitem [ref=e196]:\n                - link \"Follow IKEA on Facebook\" [ref=e197] [cursor=pointer]:\n                  - /url: https://www.facebook.com/IKEAUK/\n              - listitem [ref=e200]:\n                - link \"Follow IKEA on X\" [ref=e201] [cursor=pointer]:\n                  - /url: https://x.com/ikeauk/\n              - listitem [ref=e204]:\n                - link \"Follow IKEA on Pinterest\" [ref=e205] [cursor=pointer]:\n                  - /url: https://pinterest.com/IKEAUK/\n              - listitem [ref=e208]:\n                - link \"Follow IKEA on Instagram\" [ref=e209] [cursor=pointer]:\n                  - /url: https://www.instagram.com/ikeauk/\n              - listitem [ref=e212]:\n                - link \"Follow IKEA on Youtube\" [ref=e213] [cursor=pointer]:\n                  - /url: https://www.youtube.com/user/ikeauk\n            - list [ref=e216]:\n              - listitem [ref=e217]:\n                - link \"Visa\" [ref=e218] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"Visa\" [ref=e219]\n              - listitem [ref=e220]:\n                - link \"MasterCard\" [ref=e221] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"MasterCard\" [ref=e222]\n              - listitem [ref=e223]:\n                - link \"American Express\" [ref=e224] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"American Express\" [ref=e225]\n              - listitem [ref=e226]:\n                - link \"PayPal\" [ref=e227] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"PayPal\" [ref=e228]\n              - listitem [ref=e229]:\n                - link \"ApplePay\" [ref=e230] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"ApplePay\" [ref=e231]\n              - listitem [ref=e232]:\n                - link \"Google Pay\" [ref=e233] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"Google Pay\" [ref=e234]\n              - listitem [ref=e235]:\n                - link \"IKEA Gift Card\" [ref=e236] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"IKEA Gift Card\" [ref=e237]\n              - listitem [ref=e238]:\n                - link \"IKEA Finance\" [ref=e239] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"IKEA Finance\" [ref=e240]\n              - listitem [ref=e241]:\n                - link \"IKEA Family Credit Card\" [ref=e242] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"IKEA Family Credit Card\" [ref=e243]\n              - listitem [ref=e244]:\n                - link \"Pay by bank via our partner Trustly\" [ref=e245] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"Pay by bank via our partner Trustly\" [ref=e246]\n          - generic [ref=e247]:\n            - button \"Cookie settings\" [ref=e249] [cursor=pointer]\n            - button \"EN GB English, Change language or country/region, current language is English\" [ref=e251] [cursor=pointer]:\n              - generic: GBEnglish\n      - generic [ref=e252]:\n        - paragraph [ref=e254]: IKEA United Kingdom - 1 Bow Churchyard, London, EC4M 9DQ © Inter IKEA Systems B.V 1999-2026\n        - list [ref=e256]:\n          - listitem [ref=e257]:\n            - link \"Privacy policy\" [ref=e258] [cursor=pointer]:\n              - /url: /gb/en/customer-service/privacy-policy/\n          - listitem [ref=e259]:\n            - link \"Cookie policy\" [ref=e260] [cursor=pointer]:\n              - /url: /gb/en/customer-service/cookie-policy/\n          - listitem [ref=e261]:\n            - link \"Terms & Conditions\" [ref=e262] [cursor=pointer]:\n              - /url: /gb/en/customer-service/terms-conditions/\n          - listitem [ref=e263]:\n            - link \"Responsible Disclosure policy\" [ref=e264] [cursor=pointer]:\n              - /url: /gb/en/customer-service/responsible-disclosure/\n          - listitem [ref=e265]:\n            - link \"Accessibility\" [ref=e266] [cursor=pointer]:\n              - /url: /gb/en/customer-service/accessibility/\n      - link \"Right of withdrawal\" [ref=e270] [cursor=pointer]:\n        - /url: /gb/en/purchases/withdrawal/\n  - generic:\n    - generic:\n      - generic:\n        - status\n      - generic:\n        - button [aria-hidden]:\n          - generic: Close\n```"
+      },
+      {
+        "step": 2,
+        "tool": "observe",
+        "tokens": 4260,
+        "ms": 18,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: https://www.ikea.com/gb/en/search/?q=desk\n- Page Title: Search - IKEA\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n```yaml\n- generic [active] [ref=e1]:\n  - generic [ref=e2]:\n    - link \"Skip to main content\":\n      - /url: \"#hnf-content\"\n    - banner [ref=e3]:\n      - generic [ref=e5]:\n        - button \"EN GB English, Change language or country/region, current language is English\" [ref=e7] [cursor=pointer]:\n          - generic: GBEnglish\n        - group [ref=e9]:\n          - region \"Quick updates on offers, promotions and more from IKEA.\" [ref=e10]:\n            - link \"Skip updates\" [ref=e11] [cursor=pointer]:\n              - /url: \"#hnf-carousel__skip-btn-hnf-vp-carousel-desktop\"\n            - generic [ref=e12]:\n              - list \"Quick updates on offers, promotions and more from IKEA.\" [ref=e13]:\n                - listitem [ref=e14]:\n                  - link \"Delivery services available\" [ref=e16] [cursor=pointer]:\n                    - /url: /gb/en/customer-service/services/delivery/#18fc4067-0a57-11ec-912c-d5190c7baa2c\n                - listitem [ref=e20]:\n                  - link \"Discover the new IKEA Family credit card\" [ref=e22] [cursor=pointer]:\n                    - /url: /gb/en/customer-service/services/finance-options/ikea-family-credit-card-pub67b81a60/\n                - listitem [ref=e26]:\n                  - link \"Want your order before Christmas? Book delivery by 17 December to get it befo...\" [ref=e28] [cursor=pointer]:\n                    - /url: /gb/en/customer-service/services/delivery/\n                - listitem [ref=e32]:\n                  - link \"Book assembly via Taskrabbit, in store and online\" [ref=e34] [cursor=pointer]:\n                    - /url: /gb/en/customer-service/services/assembly/?itm_content=Prop&itm_element=Banner&itm_campaign=prop_banner_assembly\n                - listitem [ref=e38]:\n                  - link \"Free planning appointments, online and in store\" [ref=e40] [cursor=pointer]:\n                    - /url: /gb/en/customer-service/services/planning-consultation/?itm_content=Prop&itm_element=Banner&itm_campaign=prop_banner_planningservices\n              - button [disabled] [aria-hidden] [ref=e44]:\n                - generic: See previous items\n              - button [aria-hidden] [ref=e45] [cursor=pointer]:\n                - generic: See next items\n            - status [ref=e46]\n        - generic [ref=e47]:\n          - button \"Enter postcode\" [ref=e49] [cursor=pointer]\n          - button \"Select store\" [ref=e50] [cursor=pointer]\n      - generic [ref=e52]:\n        - link \"IKEA Home\" [ref=e54] [cursor=pointer]:\n          - /url: /gb/en/\n        - navigation \"Open the navigation menu\" [ref=e57]:\n          - button \"Products\" [ref=e58] [cursor=pointer]\n          - button \"Rooms\" [ref=e59] [cursor=pointer]\n          - button \"Offers & deals\" [ref=e60] [cursor=pointer]\n          - button \"Design\" [ref=e61] [cursor=pointer]\n          - button \"Services\" [ref=e62] [cursor=pointer]\n        - search [ref=e68]:\n          - generic [ref=e69]:\n            - combobox \"Search for products, inspiration or new arrivals\" [ref=e70]: desk\n            - button \"Clear the search input field\" [ref=e71] [cursor=pointer]\n            - button \"Search\" [ref=e73] [cursor=pointer]\n        - navigation \"Shopping links\" [ref=e74]:\n          - list [ref=e75]:\n            - listitem [ref=e76]:\n              - link \"Hej! Log in\" [ref=e78] [cursor=pointer]:\n                - /url: /gb/en/profile/login/\n            - listitem [ref=e79]:\n              - link \"Wish list\" [ref=e81] [cursor=pointer]:\n                - /url: /gb/en/favourites/\n            - listitem [ref=e82]:\n              - link \"Shopping bag\" [ref=e84] [cursor=pointer]:\n                - /url: /gb/en/shoppingcart/\n    - generic:\n      - complementary \"Floating action buttons\"\n  - main [ref=e85]:\n    - generic [ref=e86]:\n      - status [ref=e87]\n      - generic [ref=e89]:\n        - generic [aria-hidden] [ref=e91]: Loading search results\n        - generic [ref=e92]: Loading search results\n  - contentinfo [ref=e94]:\n    - generic [ref=e95]:\n      - heading \"Footer\" [level=2] [ref=e96]\n      - generic [ref=e97]:\n        - generic [ref=e98]:\n          - generic [ref=e99]:\n            - heading \"Download the IKEA app\" [level=3] [ref=e100]\n            - paragraph [ref=e102]: Get inspired, explore personalised deals and offers, visualise your dream space, and use other great features like scanning as you shop in-store.\n            - link \"Download now\" [ref=e103] [cursor=pointer]:\n              - /url: /gb/en/ikea-app/\n          - generic [ref=e104]:\n            - heading \"Join IKEA Family\" [level=3] [ref=e105]\n            - paragraph [ref=e107]: Collect points, earn rewards and get instant benefits by joining our IKEA Family club for free today.\n            - paragraph [ref=e108]:\n              - link \"Learn more\" [ref=e109] [cursor=pointer]:\n                - /url: /gb/en/ikea-family/\n            - link \"Sign up for free\" [ref=e110] [cursor=pointer]:\n              - /url: /gb/en/profile/signup/\n        - list [ref=e112]:\n          - listitem [ref=e113]:\n            - heading \"Services\" [level=3] [ref=e114]\n            - list \"Services Delivery Click and collect Van hire Assembly Financial services Planning appointments and tools Kitchen planning & installation Buy and sell pre-loved furniture Removal & recycling services See all services\" [ref=e115]:\n              - listitem [ref=e116]:\n                - link \"Delivery\" [ref=e117] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/delivery/\n              - listitem [ref=e118]:\n                - link \"Click and collect\" [ref=e119] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/click-collect/\n              - listitem [ref=e120]:\n                - link \"Van hire\" [ref=e121] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/van-rental-pubfae74391/\n              - listitem [ref=e122]:\n                - link \"Assembly\" [ref=e123] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/assembly/\n              - listitem [ref=e124]:\n                - link \"Financial services\" [ref=e125] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/finance-options/\n              - listitem [ref=e126]:\n                - link \"Planning appointments and tools\" [ref=e127] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/#f5a50fd0-7fce-11ee-9f42-8dcdce84585f\n              - listitem [ref=e128]:\n                - link \"Kitchen planning & installation\" [ref=e129] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/ikea-kitchen-services-pub3d872a81/\n              - listitem [ref=e130]:\n                - link \"Buy and sell pre-loved furniture\" [ref=e131] [cursor=pointer]:\n                  - /url: /gb/en/second-hand/#a04ec930-4318-11f1-80f6-cb2efef8aeab\n              - listitem [ref=e132]:\n                - link \"Removal & recycling services\" [ref=e133] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/#83c6dd70-7fcf-11ee-9f42-8dcdce84585f\n              - listitem [ref=e134]:\n                - link \"See all services\" [ref=e135] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/services/\n          - listitem [ref=e136]:\n            - heading \"Help\" [level=3] [ref=e137]\n            - list \"Help Customer services Contact us Track my order Returns FAQs Order by phone or chat Product recalls Report a product safety issue Store locator Prepare for your visit\" [ref=e138]:\n              - listitem [ref=e139]:\n                - link \"Customer services\" [ref=e140] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/\n              - listitem [ref=e141]:\n                - link \"Contact us\" [ref=e142] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/contact-us/\n              - listitem [ref=e143]:\n                - link \"Track my order\" [ref=e144] [cursor=pointer]:\n                  - /url: /gb/en/purchases/lookup/\n              - listitem [ref=e145]:\n                - link \"Returns\" [ref=e146] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/returns-claims/returns/\n              - listitem [ref=e147]:\n                - link \"FAQs\" [ref=e148] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/faq/\n              - listitem [ref=e149]:\n                - link \"Order by phone or chat\" [ref=e150] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/shopping-at-ikea/remote-shopping/\n              - listitem [ref=e151]:\n                - link \"Product recalls\" [ref=e152] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/product-support/recalls/\n              - listitem [ref=e153]:\n                - link \"Report a product safety issue\" [ref=e154] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/contact-us/#4fcbf040-d028-11f0-b0fe-9549700c5591\n              - listitem [ref=e155]:\n                - link \"Store locator\" [ref=e156] [cursor=pointer]:\n                  - /url: /gb/en/stores/\n              - listitem [ref=e157]:\n                - link \"Prepare for your visit\" [ref=e158] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/prepare-for-your-visit-pub1e6151b1/\n          - listitem [ref=e159]:\n            - heading \"About IKEA\" [level=3] [ref=e160]\n            - list \"About IKEA About us Careers with IKEA IKEA Foundation IKEA UK Newsroom IKEA for Business Swedish Restaurant & Food Product guarantees Digital Accessibility Statement\" [ref=e161]:\n              - listitem [ref=e162]:\n                - link \"About us\" [ref=e163] [cursor=pointer]:\n                  - /url: /gb/en/this-is-ikea/about-us/\n              - listitem [ref=e164]:\n                - link \"Careers with IKEA\" [ref=e165] [cursor=pointer]:\n                  - /url: /gb/en/this-is-ikea/work-with-us/\n              - listitem [ref=e166]:\n                - link \"IKEA Foundation\" [ref=e167] [cursor=pointer]:\n                  - /url: https://www.ikeafoundation.org/\n              - listitem [ref=e168]:\n                - link \"IKEA UK Newsroom\" [ref=e169] [cursor=pointer]:\n                  - /url: /gb/en/newsroom/\n              - listitem [ref=e170]:\n                - link \"IKEA for Business\" [ref=e171] [cursor=pointer]:\n                  - /url: /gb/en/ikea-business/\n              - listitem [ref=e172]:\n                - link \"Swedish Restaurant & Food\" [ref=e173] [cursor=pointer]:\n                  - /url: /gb/en/food/\n              - listitem [ref=e174]:\n                - link \"Product guarantees\" [ref=e175] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/returns-claims/guarantee/\n              - listitem [ref=e176]:\n                - link \"Digital Accessibility Statement\" [ref=e177] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/accessibility/\n          - listitem [ref=e178]:\n            - heading \"IKEA Family\" [level=3] [ref=e179]\n            - list \"IKEA Family Welcome to IKEA Family Earn rewards Offers In-store events Benefits Become a member\" [ref=e180]:\n              - listitem [ref=e181]:\n                - link \"Welcome to IKEA Family\" [ref=e182] [cursor=pointer]:\n                  - /url: /gb/en/ikea-family/\n              - listitem [ref=e183]:\n                - link \"Earn rewards\" [ref=e184] [cursor=pointer]:\n                  - /url: /gb/en/ikea-family/benefits/rewards/\n              - listitem [ref=e185]:\n                - link \"Offers\" [ref=e186] [cursor=pointer]:\n                  - /url: /gb/en/offers/?itm_campaign=footer\n              - listitem [ref=e187]:\n                - link \"In-store events\" [ref=e188] [cursor=pointer]:\n                  - /url: /gb/en/stores/ikea-store-events-pub92d571d0/\n              - listitem [ref=e189]:\n                - link \"Benefits\" [ref=e190] [cursor=pointer]:\n                  - /url: /gb/en/ikea-family/benefits/\n              - listitem [ref=e191]:\n                - link \"Become a member\" [ref=e192] [cursor=pointer]:\n                  - /url: /gb/en/profile/signup/family/\n        - generic [ref=e193]:\n          - generic [ref=e194]:\n            - list [ref=e195]:\n              - listitem [ref=e196]:\n                - link \"Follow IKEA on Facebook\" [ref=e197] [cursor=pointer]:\n                  - /url: https://www.facebook.com/IKEAUK/\n              - listitem [ref=e200]:\n                - link \"Follow IKEA on X\" [ref=e201] [cursor=pointer]:\n                  - /url: https://x.com/ikeauk/\n              - listitem [ref=e204]:\n                - link \"Follow IKEA on Pinterest\" [ref=e205] [cursor=pointer]:\n                  - /url: https://pinterest.com/IKEAUK/\n              - listitem [ref=e208]:\n                - link \"Follow IKEA on Instagram\" [ref=e209] [cursor=pointer]:\n                  - /url: https://www.instagram.com/ikeauk/\n              - listitem [ref=e212]:\n                - link \"Follow IKEA on Youtube\" [ref=e213] [cursor=pointer]:\n                  - /url: https://www.youtube.com/user/ikeauk\n            - list [ref=e216]:\n              - listitem [ref=e217]:\n                - link \"Visa\" [ref=e218] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"Visa\" [ref=e219]\n              - listitem [ref=e220]:\n                - link \"MasterCard\" [ref=e221] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"MasterCard\" [ref=e222]\n              - listitem [ref=e223]:\n                - link \"American Express\" [ref=e224] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"American Express\" [ref=e225]\n              - listitem [ref=e226]:\n                - link \"PayPal\" [ref=e227] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"PayPal\" [ref=e228]\n              - listitem [ref=e229]:\n                - link \"ApplePay\" [ref=e230] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"ApplePay\" [ref=e231]\n              - listitem [ref=e232]:\n                - link \"Google Pay\" [ref=e233] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"Google Pay\" [ref=e234]\n              - listitem [ref=e235]:\n                - link \"IKEA Gift Card\" [ref=e236] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"IKEA Gift Card\" [ref=e237]\n              - listitem [ref=e238]:\n                - link \"IKEA Finance\" [ref=e239] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"IKEA Finance\" [ref=e240]\n              - listitem [ref=e241]:\n                - link \"IKEA Family Credit Card\" [ref=e242] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"IKEA Family Credit Card\" [ref=e243]\n              - listitem [ref=e244]:\n                - link \"Pay by bank via our partner Trustly\" [ref=e245] [cursor=pointer]:\n                  - /url: /gb/en/customer-service/payment-options/\n                  - img \"Pay by bank via our partner Trustly\" [ref=e246]\n          - generic [ref=e247]:\n            - button \"Cookie settings\" [ref=e249] [cursor=pointer]\n            - button \"EN GB English, Change language or country/region, current language is English\" [ref=e251] [cursor=pointer]:\n              - generic: GBEnglish\n      - generic [ref=e252]:\n        - paragraph [ref=e254]: IKEA United Kingdom - 1 Bow Churchyard, London, EC4M 9DQ © Inter IKEA Systems B.V 1999-2026\n        - list [ref=e256]:\n          - listitem [ref=e257]:\n            - link \"Privacy policy\" [ref=e258] [cursor=pointer]:\n              - /url: /gb/en/customer-service/privacy-policy/\n          - listitem [ref=e259]:\n            - link \"Cookie policy\" [ref=e260] [cursor=pointer]:\n              - /url: /gb/en/customer-service/cookie-policy/\n          - listitem [ref=e261]:\n            - link \"Terms & Conditions\" [ref=e262] [cursor=pointer]:\n              - /url: /gb/en/customer-service/terms-conditions/\n          - listitem [ref=e263]:\n            - link \"Responsible Disclosure policy\" [ref=e264] [cursor=pointer]:\n              - /url: /gb/en/customer-service/responsible-disclosure/\n          - listitem [ref=e265]:\n            - link \"Accessibility\" [ref=e266] [cursor=pointer]:\n              - /url: /gb/en/customer-service/accessibility/\n      - link \"Right of withdrawal\" [ref=e270] [cursor=pointer]:\n        - /url: /gb/en/purchases/withdrawal/\n  - generic:\n    - generic:\n      - generic:\n        - status\n      - generic:\n        - button [aria-hidden]:\n          - generic: Close\n```"
+      }
+    ]
+  }
+}

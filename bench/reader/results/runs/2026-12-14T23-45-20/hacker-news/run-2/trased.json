@@ -1,0 +1,455 @@
+{
+  "coverage": {
+    "firstLook": 1197,
+    "served": [
+      {
+        "url": "https://news.ycombinator.com/",
+        "title": "Hacker News"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Skydive",
+        "found": true
+      },
+      {
+        "fact": "MacBooks can feel what you type: read keystrokes from the built-in motion sensor",
+        "found": true
+      },
+      {
+        "fact": "Technical Review at Oxide",
+        "found": true
+      },
+      {
+        "fact": "Gemini Agent",
+        "found": true
+      },
+      {
+        "fact": "US cybersecurity firm Kryptos Logic provided code which powered Predator spyware",
+        "found": true
+      },
+      {
+        "fact": "I got hacked and now treat local security with more care",
+        "found": true
+      },
+      {
+        "fact": "Simulating iOS and Android",
+        "found": true
+      },
+      {
+        "fact": "Service Degradation on Microsoft 365",
+        "found": true
+      },
+      {
+        "fact": "Why the Vulnerability Flood Is 40 Years of Willful Technical Debt",
+        "found": true
+      },
+      {
+        "fact": "LLM Memory Calculator",
+        "found": true
+      },
+      {
+        "fact": "Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web",
+        "found": true
+      },
+      {
+        "fact": "How AI is impacting Math 55 at Harvard",
+        "found": true
+      },
+      {
+        "fact": "GPUI Kit 1.0",
+        "found": true
+      },
+      {
+        "fact": "Generating Images Without Neural Networks: A Probabilistic Approach",
+        "found": true
+      },
+      {
+        "fact": "German, Anyone? (2006)",
+        "found": true
+      },
+      {
+        "fact": "894 points",
+        "found": true
+      },
+      {
+        "fact": "128 points",
+        "found": true
+      },
+      {
+        "fact": "103 points",
+        "found": true
+      },
+      {
+        "fact": "362 points",
+        "found": true
+      },
+      {
+        "fact": "195 points",
+        "found": true
+      },
+      {
+        "fact": "128 points",
+        "found": true
+      },
+      {
+        "fact": "135 points",
+        "found": true
+      },
+      {
+        "fact": "245 points",
+        "found": true
+      },
+      {
+        "fact": "10 points",
+        "found": true
+      },
+      {
+        "fact": "9 points",
+        "found": true
+      },
+      {
+        "fact": "55 points",
+        "found": true
+      },
+      {
+        "fact": "70 points",
+        "found": true
+      },
+      {
+        "fact": "178 points",
+        "found": true
+      },
+      {
+        "fact": "55 points",
+        "found": true
+      },
+      {
+        "fact": "20 points",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Skydive"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "MacBooks can feel what you type:"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "No home"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "I cut GTA Online loading times"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "I got hacked and now treat"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Simulating iOS and Android"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Show HN: Grad – open-source post-training"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Google Antigravity CLI: 287 GB written"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Launch HN: AgentJam (YC W25) –"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "How AI is impacting Math 55"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "An offline computer fed through a"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Tell Congress: No ID Checks for"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "More"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "login"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "hint": [
+            "upvote",
+            "how=up"
+          ],
+          "after": "1."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "hint": [
+            "upvote",
+            "how=up"
+          ],
+          "after": "6."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "hint": [
+            "upvote",
+            "how=up"
+          ],
+          "after": "11."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "hint": [
+            "upvote",
+            "how=up"
+          ],
+          "after": "16."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "hint": [
+            "upvote",
+            "how=up"
+          ],
+          "after": "21."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "hint": [
+            "upvote",
+            "how=up"
+          ],
+          "after": "26."
+        },
+        "found": true
+      }
+    ],
+    "tokens": 1634,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 1197,
+        "ms": 2633,
+        "error": false,
+        "view": true,
+        "text": "session_id: 1wUzhnoVGl9374eW\nurl: https://news.ycombinator.com/\ntitle: Hacker News\n[1 → news.ycombinator.com] [2 Hacker News] [3 new] [4 past] [5 comments] [6 ask] [7 show] [8 jobs] [9 submit] [10 login]\n1. [11 upvote] [12 Skydive] [13 openai.com]\n894 points by [14 amima] [15 4 hours ago] [16 848 comments]\n2. [17 upvote] [18 DeepSeek-v4.1-Flash-1214] [19 deepseek.com]\n1788 points by [20 dares2573] [21 11 hours ago] [22 773 comments]\n3. [23 upvote] [24 MacBooks can feel what you type: read keystrokes from the built-in motion sensor] [25 github.com/ds-kimi]\n128 points by [26 daRealDodo] [27 3 hours ago] [28 45 comments]\n4. [29 upvote] [30 Unauthorized access to the information system of France's Ministry of Finance] [31 gouv.fr]\n75 points by [32 LelouBil] [33 2 hours ago] [34 8 comments]\n5. [35 upvote] [36 Technical Review at Oxide] [37 oxide.computer]\n103 points by [38 steveklabnik] [39 2 hours ago] [40 29 comments]\n6. [41 upvote] [42 No home] [43 ethanmarcotte.com]\n270 points by [44 mikhael] [45 5 hours ago] [46 100 comments]\n7. [47 upvote] [48 Gemini Agent] [49 gemini.google]\n362 points by [50 asdfologist] [51 6 hours ago] [52 192 comments]\n8. [53 upvote] [54 I cut GTA Online loading times by 70% (2021)] [55 nee.lv]\n228 points by [56 ohy] [57 5 hours ago] [58 97 comments]\n9. [59 upvote] [60 US cybersecurity firm Kryptos Logic provided code which powered Predator spyware] [61 lighthousereports.com]\n195 points by [62 bhrlady] [63 6 hours ago] [64 20 comments]\n10. [65 upvote] [66 Permission received from Arm to keep running this site] [67 jonpalmisc.com]\n634 points by [68 tech234a] [69 5 hours ago] [70 77 comments]\n11. [71 upvote] [72 I got hacked and now treat local security with more care] [73 mrlokans.work]\n128 points by [74 MrLokans] [75 4 hours ago] [76 45 comments]\n12. [77 upvote] [78 HashiCorp HCP Terraform is still down after the weekend] [79 hashicorp.com]\n522 points by [80 Atreiden] [81 10 hours ago] [82 323 comments]\n13. [83 upvote] [84 Simulating iOS and Android] [85 peachsim.com]\n135 points by [86 nwienert] [87 5 hours ago] [88 18 comments]\n14. [89 upvote] [90 Ant Colony Simulation] [91 antcolonysimulation.com]\n80 points by [92 mutexkid] [93 3 hours ago] [94 22 comments]\n15. [95 upvote] [96 Service Degradation on Microsoft 365] [97 cloud.microsoft]\n245 points by [98 rmedaer] [99 8 hours ago] [100 104 comments]\n16. [101 upvote] [102 Show HN: Grad – open-source post-training stack for developers] [103 github.com/gradiated]\n140 points by [104 james_impliu] [105 6 hours ago] [106 14 comments]\n17. [107 upvote] [108 Why the Vulnerability Flood Is 40 Years of Willful Technical Debt] [109 ieee.org]\n10 points by [110 Tomte] [111 1 hour ago] [112 1 comment]\n18. [113 upvote] [114 Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log] [115 github.com/google-antigravity]\n469 points by [116 paulgdp] [117 13 hours ago] [118 199 comments]\n19. [119 upvote] [120 LLM Memory Calculator] [121 sebastianraschka.com]\n9 points by [122 sonabinu] [123 1 hour ago] [124 1 comment]\n20. [125 upvote] [126 NIH director says \"Havana syndrome\" research was manipulated, unethical] [127 arstechnica.com]\n87 points by [128 rbanffy] [129 7 hours ago] [130 80 comments]\n21. [131 upvote] [132 Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web] [133 agentjam.com]\n55 points by [134 4architmehta] [135 6 hours ago] [136 33 comments]\n22. [137 upvote] [138 Agent Orange associated with higher myelodysplastic syndromes in Vietnam vets] [139 miami.edu]\n100 points by [140 gmays] [141 7 hours ago] [142 71 comments]\n23. [143 upvote] [144 How AI is impacting Math 55 at Harvard] [145 wsj.com]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 433,
+        "ms": 531,
+        "error": false,
+        "view": true,
+        "text": "70 points by [146 jeffhwang] [147 6 hours ago] [148 69 comments]\n24. [149 upvote] [150 Using Metadata in RTF] [151 eclecticlight.co]\n7 points by [152 zdw] [153 1 hour ago] [154 discuss]\n25. [155 upvote] [156 GPUI Kit 1.0] [157 github.com/longbridge]\n178 points by [158 twoquestions] [159 9 hours ago] [160 45 comments]\n26. [161 upvote] [162 An offline computer fed through a webcam data diode] [163 dataswamp.org]\n40 points by [164 dverlaeckt80] [165 4 hours ago] [166 11 comments]\n27. [167 upvote] [168 Generating Images Without Neural Networks: A Probabilistic Approach] [169 medium.com/sofiane.beloucif.contact]\n55 points by [170 relaxyoureloved] [171 5 hours ago] [172 5 comments]\n28. [173 upvote] [174 Tell Congress: No ID Checks for Open Models] [175 osaidefense.org]\n392 points by [176 bilsbie] [177 7 hours ago] [178 72 comments]\n29. [179 upvote] [180 German, Anyone? (2006)] [181 science.org]\n20 points by [182 theanonymousone] [183 2 hours ago] [184 17 comments]\n30. [185 upvote] [186 360-JEPA: Latent Prediction Is All You Need (2026)] [187 deepcybo-physai.github.io]\n12 points by [188 typerandom] [189 1 hour ago] [190 3 comments]\n[191 More]\n[192 Consider applying for YC's Spring 2027 batch! Applications are open till Februar…] [193 Guidelines] [194 FAQ] [195 Lists] [196 API] [197 Security] [198 Legal] [199 Apply to YC] [200 Contact] Search: [201 textbox q]"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 479,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 50
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 502
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 1182
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 1320
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 79
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://news.ycombinator.com/login?goto=news%3Fp%3D2",
+      "about:blank"
+    ],
+    "tokens": 4332,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 1199,
+        "ms": 5353,
+        "error": false,
+        "view": true,
+        "text": "session_id: 9VR2hF3LgLqTLb7j\nurl: https://news.ycombinator.com/\ntitle: Hacker News\n[1 → news.ycombinator.com] [2 Hacker News] [3 new] [4 past] [5 comments] [6 ask] [7 show] [8 jobs] [9 submit] [10 login]\n1. [11 upvote] [12 Skydive] [13 openai.com]\n894 points by [14 amima] [15 4 hours ago] [16 848 comments]\n2. [17 upvote] [18 DeepSeek-v4.1-Flash-1214] [19 deepseek.com]\n1788 points by [20 dares2573] [21 11 hours ago] [22 773 comments]\n3. [23 upvote] [24 MacBooks can feel what you type: read keystrokes from the built-in motion sensor] [25 github.com/ds-kimi]\n128 points by [26 daRealDodo] [27 3 hours ago] [28 45 comments]\n4. [29 upvote] [30 Unauthorized access to the information system of France's Ministry of Finance] [31 gouv.fr]\n75 points by [32 LelouBil] [33 2 hours ago] [34 8 comments]\n5. [35 upvote] [36 Technical Review at Oxide] [37 oxide.computer]\n103 points by [38 steveklabnik] [39 2 hours ago] [40 29 comments]\n6. [41 upvote] [42 No home] [43 ethanmarcotte.com]\n270 points by [44 mikhael] [45 5 hours ago] [46 100 comments]\n7. [47 upvote] [48 Gemini Agent] [49 gemini.google]\n362 points by [50 asdfologist] [51 6 hours ago] [52 192 comments]\n8. [53 upvote] [54 I cut GTA Online loading times by 70% (2021)] [55 nee.lv]\n228 points by [56 ohy] [57 5 hours ago] [58 97 comments]\n9. [59 upvote] [60 US cybersecurity firm Kryptos Logic provided code which powered Predator spyware] [61 lighthousereports.com]\n195 points by [62 bhrlady] [63 6 hours ago] [64 20 comments]\n10. [65 upvote] [66 Permission received from Arm to keep running this site] [67 jonpalmisc.com]\n634 points by [68 tech234a] [69 5 hours ago] [70 77 comments]\n11. [71 upvote] [72 I got hacked and now treat local security with more care] [73 mrlokans.work]\n128 points by [74 MrLokans] [75 4 hours ago] [76 45 comments]\n12. [77 upvote] [78 HashiCorp HCP Terraform is still down after the weekend] [79 hashicorp.com]\n522 points by [80 Atreiden] [81 10 hours ago] [82 323 comments]\n13. [83 upvote] [84 Simulating iOS and Android] [85 peachsim.com]\n135 points by [86 nwienert] [87 5 hours ago] [88 18 comments]\n14. [89 upvote] [90 Ant Colony Simulation] [91 antcolonysimulation.com]\n80 points by [92 mutexkid] [93 3 hours ago] [94 22 comments]\n15. [95 upvote] [96 Service Degradation on Microsoft 365] [97 cloud.microsoft]\n245 points by [98 rmedaer] [99 8 hours ago] [100 104 comments]\n16. [101 upvote] [102 Show HN: Grad – open-source post-training stack for developers] [103 github.com/gradiated]\n140 points by [104 james_impliu] [105 6 hours ago] [106 14 comments]\n17. [107 upvote] [108 Why the Vulnerability Flood Is 40 Years of Willful Technical Debt] [109 ieee.org]\n10 points by [110 Tomte] [111 1 hour ago] [112 1 comment]\n18. [113 upvote] [114 Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log] [115 github.com/google-antigravity]\n469 points by [116 paulgdp] [117 13 hours ago] [118 199 comments]\n19. [119 upvote] [120 LLM Memory Calculator] [121 sebastianraschka.com]\n9 points by [122 sonabinu] [123 1 hour ago] [124 1 comment]\n20. [125 upvote] [126 NIH director says \"Havana syndrome\" research was manipulated, unethical] [127 arstechnica.com]\n87 points by [128 rbanffy] [129 7 hours ago] [130 80 comments]\n21. [131 upvote] [132 Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web] [133 agentjam.com]\n55 points by [134 4architmehta] [135 6 hours ago] [136 33 comments]\n22. [137 upvote] [138 Agent Orange associated with higher myelodysplastic syndromes in Vietnam vets] [139 miami.edu]\n100 points by [140 gmays] [141 7 hours ago] [142 71 comments]\n23. [143 upvote] [144 How AI is impacting Math 55 at Harvard] [145 wsj.com]\n↓ more below"
+      },
+      {
+        "step": 2,
+        "tool": "find",
+        "tokens": 50,
+        "ms": 48,
+        "error": false,
+        "view": true,
+        "text": "(below) 25. [155 upvote] [156 GPUI Kit 1.0] [157 github.com/longbridge]\n178 points by [158 twoquestions] [159 9 hours ago] [160 45 comments]"
+      },
+      {
+        "step": 3,
+        "tool": "find",
+        "tokens": 50,
+        "ms": 44,
+        "error": false,
+        "view": true,
+        "text": "(below) 25. [155 upvote] [156 GPUI Kit 1.0] [157 github.com/longbridge]\n178 points by [158 twoquestions] [159 9 hours ago] [160 45 comments]"
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 452,
+        "ms": 878,
+        "error": false,
+        "view": true,
+        "text": "url: https://news.ycombinator.com/item?id=50890140\ntitle: GPUI Kit 1.0 | Hacker News\n[1 → news.ycombinator.com] [2 Hacker News] [3 new] [4 past] [5 comments] [6 ask] [7 show] [8 jobs] [9 submit] [10 login]\n[11 upvote] [12 GPUI Kit 1.0] [13 github.com/longbridge]\n179 points by [14 twoquestions] [15 9 hours ago] [16 past] [17 favorite] [18 45 comments]\n[19 textbox text] [20 help] [21 button add comment]\n[22 upvote] [23 jitl] [24 7 hours ago] [25 (–)] I'm building/vibing a lot of cross platform stuff with Rust. I've tried these approaches:\n- Rust core, Tauri + JavaScript (solidjs or svelte) browser UI Build rust core to WebAssembly for use on websites Build rust core to native for use in Tauri / local app / local CLI Pro: easy integrati…\nRight now Crux is feeling pretty good for vibe coding. Lets things get platform specialized without ending up totally different.\n[26 reply]\n[27 upvote] [28 antoinevw] [29 2 hours ago] [30 (–)] Would love if you try mine too. It's still alpha. Like Flutter with SolidJS on top, and a lot more, with deep MCP integration.\n[31 https://github.com/wellawaretech/solidrt]\nBuilt on OpenGL ES 3.0, so not as low level as yours. Right now I only tried Claude, so you may need to look into how to set the MCP server up.\n[32 reply]\n[33 upvote] [34 marcprux] [35 5 hours ago] [36 (–)] > Right now Crux is feeling pretty good for vibe coding.\nRegarding the con you mentioned of \"multiple programming languages\", you might check out Day. It has all the pros you mention (native UI & platform integration), but with a single Rust codebase.\n↓ more below"
+      },
+      {
+        "step": 5,
+        "tool": "click",
+        "tokens": 1182,
+        "ms": 2326,
+        "error": false,
+        "view": true,
+        "text": "url: https://news.ycombinator.com/news\ntitle: Hacker News\n[1 → news.ycombinator.com] [2 Hacker News] [3 new] [4 past] [5 comments] [6 ask] [7 show] [8 jobs] [9 submit] [10 login]\n1. [11 upvote] [12 Skydive] [13 openai.com]\n894 points by [14 amima] [15 4 hours ago] [16 848 comments]\n2. [17 upvote] [18 DeepSeek-v4.1-Flash-1214] [19 deepseek.com]\n1788 points by [20 dares2573] [21 11 hours ago] [22 773 comments]\n3. [23 upvote] [24 MacBooks can feel what you type: read keystrokes from the built-in motion sensor] [25 github.com/ds-kimi]\n128 points by [26 daRealDodo] [27 3 hours ago] [28 45 comments]\n4. [29 upvote] [30 Unauthorized access to the information system of France's Ministry of Finance] [31 gouv.fr]\n75 points by [32 LelouBil] [33 2 hours ago] [34 8 comments]\n5. [35 upvote] [36 Technical Review at Oxide] [37 oxide.computer]\n103 points by [38 steveklabnik] [39 2 hours ago] [40 29 comments]\n6. [41 upvote] [42 No home] [43 ethanmarcotte.com]\n270 points by [44 mikhael] [45 5 hours ago] [46 100 comments]\n7. [47 upvote] [48 Gemini Agent] [49 gemini.google]\n362 points by [50 asdfologist] [51 6 hours ago] [52 192 comments]\n8. [53 upvote] [54 I cut GTA Online loading times by 70% (2021)] [55 nee.lv]\n228 points by [56 ohy] [57 5 hours ago] [58 97 comments]\n9. [59 upvote] [60 US cybersecurity firm Kryptos Logic provided code which powered Predator spyware] [61 lighthousereports.com]\n195 points by [62 bhrlady] [63 6 hours ago] [64 20 comments]\n10. [65 upvote] [66 Permission received from Arm to keep running this site] [67 jonpalmisc.com]\n634 points by [68 tech234a] [69 5 hours ago] [70 77 comments]\n11. [71 upvote] [72 I got hacked and now treat local security with more care] [73 mrlokans.work]\n128 points by [74 MrLokans] [75 4 hours ago] [76 45 comments]\n12. [77 upvote] [78 HashiCorp HCP Terraform is still down after the weekend] [79 hashicorp.com]\n522 points by [80 Atreiden] [81 10 hours ago] [82 323 comments]\n13. [83 upvote] [84 Simulating iOS and Android] [85 peachsim.com]\n135 points by [86 nwienert] [87 5 hours ago] [88 18 comments]\n14. [89 upvote] [90 Ant Colony Simulation] [91 antcolonysimulation.com]\n80 points by [92 mutexkid] [93 3 hours ago] [94 22 comments]\n15. [95 upvote] [96 Service Degradation on Microsoft 365] [97 cloud.microsoft]\n245 points by [98 rmedaer] [99 8 hours ago] [100 104 comments]\n16. [101 upvote] [102 Show HN: Grad – open-source post-training stack for developers] [103 github.com/gradiated]\n140 points by [104 james_impliu] [105 6 hours ago] [106 14 comments]\n17. [107 upvote] [108 Why the Vulnerability Flood Is 40 Years of Willful Technical Debt] [109 ieee.org]\n10 points by [110 Tomte] [111 1 hour ago] [112 1 comment]\n18. [113 upvote] [114 Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log] [115 github.com/google-antigravity]\n469 points by [116 paulgdp] [117 13 hours ago] [118 199 comments]\n19. [119 upvote] [120 LLM Memory Calculator] [121 sebastianraschka.com]\n9 points by [122 sonabinu] [123 1 hour ago] [124 1 comment]\n20. [125 upvote] [126 NIH director says \"Havana syndrome\" research was manipulated, unethical] [127 arstechnica.com]\n87 points by [128 rbanffy] [129 7 hours ago] [130 80 comments]\n21. [131 upvote] [132 Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web] [133 agentjam.com]\n55 points by [134 4architmehta] [135 6 hours ago] [136 33 comments]\n22. [137 upvote] [138 Agent Orange associated with higher myelodysplastic syndromes in Vietnam vets] [139 miami.edu]\n100 points by [140 gmays] [141 7 hours ago] [142 71 comments]\n23. [143 upvote] [144 How AI is impacting Math 55 at Harvard] [145 wsj.com]\n↓ more below"
+      },
+      {
+        "step": 6,
+        "tool": "find",
+        "tokens": 120,
+        "ms": 49,
+        "error": false,
+        "view": true,
+        "text": "11. [71 upvote] [72 I got hacked and now treat local security with more care] [73 mrlokans.work]\n128 points by [74 MrLokans] [75 4 hours ago] [76 45 comments]\n…\n(below) [191 More]\n[192 Consider applying for YC's Spring 2027 batch! Applications are open till Februar…] [193 Guidelines] [194 FAQ] [195 Lists] [196 API] [197 Security] [198 Legal] [199 Apply to YC] [200 Contact] Search: [201 textbox q]"
+      },
+      {
+        "step": 6,
+        "tool": "click",
+        "tokens": 1200,
+        "ms": 1540,
+        "error": false,
+        "view": true,
+        "text": "url: https://news.ycombinator.com/news?p=2\ntitle: Hacker News\n[1 → news.ycombinator.com] [2 Hacker News] [3 new] [4 past] [5 comments] [6 ask] [7 show] [8 jobs] [9 submit] [10 login]\n31. [11 upvote] [12 Force People to Form Models] [13 bugsingrass.substack.com]\n94 points by [14 surprisetalk] [15 8 hours ago] [16 34 comments]\n32. [17 upvote] [18 GitHub Sponsors is still not paying thousands of dollars to open source devs] [19 tadhglewis.dev]\n1640 points by [20 tadhglewis] [21 11 hours ago] [22 258 comments]\n33. [23 upvote] [24 3M open-weight models, and what's inside one] [25 ngrok.com]\n60 points by [26 notfried] [27 6 hours ago] [28 15 comments]\n34. [29 upvote] [30 DeepSeek v4.1 Flash 1214 after an hour of use] [31 openrouter.ai]\n161 points by [32 adamisnotroman] [33 9 hours ago] [34 57 comments]\n35. [35 upvote] [36 Recalculating How We Use WebAssembly] [37 sarah.dev]\n101 points by [38 magoghm] [39 8 hours ago] [40 47 comments]\n36. [41 upvote] [42 The Central Nervous System Minefield and AI Drug Development] [43 science.org]\n8 points by [44 A_D_E_P_T] [45 2 hours ago] [46 discuss]\n37. [47 upvote] [48 An O(N) implicit representation for the Koch Snowflake] [49 mattkeeter.com]\n62 points by [50 mkeeter] [51 8 hours ago] [52 2 comments]\n38. [53 upvote] [54 Ask HN: How do you deal with AI anxiety?]\n490 points by [55 JacquesLRB] [56 8 hours ago] [57 616 comments]\n39. [58 upvote] [59 Show HN: Pomar – Small, fast compiling, system programming language] [60 bbodi.github.io]\n52 points by [61 bbodi] [62 8 hours ago] [63 61 comments]\n40. [64 upvote] [65 Rails-formal: TLA+ models of concurrent designs in Ruby on Rails] [66 github.com/rafaelfranca]\n49 points by [67 torutofu] [68 9 hours ago] [69 20 comments]\n41. [70 upvote] [71 Google suspends work with AI data labeling startup Mercor] [72 forbes.com/sites/rashishrivastava]\n17 points by [73 mrkn1] [74 1 hour ago] [75 discuss]\n42. [76 upvote] [77 If Lisp and C made a super-baby] [78 x2c-lang.dev]\n106 points by [79 gwf] [80 8 hours ago] [81 104 comments]\n43. [82 upvote] [83 Show HN: IPv4 Explorer, every IPv4 address on one zoomable map] [84 dev.sarl]\n8 points by [85 davibu] [86 3 hours ago] [87 1 comment]\n44. [88 upvote] [89 Massachusetts court blocks Kalshi from offering sports betting in the state] [90 abcnews.com]\n11 points by [91 ortusdux] [92 1 hour ago] [93 1 comment]\n45. [94 upvote] [95 Radio ga ga replaces screens with analog dials and e-ink display for AI audio] [96 designboom.com]\n68 points by [97 surprisetalk] [98 11 hours ago] [99 46 comments]\n46. [100 upvote] [101 Cloudflare Announces $8.6B Agreement with Leading AI Company] [102 cloudflare.com]\n3 points by [103 makaimc] [104 2 hours ago] [105 4 comments]\n47. [106 upvote] [107 Advent of NT4] [108 movq.de]\n106 points by [109 PortableCode] [110 12 hours ago] [111 37 comments]\n48. [112 upvote] [113 How do cryptographic algorithms get broken? – Lessons from MD4 and MD5] [114 0xkrt26.github.io]\n51 points by [115 denismenace] [116 9 hours ago] [117 31 comments]\n49. [118 upvote] [119 The Grateful Dead's long spiritual trip] [120 oup.com]\n10 points by [121 jruohonen] [122 4 hours ago] [123 2 comments]\n50. [124 upvote] [125 New written message from Helen Keller found in Montana] [126 ktvq.com]\n71 points by [127 DANmode] [128 14 hours ago] [129 51 comments]\n51. [130 upvote] [131 PqSniff – find TLS and SSH connections on your network that are post-quantum] [132 github.com/xydac]\n6 points by [133 xydac] [134 2 hours ago] [135 1 comment]\n52. [136 Bild AI (YC W25) Is Hiring Founding Product Engineers] [137 jobs.ashbyhq.com]\n[138 1 day ago]\n53. [139 upvote] [140 Maryland declares state of emergency as cyber-attacks affect government websites] [141 theguardian.com]\n↓ more below"
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 79,
+        "ms": 1208,
+        "error": false,
+        "view": true,
+        "text": "url: https://news.ycombinator.com/login?goto=news%3Fp%3D2\ntitle: \nLogin\nusername: [1 textbox acct (focused)]\npassword: [2 textbox pw]\n[3 button login]\n[4 Forgot your password?] Create Account\nusername: [5 textbox acct]\npassword: [6 textbox pw]\n[7 button create account]"
+      }
+    ]
+  }
+}

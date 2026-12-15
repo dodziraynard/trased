@@ -1,0 +1,349 @@
+{
+  "url": "https://www.youtube.com/results?search_query=lofi+beats",
+  "order": [
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools",
+    "trased",
+    "trased-before"
+  ],
+  "before": {
+    "facts": [
+      "Lo-Fi Beats",
+      "total relax",
+      "Instrumental De Rap Melancolico",
+      "cozy winter music ❄️ lofi beats to study / relax to",
+      "90's Chill Lofi ☕️ Study Music Lofi Rain Chillhop Beats ☔️ Lofi Rain Playlist",
+      "1 A.M Study Session 📚 [lofi hip hop]",
+      "Shorts",
+      "Ｎｉｇｈｔ Ｄｒｉｖｅ ~ lofi hip hop mix ~ beats to chill / drive to",
+      "‡ LoFi Beats from Hell ‡",
+      "Lofi Beats to Get Things Done ☕"
+    ],
+    "controls": [
+      {
+        "name": "All"
+      },
+      {
+        "name": "Unwatched"
+      },
+      {
+        "name": "Live"
+      },
+      {
+        "name": "Lo-Fi Beats"
+      },
+      {
+        "name": "Mix"
+      },
+      {
+        "name": "More actions"
+      },
+      {
+        "name": "just with my guitar 3 minutes,"
+      },
+      {
+        "name": "Base De Rap Nostalgica 2 minutes,"
+      },
+      {
+        "name": "Instrumental De Rap Melancolico 2 minutes,"
+      },
+      {
+        "name": "WRLD Music"
+      },
+      {
+        "name": "cozy winter music ❄️ lofi beats"
+      },
+      {
+        "name": "Go to channel Lofi Girl"
+      },
+      {
+        "name": "lofi hip hop radio 📚 beats"
+      },
+      {
+        "name": "W I N D"
+      },
+      {
+        "name": "Lofi Zen"
+      },
+      {
+        "name": "Art Is Sound"
+      },
+      {
+        "name": "The Japanese Town"
+      },
+      {
+        "name": "Go to channel chill chill journal"
+      },
+      {
+        "name": "More"
+      },
+      {
+        "name": "Settle"
+      },
+      {
+        "name": "Intro | WYS - Snowman |"
+      },
+      {
+        "name": "Snowlit Bus Stop | Warm Winter"
+      },
+      {
+        "name": "jazz lofi radio 🎷 beats to"
+      },
+      {
+        "name": "A Slower Morning ☕ | Mellow"
+      },
+      {
+        "name": "SAD SONG 💔 2026 Ultimate Mind"
+      },
+      {
+        "name": "Mimi Lofi Chill"
+      },
+      {
+        "name": "No Spirit - Memories We Made"
+      },
+      {
+        "name": "Under the Frozen Sky | Theta"
+      },
+      {
+        "name": "Lofi Beats to Get Things Done"
+      },
+      {
+        "name": "you need this lofi beat for..👀"
+      }
+    ],
+    "values": {
+      "first": "cozy winter music ❄️ lofi beats",
+      "deep": "Bedtime Lofi 💤 8 hours of"
+    },
+    "url": "https://www.youtube.com/results?search_query=lofi+beats",
+    "title": "lofi beats - YouTube"
+  },
+  "after": {
+    "facts": [
+      "Lo-Fi Beats",
+      "total relax",
+      "Instrumental De Rap Melancolico",
+      "cozy winter music ❄️ lofi beats to study / relax to",
+      "Chill Lofi Beats Mix [chill lo-fi hip hop beats/Study & Relax Music] Vol. 32",
+      "Bedtime Lofi 💤 8 hours of relaxing beats to sleep to",
+      "Shorts",
+      "Finally Home, Still Missing You 🌙 | Chill Lofi Beats",
+      "Under the Frozen Sky | Theta Aurora Ambient for Deep Sleep (3 Min)",
+      "engine hum, lantern light, still water 🌙 dark lofi beats to relax to"
+    ],
+    "controls": [
+      {
+        "name": "All"
+      },
+      {
+        "name": "Unwatched"
+      },
+      {
+        "name": "Live"
+      },
+      {
+        "name": "Lo-Fi Beats"
+      },
+      {
+        "name": "Mix"
+      },
+      {
+        "name": "More actions"
+      },
+      {
+        "name": "just with my guitar 3 minutes,"
+      },
+      {
+        "name": "Base De Rap Nostalgica 2 minutes,"
+      },
+      {
+        "name": "Instrumental De Rap Melancolico 2 minutes,"
+      },
+      {
+        "name": "WRLD Music"
+      },
+      {
+        "name": "cozy winter music ❄️ lofi beats"
+      },
+      {
+        "name": "Lofi Girl"
+      },
+      {
+        "name": "Warm Lofi Coffee ☕ Let the"
+      },
+      {
+        "name": "Lofi Zen - Lofi Beats from"
+      },
+      {
+        "name": "90's Chill Lofi ☕️ Study Music"
+      },
+      {
+        "name": "Chill Lofi Beats Mix [chill lo-fi"
+      },
+      {
+        "name": "Why the rush? - lo-fi beats"
+      },
+      {
+        "name": "Peace Moves Without Pressure | Quiet"
+      },
+      {
+        "name": "Intro | WYS - Snowman |"
+      },
+      {
+        "name": "Settle"
+      },
+      {
+        "name": "chill music for work 💼 lofi"
+      },
+      {
+        "name": "Snowlit Bus Stop | Warm Winter"
+      },
+      {
+        "name": "A Slower Morning ☕ | Mellow"
+      },
+      {
+        "name": "You Are Here 🌙 beats to"
+      },
+      {
+        "name": "Go to channel Chilli High"
+      },
+      {
+        "name": "Go to channel Mimi Lofi Chill"
+      },
+      {
+        "name": "No Spirit - Memories We Made"
+      },
+      {
+        "name": "Under the Frozen Sky | Theta"
+      },
+      {
+        "name": "Lofi Beats to Get Things Done"
+      },
+      {
+        "name": "Coffee on the Sill | Cozy"
+      }
+    ],
+    "values": {
+      "first": "cozy winter music ❄️ lofi beats",
+      "deep": "Why the rush? - lo-fi beats"
+    },
+    "url": "https://www.youtube.com/results?search_query=lofi+beats",
+    "title": "lofi beats - YouTube"
+  },
+  "agreed": {
+    "facts": [
+      "Lo-Fi Beats",
+      "total relax",
+      "Instrumental De Rap Melancolico",
+      "cozy winter music ❄️ lofi beats to study / relax to",
+      "Shorts"
+    ],
+    "controls": [
+      {
+        "name": "All"
+      },
+      {
+        "name": "Unwatched"
+      },
+      {
+        "name": "Live"
+      },
+      {
+        "name": "Lo-Fi Beats"
+      },
+      {
+        "name": "Mix"
+      },
+      {
+        "name": "More actions"
+      },
+      {
+        "name": "just with my guitar 3 minutes,"
+      },
+      {
+        "name": "Base De Rap Nostalgica 2 minutes,"
+      },
+      {
+        "name": "Instrumental De Rap Melancolico 2 minutes,"
+      },
+      {
+        "name": "WRLD Music"
+      },
+      {
+        "name": "cozy winter music ❄️ lofi beats"
+      },
+      {
+        "name": "Settle"
+      },
+      {
+        "name": "Intro | WYS - Snowman |"
+      },
+      {
+        "name": "Snowlit Bus Stop | Warm Winter"
+      },
+      {
+        "name": "A Slower Morning ☕ | Mellow"
+      },
+      {
+        "name": "No Spirit - Memories We Made"
+      },
+      {
+        "name": "Under the Frozen Sky | Theta"
+      },
+      {
+        "name": "Lofi Beats to Get Things Done"
+      }
+    ],
+    "values": {
+      "first": "cozy winter music ❄️ lofi beats",
+      "deep": "Bedtime Lofi 💤 8 hours of"
+    },
+    "stable": false
+  },
+  "steps": [
+    {
+      "consent": true
+    },
+    {
+      "read": "/lofi/i"
+    },
+    {
+      "read": "/\\b\\d[\\d.,]*[KM]\\b(?! subscribers)/"
+    },
+    {
+      "click": {
+        "role": "link",
+        "name": "/^(?=.*lofi)(?:\\S+\\s+){4,}/i"
+      }
+    },
+    {
+      "read": "/views|subscribers|Subscribe/i"
+    },
+    {
+      "type": {
+        "role": [
+          "combobox",
+          "searchbox",
+          "textbox"
+        ],
+        "name": "/search/i"
+      },
+      "text": "jazz piano",
+      "submit": true
+    },
+    {
+      "read": "/jazz/i"
+    },
+    {
+      "read": "/piano/i"
+    },
+    {
+      "click": {
+        "name": "/^Home$/"
+      }
+    }
+  ]
+}

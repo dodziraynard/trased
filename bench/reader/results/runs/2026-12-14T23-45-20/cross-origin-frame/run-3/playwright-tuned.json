@@ -1,0 +1,271 @@
+{
+  "coverage": {
+    "firstLook": 378,
+    "served": [
+      {
+        "url": "http://127.0.0.1:46601/checkout.html",
+        "title": "Checkout"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Order total: £42.50",
+        "found": true
+      },
+      {
+        "fact": "Payments are handled by Example Pay.",
+        "found": true
+      },
+      {
+        "fact": "Card number",
+        "found": true
+      },
+      {
+        "fact": "Name on card",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Card number"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Name on card"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Pay £42.50"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Back to basket"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 378,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 70,
+        "ms": 70,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.goto('http://127.0.0.1:46601/checkout.html');\n```\n### Page\n- Page URL: http://127.0.0.1:46601/checkout.html\n- Page Title: Checkout\n- Console: 1 errors, 0 warnings"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 308,
+        "ms": 55,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: http://127.0.0.1:46601/checkout.html\n- Page Title: Checkout\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n```yaml\n- generic [active] [ref=e1]:\n  - heading \"Checkout\" [level=1] [ref=e2]\n  - paragraph [ref=e3]: \"Order total: £42.50\"\n  - iframe [ref=e4]:\n    - /baseURI: http://localhost:46601/pay.html\n    - generic [ref=f1e1]:\n      - paragraph [ref=f1e2]: Payments are handled by Example Pay.\n      - generic [ref=f1e3]:\n        - generic [ref=f1e4]:\n          - text: Card number\n          - textbox \"Card number\" [ref=f1e5]\n        - generic [ref=f1e6]:\n          - text: Name on card\n          - textbox \"Name on card\" [ref=f1e7]\n        - button \"Pay £42.50\" [ref=f1e8]\n      - status\n  - paragraph [ref=e5]:\n    - link \"Back to basket\" [ref=e6] [cursor=pointer]:\n      - /url: /basket.html\n```\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T01-09-31-520Z.log#L1"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 128
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 103
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 184
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 207
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 165
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 334
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 167
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 187
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 90
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "http://127.0.0.1:46601/basket.html"
+    ],
+    "tokens": 1635,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 70,
+        "ms": 71,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.goto('http://127.0.0.1:46601/checkout.html');\n```\n### Page\n- Page URL: http://127.0.0.1:46601/checkout.html\n- Page Title: Checkout\n- Console: 1 errors, 0 warnings"
+      },
+      {
+        "step": 1,
+        "tool": "find",
+        "tokens": 128,
+        "ms": 52,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 1 match for \"Order total: £42.50\":\n\n- generic [active] [ref=e1]:\n  - heading \"Checkout\" [level=1] [ref=e2]\n  - paragraph [ref=e3]: \"Order total: £42.50\"\n  - iframe [ref=e4]:\n    - /baseURI: http://localhost:46601/pay.html\n    - generic [ref=f1e1]:\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T01-09-32-360Z.log#L1"
+      },
+      {
+        "step": 2,
+        "tool": "find",
+        "tokens": 103,
+        "ms": 14,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 1 match for \"Payments are handled by Example Pay.\":\n\n- generic [active] [ref=e1]:\n  - iframe [ref=e4]:\n    - /baseURI: http://localhost:46601/pay.html\n    - generic [ref=f1e1]:\n      - paragraph [ref=f1e2]: Payments are handled by Example Pay.\n      - generic [ref=f1e3]:\n        - generic [ref=f1e4]:\n          - text: Card number"
+      },
+      {
+        "step": 3,
+        "tool": "find",
+        "tokens": 131,
+        "ms": 7,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 2 matches for \"card number\":\n\n- generic [active] [ref=e1]:\n  - iframe [ref=e4]:\n    - generic [ref=f1e1]:\n      - paragraph [ref=f1e2]: Payments are handled by Example Pay.\n      - generic [ref=f1e3]:\n        - generic [ref=f1e4]:\n          - text: Card number\n          - textbox \"Card number\" [ref=f1e5]\n        - generic [ref=f1e6]:\n          - text: Name on card\n          - textbox \"Name on card\" [ref=f1e7]"
+      },
+      {
+        "step": 3,
+        "tool": "type",
+        "tokens": 53,
+        "ms": 66,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.locator('iframe[title=\"Example Pay\"]').contentFrame().getByRole('textbox', { name: 'Card number' }).fill('4242 4242 4242 4242');\n```"
+      },
+      {
+        "step": 4,
+        "tool": "find",
+        "tokens": 160,
+        "ms": 11,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 2 matches for \"name on card\":\n\n- generic [ref=e1]:\n  - iframe [active] [ref=e4]:\n    - generic [ref=f1e1]:\n      - generic [ref=f1e3]:\n        - generic [ref=f1e4]:\n          - text: Card number\n          - textbox \"Card number\" [active] [ref=f1e5]: 4242 4242 4242 4242\n        - generic [ref=f1e6]:\n          - text: Name on card\n          - textbox \"Name on card\" [ref=f1e7]\n        - button \"Pay £42.50\" [ref=f1e8]\n      - status\n  - paragraph [ref=e5]:"
+      },
+      {
+        "step": 4,
+        "tool": "type",
+        "tokens": 47,
+        "ms": 17,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.locator('iframe[title=\"Example Pay\"]').contentFrame().getByRole('textbox', { name: 'Name on card' }).fill('Ada Lovelace');\n```"
+      },
+      {
+        "step": 5,
+        "tool": "find",
+        "tokens": 165,
+        "ms": 13,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 2 matches for \"name on card\":\n\n- generic [ref=e1]:\n  - iframe [active] [ref=e4]:\n    - generic [ref=f1e1]:\n      - generic [ref=f1e3]:\n        - generic [ref=f1e4]:\n          - text: Card number\n          - textbox \"Card number\" [ref=f1e5]: 4242 4242 4242 4242\n        - generic [ref=f1e6]:\n          - text: Name on card\n          - textbox \"Name on card\" [active] [ref=f1e7]: Ada Lovelace\n        - button \"Pay £42.50\" [ref=f1e8]\n      - status\n  - paragraph [ref=e5]:"
+      },
+      {
+        "step": 6,
+        "tool": "observe",
+        "tokens": 293,
+        "ms": 15,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: http://127.0.0.1:46601/checkout.html\n- Page Title: Checkout\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n```yaml\n- generic [ref=e1]:\n  - heading \"Checkout\" [level=1] [ref=e2]\n  - paragraph [ref=e3]: \"Order total: £42.50\"\n  - iframe [active] [ref=e4]:\n    - /baseURI: http://localhost:46601/pay.html\n    - generic [ref=f1e1]:\n      - paragraph [ref=f1e2]: Payments are handled by Example Pay.\n      - generic [ref=f1e3]:\n        - generic [ref=f1e4]:\n          - text: Card number\n          - textbox \"Card number\" [ref=f1e5]: 4242 4242 4242 4242\n        - generic [ref=f1e6]:\n          - text: Name on card\n          - textbox \"Name on card\" [active] [ref=f1e7]: Ada Lovelace\n        - button \"Pay £42.50\" [ref=f1e8]\n      - status\n  - paragraph [ref=e5]:\n    - link \"Back to basket\" [ref=e6] [cursor=pointer]:\n      - /url: /basket.html\n```"
+      },
+      {
+        "step": 6,
+        "tool": "click",
+        "tokens": 41,
+        "ms": 568,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.locator('iframe[title=\"Example Pay\"]').contentFrame().getByRole('button', { name: 'Pay £' }).click();\n```"
+      },
+      {
+        "step": 7,
+        "tool": "find",
+        "tokens": 167,
+        "ms": 27,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 1 match for \"Payment accepted for Ada Lovelace\":\n\n- generic [ref=e1]:\n  - iframe [active] [ref=e4]:\n    - generic [ref=f1e1]:\n      - generic [ref=f1e3]:\n        ...\n        - generic [ref=f1e6]:\n          - text: Name on card\n          - textbox \"Name on card\" [ref=f1e7]: Ada Lovelace\n        - button \"Pay £42.50\" [active] [ref=f1e8]\n      - status [ref=f1e9]: Payment accepted for Ada Lovelace\n  - paragraph [ref=e5]:\n    - link \"Back to basket\" [ref=e6] [cursor=pointer]:\n      - /url: /basket.html"
+      },
+      {
+        "step": 8,
+        "tool": "find",
+        "tokens": 129,
+        "ms": 19,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 1 match for \"Back to basket\":\n\n- generic [ref=e1]:\n  - iframe [active] [ref=e4]:\n    ...\n    - generic [ref=f1e1]:\n      ...\n      - generic [ref=f1e3]:\n        ...\n        - button \"Pay £42.50\" [active] [ref=f1e8]\n      - status [ref=f1e9]: Payment accepted for Ada Lovelace\n  - paragraph [ref=e5]:\n    - link \"Back to basket\" [ref=e6] [cursor=pointer]:\n      - /url: /basket.html"
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 58,
+        "ms": 581,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.getByRole('link', { name: 'Back to basket' }).click();\n```\n### Page\n- Page URL: http://127.0.0.1:46601/basket.html\n- Page Title: Basket"
+      },
+      {
+        "step": 9,
+        "tool": "find",
+        "tokens": 90,
+        "ms": 24,
+        "error": false,
+        "view": true,
+        "text": "### Result\nFound 1 match for \"Your basket\":\n\n- generic [active] [ref=f2e1]:\n  - heading \"Your basket\" [level=1] [ref=f2e2]\n  - paragraph [ref=f2e3]: \"One item: a hardback notebook.\"\n  - paragraph [ref=f2e4]:\n    - link \"Checkout\" [ref=f2e5] [cursor=pointer]:"
+      }
+    ]
+  }
+}

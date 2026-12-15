@@ -1,0 +1,932 @@
+{
+  "coverage": {
+    "firstLook": 598,
+    "served": [
+      {
+        "url": "https://www.bbc.co.uk/news",
+        "title": "Home - BBC News"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Some UK defence capabilities will soon be at lowest point, military chief warns",
+        "found": true
+      },
+      {
+        "fact": "Billionaire Warren Buffett leaves millions for longtime employees",
+        "found": true
+      },
+      {
+        "fact": "More to explore",
+        "found": true
+      },
+      {
+        "fact": "Tech Decoded newsletter",
+        "found": true
+      },
+      {
+        "fact": "Israel's new cabinet approves inquiry into 7 October 2023 attack",
+        "found": true
+      },
+      {
+        "fact": "BBC News app",
+        "found": true
+      },
+      {
+        "fact": "Panorama: High Street Heroes",
+        "found": true
+      },
+      {
+        "fact": "Actor Daisy May Cooper shares her Desert Island Discs",
+        "found": true
+      },
+      {
+        "fact": "Heart and Soul: The man who climbed Everest without legs",
+        "found": true
+      },
+      {
+        "fact": "De Zerbi's January dilemma as Tottenham striker problems laid bare",
+        "found": true
+      },
+      {
+        "fact": "'We've lived the same stories,' Gisèle Pelicot tells",
+        "found": true
+      },
+      {
+        "fact": "Putin tells G20 Ukraine war is not an",
+        "found": true
+      },
+      {
+        "fact": "Two men guilty of killing teenage girl in",
+        "found": true
+      },
+      {
+        "fact": "Equality body says it will not take action",
+        "found": true
+      },
+      {
+        "fact": "Russia confirms Christmas and New Year ceasefires in",
+        "found": true
+      },
+      {
+        "fact": "'Getting Cher is better than Elvis,' organisers say,",
+        "found": true
+      },
+      {
+        "fact": "Will the Nvidia scandal help rival chip makers?",
+        "found": true
+      },
+      {
+        "fact": "The Papers: 'Burnham challenges Putin' and 'New war",
+        "found": true
+      },
+      {
+        "fact": "Follow the world’s top tech stories and trends.",
+        "found": true
+      },
+      {
+        "fact": "Israel's new cabinet approves inquiry into 7 October",
+        "found": true
+      },
+      {
+        "fact": "Ukrainian man jailed for Islamophobic attacks on east",
+        "found": true
+      },
+      {
+        "fact": "'Burnham challenges Putin' and 'New war plan'",
+        "found": true
+      },
+      {
+        "fact": "Deadly Drinks: Who Killed Greta & Arno?",
+        "found": true
+      },
+      {
+        "fact": "Andy Burnham: My plan for 'taking back control'",
+        "found": true
+      },
+      {
+        "fact": "First look: It's beginning to look a lot",
+        "found": true
+      },
+      {
+        "fact": "A Richard Curtis rom-com played out in the",
+        "found": true
+      },
+      {
+        "fact": "An injured police captain, a sunken village and",
+        "found": true
+      },
+      {
+        "fact": "What's the story behind Britain's love of pantomime?",
+        "found": true
+      },
+      {
+        "fact": "De Zerbi's January dilemma as Tottenham striker problems",
+        "found": true
+      },
+      {
+        "fact": "Lack of response to Tarling death unbearable, says",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "'We've lived the same stories,' Gisèle"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Putin tells G20 Ukraine war is"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Health"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "West Yorkshire"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Politics"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Europe"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Next, 2 to 7 of 18"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "1:42 Joanne Young: 'I saw no"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "1:13 How has Russia responded to"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "0:43 Temperatures could hit 17C in"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "0:24 House lifts off with 609"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Sign in"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "'I got a £25 dessert for"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Northern Ireland"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "What a £100m rocket part gathering"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Watch: Eamonn Holmes funeral takes place"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Scores killed as earthquake strikes mountainous"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Israel's new cabinet approves inquiry into"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Teenager pleads not guilty to murder"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Download now"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Joanne Young On Why She 'Didn't"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Andy Burnham: My plan for 'taking"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "First look: It's beginning to look"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The godfather of all panel shows"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Sport"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "De Zerbi's January dilemma as Tottenham"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Fury does not need to fight"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "5"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "71"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Instagram"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 3681,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 598,
+        "ms": 1960,
+        "error": false,
+        "view": true,
+        "text": "session_id: oS501ngaI3gwEmGv\nurl: https://www.bbc.co.uk/news\ntitle: Home - BBC News\nnote: A cookie banner was accepted for you (\"Accept additional cookies\").\n[1 BBC Homepage]\n[2 Skip to content]\n[3 Accessibility Help]\n[4 Sign in]\n[5 Home]\n[6 News]\n[7 Sport]\n[8 Weather]\n[9 iPlayer]\n[10 Sounds]\n[11 Bitesize]\n[12 button More menu] [13 Search BBC]\n[14 BBC News]\n[15 Home]\n[16 UK]\n[17 World]\n[18 Business]\n[19 Culture]\n[20 Politics]\n[21 Health]\n[22 Tech]\n[23 InDepth]\n[24 BBC Verify]\n[25 Climate]\n[26 button More]\n[27 England]\n[28 N. Ireland]\n[29 Scotland]\n[30 Alba]\n[31 Wales]\n[32 Cymru]\n[33 Local News]\n[34 My News]\n# BBC News\n[35 'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet f…]\nThe two women, brought together in Paris by BBC Newsnight, discuss why they spoke out after being drugged and abused by their husbands without their knowledge.\nAttribution [36 UK]\nPosted 7 hours ago\n(image: Joanne Young and Gisele Pelicot stand side by side as they both smile at the cam…)\n[37 A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emo…]\nAttribution [38 UK]\nPosted 7 hours ago\n(image: Gisele Pelicot and Joanne Young hugging)\n[39 Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end kill…]\nAttribution [40 US & Canada]\nPosted 29 minutes ago\n(image: Russian President Vladimir Putin addresses the G20 summit on 14 December 2026)\n[41 Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40]\nAttribution [42 US & Canada]\nPosted 3 hours ago\n(image: Split screen. Left, Tom Bateman. Right, gold statue of Donald Trump.)\n[43 Social care failings in England enough to make blood boil, says government revie…]\nAttribution [44 Health]\nPosted 44 minutes ago\n(image: An elderly woman grips the arms of her chair. Her face is out of focus and she i…)\n[45 Some UK defence capabilities will soon be at lowest point, military chief warns]\nAttribution [46 UK]\nPosted 5 hours ago\nComments [47 1737]\n(image: Chief of the Defence Staff at the Ministry of Defence Air Chief Marshal Sir Rich…)\n[48 Two men guilty of killing teenage girl in row over boy]\nAttribution [49 West Yorkshire]\nPosted 7 hours ago\n(image: Chloe Watson Dransfield)\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 346,
+        "ms": 609,
+        "error": false,
+        "view": true,
+        "text": "[50 Investment firm AJ Bell latest to be hit by suspected cyber-attack]\nAttribution [51 Business]\n[52 UK electric vehicle sales target to be cut by government]\nAttribution [53 Politics]\n[54 Equality body says it will not take action against Greens over 'Zionism is racis…]\nPosted 39 minutes ago\n[55 Billionaire Warren Buffett leaves millions for longtime employees]\nAttribution [56 US & Canada]\nPosted 1 hour ago\n[57 Russia confirms Christmas and New Year ceasefires in Ukraine]\nAttribution [58 Europe]\nPosted 9 hours ago\nComments [59 1176]\n[60 button Change my nation] You are now seeing top stories for the UK\n## The video playlist\nWatch our pick of standout clips from across the BBC\n[61 button Previous (disabled)] [62 button Next, 2 to 7 of 18]\n[63 button What happened at G20? 00:00:59, play video Vladimir Putin]\n[64 button Satellite images reveal scale of Serbia blast damage. 00:01:29, play video The r…]\n[65 button How the rise in hybrid warfare is hitting the UK. 00:01:14, play video An electr…]\n[66 button Joanne Young: 'I saw no red flags - this could happen to anybody' 00:01:42, play…]\n[67 button Woman wins a shop rent-free for a year. 00:01:28, play video A brunette woman we…]\n[68 button Ed Miliband's awkward catch on US G20 trip. 00:00:25, play video Ed Miliband cat…]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 301,
+        "ms": 590,
+        "error": false,
+        "view": true,
+        "text": "Sign In Banner\n## Want local stories right here?\nGet the news from where you live on your homepage\n[69 Sign in] or [70 Register]\n## More to explore\n[71 'Getting Cher is better than Elvis,' organisers say, as Glastonbury grows and st…]\nOrganiser Emily Eavis teases line-up additions and improvements to the site after a fallow year.\n(image: Emily Eavis officially opens the gates to the public during day one of Glastonbu…)\n[73 'I got a £25 dessert for £2.87' - how to save on Christmas dinner with yellow st…]\nAttribution [74 Business]\nPosted 30 minutes ago\n(image: Composite image showing from left to right: Martin, Amy and Jo)\n[75 Will the Nvidia scandal help rival chip makers?]\nAttribution [76 Technology]\n(image: Wearing a blue suit and blue tie, Nvidia CEO Jensen Huang is sworn in ahead of h…)\n[77 'I felt cursed': How vocal struggles shaped SOAK's most personal record]\nAttribution [78 Northern Ireland]\nPosted 22 minutes ago\n(image: A person with short brown hair, a nose ring and earrings sits against a rough co…)\n(image: Newspaper headlines: 'Burnham challenges Putin' and 'New war plan')\n(image: Aapple Wong and Shing Xuen smile while on a boat cruise on a river)\n(image: Artist's impression of ESA's Earth Return Orbiter)\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 359,
+        "ms": 612,
+        "error": false,
+        "view": true,
+        "text": "Attribution [72 Culture]\nPosted 42 minutes ago\n[79 The Papers: 'Burnham challenges Putin' and 'New war plan']\nPosted 2 hours ago\n[80 A schoolboy killed a girl, then was declared insane. Her mum is suing for answer…]\nAttribution [81 Asia]\nPosted 2 hours ago\n[82 What a £100m rocket part gathering dust in Stevenage reveals about Europe's spac…]\nAttribution [83 BBC InDepth]\nPosted 1 day ago\nComments [84 224]\n## Tech Decoded newsletter\nFollow the world’s top tech stories and trends.\n[85 Sign up now]\n## Most watched\n1 [86 Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40] (image: Split screen. Left, Tom Bateman. Right, gold statue of Donald Trump.)\n2 [87 A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emo…] (image: Gisele Pelicot and Joanne Young hugging)\n3 [88 Watch: Eamonn Holmes funeral takes place in Belfast. Video, 00:01:21] (image: Composite image shows on the left Ruth Langsford mourning, partner of Holmes, an…)\n4 [89 Trade wars, real wars and the economics of the G20. Video, 00:03:33] (image: A split screen. Left, a sign that reads 'Welcome to Doral, G20 Miami 2026' with …)\n5 [90 Watch Joanne Young in BBC interview: 'I could have died' Video, 00:04:12] (image: Joanne Young in a red top during a BBC Newsnight interview)\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 558,
+        "ms": 609,
+        "error": false,
+        "view": true,
+        "text": "[86 Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40] (image: Split screen. Left, Tom Bateman. Right, gold statue of Donald Trump.)\n[87 A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emo…] (image: Gisele Pelicot and Joanne Young hugging)\n[88 Watch: Eamonn Holmes funeral takes place in Belfast. Video, 00:01:21] (image: Composite image shows on the left Ruth Langsford mourning, partner of Holmes, an…)\n[89 Trade wars, real wars and the economics of the G20. Video, 00:03:33] (image: A split screen. Left, a sign that reads 'Welcome to Doral, G20 Miami 2026' with …)\n[90 Watch Joanne Young in BBC interview: 'I could have died' Video, 00:04:12] (image: Joanne Young in a red top during a BBC Newsnight interview)\n## Also in news\n[91 Scores killed as earthquake strikes mountainous Chinese region. Video, 00:00:39]\nRescue teams have been working in snowy conditions after a magnitude 5.8 earthquake struck Gansu province in China's north-west.\n[93] [94 button Play Scores killed as earthquake strikes mountainous Chinese region] 00:39\n[95 Watch: Eamonn Holmes remembered as 'titan of broadcasting' at his funeral. Video…]\nAttribution [96 Culture]\nPosted 6 hours ago\n(image: Composite image shows on the left Ruth Langsford mourning, partner of Holmes, an…)\n[97 'No squeamishness' in grooming gangs inquiry, says chairwoman]\nAttribution [98 UK]\nPosted 8 hours ago\n(image: Anne Longfield, who has a dark blonde bob and wears a black blazer with a green …)\n[99 Israel's new cabinet approves inquiry into 7 October 2023 attack]\nAttribution [100 Middle East]\n(image: File photo: Two young female family members embrace beside a memorial display ho…)\n[101 BP agrees $3.6bn deal to exit North Sea after 60 years] (image: A general view of the BP ETAP (Eastern Trough Area Project) oil platform in the …)\n[104 Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack] (image: People march for Liang Jie Cai in New York)\n[106 Ukrainian man jailed for Islamophobic attacks on east London mosques] (image: A custody image of Illia Bilyk. He is wearing a white T-shirt and a dark jacket …)\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 338,
+        "ms": 615,
+        "error": false,
+        "view": true,
+        "text": "Attribution [92 Asia]\nPosted 16 hours ago\n[101 BP agrees $3.6bn deal to exit North Sea after 60 years]\nAttribution [102 Business]\nPosted 12 hours ago\nComments [103 1651]\n(image: A general view of the BP ETAP (Eastern Trough Area Project) oil platform in the …)\n[104 Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack]\nAttribution [105 US & Canada]\n(image: People march for Liang Jie Cai in New York)\n[106 Ukrainian man jailed for Islamophobic attacks on east London mosques]\nAttribution [107 UK]\n(image: A custody image of Illia Bilyk. He is wearing a white T-shirt and a dark jacket …)\n## Most read\n1 [108 Billionaire Warren Buffett leaves millions for longtime employees]\n2 [109 Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end kill…]\n3 [110 Men guilty of killing girl stabbed by love rival]\n4 [111 'Burnham challenges Putin' and 'New war plan']\n5 [112 UK electric vehicle sales target to be cut by government]\n## BBC News app\nTop stories, breaking news, live reporting, and follow news topics that match your interests\n[113 Download now]\n[114 BBC News on iPlayer and Sounds]\nFor now or save for later\n(image: Deadly Drinks: Who Killed Greta & Arno?)\n(image: Panorama: High Street Heroes)\n(image: Political Thinking with Nick Robinson: Andy Burnham: My plan for 'taking back co…)\n[123 View more]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 346,
+        "ms": 627,
+        "error": false,
+        "view": true,
+        "text": "[115 Deadly Drinks: Who Killed Greta & Arno?]\nAttribution iPlayer\n[116 button Watchlist Add Deadly Drinks: Who Killed Greta & Arno? to your Watchlist in iPlay…] (image: Deadly Drinks: Who Killed Greta & Arno?)\n[117 Joanne Young On Why She 'Didn't Want To Hide']\nAttribution Sounds\n[118 button Subscribe Add Newscast to My Sounds]\n[119 Panorama: High Street Heroes]\nAttribution iPlayer\n[120 button Watchlist Add Panorama to your Watchlist in iPlayer] (image: Panorama: High Street Heroes)\n[121 Andy Burnham: My plan for 'taking back control']\nAttribution Sounds\n[122 button Subscribe Add Political Thinking with Nick Robinson to My Sounds] (image: Political Thinking with Nick Robinson: Andy Burnham: My plan for 'taking back co…)\n[124 Elsewhere on the BBC]\nAdd to your watchlist on iPlayer and subscribe on Sounds\n(image: The Traitors S5)\n[126 Actor Daisy May Cooper shares her Desert Island Discs]\nSounds\n[187 button Subscribe Add Desert Island Discs to My Sounds] (image: Desert Island Discs)\n[127 A Richard Curtis rom-com played out in the animal kingdom]\niPlayer\nAvailable for over a year\n[188 button Watchlist Add Love Naturally to your Watchlist in iPlayer] (image: Love Naturally)\n[128 The godfather of all panel shows visits the New Wimbledon Theatre]\nSounds\n[189 button Subscribe Add I'm Sorry I Haven't A Clue to My Sounds] (image: I'm Sorry I Haven't A Clue)\n[132 View more]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 353,
+        "ms": 617,
+        "error": false,
+        "view": true,
+        "text": "[125 First look: It's beginning to look a lot like Traitors]\n22 new contestants enter the castle on New Year's Day, let the mind games begin...\n[186 button Watchlist Add The Traitors to your Watchlist in iPlayer] (image: The Traitors S5)\n[187 button Subscribe Add Desert Island Discs to My Sounds]\n[188 button Watchlist Add Love Naturally to your Watchlist in iPlayer]\n[189 button Subscribe Add I'm Sorry I Haven't A Clue to My Sounds]\n[129 An injured police captain, a sunken village and a shocking find]\n[190 button Watchlist Add Dead Water to your Watchlist in iPlayer] (image: Dead Water)\n[130 Heart and Soul: The man who climbed Everest without legs]\n[191 button Subscribe Add Heart and Soul to My Sounds] (image: Heart and Soul)\n[131 What's the story behind Britain's love of pantomime?]\n[192 button Watchlist Add Here For The History to your Watchlist in iPlayer] (image: Here For The History)\n[133 Sport]\n(image: Brentford manager Keith Andrews)\n[137 De Zerbi's January dilemma as Tottenham striker problems laid bare]\nAttribution [138 Tottenham]\nComments [139 67]\n(image: Dominic Solanke misses a chance)\n[140 Hull punish Spurs' early errors to extend unbeaten run. Video, 00:09:38]\nAttribution [141 Premier League]\n(image: Oli McBurnie celebrates with Matt Crooks jumping on his back)\n[142 Fury does not need to fight anymore - Warren]\nAttribution [143 Boxing]\nComments [144 638]\n(image: Frank Warren and Tyson Fury interact at a news conference)\n[153 View more]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 282,
+        "ms": 621,
+        "error": false,
+        "view": true,
+        "text": "[134 A 'weird' and 'chaotic' Premier League - low quality or harder than ever?]\nTaking away Premier League leaders Arsenal, England's top-flight has rarely been more unpredictable. But why?\nAttribution [135 Premier League]\nComments [136 240]\n[145 Former winners Smith and Cross progress to second round]\nAttribution [146 Sport]\nComments [147 5]\n(image: Michael Smith on the left and Rob Cross on the right)\n[148 Lack of response to Tarling death unbearable, says father]\nAttribution [149 Cycling]\nPosted 4 hours ago\n(image: A black and white photograph of Finlay Tarling sitting on his bike)\n[150 Who has made Troy's Premier League team of the week?]\nAttribution [151 Premier League]\nComments [152 71]\n(image: Split picture of Troy Deeney and Nicolas Jackson)\n[154 Report an issue] [155 Send a story] [156 Why you can trust BBC News]\n[157 Instagram] (image: Instagram logo)\n[158 TikTok] (image: TikTok logo)\n[159 Facebook] (image: Facebook logo)\n[160 X] (image: X logo)\n## Best of BBC iPlayer\n(image: The Marvellous Miniature Workshop)\n(image: Office Christmas Party)\n(image: Animal Park at Christmas)\n(image: TVL Strictly Come Dancing)\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 196,
+        "ms": 611,
+        "error": false,
+        "view": true,
+        "text": "[161 Bringing cherished places back to life in breathtaking miniature]\n[162 A festive comedy featuring Jason Bateman, Olivia Munn and Jennifer Aniston]\n[163 Go on a magical Christmas visit to Longleat Safari Park]\n[164 Don't miss the live Strictly Come Dancing final!]\nAttribution TV LICENSING\n[165 Home]\n[166 News]\n[167 Sport]\n[168 Weather]\n[169 iPlayer]\n[170 Sounds]\n[171 Bitesize]\n[172 CBBC]\n[173 CBeebies]\n[174 Food]\n[175 Terms of Use]\n[176 About the BBC]\n[177 Privacy Policy]\n[178 Cookies]\n[179 Accessibility Help]\n[180 Parental Guidance]\n[181 Contact the BBC]\n[182 Make a complaint]\n[183 Careers]\n[184 BBC emails for you]\nCopyright © 2026 BBC. The BBC is not responsible for the content of external sites. [185 Read about our approach to external linking.]"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 566,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "consent",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 4323
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "navigate",
+        "ok": true,
+        "note": "",
+        "tokens": 570
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 4478
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 462
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://www.bbc.co.uk/sport",
+      "about:blank"
+    ],
+    "tokens": 10433,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 600,
+        "ms": 2009,
+        "error": false,
+        "view": true,
+        "text": "session_id: 3oZgwCdNL89X0UJD\nurl: https://www.bbc.co.uk/news\ntitle: Home - BBC News\nnote: A cookie banner was accepted for you (\"Accept additional cookies\").\n[1 BBC Homepage]\n[2 Skip to content]\n[3 Accessibility Help]\n[4 Sign in]\n[5 Home]\n[6 News]\n[7 Sport]\n[8 Weather]\n[9 iPlayer]\n[10 Sounds]\n[11 Bitesize]\n[12 button More menu] [13 Search BBC]\n[14 BBC News]\n[15 Home]\n[16 UK]\n[17 World]\n[18 Business]\n[19 Culture]\n[20 Politics]\n[21 Health]\n[22 Tech]\n[23 InDepth]\n[24 BBC Verify]\n[25 Climate]\n[26 button More]\n[27 England]\n[28 N. Ireland]\n[29 Scotland]\n[30 Alba]\n[31 Wales]\n[32 Cymru]\n[33 Local News]\n[34 My News]\n# BBC News\n[35 'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet f…]\nThe two women, brought together in Paris by BBC Newsnight, discuss why they spoke out after being drugged and abused by their husbands without their knowledge.\nAttribution [36 UK]\nPosted 7 hours ago\n(image: Joanne Young and Gisele Pelicot stand side by side as they both smile at the cam…)\n[37 A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emo…]\nAttribution [38 UK]\nPosted 7 hours ago\n(image: Gisele Pelicot and Joanne Young hugging)\n[39 Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end kill…]\nAttribution [40 US & Canada]\nPosted 29 minutes ago\n(image: Russian President Vladimir Putin addresses the G20 summit on 14 December 2026)\n[41 Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40]\nAttribution [42 US & Canada]\nPosted 3 hours ago\n(image: Split screen. Left, Tom Bateman. Right, gold statue of Donald Trump.)\n[43 Social care failings in England enough to make blood boil, says government revie…]\nAttribution [44 Health]\nPosted 44 minutes ago\n(image: An elderly woman grips the arms of her chair. Her face is out of focus and she i…)\n[45 Some UK defence capabilities will soon be at lowest point, military chief warns]\nAttribution [46 UK]\nPosted 5 hours ago\nComments [47 1737]\n(image: Chief of the Defence Staff at the Ministry of Defence Air Chief Marshal Sir Rich…)\n[48 Two men guilty of killing teenage girl in row over boy]\nAttribution [49 West Yorkshire]\nPosted 7 hours ago\n(image: Chloe Watson Dransfield)\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "find",
+        "tokens": 53,
+        "ms": 125,
+        "error": false,
+        "view": true,
+        "text": "[35 'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet f…]\nThe two women, brought together in Paris by BBC Newsnight, discuss why they spoke out after being drugged and abused by their husbands without their knowledge."
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 570,
+        "ms": 129,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.bbc.co.uk/news\ntitle: Home - BBC News\n[1 BBC Homepage]\n[2 Skip to content]\n[3 Accessibility Help]\n[4 Sign in]\n[5 Home]\n[6 News]\n[7 Sport]\n[8 Weather]\n[9 iPlayer]\n[10 Sounds]\n[11 Bitesize]\n[12 button More menu] [13 Search BBC]\n[14 BBC News]\n[15 Home]\n[16 UK]\n[17 World]\n[18 Business]\n[19 Culture]\n[20 Politics]\n[21 Health]\n[22 Tech]\n[23 InDepth]\n[24 BBC Verify]\n[25 Climate]\n[26 button More]\n[27 England]\n[28 N. Ireland]\n[29 Scotland]\n[30 Alba]\n[31 Wales]\n[32 Cymru]\n[33 Local News]\n[34 My News]\n# BBC News\n[35 'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet f…]\nThe two women, brought together in Paris by BBC Newsnight, discuss why they spoke out after being drugged and abused by their husbands without their knowledge.\nAttribution [36 UK]\nPosted 7 hours ago\n(image: Joanne Young and Gisele Pelicot stand side by side as they both smile at the cam…)\n[37 A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emo…]\nAttribution [38 UK]\nPosted 7 hours ago\n(image: Gisele Pelicot and Joanne Young hugging)\n[39 Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end kill…]\nAttribution [40 US & Canada]\nPosted 29 minutes ago\n(image: Russian President Vladimir Putin addresses the G20 summit on 14 December 2026)\n[41 Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40]\nAttribution [42 US & Canada]\nPosted 3 hours ago\n(image: Split screen. Left, Tom Bateman. Right, gold statue of Donald Trump.)\n[43 Social care failings in England enough to make blood boil, says government revie…]\nAttribution [44 Health]\nPosted 44 minutes ago\n(image: An elderly woman grips the arms of her chair. Her face is out of focus and she i…)\n[45 Some UK defence capabilities will soon be at lowest point, military chief warns]\nAttribution [46 UK]\nPosted 5 hours ago\nComments [47 1737]\n(image: Chief of the Defence Staff at the Ministry of Defence Air Chief Marshal Sir Rich…)\n[48 Two men guilty of killing teenage girl in row over boy]\nAttribution [49 West Yorkshire]\nPosted 7 hours ago\n(image: Chloe Watson Dransfield)\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 346,
+        "ms": 624,
+        "error": false,
+        "view": true,
+        "text": "[50 Investment firm AJ Bell latest to be hit by suspected cyber-attack]\nAttribution [51 Business]\n[52 UK electric vehicle sales target to be cut by government]\nAttribution [53 Politics]\n[54 Equality body says it will not take action against Greens over 'Zionism is racis…]\nPosted 39 minutes ago\n[55 Billionaire Warren Buffett leaves millions for longtime employees]\nAttribution [56 US & Canada]\nPosted 1 hour ago\n[57 Russia confirms Christmas and New Year ceasefires in Ukraine]\nAttribution [58 Europe]\nPosted 9 hours ago\nComments [59 1176]\n[60 button Change my nation] You are now seeing top stories for the UK\n## The video playlist\nWatch our pick of standout clips from across the BBC\n[61 button Previous (disabled)] [62 button Next, 2 to 7 of 18]\n[63 button What happened at G20? 00:00:59, play video Vladimir Putin]\n[64 button Satellite images reveal scale of Serbia blast damage. 00:01:29, play video The r…]\n[65 button How the rise in hybrid warfare is hitting the UK. 00:01:14, play video An electr…]\n[66 button Joanne Young: 'I saw no red flags - this could happen to anybody' 00:01:42, play…]\n[67 button Woman wins a shop rent-free for a year. 00:01:28, play video A brunette woman we…]\n[68 button Ed Miliband's awkward catch on US G20 trip. 00:00:25, play video Ed Miliband cat…]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 301,
+        "ms": 609,
+        "error": false,
+        "view": true,
+        "text": "Sign In Banner\n## Want local stories right here?\nGet the news from where you live on your homepage\n[69 Sign in] or [70 Register]\n## More to explore\n[71 'Getting Cher is better than Elvis,' organisers say, as Glastonbury grows and st…]\nOrganiser Emily Eavis teases line-up additions and improvements to the site after a fallow year.\n(image: Emily Eavis officially opens the gates to the public during day one of Glastonbu…)\n[73 'I got a £25 dessert for £2.87' - how to save on Christmas dinner with yellow st…]\nAttribution [74 Business]\nPosted 30 minutes ago\n(image: Composite image showing from left to right: Martin, Amy and Jo)\n[75 Will the Nvidia scandal help rival chip makers?]\nAttribution [76 Technology]\n(image: Wearing a blue suit and blue tie, Nvidia CEO Jensen Huang is sworn in ahead of h…)\n[77 'I felt cursed': How vocal struggles shaped SOAK's most personal record]\nAttribution [78 Northern Ireland]\nPosted 22 minutes ago\n(image: A person with short brown hair, a nose ring and earrings sits against a rough co…)\n(image: Newspaper headlines: 'Burnham challenges Putin' and 'New war plan')\n(image: Aapple Wong and Shing Xuen smile while on a boat cruise on a river)\n(image: Artist's impression of ESA's Earth Return Orbiter)\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 359,
+        "ms": 609,
+        "error": false,
+        "view": true,
+        "text": "Attribution [72 Culture]\nPosted 42 minutes ago\n[79 The Papers: 'Burnham challenges Putin' and 'New war plan']\nPosted 2 hours ago\n[80 A schoolboy killed a girl, then was declared insane. Her mum is suing for answer…]\nAttribution [81 Asia]\nPosted 2 hours ago\n[82 What a £100m rocket part gathering dust in Stevenage reveals about Europe's spac…]\nAttribution [83 BBC InDepth]\nPosted 1 day ago\nComments [84 224]\n## Tech Decoded newsletter\nFollow the world’s top tech stories and trends.\n[85 Sign up now]\n## Most watched\n1 [86 Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40] (image: Split screen. Left, Tom Bateman. Right, gold statue of Donald Trump.)\n2 [87 A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emo…] (image: Gisele Pelicot and Joanne Young hugging)\n3 [88 Watch: Eamonn Holmes funeral takes place in Belfast. Video, 00:01:21] (image: Composite image shows on the left Ruth Langsford mourning, partner of Holmes, an…)\n4 [89 Trade wars, real wars and the economics of the G20. Video, 00:03:33] (image: A split screen. Left, a sign that reads 'Welcome to Doral, G20 Miami 2026' with …)\n5 [90 Watch Joanne Young in BBC interview: 'I could have died' Video, 00:04:12] (image: Joanne Young in a red top during a BBC Newsnight interview)\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 558,
+        "ms": 614,
+        "error": false,
+        "view": true,
+        "text": "[86 Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40] (image: Split screen. Left, Tom Bateman. Right, gold statue of Donald Trump.)\n[87 A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emo…] (image: Gisele Pelicot and Joanne Young hugging)\n[88 Watch: Eamonn Holmes funeral takes place in Belfast. Video, 00:01:21] (image: Composite image shows on the left Ruth Langsford mourning, partner of Holmes, an…)\n[89 Trade wars, real wars and the economics of the G20. Video, 00:03:33] (image: A split screen. Left, a sign that reads 'Welcome to Doral, G20 Miami 2026' with …)\n[90 Watch Joanne Young in BBC interview: 'I could have died' Video, 00:04:12] (image: Joanne Young in a red top during a BBC Newsnight interview)\n## Also in news\n[91 Scores killed as earthquake strikes mountainous Chinese region. Video, 00:00:39]\nRescue teams have been working in snowy conditions after a magnitude 5.8 earthquake struck Gansu province in China's north-west.\n[93] [94 button Play Scores killed as earthquake strikes mountainous Chinese region] 00:39\n[95 Watch: Eamonn Holmes remembered as 'titan of broadcasting' at his funeral. Video…]\nAttribution [96 Culture]\nPosted 6 hours ago\n(image: Composite image shows on the left Ruth Langsford mourning, partner of Holmes, an…)\n[97 'No squeamishness' in grooming gangs inquiry, says chairwoman]\nAttribution [98 UK]\nPosted 8 hours ago\n(image: Anne Longfield, who has a dark blonde bob and wears a black blazer with a green …)\n[99 Israel's new cabinet approves inquiry into 7 October 2023 attack]\nAttribution [100 Middle East]\n(image: File photo: Two young female family members embrace beside a memorial display ho…)\n[101 BP agrees $3.6bn deal to exit North Sea after 60 years] (image: A general view of the BP ETAP (Eastern Trough Area Project) oil platform in the …)\n[104 Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack] (image: People march for Liang Jie Cai in New York)\n[106 Ukrainian man jailed for Islamophobic attacks on east London mosques] (image: A custody image of Illia Bilyk. He is wearing a white T-shirt and a dark jacket …)\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 338,
+        "ms": 612,
+        "error": false,
+        "view": true,
+        "text": "Attribution [92 Asia]\nPosted 16 hours ago\n[101 BP agrees $3.6bn deal to exit North Sea after 60 years]\nAttribution [102 Business]\nPosted 12 hours ago\nComments [103 1651]\n(image: A general view of the BP ETAP (Eastern Trough Area Project) oil platform in the …)\n[104 Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack]\nAttribution [105 US & Canada]\n(image: People march for Liang Jie Cai in New York)\n[106 Ukrainian man jailed for Islamophobic attacks on east London mosques]\nAttribution [107 UK]\n(image: A custody image of Illia Bilyk. He is wearing a white T-shirt and a dark jacket …)\n## Most read\n1 [108 Billionaire Warren Buffett leaves millions for longtime employees]\n2 [109 Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end kill…]\n3 [110 Men guilty of killing girl stabbed by love rival]\n4 [111 'Burnham challenges Putin' and 'New war plan']\n5 [112 UK electric vehicle sales target to be cut by government]\n## BBC News app\nTop stories, breaking news, live reporting, and follow news topics that match your interests\n[113 Download now]\n[114 BBC News on iPlayer and Sounds]\nFor now or save for later\n(image: Deadly Drinks: Who Killed Greta & Arno?)\n(image: Panorama: High Street Heroes)\n(image: Political Thinking with Nick Robinson: Andy Burnham: My plan for 'taking back co…)\n[123 View more]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 346,
+        "ms": 619,
+        "error": false,
+        "view": true,
+        "text": "[115 Deadly Drinks: Who Killed Greta & Arno?]\nAttribution iPlayer\n[116 button Watchlist Add Deadly Drinks: Who Killed Greta & Arno? to your Watchlist in iPlay…] (image: Deadly Drinks: Who Killed Greta & Arno?)\n[117 Joanne Young On Why She 'Didn't Want To Hide']\nAttribution Sounds\n[118 button Subscribe Add Newscast to My Sounds]\n[119 Panorama: High Street Heroes]\nAttribution iPlayer\n[120 button Watchlist Add Panorama to your Watchlist in iPlayer] (image: Panorama: High Street Heroes)\n[121 Andy Burnham: My plan for 'taking back control']\nAttribution Sounds\n[122 button Subscribe Add Political Thinking with Nick Robinson to My Sounds] (image: Political Thinking with Nick Robinson: Andy Burnham: My plan for 'taking back co…)\n[124 Elsewhere on the BBC]\nAdd to your watchlist on iPlayer and subscribe on Sounds\n(image: The Traitors S5)\n[126 Actor Daisy May Cooper shares her Desert Island Discs]\nSounds\n[187 button Subscribe Add Desert Island Discs to My Sounds] (image: Desert Island Discs)\n[127 A Richard Curtis rom-com played out in the animal kingdom]\niPlayer\nAvailable for over a year\n[188 button Watchlist Add Love Naturally to your Watchlist in iPlayer] (image: Love Naturally)\n[128 The godfather of all panel shows visits the New Wimbledon Theatre]\nSounds\n[189 button Subscribe Add I'm Sorry I Haven't A Clue to My Sounds] (image: I'm Sorry I Haven't A Clue)\n[132 View more]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 353,
+        "ms": 618,
+        "error": false,
+        "view": true,
+        "text": "[125 First look: It's beginning to look a lot like Traitors]\n22 new contestants enter the castle on New Year's Day, let the mind games begin...\n[186 button Watchlist Add The Traitors to your Watchlist in iPlayer] (image: The Traitors S5)\n[187 button Subscribe Add Desert Island Discs to My Sounds]\n[188 button Watchlist Add Love Naturally to your Watchlist in iPlayer]\n[189 button Subscribe Add I'm Sorry I Haven't A Clue to My Sounds]\n[129 An injured police captain, a sunken village and a shocking find]\n[190 button Watchlist Add Dead Water to your Watchlist in iPlayer] (image: Dead Water)\n[130 Heart and Soul: The man who climbed Everest without legs]\n[191 button Subscribe Add Heart and Soul to My Sounds] (image: Heart and Soul)\n[131 What's the story behind Britain's love of pantomime?]\n[192 button Watchlist Add Here For The History to your Watchlist in iPlayer] (image: Here For The History)\n[133 Sport]\n(image: Brentford manager Keith Andrews)\n[137 De Zerbi's January dilemma as Tottenham striker problems laid bare]\nAttribution [138 Tottenham]\nComments [139 67]\n(image: Dominic Solanke misses a chance)\n[140 Hull punish Spurs' early errors to extend unbeaten run. Video, 00:09:38]\nAttribution [141 Premier League]\n(image: Oli McBurnie celebrates with Matt Crooks jumping on his back)\n[142 Fury does not need to fight anymore - Warren]\nAttribution [143 Boxing]\nComments [144 638]\n(image: Frank Warren and Tyson Fury interact at a news conference)\n[153 View more]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 282,
+        "ms": 623,
+        "error": false,
+        "view": true,
+        "text": "[134 A 'weird' and 'chaotic' Premier League - low quality or harder than ever?]\nTaking away Premier League leaders Arsenal, England's top-flight has rarely been more unpredictable. But why?\nAttribution [135 Premier League]\nComments [136 240]\n[145 Former winners Smith and Cross progress to second round]\nAttribution [146 Sport]\nComments [147 5]\n(image: Michael Smith on the left and Rob Cross on the right)\n[148 Lack of response to Tarling death unbearable, says father]\nAttribution [149 Cycling]\nPosted 4 hours ago\n(image: A black and white photograph of Finlay Tarling sitting on his bike)\n[150 Who has made Troy's Premier League team of the week?]\nAttribution [151 Premier League]\nComments [152 71]\n(image: Split picture of Troy Deeney and Nicolas Jackson)\n[154 Report an issue] [155 Send a story] [156 Why you can trust BBC News]\n[157 Instagram] (image: Instagram logo)\n[158 TikTok] (image: TikTok logo)\n[159 Facebook] (image: Facebook logo)\n[160 X] (image: X logo)\n## Best of BBC iPlayer\n(image: The Marvellous Miniature Workshop)\n(image: Office Christmas Party)\n(image: Animal Park at Christmas)\n(image: TVL Strictly Come Dancing)\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 196,
+        "ms": 624,
+        "error": false,
+        "view": true,
+        "text": "[161 Bringing cherished places back to life in breathtaking miniature]\n[162 A festive comedy featuring Jason Bateman, Olivia Munn and Jennifer Aniston]\n[163 Go on a magical Christmas visit to Longleat Safari Park]\n[164 Don't miss the live Strictly Come Dancing final!]\nAttribution TV LICENSING\n[165 Home]\n[166 News]\n[167 Sport]\n[168 Weather]\n[169 iPlayer]\n[170 Sounds]\n[171 Bitesize]\n[172 CBBC]\n[173 CBeebies]\n[174 Food]\n[175 Terms of Use]\n[176 About the BBC]\n[177 Privacy Policy]\n[178 Cookies]\n[179 Accessibility Help]\n[180 Parental Guidance]\n[181 Contact the BBC]\n[182 Make a complaint]\n[183 Careers]\n[184 BBC emails for you]\nCopyright © 2026 BBC. The BBC is not responsible for the content of external sites. [185 Read about our approach to external linking.]"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 566,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 24,
+        "ms": 623,
+        "error": false,
+        "view": true,
+        "text": "(image: Instagram logo)\n(image: TikTok logo)\n(image: Facebook logo)\n(image: X logo)\n↑ more above"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 609,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 26,
+        "ms": 618,
+        "error": false,
+        "view": true,
+        "text": "(image: Desert Island Discs)\n(image: Love Naturally)\n(image: I'm Sorry I Haven't A Clue)\n↑ more above"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 629,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 44,
+        "ms": 619,
+        "error": false,
+        "view": true,
+        "text": "[91 Scores killed as earthquake strikes mountainous Chinese region. Video, 00:00:39] [93] [94 button Play Scores killed as earthquake strikes mountainous Chinese region] 00:39\n↑ more above"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 633,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 122,
+        "ms": 594,
+        "error": false,
+        "view": true,
+        "text": "[73 'I got a £25 dessert for £2.87' - how to save on Christmas dinner with yellow st…] (image: Composite image showing from left to right: Martin, Amy and Jo)\n[75 Will the Nvidia scandal help rival chip makers?] (image: Wearing a blue suit and blue tie, Nvidia CEO Jensen Huang is sworn in ahead of h…)\n[77 'I felt cursed': How vocal struggles shaped SOAK's most personal record] (image: A person with short brown hair, a nose ring and earrings sits against a rough co…)\n↑ more above"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 616,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 6,
+        "ms": 598,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view."
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 569,
+        "error": false,
+        "view": true,
+        "text": "Nothing more above."
+      },
+      {
+        "step": 4,
+        "tool": "click",
+        "tokens": 355,
+        "ms": 1217,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.bbc.co.uk/news/articles/cqrkgv6787k1o\ntitle: Joanne Young and Gisèle Pelicot embrace as they meet for first time - BBC News\n[1 BBC Homepage]\n[2 Skip to content]\n[3 Accessibility Help]\n[4 Sign in]\n[5 Home]\n[6 News]\n[7 Sport]\n[8 Weather]\n[9 iPlayer]\n[10 Sounds]\n[11 Bitesize]\n[12 button More menu] [13 Search BBC]\n[14 BBC News]\n[15 Home]\n[16 UK]\n[17 World]\n[18 Business]\n[19 Culture]\n[20 Politics]\n[21 Health]\n[22 Tech]\n[23 InDepth]\n[24 BBC Verify]\n[25 Climate]\n[26 button More]\n[27 UK]\n[28 England]\n[29 N. Ireland]\n[30 Scotland]\n[31 Alba]\n[32 Wales]\n[33 Cymru]\n[34 Isle of Man]\n[35 Guernsey]\n[36 Jersey]\n[37 Local News]\n# 'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet for the first time\n[38] [39 button Play Watch: Gisèle and Joanne embrace as they meet for the first time]\n## Top stories\n[45 'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet f…]\nPublished 7 hours ago\n[46 A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emo…]\nPublished 7 hours ago\n[47 Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end kill…]\nPublished 29 minutes ago\n## More to explore\n↓ more below"
+      },
+      {
+        "step": 6,
+        "tool": "navigate",
+        "tokens": 570,
+        "ms": 1201,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.bbc.co.uk/news\ntitle: Home - BBC News\n[1 BBC Homepage]\n[2 Skip to content]\n[3 Accessibility Help]\n[4 Sign in]\n[5 Home]\n[6 News]\n[7 Sport]\n[8 Weather]\n[9 iPlayer]\n[10 Sounds]\n[11 Bitesize]\n[12 button More menu] [13 Search BBC]\n[14 BBC News]\n[15 Home]\n[16 UK]\n[17 World]\n[18 Business]\n[19 Culture]\n[20 Politics]\n[21 Health]\n[22 Tech]\n[23 InDepth]\n[24 BBC Verify]\n[25 Climate]\n[26 button More]\n[27 England]\n[28 N. Ireland]\n[29 Scotland]\n[30 Alba]\n[31 Wales]\n[32 Cymru]\n[33 Local News]\n[34 My News]\n# BBC News\n[35 'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet f…]\nThe two women, brought together in Paris by BBC Newsnight, discuss why they spoke out after being drugged and abused by their husbands without their knowledge.\nAttribution [36 UK]\nPosted 7 hours ago\n(image: Joanne Young and Gisele Pelicot stand side by side as they both smile at the cam…)\n[37 A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emo…]\nAttribution [38 UK]\nPosted 7 hours ago\n(image: Gisele Pelicot and Joanne Young hugging)\n[39 Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end kill…]\nAttribution [40 US & Canada]\nPosted 29 minutes ago\n(image: Russian President Vladimir Putin addresses the G20 summit on 14 December 2026)\n[41 Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40]\nAttribution [42 US & Canada]\nPosted 3 hours ago\n(image: Split screen. Left, Tom Bateman. Right, gold statue of Donald Trump.)\n[43 Social care failings in England enough to make blood boil, says government revie…]\nAttribution [44 Health]\nPosted 45 minutes ago\n(image: An elderly woman grips the arms of her chair. Her face is out of focus and she i…)\n[45 Some UK defence capabilities will soon be at lowest point, military chief warns]\nAttribution [46 UK]\nPosted 5 hours ago\nComments [47 1737]\n(image: Chief of the Defence Staff at the Ministry of Defence Air Chief Marshal Sir Rich…)\n[48 Two men guilty of killing teenage girl in row over boy]\nAttribution [49 West Yorkshire]\nPosted 7 hours ago\n(image: Chloe Watson Dransfield)\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "find",
+        "tokens": 115,
+        "ms": 118,
+        "error": false,
+        "view": true,
+        "text": "[41 Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40]\nAttribution [42 US & Canada]\n…\n(below) 1 [86 Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40] (image: Split screen. Left, Tom Bateman. Right, gold statue of Donald Trump.)\n2 [87 A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emo…] (image: Gisele Pelicot and Joanne Young hugging)"
+      },
+      {
+        "step": 7,
+        "tool": "observe",
+        "tokens": 570,
+        "ms": 128,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.bbc.co.uk/news\ntitle: Home - BBC News\n[1 BBC Homepage]\n[2 Skip to content]\n[3 Accessibility Help]\n[4 Sign in]\n[5 Home]\n[6 News]\n[7 Sport]\n[8 Weather]\n[9 iPlayer]\n[10 Sounds]\n[11 Bitesize]\n[12 button More menu] [13 Search BBC]\n[14 BBC News]\n[15 Home]\n[16 UK]\n[17 World]\n[18 Business]\n[19 Culture]\n[20 Politics]\n[21 Health]\n[22 Tech]\n[23 InDepth]\n[24 BBC Verify]\n[25 Climate]\n[26 button More]\n[27 England]\n[28 N. Ireland]\n[29 Scotland]\n[30 Alba]\n[31 Wales]\n[32 Cymru]\n[33 Local News]\n[34 My News]\n# BBC News\n[35 'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet f…]\nThe two women, brought together in Paris by BBC Newsnight, discuss why they spoke out after being drugged and abused by their husbands without their knowledge.\nAttribution [36 UK]\nPosted 7 hours ago\n(image: Joanne Young and Gisele Pelicot stand side by side as they both smile at the cam…)\n[37 A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emo…]\nAttribution [38 UK]\nPosted 7 hours ago\n(image: Gisele Pelicot and Joanne Young hugging)\n[39 Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end kill…]\nAttribution [40 US & Canada]\nPosted 29 minutes ago\n(image: Russian President Vladimir Putin addresses the G20 summit on 14 December 2026)\n[41 Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40]\nAttribution [42 US & Canada]\nPosted 3 hours ago\n(image: Split screen. Left, Tom Bateman. Right, gold statue of Donald Trump.)\n[43 Social care failings in England enough to make blood boil, says government revie…]\nAttribution [44 Health]\nPosted 45 minutes ago\n(image: An elderly woman grips the arms of her chair. Her face is out of focus and she i…)\n[45 Some UK defence capabilities will soon be at lowest point, military chief warns]\nAttribution [46 UK]\nPosted 5 hours ago\nComments [47 1737]\n(image: Chief of the Defence Staff at the Ministry of Defence Air Chief Marshal Sir Rich…)\n[48 Two men guilty of killing teenage girl in row over boy]\nAttribution [49 West Yorkshire]\nPosted 7 hours ago\n(image: Chloe Watson Dransfield)\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 346,
+        "ms": 607,
+        "error": false,
+        "view": true,
+        "text": "[50 Investment firm AJ Bell latest to be hit by suspected cyber-attack]\nAttribution [51 Business]\n[52 UK electric vehicle sales target to be cut by government]\nAttribution [53 Politics]\n[54 Equality body says it will not take action against Greens over 'Zionism is racis…]\nPosted 39 minutes ago\n[55 Billionaire Warren Buffett leaves millions for longtime employees]\nAttribution [56 US & Canada]\nPosted 1 hour ago\n[57 Russia confirms Christmas and New Year ceasefires in Ukraine]\nAttribution [58 Europe]\nPosted 9 hours ago\nComments [59 1176]\n[60 button Change my nation] You are now seeing top stories for the UK\n## The video playlist\nWatch our pick of standout clips from across the BBC\n[61 button Previous (disabled)] [62 button Next, 2 to 7 of 18]\n[63 button What happened at G20? 00:00:59, play video Vladimir Putin]\n[64 button Satellite images reveal scale of Serbia blast damage. 00:01:29, play video The r…]\n[65 button How the rise in hybrid warfare is hitting the UK. 00:01:14, play video An electr…]\n[66 button Joanne Young: 'I saw no red flags - this could happen to anybody' 00:01:42, play…]\n[67 button Woman wins a shop rent-free for a year. 00:01:28, play video A brunette woman we…]\n[68 button Ed Miliband's awkward catch on US G20 trip. 00:00:25, play video Ed Miliband cat…]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 301,
+        "ms": 617,
+        "error": false,
+        "view": true,
+        "text": "Sign In Banner\n## Want local stories right here?\nGet the news from where you live on your homepage\n[69 Sign in] or [70 Register]\n## More to explore\n[71 'Getting Cher is better than Elvis,' organisers say, as Glastonbury grows and st…]\nOrganiser Emily Eavis teases line-up additions and improvements to the site after a fallow year.\n(image: Emily Eavis officially opens the gates to the public during day one of Glastonbu…)\n[73 'I got a £25 dessert for £2.87' - how to save on Christmas dinner with yellow st…]\nAttribution [74 Business]\nPosted 31 minutes ago\n(image: Composite image showing from left to right: Martin, Amy and Jo)\n[75 Will the Nvidia scandal help rival chip makers?]\nAttribution [76 Technology]\n(image: Wearing a blue suit and blue tie, Nvidia CEO Jensen Huang is sworn in ahead of h…)\n[77 'I felt cursed': How vocal struggles shaped SOAK's most personal record]\nAttribution [78 Northern Ireland]\nPosted 22 minutes ago\n(image: A person with short brown hair, a nose ring and earrings sits against a rough co…)\n(image: Newspaper headlines: 'Burnham challenges Putin' and 'New war plan')\n(image: Aapple Wong and Shing Xuen smile while on a boat cruise on a river)\n(image: Artist's impression of ESA's Earth Return Orbiter)\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 359,
+        "ms": 592,
+        "error": false,
+        "view": true,
+        "text": "Attribution [72 Culture]\nPosted 42 minutes ago\n[79 The Papers: 'Burnham challenges Putin' and 'New war plan']\nPosted 2 hours ago\n[80 A schoolboy killed a girl, then was declared insane. Her mum is suing for answer…]\nAttribution [81 Asia]\nPosted 2 hours ago\n[82 What a £100m rocket part gathering dust in Stevenage reveals about Europe's spac…]\nAttribution [83 BBC InDepth]\nPosted 1 day ago\nComments [84 224]\n## Tech Decoded newsletter\nFollow the world’s top tech stories and trends.\n[85 Sign up now]\n## Most watched\n1 [86 Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40] (image: Split screen. Left, Tom Bateman. Right, gold statue of Donald Trump.)\n2 [87 A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emo…] (image: Gisele Pelicot and Joanne Young hugging)\n3 [88 Watch: Eamonn Holmes funeral takes place in Belfast. Video, 00:01:21] (image: Composite image shows on the left Ruth Langsford mourning, partner of Holmes, an…)\n4 [89 Trade wars, real wars and the economics of the G20. Video, 00:03:33] (image: A split screen. Left, a sign that reads 'Welcome to Doral, G20 Miami 2026' with …)\n5 [90 Watch Joanne Young in BBC interview: 'I could have died' Video, 00:04:12] (image: Joanne Young in a red top during a BBC Newsnight interview)\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 558,
+        "ms": 592,
+        "error": false,
+        "view": true,
+        "text": "[86 Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40] (image: Split screen. Left, Tom Bateman. Right, gold statue of Donald Trump.)\n[87 A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emo…] (image: Gisele Pelicot and Joanne Young hugging)\n[88 Watch: Eamonn Holmes funeral takes place in Belfast. Video, 00:01:21] (image: Composite image shows on the left Ruth Langsford mourning, partner of Holmes, an…)\n[89 Trade wars, real wars and the economics of the G20. Video, 00:03:33] (image: A split screen. Left, a sign that reads 'Welcome to Doral, G20 Miami 2026' with …)\n[90 Watch Joanne Young in BBC interview: 'I could have died' Video, 00:04:12] (image: Joanne Young in a red top during a BBC Newsnight interview)\n## Also in news\n[91 Scores killed as earthquake strikes mountainous Chinese region. Video, 00:00:39]\nRescue teams have been working in snowy conditions after a magnitude 5.8 earthquake struck Gansu province in China's north-west.\n[93] [94 button Play Scores killed as earthquake strikes mountainous Chinese region] 00:39\n[95 Watch: Eamonn Holmes remembered as 'titan of broadcasting' at his funeral. Video…]\nAttribution [96 Culture]\nPosted 6 hours ago\n(image: Composite image shows on the left Ruth Langsford mourning, partner of Holmes, an…)\n[97 'No squeamishness' in grooming gangs inquiry, says chairwoman]\nAttribution [98 UK]\nPosted 8 hours ago\n(image: Anne Longfield, who has a dark blonde bob and wears a black blazer with a green …)\n[99 Israel's new cabinet approves inquiry into 7 October 2023 attack]\nAttribution [100 Middle East]\n(image: File photo: Two young female family members embrace beside a memorial display ho…)\n[101 BP agrees $3.6bn deal to exit North Sea after 60 years] (image: A general view of the BP ETAP (Eastern Trough Area Project) oil platform in the …)\n[104 Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack] (image: People march for Liang Jie Cai in New York)\n[106 Ukrainian man jailed for Islamophobic attacks on east London mosques] (image: A custody image of Illia Bilyk. He is wearing a white T-shirt and a dark jacket …)\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 338,
+        "ms": 603,
+        "error": false,
+        "view": true,
+        "text": "Attribution [92 Asia]\nPosted 16 hours ago\n[101 BP agrees $3.6bn deal to exit North Sea after 60 years]\nAttribution [102 Business]\nPosted 12 hours ago\nComments [103 1651]\n(image: A general view of the BP ETAP (Eastern Trough Area Project) oil platform in the …)\n[104 Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack]\nAttribution [105 US & Canada]\n(image: People march for Liang Jie Cai in New York)\n[106 Ukrainian man jailed for Islamophobic attacks on east London mosques]\nAttribution [107 UK]\n(image: A custody image of Illia Bilyk. He is wearing a white T-shirt and a dark jacket …)\n## Most read\n1 [108 Billionaire Warren Buffett leaves millions for longtime employees]\n2 [109 Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end kill…]\n3 [110 Men guilty of killing girl stabbed by love rival]\n4 [111 'Burnham challenges Putin' and 'New war plan']\n5 [112 UK electric vehicle sales target to be cut by government]\n## BBC News app\nTop stories, breaking news, live reporting, and follow news topics that match your interests\n[113 Download now]\n[114 BBC News on iPlayer and Sounds]\nFor now or save for later\n(image: Deadly Drinks: Who Killed Greta & Arno?)\n(image: Panorama: High Street Heroes)\n(image: Political Thinking with Nick Robinson: Andy Burnham: My plan for 'taking back co…)\n[123 View more]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 346,
+        "ms": 617,
+        "error": false,
+        "view": true,
+        "text": "[115 Deadly Drinks: Who Killed Greta & Arno?]\nAttribution iPlayer\n[116 button Watchlist Add Deadly Drinks: Who Killed Greta & Arno? to your Watchlist in iPlay…] (image: Deadly Drinks: Who Killed Greta & Arno?)\n[117 Joanne Young On Why She 'Didn't Want To Hide']\nAttribution Sounds\n[118 button Subscribe Add Newscast to My Sounds]\n[119 Panorama: High Street Heroes]\nAttribution iPlayer\n[120 button Watchlist Add Panorama to your Watchlist in iPlayer] (image: Panorama: High Street Heroes)\n[121 Andy Burnham: My plan for 'taking back control']\nAttribution Sounds\n[122 button Subscribe Add Political Thinking with Nick Robinson to My Sounds] (image: Political Thinking with Nick Robinson: Andy Burnham: My plan for 'taking back co…)\n[124 Elsewhere on the BBC]\nAdd to your watchlist on iPlayer and subscribe on Sounds\n(image: The Traitors S5)\n[126 Actor Daisy May Cooper shares her Desert Island Discs]\nSounds\n[187 button Subscribe Add Desert Island Discs to My Sounds] (image: Desert Island Discs)\n[127 A Richard Curtis rom-com played out in the animal kingdom]\niPlayer\nAvailable for over a year\n[188 button Watchlist Add Love Naturally to your Watchlist in iPlayer] (image: Love Naturally)\n[128 The godfather of all panel shows visits the New Wimbledon Theatre]\nSounds\n[189 button Subscribe Add I'm Sorry I Haven't A Clue to My Sounds] (image: I'm Sorry I Haven't A Clue)\n[132 View more]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 353,
+        "ms": 615,
+        "error": false,
+        "view": true,
+        "text": "[125 First look: It's beginning to look a lot like Traitors]\n22 new contestants enter the castle on New Year's Day, let the mind games begin...\n[186 button Watchlist Add The Traitors to your Watchlist in iPlayer] (image: The Traitors S5)\n[187 button Subscribe Add Desert Island Discs to My Sounds]\n[188 button Watchlist Add Love Naturally to your Watchlist in iPlayer]\n[189 button Subscribe Add I'm Sorry I Haven't A Clue to My Sounds]\n[129 An injured police captain, a sunken village and a shocking find]\n[190 button Watchlist Add Dead Water to your Watchlist in iPlayer] (image: Dead Water)\n[130 Heart and Soul: The man who climbed Everest without legs]\n[191 button Subscribe Add Heart and Soul to My Sounds] (image: Heart and Soul)\n[131 What's the story behind Britain's love of pantomime?]\n[192 button Watchlist Add Here For The History to your Watchlist in iPlayer] (image: Here For The History)\n[133 Sport]\n(image: Brentford manager Keith Andrews)\n[137 De Zerbi's January dilemma as Tottenham striker problems laid bare]\nAttribution [138 Tottenham]\nComments [139 67]\n(image: Dominic Solanke misses a chance)\n[140 Hull punish Spurs' early errors to extend unbeaten run. Video, 00:09:38]\nAttribution [141 Premier League]\n(image: Oli McBurnie celebrates with Matt Crooks jumping on his back)\n[142 Fury does not need to fight anymore - Warren]\nAttribution [143 Boxing]\nComments [144 638]\n(image: Frank Warren and Tyson Fury interact at a news conference)\n[153 View more]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 282,
+        "ms": 618,
+        "error": false,
+        "view": true,
+        "text": "[134 A 'weird' and 'chaotic' Premier League - low quality or harder than ever?]\nTaking away Premier League leaders Arsenal, England's top-flight has rarely been more unpredictable. But why?\nAttribution [135 Premier League]\nComments [136 240]\n[145 Former winners Smith and Cross progress to second round]\nAttribution [146 Sport]\nComments [147 5]\n(image: Michael Smith on the left and Rob Cross on the right)\n[148 Lack of response to Tarling death unbearable, says father]\nAttribution [149 Cycling]\nPosted 4 hours ago\n(image: A black and white photograph of Finlay Tarling sitting on his bike)\n[150 Who has made Troy's Premier League team of the week?]\nAttribution [151 Premier League]\nComments [152 71]\n(image: Split picture of Troy Deeney and Nicolas Jackson)\n[154 Report an issue] [155 Send a story] [156 Why you can trust BBC News]\n[157 Instagram] (image: Instagram logo)\n[158 TikTok] (image: TikTok logo)\n[159 Facebook] (image: Facebook logo)\n[160 X] (image: X logo)\n## Best of BBC iPlayer\n(image: The Marvellous Miniature Workshop)\n(image: Office Christmas Party)\n(image: Animal Park at Christmas)\n(image: TVL Strictly Come Dancing)\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 196,
+        "ms": 611,
+        "error": false,
+        "view": true,
+        "text": "[161 Bringing cherished places back to life in breathtaking miniature]\n[162 A festive comedy featuring Jason Bateman, Olivia Munn and Jennifer Aniston]\n[163 Go on a magical Christmas visit to Longleat Safari Park]\n[164 Don't miss the live Strictly Come Dancing final!]\nAttribution TV LICENSING\n[165 Home]\n[166 News]\n[167 Sport]\n[168 Weather]\n[169 iPlayer]\n[170 Sounds]\n[171 Bitesize]\n[172 CBBC]\n[173 CBeebies]\n[174 Food]\n[175 Terms of Use]\n[176 About the BBC]\n[177 Privacy Policy]\n[178 Cookies]\n[179 Accessibility Help]\n[180 Parental Guidance]\n[181 Contact the BBC]\n[182 Make a complaint]\n[183 Careers]\n[184 BBC emails for you]\nCopyright © 2026 BBC. The BBC is not responsible for the content of external sites. [185 Read about our approach to external linking.]"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 565,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 24,
+        "ms": 614,
+        "error": false,
+        "view": true,
+        "text": "(image: Instagram logo)\n(image: TikTok logo)\n(image: Facebook logo)\n(image: X logo)\n↑ more above"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 616,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 26,
+        "ms": 623,
+        "error": false,
+        "view": true,
+        "text": "(image: Desert Island Discs)\n(image: Love Naturally)\n(image: I'm Sorry I Haven't A Clue)\n↑ more above"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 623,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 44,
+        "ms": 612,
+        "error": false,
+        "view": true,
+        "text": "[91 Scores killed as earthquake strikes mountainous Chinese region. Video, 00:00:39] [93] [94 button Play Scores killed as earthquake strikes mountainous Chinese region] 00:39\n↑ more above"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 623,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 122,
+        "ms": 629,
+        "error": false,
+        "view": true,
+        "text": "[73 'I got a £25 dessert for £2.87' - how to save on Christmas dinner with yellow st…] (image: Composite image showing from left to right: Martin, Amy and Jo)\n[75 Will the Nvidia scandal help rival chip makers?] (image: Wearing a blue suit and blue tie, Nvidia CEO Jensen Huang is sworn in ahead of h…)\n[77 'I felt cursed': How vocal struggles shaped SOAK's most personal record] (image: A person with short brown hair, a nose ring and earrings sits against a rough co…)\n↑ more above"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 606,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 6,
+        "ms": 622,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view."
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 599,
+        "error": false,
+        "view": true,
+        "text": "Nothing more above."
+      },
+      {
+        "step": 7,
+        "tool": "click",
+        "tokens": 448,
+        "ms": 1003,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.bbc.co.uk/news/videos/c9143dddyrlno\ntitle: Watch: Diplomacy and Trump branding collide at G20 summit - BBC News\n[1 BBC Homepage]\n[2 Skip to content]\n[3 Accessibility Help]\n[4 Sign in]\n[5 Home]\n[6 News]\n[7 Sport]\n[8 Weather]\n[9 iPlayer]\n[10 Sounds]\n[11 Bitesize]\n[12 button More menu] [13 Search BBC]\n[14 BBC News]\n[15 Home]\n[16 UK]\n[17 World]\n[18 Business]\n[19 Culture]\n[20 Politics]\n[21 Health]\n[22 Tech]\n[23 InDepth]\n[24 BBC Verify]\n[25 Climate]\n[26 button More]\n[27 World]\n[28 Africa]\n[29 Asia]\n[30 Australia]\n[31 Europe]\n[32 Latin America]\n[33 Middle East]\n[34 US & Canada]\n# Diplomacy and Trump branding collide at G20 summit\n[35 button Play Diplomacy and Trump branding collide at G20 summit] 01:40\nThe annual G20 Summit is taking place at President Donald Trump's South Florida golf resort, Trump National Doral Miami. Throughout the golf resort, Trump's name and image are on full display, such as…\n## Explore more\n[46 Up Next. Trade wars, real wars and the economics of the G20. Video, 00:03:33]\nSubsection [47 US & Canada]\nPublished 9 hours ago\n(image: A split screen. Left, a sign that reads 'Welcome to Doral, G20 Miami 2026' with …)\n[48 Why even AI's creators don't fully understand it. Video, 00:01:27]\nSubsection [49 US & Canada]\nPublished 8 hours ago\n(image: Split image of two men, both in suits and wearing glasses.)\n[50 What does Israel's new leader mean for the US and Trump? Video, 00:01:09]\nSubsection [51 US & Canada]\nPublished 3 days ago\n(image: A three-way split image with Benjamin Netanyahu on the left, Donald Trump in the…)\n↓ more below"
+      },
+      {
+        "step": 9,
+        "tool": "click",
+        "tokens": 462,
+        "ms": 1200,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.bbc.co.uk/sport\ntitle: BBC Sport - Scores, Fixtures, News - Live Sport\n[1 BBC Homepage]\n[2 Skip to content]\n[3 Accessibility Help]\n[4 Sign in]\n[5 Home]\n[6 News]\n[7 Sport]\n[8 Weather]\n[9 iPlayer]\n[10 Sounds]\n[11 Bitesize]\n[12 button More menu] [13 Search BBC]\n[14 BBC Sport]\n[15 Home]\n[16 Football]\n[17 Cricket]\n[18 Formula 1]\n[19 Rugby U]\n[20 Rugby L]\n[21 Tennis]\n[22 Golf]\n[23 Boxing]\n[24 Athletics]\n[25 My Sport]\n[26 button More]\n[27 Home]\n[28 Football Scores & Fixtures]\n[29 World Darts]\n[30 MOTD Predictor]\n[31 Quizzes]\n[32 Get BBC Sport App]\nSign In Banner\n## Discover your BBC\nSign in or create an account to watch, listen and join in\n[33 Sign in] or [34 Register]\n[35 button Close sign in banner]\n# BBC Sport\n[36 A 'weird' and 'chaotic' Premier League - low quality or harder than ever?]\nTaking away Premier League leaders Arsenal, England's top-flight has rarely been more unpredictable. But why?\n(image: Brentford manager Keith Andrews)\n[39 De Zerbi's January dilemma as Tottenham striker problems laid bare]\nAttribution [40 Tottenham]\nPosted 1 hour ago\nComments [41 67]\n(image: Dominic Solanke misses a chance)\n[42 Hull punish Spurs' early errors to extend unbeaten run. Video, 00:09:38]\nAttribution [43 Premier League]\nPosted 2 hours ago\n(image: Oli McBurnie celebrates with Matt Crooks jumping on his back)\n[44 Fury does not need to fight anymore - Warren]\nAttribution [45 Boxing]\nPosted 6 hours ago\nComments [46 638]\n(image: Frank Warren and Tyson Fury interact at a news conference)\n(image: Michael Smith on the left and Rob Cross on the right)\n(image: A black and white photograph of Finlay Tarling sitting on his bike)\n(image: Split picture of Troy Deeney and Nicolas Jackson)\n↓ more below"
+      }
+    ]
+  }
+}

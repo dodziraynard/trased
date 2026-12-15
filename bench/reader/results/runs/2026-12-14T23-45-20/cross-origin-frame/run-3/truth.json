@@ -1,0 +1,131 @@
+{
+  "url": "http://127.0.0.1:46601/checkout.html",
+  "order": [
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools",
+    "trased",
+    "trased-before"
+  ],
+  "before": {
+    "facts": [
+      "Order total: £42.50",
+      "Payments are handled by Example Pay.",
+      "Card number",
+      "Name on card"
+    ],
+    "controls": [
+      {
+        "name": "Card number"
+      },
+      {
+        "name": "Name on card"
+      },
+      {
+        "name": "Pay £42.50"
+      },
+      {
+        "name": "Back to basket"
+      }
+    ],
+    "values": {},
+    "url": "http://127.0.0.1:46601/checkout.html",
+    "title": "Checkout"
+  },
+  "after": {
+    "facts": [
+      "Order total: £42.50",
+      "Payments are handled by Example Pay.",
+      "Card number",
+      "Name on card"
+    ],
+    "controls": [
+      {
+        "name": "Card number"
+      },
+      {
+        "name": "Name on card"
+      },
+      {
+        "name": "Pay £42.50"
+      },
+      {
+        "name": "Back to basket"
+      }
+    ],
+    "values": {},
+    "url": "http://127.0.0.1:46601/checkout.html",
+    "title": "Checkout"
+  },
+  "agreed": {
+    "facts": [
+      "Order total: £42.50",
+      "Payments are handled by Example Pay.",
+      "Card number",
+      "Name on card"
+    ],
+    "controls": [
+      {
+        "name": "Card number"
+      },
+      {
+        "name": "Name on card"
+      },
+      {
+        "name": "Pay £42.50"
+      },
+      {
+        "name": "Back to basket"
+      }
+    ],
+    "values": {},
+    "stable": true
+  },
+  "steps": [
+    {
+      "read": "Order total: £42.50"
+    },
+    {
+      "read": "Payments are handled by Example Pay."
+    },
+    {
+      "type": {
+        "role": "textbox",
+        "name": "/card number/i"
+      },
+      "text": "4242 4242 4242 4242"
+    },
+    {
+      "type": {
+        "role": "textbox",
+        "name": "/name on card/i"
+      },
+      "text": "Ada Lovelace"
+    },
+    {
+      "state": {
+        "role": "textbox",
+        "name": "/name on card/i"
+      },
+      "has": "/Ada Lovelace/"
+    },
+    {
+      "click": {
+        "name": "/^Pay £42\\.50$/"
+      }
+    },
+    {
+      "read": "Payment accepted for Ada Lovelace"
+    },
+    {
+      "click": {
+        "name": "Back to basket"
+      }
+    },
+    {
+      "read": "Your basket"
+    }
+  ]
+}

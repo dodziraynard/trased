@@ -1,0 +1,153 @@
+{
+  "coverage": {
+    "firstLook": 162,
+    "served": [
+      {
+        "url": "http://127.0.0.1:46601/parcel.html",
+        "title": "Your delivery"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Order #4471",
+        "found": false
+      },
+      {
+        "fact": "Arriving Tuesday 16 December",
+        "found": false
+      },
+      {
+        "fact": "Delivered by Example Post",
+        "found": false
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Track parcel"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Change address"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Leave with a neighbour"
+        },
+        "found": false
+      }
+    ],
+    "tokens": 162,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 60,
+        "ms": 64,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.goto('http://127.0.0.1:46601/parcel.html');\n```\n### Page\n- Page URL: http://127.0.0.1:46601/parcel.html\n- Page Title: Your delivery"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 102,
+        "ms": 25,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: http://127.0.0.1:46601/parcel.html\n- Page Title: Your delivery\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n```yaml\n- heading \"Your delivery\" [level=1] [ref=e2]\n```\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T01-10-33-578Z.log#L1"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 89
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 15
+      },
+      {
+        "step": "click",
+        "ok": false,
+        "note": "not found",
+        "tokens": 143
+      }
+    ],
+    "success": false,
+    "finalUrls": [
+      "http://127.0.0.1:46601/parcel.html"
+    ],
+    "tokens": 307,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 60,
+        "ms": 63,
+        "error": false,
+        "view": false,
+        "text": "### Ran Playwright code\n```js\nawait page.goto('http://127.0.0.1:46601/parcel.html');\n```\n### Page\n- Page URL: http://127.0.0.1:46601/parcel.html\n- Page Title: Your delivery"
+      },
+      {
+        "step": 1,
+        "tool": "find",
+        "tokens": 89,
+        "ms": 25,
+        "error": false,
+        "view": true,
+        "text": "### Result\nNo matches found for \"Order #4471\".\n### Page\n- Page URL: http://127.0.0.1:46601/parcel.html\n- Page Title: Your delivery\n- Console: 1 errors, 0 warnings\n### Events\n- New console entries: .playwright-mcp/console-2026-12-15T01-10-34-386Z.log#L1"
+      },
+      {
+        "step": 2,
+        "tool": "find",
+        "tokens": 15,
+        "ms": 5,
+        "error": false,
+        "view": true,
+        "text": "### Result\nNo matches found for \"Arriving Tuesday 16 December\"."
+      },
+      {
+        "step": 3,
+        "tool": "find",
+        "tokens": 11,
+        "ms": 3,
+        "error": false,
+        "view": true,
+        "text": "### Result\nNo matches found for \"Track parcel\"."
+      },
+      {
+        "step": 3,
+        "tool": "observe",
+        "tokens": 66,
+        "ms": 5,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: http://127.0.0.1:46601/parcel.html\n- Page Title: Your delivery\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n```yaml\n- heading \"Your delivery\" [level=1] [ref=e2]\n```"
+      },
+      {
+        "step": 3,
+        "tool": "observe",
+        "tokens": 66,
+        "ms": 3,
+        "error": false,
+        "view": true,
+        "text": "### Page\n- Page URL: http://127.0.0.1:46601/parcel.html\n- Page Title: Your delivery\n- Console: 1 errors, 0 warnings\n### Snapshot r1\n```yaml\n- heading \"Your delivery\" [level=1] [ref=e2]\n```"
+      }
+    ]
+  }
+}

@@ -1,0 +1,443 @@
+{
+  "url": "https://www.theguardian.com/uk",
+  "order": [
+    "trased-before",
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools",
+    "trased"
+  ],
+  "before": {
+    "facts": [
+      "News",
+      "Music The 50 best albums of 2026: No 5 – Charli xcx: Music, Fashion, Film",
+      "A horrible new flu season is here – so why are vaccination rates so low?",
+      "EnglandCarse lands double recall to end exile after disciplinary issues",
+      "More top stories",
+      "India Explosion traps at least 50 miners in coalmine",
+      "Games GTA VI sweeps the board at Game Awards 2026 with eight wins",
+      "Felicity Cloake's masterclass How to make a quick Christmas trifle – recipe",
+      "More lifestyle",
+      "In pictures",
+      "Social care in England ‘fundamentally flawed’, Louise Casey’s",
+      "Indigenous leader who became a global symbol of",
+      "Warren Buffett’s will sets aside millions for his",
+      "The 50 best films of 2026 in the",
+      "How to understand Kemi Badenoch? As an improv",
+      "Health inequality must be tackled – it is",
+      "Netflix’s paywall World Cups in the US push",
+      "Lawyer Pannick confident of winning appeal as hearing",
+      "Morocco appoints first ambassador to Israel to deepen",
+      "Manchester residents to be at heart of city’s",
+      "BP announces $3.6bn deal to exit North Sea",
+      "Jamie Oliver’s easy and delicious Christmas treats",
+      "The books of my life",
+      "Matthew Bourne’s sumptuous Cinderella has Blitz spirit, Hollywood",
+      "From sofa slobbing to sleeping in style: 15",
+      "How to make a quick Christmas trifle –",
+      "Is it true that …",
+      "Towel waving, trancey drum beats and naked bodies:",
+      "Saying the quiet bit out loud: AfD’s blood-and-soil",
+      "Sign up to our free weekly buying advice"
+    ],
+    "controls": [
+      {
+        "name": "Social care in England ‘fundamentally flawed’,"
+      },
+      {
+        "name": "AIBurnham begins push for G20 deal"
+      },
+      {
+        "name": "Piers Morgan: Milwaukee gunman who cited"
+      },
+      {
+        "name": "Warren Buffett’s will sets aside millions"
+      },
+      {
+        "name": "The 50 best TV shows of"
+      },
+      {
+        "name": "The union jack beanie: why is"
+      },
+      {
+        "name": "The question for Burnham after BP’s"
+      },
+      {
+        "name": "Europe’s youthful far-right voters: mainstream political"
+      },
+      {
+        "name": "Ben Jennings on Andy Burnham at"
+      },
+      {
+        "name": "ExclusiveFifa abandons plans to introduce Balogun"
+      },
+      {
+        "name": "Manchester United’s defensive disasterclass leaves Pochettino"
+      },
+      {
+        "name": "Ferrari team principal Vasseur resigns after"
+      },
+      {
+        "name": "Microsoft outages cancel flights in India"
+      },
+      {
+        "name": "How conflict is changing bird migration"
+      },
+      {
+        "name": "World news"
+      },
+      {
+        "name": "BP announces $3.6bn deal to exit"
+      },
+      {
+        "name": "From ice cathedrals to alien-like flora:"
+      },
+      {
+        "name": "All I want for Christmas is"
+      },
+      {
+        "name": "BioShock, The Simpsons and … Lady"
+      },
+      {
+        "name": "Evil Malania, Castle Brexit and a"
+      },
+      {
+        "name": "The Filter"
+      },
+      {
+        "name": "Lifestyle"
+      },
+      {
+        "name": "Delegate, dim the lights and order"
+      },
+      {
+        "name": "My elderly father is meeting a"
+      },
+      {
+        "name": "Is it true that … you"
+      },
+      {
+        "name": "‘Incredibly chic’: how town hall weddings"
+      },
+      {
+        "name": "15 grand hotels with great winter"
+      },
+      {
+        "name": "Marvel v Dune: who wins Dunesday?"
+      },
+      {
+        "name": "Iranians living abroad: are family and"
+      },
+      {
+        "name": "In pictures"
+      }
+    ],
+    "values": {
+      "first": "Social care in England ‘fundamentally flawed’,",
+      "deep": "SecurityUK accuses Russia of launching major"
+    },
+    "url": "https://www.theguardian.com/uk",
+    "title": "Latest news, sport and opinion from the Guardian"
+  },
+  "after": {
+    "facts": [
+      "News",
+      "Music The 50 best albums of 2026: No 5 – Charli xcx: Music, Fashion, Film",
+      "A horrible new flu season is here – so why are vaccination rates so low?",
+      "EnglandCarse lands double recall to end exile after disciplinary issues",
+      "More top stories",
+      "India Explosion traps at least 50 miners in coalmine",
+      "Games GTA VI sweeps the board at Game Awards 2026 with eight wins",
+      "Felicity Cloake's masterclass How to make a quick Christmas trifle – recipe",
+      "More lifestyle",
+      "In pictures",
+      "Social care in England ‘fundamentally flawed’, Louise Casey’s",
+      "Indigenous leader who became a global symbol of",
+      "Warren Buffett’s will sets aside millions for his",
+      "The 50 best films of 2026 in the",
+      "How to understand Kemi Badenoch? As an improv",
+      "Health inequality must be tackled – it is",
+      "Netflix’s paywall World Cups in the US push",
+      "Lawyer Pannick confident of winning appeal as hearing",
+      "Morocco appoints first ambassador to Israel to deepen",
+      "Manchester residents to be at heart of city’s",
+      "BP announces $3.6bn deal to exit North Sea",
+      "Jamie Oliver’s easy and delicious Christmas treats",
+      "The books of my life",
+      "Matthew Bourne’s sumptuous Cinderella has Blitz spirit, Hollywood",
+      "From sofa slobbing to sleeping in style: 15",
+      "How to make a quick Christmas trifle –",
+      "Is it true that …",
+      "Towel waving, trancey drum beats and naked bodies:",
+      "Saying the quiet bit out loud: AfD’s blood-and-soil",
+      "Sign up to our free weekly buying advice"
+    ],
+    "controls": [
+      {
+        "name": "Social care in England ‘fundamentally flawed’,"
+      },
+      {
+        "name": "AIBurnham begins push for G20 deal"
+      },
+      {
+        "name": "Piers Morgan: Milwaukee gunman who cited"
+      },
+      {
+        "name": "Warren Buffett’s will sets aside millions"
+      },
+      {
+        "name": "The 50 best TV shows of"
+      },
+      {
+        "name": "The union jack beanie: why is"
+      },
+      {
+        "name": "The question for Burnham after BP’s"
+      },
+      {
+        "name": "Europe’s youthful far-right voters: mainstream political"
+      },
+      {
+        "name": "Ben Jennings on Andy Burnham at"
+      },
+      {
+        "name": "ExclusiveFifa abandons plans to introduce Balogun"
+      },
+      {
+        "name": "Manchester United’s defensive disasterclass leaves Pochettino"
+      },
+      {
+        "name": "Ferrari team principal Vasseur resigns after"
+      },
+      {
+        "name": "Microsoft outages cancel flights in India"
+      },
+      {
+        "name": "How conflict is changing bird migration"
+      },
+      {
+        "name": "World news"
+      },
+      {
+        "name": "BP announces $3.6bn deal to exit"
+      },
+      {
+        "name": "From ice cathedrals to alien-like flora:"
+      },
+      {
+        "name": "All I want for Christmas is"
+      },
+      {
+        "name": "BioShock, The Simpsons and … Lady"
+      },
+      {
+        "name": "Evil Malania, Castle Brexit and a"
+      },
+      {
+        "name": "The Filter"
+      },
+      {
+        "name": "Lifestyle"
+      },
+      {
+        "name": "Delegate, dim the lights and order"
+      },
+      {
+        "name": "My elderly father is meeting a"
+      },
+      {
+        "name": "Is it true that … you"
+      },
+      {
+        "name": "‘Incredibly chic’: how town hall weddings"
+      },
+      {
+        "name": "15 grand hotels with great winter"
+      },
+      {
+        "name": "Marvel v Dune: who wins Dunesday?"
+      },
+      {
+        "name": "Iranians living abroad: are family and"
+      },
+      {
+        "name": "In pictures"
+      }
+    ],
+    "values": {
+      "first": "Social care in England ‘fundamentally flawed’,",
+      "deep": "SecurityUK accuses Russia of launching major"
+    },
+    "url": "https://www.theguardian.com/uk",
+    "title": "Latest news, sport and opinion from the Guardian"
+  },
+  "agreed": {
+    "facts": [
+      "News",
+      "Music The 50 best albums of 2026: No 5 – Charli xcx: Music, Fashion, Film",
+      "A horrible new flu season is here – so why are vaccination rates so low?",
+      "EnglandCarse lands double recall to end exile after disciplinary issues",
+      "More top stories",
+      "India Explosion traps at least 50 miners in coalmine",
+      "Games GTA VI sweeps the board at Game Awards 2026 with eight wins",
+      "Felicity Cloake's masterclass How to make a quick Christmas trifle – recipe",
+      "More lifestyle",
+      "In pictures",
+      "Social care in England ‘fundamentally flawed’, Louise Casey’s",
+      "Indigenous leader who became a global symbol of",
+      "Warren Buffett’s will sets aside millions for his",
+      "The 50 best films of 2026 in the",
+      "How to understand Kemi Badenoch? As an improv",
+      "Health inequality must be tackled – it is",
+      "Netflix’s paywall World Cups in the US push",
+      "Lawyer Pannick confident of winning appeal as hearing",
+      "Morocco appoints first ambassador to Israel to deepen",
+      "Manchester residents to be at heart of city’s",
+      "BP announces $3.6bn deal to exit North Sea",
+      "Jamie Oliver’s easy and delicious Christmas treats",
+      "The books of my life",
+      "Matthew Bourne’s sumptuous Cinderella has Blitz spirit, Hollywood",
+      "From sofa slobbing to sleeping in style: 15",
+      "How to make a quick Christmas trifle –",
+      "Is it true that …",
+      "Towel waving, trancey drum beats and naked bodies:",
+      "Saying the quiet bit out loud: AfD’s blood-and-soil",
+      "Sign up to our free weekly buying advice"
+    ],
+    "controls": [
+      {
+        "name": "Social care in England ‘fundamentally flawed’,"
+      },
+      {
+        "name": "AIBurnham begins push for G20 deal"
+      },
+      {
+        "name": "Piers Morgan: Milwaukee gunman who cited"
+      },
+      {
+        "name": "Warren Buffett’s will sets aside millions"
+      },
+      {
+        "name": "The 50 best TV shows of"
+      },
+      {
+        "name": "The union jack beanie: why is"
+      },
+      {
+        "name": "The question for Burnham after BP’s"
+      },
+      {
+        "name": "Europe’s youthful far-right voters: mainstream political"
+      },
+      {
+        "name": "Ben Jennings on Andy Burnham at"
+      },
+      {
+        "name": "ExclusiveFifa abandons plans to introduce Balogun"
+      },
+      {
+        "name": "Manchester United’s defensive disasterclass leaves Pochettino"
+      },
+      {
+        "name": "Ferrari team principal Vasseur resigns after"
+      },
+      {
+        "name": "Microsoft outages cancel flights in India"
+      },
+      {
+        "name": "How conflict is changing bird migration"
+      },
+      {
+        "name": "World news"
+      },
+      {
+        "name": "BP announces $3.6bn deal to exit"
+      },
+      {
+        "name": "From ice cathedrals to alien-like flora:"
+      },
+      {
+        "name": "All I want for Christmas is"
+      },
+      {
+        "name": "BioShock, The Simpsons and … Lady"
+      },
+      {
+        "name": "Evil Malania, Castle Brexit and a"
+      },
+      {
+        "name": "The Filter"
+      },
+      {
+        "name": "Lifestyle"
+      },
+      {
+        "name": "Delegate, dim the lights and order"
+      },
+      {
+        "name": "My elderly father is meeting a"
+      },
+      {
+        "name": "Is it true that … you"
+      },
+      {
+        "name": "‘Incredibly chic’: how town hall weddings"
+      },
+      {
+        "name": "15 grand hotels with great winter"
+      },
+      {
+        "name": "Marvel v Dune: who wins Dunesday?"
+      },
+      {
+        "name": "Iranians living abroad: are family and"
+      },
+      {
+        "name": "In pictures"
+      }
+    ],
+    "values": {
+      "first": "Social care in England ‘fundamentally flawed’,",
+      "deep": "SecurityUK accuses Russia of launching major"
+    },
+    "stable": true
+  },
+  "steps": [
+    {
+      "consent": true
+    },
+    {
+      "read": "Social care in England ‘fundamentally flawed’,"
+    },
+    {
+      "read": "SecurityUK accuses Russia of launching major",
+      "anchor": "SecurityUK accuses Russia of launching major"
+    },
+    {
+      "click": {
+        "name": "Social care in England ‘fundamentally flawed’,"
+      }
+    },
+    {
+      "read": "/Guardian|2026/"
+    },
+    {
+      "navigate": "https://www.theguardian.com/uk"
+    },
+    {
+      "click": {
+        "name": "SecurityUK accuses Russia of launching major"
+      }
+    },
+    {
+      "read": "/Guardian|2026/"
+    },
+    {
+      "click": {
+        "name": "Sport"
+      }
+    }
+  ]
+}

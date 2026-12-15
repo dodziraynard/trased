@@ -1,0 +1,235 @@
+{
+  "coverage": {
+    "firstLook": 310,
+    "served": [
+      {
+        "url": "http://127.0.0.1:46601/checkout.html",
+        "title": "Checkout"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Order total: £42.50",
+        "found": true
+      },
+      {
+        "fact": "Payments are handled by Example Pay.",
+        "found": true
+      },
+      {
+        "fact": "Card number",
+        "found": true
+      },
+      {
+        "fact": "Name on card",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Card number"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Name on card"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Pay £42.50"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Back to basket"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 310,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 82,
+        "ms": 309,
+        "error": false,
+        "view": false,
+        "text": "Successfully navigated to http://127.0.0.1:46601/checkout.html.\n## Pages\n1: Checkout (http://127.0.0.1:46601/checkout.html) [selected]\n## Console errors during this call\nmsgid=1 [error] Failed to load resource: the server responded with a status of 404 (Not Found) (0 args)"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 228,
+        "ms": 20,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Checkout\" url=\"http://127.0.0.1:46601/checkout.html\"\n  uid=1_1 heading \"Checkout\" level=\"1\"\n  uid=1_2 \"Order total: £42.50\"\n  uid=1_3 Iframe \"Example Pay\"\n    uid=1_4 RootWebArea \"Example Pay\" url=\"http://localhost:46601/pay.html\"\n      uid=1_5 \"Payments are handled by Example Pay.\"\n      uid=1_6 form\n        uid=1_7 \"Card number \"\n        uid=1_8 textbox \"Card number \"\n        uid=1_9 \"Name on card \"\n        uid=1_10 textbox \"Name on card \"\n        uid=1_11 button \"Pay £42.50\"\n      uid=1_12 status atomic live=\"polite\" relevant=\"additions text\"\n  uid=1_13 link \"Back to basket\" url=\"http://127.0.0.1:46601/basket.html\"\n"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 228
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 5
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 250
+      },
+      {
+        "step": "state",
+        "ok": true,
+        "note": "",
+        "tokens": 252
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 5
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 268
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 26
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 92
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "http://127.0.0.1:46601/basket.html"
+    ],
+    "tokens": 1208,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 82,
+        "ms": 317,
+        "error": false,
+        "view": false,
+        "text": "Successfully navigated to http://127.0.0.1:46601/checkout.html.\n## Pages\n1: Checkout (http://127.0.0.1:46601/checkout.html) [selected]\n## Console errors during this call\nmsgid=1 [error] Failed to load resource: the server responded with a status of 404 (Not Found) (0 args)"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 228,
+        "ms": 17,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Checkout\" url=\"http://127.0.0.1:46601/checkout.html\"\n  uid=1_1 heading \"Checkout\" level=\"1\"\n  uid=1_2 \"Order total: £42.50\"\n  uid=1_3 Iframe \"Example Pay\"\n    uid=1_4 RootWebArea \"Example Pay\" url=\"http://localhost:46601/pay.html\"\n      uid=1_5 \"Payments are handled by Example Pay.\"\n      uid=1_6 form\n        uid=1_7 \"Card number \"\n        uid=1_8 textbox \"Card number \"\n        uid=1_9 \"Name on card \"\n        uid=1_10 textbox \"Name on card \"\n        uid=1_11 button \"Pay £42.50\"\n      uid=1_12 status atomic live=\"polite\" relevant=\"additions text\"\n  uid=1_13 link \"Back to basket\" url=\"http://127.0.0.1:46601/basket.html\"\n"
+      },
+      {
+        "step": 3,
+        "tool": "type",
+        "tokens": 5,
+        "ms": 260,
+        "error": false,
+        "view": false,
+        "text": "Successfully filled out the element"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 245,
+        "ms": 15,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Checkout\" url=\"http://127.0.0.1:46601/checkout.html\"\n  uid=1_1 heading \"Checkout\" level=\"1\"\n  uid=1_2 \"Order total: £42.50\"\n  uid=1_3 Iframe \"Example Pay\"\n    uid=1_4 RootWebArea \"Example Pay\" url=\"http://localhost:46601/pay.html\"\n      uid=1_5 \"Payments are handled by Example Pay.\"\n      uid=1_6 form\n        uid=1_7 \"Card number \"\n        uid=1_8 textbox \"Card number \" focusable focused value=\"4242 4242 4242 4242\"\n        uid=1_9 \"Name on card \"\n        uid=1_10 textbox \"Name on card \"\n        uid=1_11 button \"Pay £42.50\"\n      uid=1_12 status atomic live=\"polite\" relevant=\"additions text\"\n  uid=1_13 link \"Back to basket\" url=\"http://127.0.0.1:46601/basket.html\"\n"
+      },
+      {
+        "step": 4,
+        "tool": "type",
+        "tokens": 5,
+        "ms": 272,
+        "error": false,
+        "view": false,
+        "text": "Successfully filled out the element"
+      },
+      {
+        "step": 5,
+        "tool": "observe",
+        "tokens": 252,
+        "ms": 12,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Checkout\" url=\"http://127.0.0.1:46601/checkout.html\"\n  uid=1_1 heading \"Checkout\" level=\"1\"\n  uid=1_2 \"Order total: £42.50\"\n  uid=1_3 Iframe \"Example Pay\"\n    uid=1_4 RootWebArea \"Example Pay\" url=\"http://localhost:46601/pay.html\"\n      uid=1_5 \"Payments are handled by Example Pay.\"\n      uid=1_6 form\n        uid=1_7 \"Card number \"\n        uid=1_8 textbox \"Card number \" value=\"4242 4242 4242 4242\"\n        uid=1_9 \"Name on card \"\n        uid=1_10 textbox \"Name on card \" focusable focused value=\"Ada Lovelace\"\n        uid=1_11 button \"Pay £42.50\"\n      uid=1_12 status atomic live=\"polite\" relevant=\"additions text\"\n  uid=1_13 link \"Back to basket\" url=\"http://127.0.0.1:46601/basket.html\"\n"
+      },
+      {
+        "step": 6,
+        "tool": "click",
+        "tokens": 5,
+        "ms": 267,
+        "error": false,
+        "view": false,
+        "text": "Successfully clicked on the element"
+      },
+      {
+        "step": 7,
+        "tool": "observe",
+        "tokens": 268,
+        "ms": 17,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Checkout\" url=\"http://127.0.0.1:46601/checkout.html\"\n  uid=1_1 heading \"Checkout\" level=\"1\"\n  uid=1_2 \"Order total: £42.50\"\n  uid=1_3 Iframe \"Example Pay\"\n    uid=1_4 RootWebArea \"Example Pay\" url=\"http://localhost:46601/pay.html\"\n      uid=1_5 \"Payments are handled by Example Pay.\"\n      uid=1_6 form\n        uid=1_7 \"Card number \"\n        uid=1_8 textbox \"Card number \" value=\"4242 4242 4242 4242\"\n        uid=1_9 \"Name on card \"\n        uid=1_10 textbox \"Name on card \" value=\"Ada Lovelace\"\n        uid=1_11 button \"Pay £42.50\" focusable focused\n      uid=1_12 status atomic live=\"polite\" relevant=\"additions text\"\n        uid=4_0 \"Payment accepted for Ada Lovelace\"\n  uid=1_13 link \"Back to basket\" url=\"http://127.0.0.1:46601/basket.html\"\n"
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 26,
+        "ms": 170,
+        "error": false,
+        "view": false,
+        "text": "Successfully clicked on the element\nPage navigated to http://127.0.0.1:46601/basket.html."
+      },
+      {
+        "step": 9,
+        "tool": "observe",
+        "tokens": 92,
+        "ms": 6,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=5_0 RootWebArea \"Basket\" url=\"http://127.0.0.1:46601/basket.html\"\n  uid=5_1 heading \"Your basket\" level=\"1\"\n  uid=5_2 \"One item: a hardback notebook.\"\n  uid=5_3 link \"Checkout\" url=\"http://127.0.0.1:46601/checkout.html\"\n"
+      }
+    ]
+  }
+}

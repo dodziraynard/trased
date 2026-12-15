@@ -1,0 +1,504 @@
+{
+  "coverage": {
+    "firstLook": 3240,
+    "served": [
+      {
+        "url": "https://www.gov.uk/",
+        "title": "Welcome to GOV.UK"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "The best place to find government services and information",
+        "found": true
+      },
+      {
+        "fact": "Benefits",
+        "found": true
+      },
+      {
+        "fact": "Childcare and parenting",
+        "found": true
+      },
+      {
+        "fact": "Disabled people",
+        "found": true
+      },
+      {
+        "fact": "Employing people",
+        "found": true
+      },
+      {
+        "fact": "Passports, travel and living abroad",
+        "found": true
+      },
+      {
+        "fact": "Featured",
+        "found": true
+      },
+      {
+        "fact": "Cost of living support",
+        "found": true
+      },
+      {
+        "fact": "Departments",
+        "found": true
+      },
+      {
+        "fact": "Research and statistics",
+        "found": true
+      },
+      {
+        "fact": "HMRC account: sign in or set up",
+        "found": true
+      },
+      {
+        "fact": "Universal Credit account: sign in",
+        "found": true
+      },
+      {
+        "fact": "Childcare account: sign in",
+        "found": true
+      },
+      {
+        "fact": "Includes eligibility, appeals, tax credits and Universal Credit",
+        "found": true
+      },
+      {
+        "fact": "Parenting, civil partnerships, divorce and Lasting Power of",
+        "found": true
+      },
+      {
+        "fact": "Includes giving birth, fostering, adopting, benefits for children,",
+        "found": true
+      },
+      {
+        "fact": "Voting, community participation, life in the UK, international",
+        "found": true
+      },
+      {
+        "fact": "Legal processes, courts and the police",
+        "found": true
+      },
+      {
+        "fact": "Includes vehicle tax, MOT and driving licences",
+        "found": true
+      },
+      {
+        "fact": "Includes pay, contracts, hiring and redundancies",
+        "found": true
+      },
+      {
+        "fact": "Housing and local services",
+        "found": true
+      },
+      {
+        "fact": "Includes debt and Self Assessment",
+        "found": true
+      },
+      {
+        "fact": "Includes renewing passports and travel advice by country",
+        "found": true
+      },
+      {
+        "fact": "Working, jobs and pensions",
+        "found": true
+      },
+      {
+        "fact": "Find out what the government is doing",
+        "found": true
+      },
+      {
+        "fact": "News stories, speeches, letters and notices",
+        "found": true
+      },
+      {
+        "fact": "Reports, analysis and official statistics",
+        "found": true
+      },
+      {
+        "fact": "Data, Freedom of Information releases and corporate reports",
+        "found": true
+      },
+      {
+        "fact": "Check MOT history of a vehicle",
+        "found": true
+      },
+      {
+        "fact": "Student finance: sign in",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Search GOV.UK"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "HMRC account: sign in or set"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "eVisas: access and use your online"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Personal tax account: sign in or"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Childcare account: sign in"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Benefits"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Births, deaths, marriages and care"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Business and self-employed"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Citizenship and living in the UK"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Crime, justice and the law"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Driving and transport"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Education and learning"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Employing people"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Housing and local services"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Money and tax"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Visas and immigration"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Working, jobs and pensions"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Find a job"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Cost of living support"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Get the GOV.UK app"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "News"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Guidance and regulation"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Research and statistics"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Transparency documents"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "HMRC services: sign in"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Tax your vehicle"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Universal Credit"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Foreign travel advice"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Student finance: sign in"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Self Assessment tax returns"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 3240,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 30,
+        "ms": 462,
+        "error": false,
+        "view": false,
+        "text": "Successfully navigated to https://www.gov.uk/.\n## Pages\n1: Welcome to GOV.UK (https://www.gov.uk/) [selected]"
+      },
+      {
+        "step": 0,
+        "tool": "observe",
+        "tokens": 3210,
+        "ms": 33,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Welcome to GOV.UK\" url=\"https://www.gov.uk/\"\n  uid=1_1 region \"Cookies on GOV.UK\"\n    uid=1_2 heading \"Cookies on GOV.UK\" level=\"2\"\n    uid=1_3 generic\n      uid=1_4 \"We use some essential cookies to make this website work.\"\n      uid=1_5 \"We’d like to set additional cookies to understand how you use GOV.UK, remember your settings and improve government services.\"\n      uid=1_6 \"We also use cookies set by other sites to help us deliver content from their services.\"\n    uid=1_7 button \"Accept additional cookies\"\n    uid=1_8 button \"Reject additional cookies\"\n    uid=1_9 link \"View cookies\" url=\"https://www.gov.uk/help/cookies\"\n  uid=1_11 link \"Skip to main content\" url=\"https://www.gov.uk/#content\"\n  uid=1_13 banner\n    uid=1_14 navigation \"  Navigation menu  \"\n      uid=1_15 link \"Go to the GOV.UK homepage\" url=\"https://www.gov.uk/\"\n        uid=1_16 image \"GOV.UK\" description=\"GOV.UK\"\n      uid=1_17 heading \"  Navigation menu  \" level=\"2\"\n      uid=1_18 button \"Show navigation menu\" expandable\n      uid=1_19 button \"Show search menu\" expandable\n  uid=1_20 main\n    uid=1_21 heading \"The best place to find government services and information\" level=\"1\"\n    uid=1_22 search\n      uid=1_23 \"Search\"\n      uid=1_24 status atomic live=\"polite\" relevant=\"additions text\"\n      uid=1_25 status atomic live=\"polite\" relevant=\"additions text\"\n      uid=1_26 combobox \"Search\" autocomplete=\"list\" description=\"When search suggestions are available use up and down arrows to review and enter to select. Touch device users, explore by touch or with swipe gestures.\" expandable haspopup=\"listbox\"\n      uid=1_27 button \"Search GOV.UK\"\n    uid=1_28 heading \"Popular on GOV.UK\" level=\"2\"\n    uid=1_29 link \"HMRC account: sign in or set up\" url=\"https://www.gov.uk/log-in-register-hmrc-online-services\"\n    uid=1_31 link \"eVisas: access and use your online immigration status\" url=\"https://www.gov.uk/evisa\"\n    uid=1_33 link \"Universal Credit account: sign in\" url=\"https://www.gov.uk/sign-in-universal-credit\"\n    uid=1_35 link \"Personal tax account: sign in or set up\" url=\"https://www.gov.uk/personal-tax-account\"\n    uid=1_37 link \"Childcare account: sign in\" url=\"https://www.gov.uk/sign-in-childcare-account\"\n    uid=1_39 link \"Check your State Pension forecast\" url=\"https://www.gov.uk/check-state-pension\"\n    uid=1_41 heading \"Services and information\" level=\"2\"\n    uid=1_42 link \"Benefits\" url=\"https://www.gov.uk/browse/benefits\"\n    uid=1_44 \"Includes eligibility, appeals, tax credits and Universal Credit\"\n    uid=1_45 link \"Births, deaths, marriages and care\" url=\"https://www.gov.uk/browse/births-deaths-marriages\"\n    uid=1_47 \"Parenting, civil partnerships, divorce and Lasting Power of Attorney\"\n    uid=1_48 link \"Business and self-employed\" url=\"https://www.gov.uk/browse/business\"\n    uid=1_50 \"Tools and guidance for businesses\"\n    uid=1_51 link \"Childcare and parenting\" url=\"https://www.gov.uk/browse/childcare-parenting\"\n    uid=1_53 \"Includes giving birth, fostering, adopting, benefits for children, childcare and schools\"\n    uid=1_54 link \"Citizenship and living in the UK\" url=\"https://www.gov.uk/browse/citizenship\"\n    uid=1_56 \"Voting, community participation, life in the UK, international projects\"\n    uid=1_57 link \"Crime, justice and the law\" url=\"https://www.gov.uk/browse/justice\"\n    uid=1_59 \"Legal processes, courts and the police\"\n    uid=1_60 link \"Disabled people\" url=\"https://www.gov.uk/browse/disabilities\"\n    uid=1_62 \"Includes carers, your rights, benefits and the Equality Act\"\n    uid=1_63 link \"Driving and transport\" url=\"https://www.gov.uk/browse/driving\"\n    uid=1_65 \"Includes vehicle tax, MOT and driving licences\"\n    uid=1_66 link \"Education and learning\" url=\"https://www.gov.uk/browse/education\"\n    uid=1_68 \"Includes student loans, admissions and apprenticeships\"\n    uid=1_69 link \"Employing people\" url=\"https://www.gov.uk/browse/employing-people\"\n    uid=1_71 \"Includes pay, contracts, hiring and redundancies\"\n    uid=1_72 link \"Environment and countryside\" url=\"https://www.gov.uk/browse/environment-countryside\"\n    uid=1_74 \"Includes flooding, recycling, farming and wildlife\"\n    uid=1_75 link \"Housing and local services\" url=\"https://www.gov.uk/browse/housing-local-services\"\n    uid=1_77 \"Owning or renting and council services\"\n    uid=1_78 link \"Money and tax\" url=\"https://www.gov.uk/browse/tax\"\n    uid=1_80 \"Includes debt and Self Assessment\"\n    uid=1_81 link \"Passports, travel and living abroad\" url=\"https://www.gov.uk/browse/abroad\"\n    uid=1_83 \"Includes renewing passports and travel advice by country\"\n    uid=1_84 link \"Visas and immigration\" url=\"https://www.gov.uk/browse/visas-immigration\"\n    uid=1_86 \"Apply to visit, work, study, settle or seek asylum in the UK\"\n    uid=1_87 link \"Working, jobs and pensions\" url=\"https://www.gov.uk/browse/working\"\n    uid=1_89 \"Includes holidays, finding a job and redundancy\"\n    uid=1_90 heading \"Featured\" level=\"2\"\n    uid=1_91 link \"Find a job\" url=\"https://www.gov.uk/find-a-job\"\n    uid=1_93 \"Search and apply for jobs in England, Scotland and Wales.\"\n    uid=1_94 link \"National Insurance\" url=\"https://www.gov.uk/check-national-insurance-record\"\n    uid=1_96 \"Check your record to see if you can add more contributions.\"\n    uid=1_97 link \"Cost of living support\" url=\"https://www.gov.uk/cost-of-living\"\n    uid=1_99 \"Find out what support is available to help with the cost of living.\"\n    uid=1_100 link \"Get the GOV.UK app\" url=\"https://www.gov.uk/guidance/download-the-govuk-app\"\n    uid=1_102 \"Your government services and information, on the go.\"\n    uid=1_103 heading \"Government activity\" level=\"2\"\n    uid=1_104 \"Find out what the government is doing\"\n    uid=1_105 link \"Departments\" url=\"https://www.gov.uk/government/organisations\"\n    uid=1_107 \"Departments, agencies and public bodies\"\n    uid=1_108 link \"News\" url=\"https://www.gov.uk/search/news-and-communications\"\n    uid=1_110 \"News stories, speeches, letters and notices\"\n    uid=1_111 link \"Guidance and regulation\" url=\"https://www.gov.uk/search/guidance-and-regulation\"\n    uid=1_113 \"Detailed guidance, regulations and rules\"\n    uid=1_114 link \"Research and statistics\" url=\"https://www.gov.uk/search/research-and-statistics\"\n    uid=1_116 \"Reports, analysis and official statistics\"\n    uid=1_117 link \"Policy papers and consultations\" url=\"https://www.gov.uk/search/policy-papers-and-consultations\"\n    uid=1_119 \"Consultations and strategy\"\n    uid=1_120 link \"Transparency documents\" url=\"https://www.gov.uk/search/transparency-and-freedom-of-information-releases\"\n    uid=1_122 \"Data, Freedom of Information releases and corporate reports\"\n    uid=1_123 heading \"More on GOV.UK\" level=\"2\"\n    uid=1_124 link \"HMRC services: sign in\" url=\"https://www.gov.uk/log-in-register-hmrc-online-services\"\n    uid=1_126 link \"Check MOT history of a vehicle\" url=\"https://www.gov.uk/check-mot-history\"\n    uid=1_128 link \"Tax your vehicle\" url=\"https://www.gov.uk/vehicle-tax\"\n    uid=1_130 link \"Universal Credit\" url=\"https://www.gov.uk/universal-credit\"\n    uid=1_132 link \"Foreign travel advice\" url=\"https://www.gov.uk/foreign-travel-advice\"\n    uid=1_134 link \"Check your State Pension age\" url=\"https://www.gov.uk/state-pension-age\"\n    uid=1_136 link \"Childcare account: sign in\" url=\"https://www.gov.uk/sign-in-childcare-account\"\n    uid=1_138 link \"Student finance: sign in\" url=\"https://www.gov.uk/student-finance-register-login\"\n    uid=1_140 link \"Self Assessment tax returns\" url=\"https://www.gov.uk/self-assessment-tax-returns\"\n    uid=1_142 link \"Apply for a passport\" url=\"https://www.gov.uk/apply-renew-passport\"\n  uid=1_144 generic\n    uid=1_145 heading \"Is this page useful?\" level=\"2\"\n    uid=1_146 button \"Yes  this page is useful \"\n    uid=1_147 button \"No  this page is not useful \"\n    uid=1_148 button \"Report a problem with this page\"\n  uid=1_149 contentinfo\n    uid=1_150 heading \"Services and information\" level=\"2\"\n    uid=1_151 link \"Benefits\" url=\"https://www.gov.uk/browse/benefits\"\n    uid=1_153 link \"Births, death, marriages and care\" url=\"https://www.gov.uk/browse/births-deaths-marriages\"\n    uid=1_155 link \"Business and self-employed\" url=\"https://www.gov.uk/browse/business\"\n    uid=1_157 link \"Childcare and parenting\" url=\"https://www.gov.uk/browse/childcare-parenting\"\n    uid=1_159 link \"Citizenship and living in the UK\" url=\"https://www.gov.uk/browse/citizenship\"\n    uid=1_161 link \"Crime, justice and the law\" url=\"https://www.gov.uk/browse/justice\"\n    uid=1_163 link \"Disabled people\" url=\"https://www.gov.uk/browse/disabilities\"\n    uid=1_165 link \"Driving and transport\" url=\"https://www.gov.uk/browse/driving\"\n    uid=1_167 link \"Education and learning\" url=\"https://www.gov.uk/browse/education\"\n    uid=1_169 link \"Employing people\" url=\"https://www.gov.uk/browse/employing-people\"\n    uid=1_171 link \"Environment and countryside\" url=\"https://www.gov.uk/browse/environment-countryside\"\n    uid=1_173 link \"Housing and local services\" url=\"https://www.gov.uk/browse/housing-local-services\"\n    uid=1_175 link \"Money and tax\" url=\"https://www.gov.uk/browse/tax\"\n    uid=1_177 link \"Passports, travel and living abroad\" url=\"https://www.gov.uk/browse/abroad\"\n    uid=1_179 link \"Visas and immigration\" url=\"https://www.gov.uk/browse/visas-immigration\"\n    uid=1_181 link \"Working, jobs and pensions\" url=\"https://www.gov.uk/browse/working\"\n    uid=1_183 heading \"Government activity\" level=\"2\"\n    uid=1_184 link \"Departments\" url=\"https://www.gov.uk/government/organisations\"\n    uid=1_186 link \"News\" url=\"https://www.gov.uk/search/news-and-communications\"\n    uid=1_188 link \"Guidance and regulation\" url=\"https://www.gov.uk/search/guidance-and-regulation\"\n    uid=1_190 link \"Research and statistics\" url=\"https://www.gov.uk/search/research-and-statistics\"\n    uid=1_192 link \"Policy papers and consultations\" url=\"https://www.gov.uk/search/policy-papers-and-consultations\"\n    uid=1_194 link \"Transparency\" url=\"https://www.gov.uk/search/transparency-and-freedom-of-information-releases\"\n    uid=1_196 link \"How government works\" url=\"https://www.gov.uk/government/how-government-works\"\n    uid=1_198 link \"Get involved\" url=\"https://www.gov.uk/government/get-involved\"\n    uid=1_200 heading \" Support links \" level=\"2\"\n    uid=1_201 link \"Help\" url=\"https://www.gov.uk/help\"\n    uid=1_203 link \"Privacy\" url=\"https://www.gov.uk/help/privacy-notice\"\n    uid=1_205 link \"Cookies\" url=\"https://www.gov.uk/help/cookies\"\n    uid=1_207 link \"Accessibility statement\" url=\"https://www.gov.uk/help/accessibility-statement\"\n    uid=1_209 link \"Contact\" url=\"https://www.gov.uk/contact\"\n    uid=1_211 link \"Terms and conditions\" url=\"https://www.gov.uk/help/terms-conditions\"\n    uid=1_213 link \"Rhestr o Wasanaethau Cymraeg\" url=\"https://www.gov.uk/cymraeg\"\n    uid=1_215 link \"Government Digital Service\" url=\"https://www.gov.uk/government/organisations/government-digital-service\"\n    uid=1_217 \"All content is available under the \"\n    uid=1_218 link \"Open Government Licence v3.0\" url=\"https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\"\n    uid=1_220 \", except where otherwise stated\"\n    uid=1_221 link \"© Crown copyright\" url=\"https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/\"\n"
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "consent",
+        "ok": true,
+        "note": "accepted Accept additional cookies",
+        "tokens": 3215
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 3164
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 21
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 1916
+      },
+      {
+        "step": "navigate",
+        "ok": true,
+        "note": "",
+        "tokens": 30
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 3081
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 2372
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 22
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://www.gov.uk/renew-adult-passport"
+    ],
+    "tokens": 13851,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 30,
+        "ms": 456,
+        "error": false,
+        "view": false,
+        "text": "Successfully navigated to https://www.gov.uk/.\n## Pages\n1: Welcome to GOV.UK (https://www.gov.uk/) [selected]"
+      },
+      {
+        "step": 1,
+        "tool": "observe",
+        "tokens": 3210,
+        "ms": 35,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Welcome to GOV.UK\" url=\"https://www.gov.uk/\"\n  uid=1_1 region \"Cookies on GOV.UK\"\n    uid=1_2 heading \"Cookies on GOV.UK\" level=\"2\"\n    uid=1_3 generic\n      uid=1_4 \"We use some essential cookies to make this website work.\"\n      uid=1_5 \"We’d like to set additional cookies to understand how you use GOV.UK, remember your settings and improve government services.\"\n      uid=1_6 \"We also use cookies set by other sites to help us deliver content from their services.\"\n    uid=1_7 button \"Accept additional cookies\"\n    uid=1_8 button \"Reject additional cookies\"\n    uid=1_9 link \"View cookies\" url=\"https://www.gov.uk/help/cookies\"\n  uid=1_11 link \"Skip to main content\" url=\"https://www.gov.uk/#content\"\n  uid=1_13 banner\n    uid=1_14 navigation \"  Navigation menu  \"\n      uid=1_15 link \"Go to the GOV.UK homepage\" url=\"https://www.gov.uk/\"\n        uid=1_16 image \"GOV.UK\" description=\"GOV.UK\"\n      uid=1_17 heading \"  Navigation menu  \" level=\"2\"\n      uid=1_18 button \"Show navigation menu\" expandable\n      uid=1_19 button \"Show search menu\" expandable\n  uid=1_20 main\n    uid=1_21 heading \"The best place to find government services and information\" level=\"1\"\n    uid=1_22 search\n      uid=1_23 \"Search\"\n      uid=1_24 status atomic live=\"polite\" relevant=\"additions text\"\n      uid=1_25 status atomic live=\"polite\" relevant=\"additions text\"\n      uid=1_26 combobox \"Search\" autocomplete=\"list\" description=\"When search suggestions are available use up and down arrows to review and enter to select. Touch device users, explore by touch or with swipe gestures.\" expandable haspopup=\"listbox\"\n      uid=1_27 button \"Search GOV.UK\"\n    uid=1_28 heading \"Popular on GOV.UK\" level=\"2\"\n    uid=1_29 link \"HMRC account: sign in or set up\" url=\"https://www.gov.uk/log-in-register-hmrc-online-services\"\n    uid=1_31 link \"eVisas: access and use your online immigration status\" url=\"https://www.gov.uk/evisa\"\n    uid=1_33 link \"Universal Credit account: sign in\" url=\"https://www.gov.uk/sign-in-universal-credit\"\n    uid=1_35 link \"Personal tax account: sign in or set up\" url=\"https://www.gov.uk/personal-tax-account\"\n    uid=1_37 link \"Childcare account: sign in\" url=\"https://www.gov.uk/sign-in-childcare-account\"\n    uid=1_39 link \"Check your State Pension forecast\" url=\"https://www.gov.uk/check-state-pension\"\n    uid=1_41 heading \"Services and information\" level=\"2\"\n    uid=1_42 link \"Benefits\" url=\"https://www.gov.uk/browse/benefits\"\n    uid=1_44 \"Includes eligibility, appeals, tax credits and Universal Credit\"\n    uid=1_45 link \"Births, deaths, marriages and care\" url=\"https://www.gov.uk/browse/births-deaths-marriages\"\n    uid=1_47 \"Parenting, civil partnerships, divorce and Lasting Power of Attorney\"\n    uid=1_48 link \"Business and self-employed\" url=\"https://www.gov.uk/browse/business\"\n    uid=1_50 \"Tools and guidance for businesses\"\n    uid=1_51 link \"Childcare and parenting\" url=\"https://www.gov.uk/browse/childcare-parenting\"\n    uid=1_53 \"Includes giving birth, fostering, adopting, benefits for children, childcare and schools\"\n    uid=1_54 link \"Citizenship and living in the UK\" url=\"https://www.gov.uk/browse/citizenship\"\n    uid=1_56 \"Voting, community participation, life in the UK, international projects\"\n    uid=1_57 link \"Crime, justice and the law\" url=\"https://www.gov.uk/browse/justice\"\n    uid=1_59 \"Legal processes, courts and the police\"\n    uid=1_60 link \"Disabled people\" url=\"https://www.gov.uk/browse/disabilities\"\n    uid=1_62 \"Includes carers, your rights, benefits and the Equality Act\"\n    uid=1_63 link \"Driving and transport\" url=\"https://www.gov.uk/browse/driving\"\n    uid=1_65 \"Includes vehicle tax, MOT and driving licences\"\n    uid=1_66 link \"Education and learning\" url=\"https://www.gov.uk/browse/education\"\n    uid=1_68 \"Includes student loans, admissions and apprenticeships\"\n    uid=1_69 link \"Employing people\" url=\"https://www.gov.uk/browse/employing-people\"\n    uid=1_71 \"Includes pay, contracts, hiring and redundancies\"\n    uid=1_72 link \"Environment and countryside\" url=\"https://www.gov.uk/browse/environment-countryside\"\n    uid=1_74 \"Includes flooding, recycling, farming and wildlife\"\n    uid=1_75 link \"Housing and local services\" url=\"https://www.gov.uk/browse/housing-local-services\"\n    uid=1_77 \"Owning or renting and council services\"\n    uid=1_78 link \"Money and tax\" url=\"https://www.gov.uk/browse/tax\"\n    uid=1_80 \"Includes debt and Self Assessment\"\n    uid=1_81 link \"Passports, travel and living abroad\" url=\"https://www.gov.uk/browse/abroad\"\n    uid=1_83 \"Includes renewing passports and travel advice by country\"\n    uid=1_84 link \"Visas and immigration\" url=\"https://www.gov.uk/browse/visas-immigration\"\n    uid=1_86 \"Apply to visit, work, study, settle or seek asylum in the UK\"\n    uid=1_87 link \"Working, jobs and pensions\" url=\"https://www.gov.uk/browse/working\"\n    uid=1_89 \"Includes holidays, finding a job and redundancy\"\n    uid=1_90 heading \"Featured\" level=\"2\"\n    uid=1_91 link \"Find a job\" url=\"https://www.gov.uk/find-a-job\"\n    uid=1_93 \"Search and apply for jobs in England, Scotland and Wales.\"\n    uid=1_94 link \"National Insurance\" url=\"https://www.gov.uk/check-national-insurance-record\"\n    uid=1_96 \"Check your record to see if you can add more contributions.\"\n    uid=1_97 link \"Cost of living support\" url=\"https://www.gov.uk/cost-of-living\"\n    uid=1_99 \"Find out what support is available to help with the cost of living.\"\n    uid=1_100 link \"Get the GOV.UK app\" url=\"https://www.gov.uk/guidance/download-the-govuk-app\"\n    uid=1_102 \"Your government services and information, on the go.\"\n    uid=1_103 heading \"Government activity\" level=\"2\"\n    uid=1_104 \"Find out what the government is doing\"\n    uid=1_105 link \"Departments\" url=\"https://www.gov.uk/government/organisations\"\n    uid=1_107 \"Departments, agencies and public bodies\"\n    uid=1_108 link \"News\" url=\"https://www.gov.uk/search/news-and-communications\"\n    uid=1_110 \"News stories, speeches, letters and notices\"\n    uid=1_111 link \"Guidance and regulation\" url=\"https://www.gov.uk/search/guidance-and-regulation\"\n    uid=1_113 \"Detailed guidance, regulations and rules\"\n    uid=1_114 link \"Research and statistics\" url=\"https://www.gov.uk/search/research-and-statistics\"\n    uid=1_116 \"Reports, analysis and official statistics\"\n    uid=1_117 link \"Policy papers and consultations\" url=\"https://www.gov.uk/search/policy-papers-and-consultations\"\n    uid=1_119 \"Consultations and strategy\"\n    uid=1_120 link \"Transparency documents\" url=\"https://www.gov.uk/search/transparency-and-freedom-of-information-releases\"\n    uid=1_122 \"Data, Freedom of Information releases and corporate reports\"\n    uid=1_123 heading \"More on GOV.UK\" level=\"2\"\n    uid=1_124 link \"HMRC services: sign in\" url=\"https://www.gov.uk/log-in-register-hmrc-online-services\"\n    uid=1_126 link \"Check MOT history of a vehicle\" url=\"https://www.gov.uk/check-mot-history\"\n    uid=1_128 link \"Tax your vehicle\" url=\"https://www.gov.uk/vehicle-tax\"\n    uid=1_130 link \"Universal Credit\" url=\"https://www.gov.uk/universal-credit\"\n    uid=1_132 link \"Foreign travel advice\" url=\"https://www.gov.uk/foreign-travel-advice\"\n    uid=1_134 link \"Check your State Pension age\" url=\"https://www.gov.uk/state-pension-age\"\n    uid=1_136 link \"Childcare account: sign in\" url=\"https://www.gov.uk/sign-in-childcare-account\"\n    uid=1_138 link \"Student finance: sign in\" url=\"https://www.gov.uk/student-finance-register-login\"\n    uid=1_140 link \"Self Assessment tax returns\" url=\"https://www.gov.uk/self-assessment-tax-returns\"\n    uid=1_142 link \"Apply for a passport\" url=\"https://www.gov.uk/apply-renew-passport\"\n  uid=1_144 generic\n    uid=1_145 heading \"Is this page useful?\" level=\"2\"\n    uid=1_146 button \"Yes  this page is useful \"\n    uid=1_147 button \"No  this page is not useful \"\n    uid=1_148 button \"Report a problem with this page\"\n  uid=1_149 contentinfo\n    uid=1_150 heading \"Services and information\" level=\"2\"\n    uid=1_151 link \"Benefits\" url=\"https://www.gov.uk/browse/benefits\"\n    uid=1_153 link \"Births, death, marriages and care\" url=\"https://www.gov.uk/browse/births-deaths-marriages\"\n    uid=1_155 link \"Business and self-employed\" url=\"https://www.gov.uk/browse/business\"\n    uid=1_157 link \"Childcare and parenting\" url=\"https://www.gov.uk/browse/childcare-parenting\"\n    uid=1_159 link \"Citizenship and living in the UK\" url=\"https://www.gov.uk/browse/citizenship\"\n    uid=1_161 link \"Crime, justice and the law\" url=\"https://www.gov.uk/browse/justice\"\n    uid=1_163 link \"Disabled people\" url=\"https://www.gov.uk/browse/disabilities\"\n    uid=1_165 link \"Driving and transport\" url=\"https://www.gov.uk/browse/driving\"\n    uid=1_167 link \"Education and learning\" url=\"https://www.gov.uk/browse/education\"\n    uid=1_169 link \"Employing people\" url=\"https://www.gov.uk/browse/employing-people\"\n    uid=1_171 link \"Environment and countryside\" url=\"https://www.gov.uk/browse/environment-countryside\"\n    uid=1_173 link \"Housing and local services\" url=\"https://www.gov.uk/browse/housing-local-services\"\n    uid=1_175 link \"Money and tax\" url=\"https://www.gov.uk/browse/tax\"\n    uid=1_177 link \"Passports, travel and living abroad\" url=\"https://www.gov.uk/browse/abroad\"\n    uid=1_179 link \"Visas and immigration\" url=\"https://www.gov.uk/browse/visas-immigration\"\n    uid=1_181 link \"Working, jobs and pensions\" url=\"https://www.gov.uk/browse/working\"\n    uid=1_183 heading \"Government activity\" level=\"2\"\n    uid=1_184 link \"Departments\" url=\"https://www.gov.uk/government/organisations\"\n    uid=1_186 link \"News\" url=\"https://www.gov.uk/search/news-and-communications\"\n    uid=1_188 link \"Guidance and regulation\" url=\"https://www.gov.uk/search/guidance-and-regulation\"\n    uid=1_190 link \"Research and statistics\" url=\"https://www.gov.uk/search/research-and-statistics\"\n    uid=1_192 link \"Policy papers and consultations\" url=\"https://www.gov.uk/search/policy-papers-and-consultations\"\n    uid=1_194 link \"Transparency\" url=\"https://www.gov.uk/search/transparency-and-freedom-of-information-releases\"\n    uid=1_196 link \"How government works\" url=\"https://www.gov.uk/government/how-government-works\"\n    uid=1_198 link \"Get involved\" url=\"https://www.gov.uk/government/get-involved\"\n    uid=1_200 heading \" Support links \" level=\"2\"\n    uid=1_201 link \"Help\" url=\"https://www.gov.uk/help\"\n    uid=1_203 link \"Privacy\" url=\"https://www.gov.uk/help/privacy-notice\"\n    uid=1_205 link \"Cookies\" url=\"https://www.gov.uk/help/cookies\"\n    uid=1_207 link \"Accessibility statement\" url=\"https://www.gov.uk/help/accessibility-statement\"\n    uid=1_209 link \"Contact\" url=\"https://www.gov.uk/contact\"\n    uid=1_211 link \"Terms and conditions\" url=\"https://www.gov.uk/help/terms-conditions\"\n    uid=1_213 link \"Rhestr o Wasanaethau Cymraeg\" url=\"https://www.gov.uk/cymraeg\"\n    uid=1_215 link \"Government Digital Service\" url=\"https://www.gov.uk/government/organisations/government-digital-service\"\n    uid=1_217 \"All content is available under the \"\n    uid=1_218 link \"Open Government Licence v3.0\" url=\"https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\"\n    uid=1_220 \", except where otherwise stated\"\n    uid=1_221 link \"© Crown copyright\" url=\"https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/\"\n"
+      },
+      {
+        "step": 1,
+        "tool": "click",
+        "tokens": 5,
+        "ms": 281,
+        "error": false,
+        "view": false,
+        "text": "Successfully clicked on the element"
+      },
+      {
+        "step": 2,
+        "tool": "observe",
+        "tokens": 3164,
+        "ms": 32,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Welcome to GOV.UK\" url=\"https://www.gov.uk/\"\n  uid=1_1 region \"Cookies on GOV.UK\"\n    uid=1_3 generic \"You have accepted additional cookies. You can change your cookie settings at any time.\" focusable focused\n      uid=2_0 \"You have accepted additional cookies. \"\n      uid=2_1 \"You can \"\n      uid=2_2 link \"change your cookie settings\" url=\"https://www.gov.uk/help/cookies\"\n      uid=2_4 \" at any time.\"\n    uid=2_5 button \"Hide cookie message\"\n  uid=1_11 link \"Skip to main content\" url=\"https://www.gov.uk/#content\"\n  uid=1_13 banner\n    uid=1_14 navigation \"  Navigation menu  \"\n      uid=1_15 link \"Go to the GOV.UK homepage\" url=\"https://www.gov.uk/\"\n        uid=1_16 image \"GOV.UK\" description=\"GOV.UK\"\n      uid=1_17 heading \"  Navigation menu  \" level=\"2\"\n      uid=1_18 button \"Show navigation menu\" expandable\n      uid=1_19 button \"Show search menu\" expandable\n  uid=1_20 main\n    uid=1_21 heading \"The best place to find government services and information\" level=\"1\"\n    uid=1_22 search\n      uid=1_23 \"Search\"\n      uid=1_24 status atomic live=\"polite\" relevant=\"additions text\"\n      uid=1_25 status atomic live=\"polite\" relevant=\"additions text\"\n      uid=1_26 combobox \"Search\" autocomplete=\"list\" description=\"When search suggestions are available use up and down arrows to review and enter to select. Touch device users, explore by touch or with swipe gestures.\" expandable haspopup=\"listbox\"\n      uid=1_27 button \"Search GOV.UK\"\n    uid=1_28 heading \"Popular on GOV.UK\" level=\"2\"\n    uid=1_29 link \"HMRC account: sign in or set up\" url=\"https://www.gov.uk/log-in-register-hmrc-online-services\"\n    uid=1_31 link \"eVisas: access and use your online immigration status\" url=\"https://www.gov.uk/evisa\"\n    uid=1_33 link \"Universal Credit account: sign in\" url=\"https://www.gov.uk/sign-in-universal-credit\"\n    uid=1_35 link \"Personal tax account: sign in or set up\" url=\"https://www.gov.uk/personal-tax-account\"\n    uid=1_37 link \"Childcare account: sign in\" url=\"https://www.gov.uk/sign-in-childcare-account\"\n    uid=1_39 link \"Check your State Pension forecast\" url=\"https://www.gov.uk/check-state-pension\"\n    uid=1_41 heading \"Services and information\" level=\"2\"\n    uid=1_42 link \"Benefits\" url=\"https://www.gov.uk/browse/benefits\"\n    uid=1_44 \"Includes eligibility, appeals, tax credits and Universal Credit\"\n    uid=1_45 link \"Births, deaths, marriages and care\" url=\"https://www.gov.uk/browse/births-deaths-marriages\"\n    uid=1_47 \"Parenting, civil partnerships, divorce and Lasting Power of Attorney\"\n    uid=1_48 link \"Business and self-employed\" url=\"https://www.gov.uk/browse/business\"\n    uid=1_50 \"Tools and guidance for businesses\"\n    uid=1_51 link \"Childcare and parenting\" url=\"https://www.gov.uk/browse/childcare-parenting\"\n    uid=1_53 \"Includes giving birth, fostering, adopting, benefits for children, childcare and schools\"\n    uid=1_54 link \"Citizenship and living in the UK\" url=\"https://www.gov.uk/browse/citizenship\"\n    uid=1_56 \"Voting, community participation, life in the UK, international projects\"\n    uid=1_57 link \"Crime, justice and the law\" url=\"https://www.gov.uk/browse/justice\"\n    uid=1_59 \"Legal processes, courts and the police\"\n    uid=1_60 link \"Disabled people\" url=\"https://www.gov.uk/browse/disabilities\"\n    uid=1_62 \"Includes carers, your rights, benefits and the Equality Act\"\n    uid=1_63 link \"Driving and transport\" url=\"https://www.gov.uk/browse/driving\"\n    uid=1_65 \"Includes vehicle tax, MOT and driving licences\"\n    uid=1_66 link \"Education and learning\" url=\"https://www.gov.uk/browse/education\"\n    uid=1_68 \"Includes student loans, admissions and apprenticeships\"\n    uid=1_69 link \"Employing people\" url=\"https://www.gov.uk/browse/employing-people\"\n    uid=1_71 \"Includes pay, contracts, hiring and redundancies\"\n    uid=1_72 link \"Environment and countryside\" url=\"https://www.gov.uk/browse/environment-countryside\"\n    uid=1_74 \"Includes flooding, recycling, farming and wildlife\"\n    uid=1_75 link \"Housing and local services\" url=\"https://www.gov.uk/browse/housing-local-services\"\n    uid=1_77 \"Owning or renting and council services\"\n    uid=1_78 link \"Money and tax\" url=\"https://www.gov.uk/browse/tax\"\n    uid=1_80 \"Includes debt and Self Assessment\"\n    uid=1_81 link \"Passports, travel and living abroad\" url=\"https://www.gov.uk/browse/abroad\"\n    uid=1_83 \"Includes renewing passports and travel advice by country\"\n    uid=1_84 link \"Visas and immigration\" url=\"https://www.gov.uk/browse/visas-immigration\"\n    uid=1_86 \"Apply to visit, work, study, settle or seek asylum in the UK\"\n    uid=1_87 link \"Working, jobs and pensions\" url=\"https://www.gov.uk/browse/working\"\n    uid=1_89 \"Includes holidays, finding a job and redundancy\"\n    uid=1_90 heading \"Featured\" level=\"2\"\n    uid=1_91 link \"Find a job\" url=\"https://www.gov.uk/find-a-job\"\n    uid=1_93 \"Search and apply for jobs in England, Scotland and Wales.\"\n    uid=1_94 link \"National Insurance\" url=\"https://www.gov.uk/check-national-insurance-record\"\n    uid=1_96 \"Check your record to see if you can add more contributions.\"\n    uid=1_97 link \"Cost of living support\" url=\"https://www.gov.uk/cost-of-living\"\n    uid=1_99 \"Find out what support is available to help with the cost of living.\"\n    uid=1_100 link \"Get the GOV.UK app\" url=\"https://www.gov.uk/guidance/download-the-govuk-app\"\n    uid=1_102 \"Your government services and information, on the go.\"\n    uid=1_103 heading \"Government activity\" level=\"2\"\n    uid=1_104 \"Find out what the government is doing\"\n    uid=1_105 link \"Departments\" url=\"https://www.gov.uk/government/organisations\"\n    uid=1_107 \"Departments, agencies and public bodies\"\n    uid=1_108 link \"News\" url=\"https://www.gov.uk/search/news-and-communications\"\n    uid=1_110 \"News stories, speeches, letters and notices\"\n    uid=1_111 link \"Guidance and regulation\" url=\"https://www.gov.uk/search/guidance-and-regulation\"\n    uid=1_113 \"Detailed guidance, regulations and rules\"\n    uid=1_114 link \"Research and statistics\" url=\"https://www.gov.uk/search/research-and-statistics\"\n    uid=1_116 \"Reports, analysis and official statistics\"\n    uid=1_117 link \"Policy papers and consultations\" url=\"https://www.gov.uk/search/policy-papers-and-consultations\"\n    uid=1_119 \"Consultations and strategy\"\n    uid=1_120 link \"Transparency documents\" url=\"https://www.gov.uk/search/transparency-and-freedom-of-information-releases\"\n    uid=1_122 \"Data, Freedom of Information releases and corporate reports\"\n    uid=1_123 heading \"More on GOV.UK\" level=\"2\"\n    uid=1_124 link \"HMRC services: sign in\" url=\"https://www.gov.uk/log-in-register-hmrc-online-services\"\n    uid=1_126 link \"Check MOT history of a vehicle\" url=\"https://www.gov.uk/check-mot-history\"\n    uid=1_128 link \"Tax your vehicle\" url=\"https://www.gov.uk/vehicle-tax\"\n    uid=1_130 link \"Universal Credit\" url=\"https://www.gov.uk/universal-credit\"\n    uid=1_132 link \"Foreign travel advice\" url=\"https://www.gov.uk/foreign-travel-advice\"\n    uid=1_134 link \"Check your State Pension age\" url=\"https://www.gov.uk/state-pension-age\"\n    uid=1_136 link \"Childcare account: sign in\" url=\"https://www.gov.uk/sign-in-childcare-account\"\n    uid=1_138 link \"Student finance: sign in\" url=\"https://www.gov.uk/student-finance-register-login\"\n    uid=1_140 link \"Self Assessment tax returns\" url=\"https://www.gov.uk/self-assessment-tax-returns\"\n    uid=1_142 link \"Apply for a passport\" url=\"https://www.gov.uk/apply-renew-passport\"\n  uid=1_144 generic\n    uid=1_145 heading \"Is this page useful?\" level=\"2\"\n    uid=1_146 button \"Yes  this page is useful \"\n    uid=1_147 button \"No  this page is not useful \"\n    uid=1_148 button \"Report a problem with this page\"\n  uid=1_149 contentinfo\n    uid=1_150 heading \"Services and information\" level=\"2\"\n    uid=1_151 link \"Benefits\" url=\"https://www.gov.uk/browse/benefits\"\n    uid=1_153 link \"Births, death, marriages and care\" url=\"https://www.gov.uk/browse/births-deaths-marriages\"\n    uid=1_155 link \"Business and self-employed\" url=\"https://www.gov.uk/browse/business\"\n    uid=1_157 link \"Childcare and parenting\" url=\"https://www.gov.uk/browse/childcare-parenting\"\n    uid=1_159 link \"Citizenship and living in the UK\" url=\"https://www.gov.uk/browse/citizenship\"\n    uid=1_161 link \"Crime, justice and the law\" url=\"https://www.gov.uk/browse/justice\"\n    uid=1_163 link \"Disabled people\" url=\"https://www.gov.uk/browse/disabilities\"\n    uid=1_165 link \"Driving and transport\" url=\"https://www.gov.uk/browse/driving\"\n    uid=1_167 link \"Education and learning\" url=\"https://www.gov.uk/browse/education\"\n    uid=1_169 link \"Employing people\" url=\"https://www.gov.uk/browse/employing-people\"\n    uid=1_171 link \"Environment and countryside\" url=\"https://www.gov.uk/browse/environment-countryside\"\n    uid=1_173 link \"Housing and local services\" url=\"https://www.gov.uk/browse/housing-local-services\"\n    uid=1_175 link \"Money and tax\" url=\"https://www.gov.uk/browse/tax\"\n    uid=1_177 link \"Passports, travel and living abroad\" url=\"https://www.gov.uk/browse/abroad\"\n    uid=1_179 link \"Visas and immigration\" url=\"https://www.gov.uk/browse/visas-immigration\"\n    uid=1_181 link \"Working, jobs and pensions\" url=\"https://www.gov.uk/browse/working\"\n    uid=1_183 heading \"Government activity\" level=\"2\"\n    uid=1_184 link \"Departments\" url=\"https://www.gov.uk/government/organisations\"\n    uid=1_186 link \"News\" url=\"https://www.gov.uk/search/news-and-communications\"\n    uid=1_188 link \"Guidance and regulation\" url=\"https://www.gov.uk/search/guidance-and-regulation\"\n    uid=1_190 link \"Research and statistics\" url=\"https://www.gov.uk/search/research-and-statistics\"\n    uid=1_192 link \"Policy papers and consultations\" url=\"https://www.gov.uk/search/policy-papers-and-consultations\"\n    uid=1_194 link \"Transparency\" url=\"https://www.gov.uk/search/transparency-and-freedom-of-information-releases\"\n    uid=1_196 link \"How government works\" url=\"https://www.gov.uk/government/how-government-works\"\n    uid=1_198 link \"Get involved\" url=\"https://www.gov.uk/government/get-involved\"\n    uid=1_200 heading \" Support links \" level=\"2\"\n    uid=1_201 link \"Help\" url=\"https://www.gov.uk/help\"\n    uid=1_203 link \"Privacy\" url=\"https://www.gov.uk/help/privacy-notice\"\n    uid=1_205 link \"Cookies\" url=\"https://www.gov.uk/help/cookies\"\n    uid=1_207 link \"Accessibility statement\" url=\"https://www.gov.uk/help/accessibility-statement\"\n    uid=1_209 link \"Contact\" url=\"https://www.gov.uk/contact\"\n    uid=1_211 link \"Terms and conditions\" url=\"https://www.gov.uk/help/terms-conditions\"\n    uid=1_213 link \"Rhestr o Wasanaethau Cymraeg\" url=\"https://www.gov.uk/cymraeg\"\n    uid=1_215 link \"Government Digital Service\" url=\"https://www.gov.uk/government/organisations/government-digital-service\"\n    uid=1_217 \"All content is available under the \"\n    uid=1_218 link \"Open Government Licence v3.0\" url=\"https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\"\n    uid=1_220 \", except where otherwise stated\"\n    uid=1_221 link \"© Crown copyright\" url=\"https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/\"\n"
+      },
+      {
+        "step": 4,
+        "tool": "click",
+        "tokens": 21,
+        "ms": 291,
+        "error": false,
+        "view": false,
+        "text": "Successfully clicked on the element\nPage navigated to https://www.gov.uk/browse/benefits."
+      },
+      {
+        "step": 5,
+        "tool": "observe",
+        "tokens": 1916,
+        "ms": 25,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=3_0 RootWebArea \"Benefits - GOV.UK\" url=\"https://www.gov.uk/browse/benefits\"\n  uid=3_1 link \"Skip to main content\" url=\"https://www.gov.uk/browse/benefits#content\"\n  uid=3_3 banner\n    uid=3_4 navigation \"  Navigation menu  \"\n      uid=3_5 link \"Go to the GOV.UK homepage\" url=\"https://www.gov.uk/\"\n        uid=3_6 image \"GOV.UK\" description=\"GOV.UK\"\n      uid=3_7 heading \"  Navigation menu  \" level=\"2\"\n      uid=3_8 button \"Show navigation menu\" expandable\n      uid=3_9 button \"Show search menu\" expandable\n  uid=3_10 navigation \"Breadcrumb\"\n    uid=3_11 link \"Home\" url=\"https://www.gov.uk/\"\n  uid=3_13 main\n    uid=3_14 heading \"Benefits\" level=\"1\"\n    uid=3_15 \"Includes eligibility, appeals, tax credits and Universal Credit\"\n    uid=3_16 heading \"Most viewed\" level=\"2\"\n    uid=3_17 link \"Sign in to your Universal Credit account\" url=\"https://www.gov.uk/sign-in-universal-credit\"\n    uid=3_19 link \"Universal Credit\" url=\"https://www.gov.uk/universal-credit\"\n    uid=3_21 link \"Sign in to your childcare account\" url=\"https://www.gov.uk/sign-in-childcare-account\"\n    uid=3_23 heading \"Topics\" level=\"2\"\n    uid=3_24 link \"Manage an existing benefit, payment or claim\" url=\"https://www.gov.uk/browse/benefits/manage-your-benefit\"\n    uid=3_26 \"Sign in to your account, report changes, find out about overpayments, or appeal a decision. Includes existing Universal Credit and tax credits claims.\"\n    uid=3_27 link \"Benefits and financial support if you're looking for work\" url=\"https://www.gov.uk/browse/benefits/looking-for-work\"\n    uid=3_29 \"Help if you're looking for a new job, are out of work or affected by redundancy. Includes Universal Credit and Jobseeker’s Allowance (JSA).\"\n    uid=3_30 link \"Benefits and financial support if you're temporarily unable to work\" url=\"https://www.gov.uk/browse/benefits/unable-to-work\"\n    uid=3_32 \"Help if you’re unable to work because you’re ill or self-isolating. Includes Universal Credit and Employment and Support Allowance (ESA).\"\n    uid=3_33 link \"Benefits and financial support for families\" url=\"https://www.gov.uk/browse/benefits/families\"\n    uid=3_35 \"Help if you look after children or plan to have or adopt a child. Includes Child Benefit.\"\n    uid=3_36 link \"Benefits and financial support if you're disabled or have a health condition\" url=\"https://www.gov.uk/browse/benefits/disability\"\n    uid=3_38 \"Help if you're living with a health condition or disability. Includes Employment and Support Allowance (ESA).\"\n    uid=3_39 link \"Benefits and financial support if you're caring for someone\" url=\"https://www.gov.uk/browse/benefits/help-for-carers\"\n    uid=3_41 \"Help if you regularly spend time caring for someone. Includes Universal Credit.\"\n    uid=3_42 link \"Benefits and financial support if you're on a low income\" url=\"https://www.gov.uk/browse/benefits/low-income\"\n    uid=3_44 \"Help with heating, housing and other living costs. Includes Universal Credit.\"\n    uid=3_45 link \"Benefits and financial support when someone dies\" url=\"https://www.gov.uk/browse/benefits/bereavement\"\n    uid=3_47 \"Help with costs and funeral expenses after someone has died. Includes Universal Credit.\"\n  uid=3_48 generic\n    uid=3_49 heading \"Is this page useful?\" level=\"2\"\n    uid=3_50 button \"Yes  this page is useful \"\n    uid=3_51 button \"No  this page is not useful \"\n    uid=3_52 button \"Report a problem with this page\"\n  uid=3_53 contentinfo\n    uid=3_54 heading \"Services and information\" level=\"2\"\n    uid=3_55 link \"Benefits\" url=\"https://www.gov.uk/browse/benefits\"\n    uid=3_57 link \"Births, death, marriages and care\" url=\"https://www.gov.uk/browse/births-deaths-marriages\"\n    uid=3_59 link \"Business and self-employed\" url=\"https://www.gov.uk/browse/business\"\n    uid=3_61 link \"Childcare and parenting\" url=\"https://www.gov.uk/browse/childcare-parenting\"\n    uid=3_63 link \"Citizenship and living in the UK\" url=\"https://www.gov.uk/browse/citizenship\"\n    uid=3_65 link \"Crime, justice and the law\" url=\"https://www.gov.uk/browse/justice\"\n    uid=3_67 link \"Disabled people\" url=\"https://www.gov.uk/browse/disabilities\"\n    uid=3_69 link \"Driving and transport\" url=\"https://www.gov.uk/browse/driving\"\n    uid=3_71 link \"Education and learning\" url=\"https://www.gov.uk/browse/education\"\n    uid=3_73 link \"Employing people\" url=\"https://www.gov.uk/browse/employing-people\"\n    uid=3_75 link \"Environment and countryside\" url=\"https://www.gov.uk/browse/environment-countryside\"\n    uid=3_77 link \"Housing and local services\" url=\"https://www.gov.uk/browse/housing-local-services\"\n    uid=3_79 link \"Money and tax\" url=\"https://www.gov.uk/browse/tax\"\n    uid=3_81 link \"Passports, travel and living abroad\" url=\"https://www.gov.uk/browse/abroad\"\n    uid=3_83 link \"Visas and immigration\" url=\"https://www.gov.uk/browse/visas-immigration\"\n    uid=3_85 link \"Working, jobs and pensions\" url=\"https://www.gov.uk/browse/working\"\n    uid=3_87 heading \"Government activity\" level=\"2\"\n    uid=3_88 link \"Departments\" url=\"https://www.gov.uk/government/organisations\"\n    uid=3_90 link \"News\" url=\"https://www.gov.uk/search/news-and-communications\"\n    uid=3_92 link \"Guidance and regulation\" url=\"https://www.gov.uk/search/guidance-and-regulation\"\n    uid=3_94 link \"Research and statistics\" url=\"https://www.gov.uk/search/research-and-statistics\"\n    uid=3_96 link \"Policy papers and consultations\" url=\"https://www.gov.uk/search/policy-papers-and-consultations\"\n    uid=3_98 link \"Transparency\" url=\"https://www.gov.uk/search/transparency-and-freedom-of-information-releases\"\n    uid=3_100 link \"How government works\" url=\"https://www.gov.uk/government/how-government-works\"\n    uid=3_102 link \"Get involved\" url=\"https://www.gov.uk/government/get-involved\"\n    uid=3_104 heading \" Support links \" level=\"2\"\n    uid=3_105 link \"Help\" url=\"https://www.gov.uk/help\"\n    uid=3_107 link \"Privacy\" url=\"https://www.gov.uk/help/privacy-notice\"\n    uid=3_109 link \"Cookies\" url=\"https://www.gov.uk/help/cookies\"\n    uid=3_111 link \"Accessibility statement\" url=\"https://www.gov.uk/help/accessibility-statement\"\n    uid=3_113 link \"Contact\" url=\"https://www.gov.uk/contact\"\n    uid=3_115 link \"Terms and conditions\" url=\"https://www.gov.uk/help/terms-conditions\"\n    uid=3_117 link \"Rhestr o Wasanaethau Cymraeg\" url=\"https://www.gov.uk/cymraeg\"\n    uid=3_119 link \"Government Digital Service\" url=\"https://www.gov.uk/government/organisations/government-digital-service\"\n    uid=3_121 \"All content is available under the \"\n    uid=3_122 link \"Open Government Licence v3.0\" url=\"https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\"\n    uid=3_124 \", except where otherwise stated\"\n    uid=3_125 link \"© Crown copyright\" url=\"https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/\"\n"
+      },
+      {
+        "step": 6,
+        "tool": "navigate",
+        "tokens": 30,
+        "ms": 195,
+        "error": false,
+        "view": false,
+        "text": "Successfully navigated to https://www.gov.uk/.\n## Pages\n1: Welcome to GOV.UK (https://www.gov.uk/) [selected]"
+      },
+      {
+        "step": 7,
+        "tool": "observe",
+        "tokens": 3051,
+        "ms": 30,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=4_0 RootWebArea \"Welcome to GOV.UK\" url=\"https://www.gov.uk/\"\n  uid=4_1 link \"Skip to main content\" url=\"https://www.gov.uk/#content\"\n  uid=4_3 banner\n    uid=4_4 navigation \"  Navigation menu  \"\n      uid=4_5 link \"Go to the GOV.UK homepage\" url=\"https://www.gov.uk/\"\n        uid=4_6 image \"GOV.UK\" description=\"GOV.UK\"\n      uid=4_7 heading \"  Navigation menu  \" level=\"2\"\n      uid=4_8 button \"Show navigation menu\" expandable\n      uid=4_9 button \"Show search menu\" expandable\n  uid=4_10 main\n    uid=4_11 heading \"The best place to find government services and information\" level=\"1\"\n    uid=4_12 search\n      uid=4_13 \"Search\"\n      uid=4_14 status atomic live=\"polite\" relevant=\"additions text\"\n      uid=4_15 status atomic live=\"polite\" relevant=\"additions text\"\n      uid=4_16 combobox \"Search\" autocomplete=\"list\" description=\"When search suggestions are available use up and down arrows to review and enter to select. Touch device users, explore by touch or with swipe gestures.\" expandable haspopup=\"listbox\"\n      uid=4_17 button \"Search GOV.UK\"\n    uid=4_18 heading \"Popular on GOV.UK\" level=\"2\"\n    uid=4_19 link \"HMRC account: sign in or set up\" url=\"https://www.gov.uk/log-in-register-hmrc-online-services\"\n    uid=4_21 link \"eVisas: access and use your online immigration status\" url=\"https://www.gov.uk/evisa\"\n    uid=4_23 link \"Universal Credit account: sign in\" url=\"https://www.gov.uk/sign-in-universal-credit\"\n    uid=4_25 link \"Personal tax account: sign in or set up\" url=\"https://www.gov.uk/personal-tax-account\"\n    uid=4_27 link \"Childcare account: sign in\" url=\"https://www.gov.uk/sign-in-childcare-account\"\n    uid=4_29 link \"Check your State Pension forecast\" url=\"https://www.gov.uk/check-state-pension\"\n    uid=4_31 heading \"Services and information\" level=\"2\"\n    uid=4_32 link \"Benefits\" url=\"https://www.gov.uk/browse/benefits\"\n    uid=4_34 \"Includes eligibility, appeals, tax credits and Universal Credit\"\n    uid=4_35 link \"Births, deaths, marriages and care\" url=\"https://www.gov.uk/browse/births-deaths-marriages\"\n    uid=4_37 \"Parenting, civil partnerships, divorce and Lasting Power of Attorney\"\n    uid=4_38 link \"Business and self-employed\" url=\"https://www.gov.uk/browse/business\"\n    uid=4_40 \"Tools and guidance for businesses\"\n    uid=4_41 link \"Childcare and parenting\" url=\"https://www.gov.uk/browse/childcare-parenting\"\n    uid=4_43 \"Includes giving birth, fostering, adopting, benefits for children, childcare and schools\"\n    uid=4_44 link \"Citizenship and living in the UK\" url=\"https://www.gov.uk/browse/citizenship\"\n    uid=4_46 \"Voting, community participation, life in the UK, international projects\"\n    uid=4_47 link \"Crime, justice and the law\" url=\"https://www.gov.uk/browse/justice\"\n    uid=4_49 \"Legal processes, courts and the police\"\n    uid=4_50 link \"Disabled people\" url=\"https://www.gov.uk/browse/disabilities\"\n    uid=4_52 \"Includes carers, your rights, benefits and the Equality Act\"\n    uid=4_53 link \"Driving and transport\" url=\"https://www.gov.uk/browse/driving\"\n    uid=4_55 \"Includes vehicle tax, MOT and driving licences\"\n    uid=4_56 link \"Education and learning\" url=\"https://www.gov.uk/browse/education\"\n    uid=4_58 \"Includes student loans, admissions and apprenticeships\"\n    uid=4_59 link \"Employing people\" url=\"https://www.gov.uk/browse/employing-people\"\n    uid=4_61 \"Includes pay, contracts, hiring and redundancies\"\n    uid=4_62 link \"Environment and countryside\" url=\"https://www.gov.uk/browse/environment-countryside\"\n    uid=4_64 \"Includes flooding, recycling, farming and wildlife\"\n    uid=4_65 link \"Housing and local services\" url=\"https://www.gov.uk/browse/housing-local-services\"\n    uid=4_67 \"Owning or renting and council services\"\n    uid=4_68 link \"Money and tax\" url=\"https://www.gov.uk/browse/tax\"\n    uid=4_70 \"Includes debt and Self Assessment\"\n    uid=4_71 link \"Passports, travel and living abroad\" url=\"https://www.gov.uk/browse/abroad\"\n    uid=4_73 \"Includes renewing passports and travel advice by country\"\n    uid=4_74 link \"Visas and immigration\" url=\"https://www.gov.uk/browse/visas-immigration\"\n    uid=4_76 \"Apply to visit, work, study, settle or seek asylum in the UK\"\n    uid=4_77 link \"Working, jobs and pensions\" url=\"https://www.gov.uk/browse/working\"\n    uid=4_79 \"Includes holidays, finding a job and redundancy\"\n    uid=4_80 heading \"Featured\" level=\"2\"\n    uid=4_81 link \"Find a job\" url=\"https://www.gov.uk/find-a-job\"\n    uid=4_83 \"Search and apply for jobs in England, Scotland and Wales.\"\n    uid=4_84 link \"National Insurance\" url=\"https://www.gov.uk/check-national-insurance-record\"\n    uid=4_86 \"Check your record to see if you can add more contributions.\"\n    uid=4_87 link \"Cost of living support\" url=\"https://www.gov.uk/cost-of-living\"\n    uid=4_89 \"Find out what support is available to help with the cost of living.\"\n    uid=4_90 link \"Get the GOV.UK app\" url=\"https://www.gov.uk/guidance/download-the-govuk-app\"\n    uid=4_92 \"Your government services and information, on the go.\"\n    uid=4_93 heading \"Government activity\" level=\"2\"\n    uid=4_94 \"Find out what the government is doing\"\n    uid=4_95 link \"Departments\" url=\"https://www.gov.uk/government/organisations\"\n    uid=4_97 \"Departments, agencies and public bodies\"\n    uid=4_98 link \"News\" url=\"https://www.gov.uk/search/news-and-communications\"\n    uid=4_100 \"News stories, speeches, letters and notices\"\n    uid=4_101 link \"Guidance and regulation\" url=\"https://www.gov.uk/search/guidance-and-regulation\"\n    uid=4_103 \"Detailed guidance, regulations and rules\"\n    uid=4_104 link \"Research and statistics\" url=\"https://www.gov.uk/search/research-and-statistics\"\n    uid=4_106 \"Reports, analysis and official statistics\"\n    uid=4_107 link \"Policy papers and consultations\" url=\"https://www.gov.uk/search/policy-papers-and-consultations\"\n    uid=4_109 \"Consultations and strategy\"\n    uid=4_110 link \"Transparency documents\" url=\"https://www.gov.uk/search/transparency-and-freedom-of-information-releases\"\n    uid=4_112 \"Data, Freedom of Information releases and corporate reports\"\n    uid=4_113 heading \"More on GOV.UK\" level=\"2\"\n    uid=4_114 link \"HMRC services: sign in\" url=\"https://www.gov.uk/log-in-register-hmrc-online-services\"\n    uid=4_116 link \"Check MOT history of a vehicle\" url=\"https://www.gov.uk/check-mot-history\"\n    uid=4_118 link \"Tax your vehicle\" url=\"https://www.gov.uk/vehicle-tax\"\n    uid=4_120 link \"Universal Credit\" url=\"https://www.gov.uk/universal-credit\"\n    uid=4_122 link \"Foreign travel advice\" url=\"https://www.gov.uk/foreign-travel-advice\"\n    uid=4_124 link \"Check your State Pension age\" url=\"https://www.gov.uk/state-pension-age\"\n    uid=4_126 link \"Childcare account: sign in\" url=\"https://www.gov.uk/sign-in-childcare-account\"\n    uid=4_128 link \"Student finance: sign in\" url=\"https://www.gov.uk/student-finance-register-login\"\n    uid=4_130 link \"Self Assessment tax returns\" url=\"https://www.gov.uk/self-assessment-tax-returns\"\n    uid=4_132 link \"Apply for a passport\" url=\"https://www.gov.uk/apply-renew-passport\"\n  uid=4_134 generic\n    uid=4_135 heading \"Is this page useful?\" level=\"2\"\n    uid=4_136 button \"Yes  this page is useful \"\n    uid=4_137 button \"No  this page is not useful \"\n    uid=4_138 button \"Report a problem with this page\"\n  uid=4_139 contentinfo\n    uid=4_140 heading \"Services and information\" level=\"2\"\n    uid=4_141 link \"Benefits\" url=\"https://www.gov.uk/browse/benefits\"\n    uid=4_143 link \"Births, death, marriages and care\" url=\"https://www.gov.uk/browse/births-deaths-marriages\"\n    uid=4_145 link \"Business and self-employed\" url=\"https://www.gov.uk/browse/business\"\n    uid=4_147 link \"Childcare and parenting\" url=\"https://www.gov.uk/browse/childcare-parenting\"\n    uid=4_149 link \"Citizenship and living in the UK\" url=\"https://www.gov.uk/browse/citizenship\"\n    uid=4_151 link \"Crime, justice and the law\" url=\"https://www.gov.uk/browse/justice\"\n    uid=4_153 link \"Disabled people\" url=\"https://www.gov.uk/browse/disabilities\"\n    uid=4_155 link \"Driving and transport\" url=\"https://www.gov.uk/browse/driving\"\n    uid=4_157 link \"Education and learning\" url=\"https://www.gov.uk/browse/education\"\n    uid=4_159 link \"Employing people\" url=\"https://www.gov.uk/browse/employing-people\"\n    uid=4_161 link \"Environment and countryside\" url=\"https://www.gov.uk/browse/environment-countryside\"\n    uid=4_163 link \"Housing and local services\" url=\"https://www.gov.uk/browse/housing-local-services\"\n    uid=4_165 link \"Money and tax\" url=\"https://www.gov.uk/browse/tax\"\n    uid=4_167 link \"Passports, travel and living abroad\" url=\"https://www.gov.uk/browse/abroad\"\n    uid=4_169 link \"Visas and immigration\" url=\"https://www.gov.uk/browse/visas-immigration\"\n    uid=4_171 link \"Working, jobs and pensions\" url=\"https://www.gov.uk/browse/working\"\n    uid=4_173 heading \"Government activity\" level=\"2\"\n    uid=4_174 link \"Departments\" url=\"https://www.gov.uk/government/organisations\"\n    uid=4_176 link \"News\" url=\"https://www.gov.uk/search/news-and-communications\"\n    uid=4_178 link \"Guidance and regulation\" url=\"https://www.gov.uk/search/guidance-and-regulation\"\n    uid=4_180 link \"Research and statistics\" url=\"https://www.gov.uk/search/research-and-statistics\"\n    uid=4_182 link \"Policy papers and consultations\" url=\"https://www.gov.uk/search/policy-papers-and-consultations\"\n    uid=4_184 link \"Transparency\" url=\"https://www.gov.uk/search/transparency-and-freedom-of-information-releases\"\n    uid=4_186 link \"How government works\" url=\"https://www.gov.uk/government/how-government-works\"\n    uid=4_188 link \"Get involved\" url=\"https://www.gov.uk/government/get-involved\"\n    uid=4_190 heading \" Support links \" level=\"2\"\n    uid=4_191 link \"Help\" url=\"https://www.gov.uk/help\"\n    uid=4_193 link \"Privacy\" url=\"https://www.gov.uk/help/privacy-notice\"\n    uid=4_195 link \"Cookies\" url=\"https://www.gov.uk/help/cookies\"\n    uid=4_197 link \"Accessibility statement\" url=\"https://www.gov.uk/help/accessibility-statement\"\n    uid=4_199 link \"Contact\" url=\"https://www.gov.uk/contact\"\n    uid=4_201 link \"Terms and conditions\" url=\"https://www.gov.uk/help/terms-conditions\"\n    uid=4_203 link \"Rhestr o Wasanaethau Cymraeg\" url=\"https://www.gov.uk/cymraeg\"\n    uid=4_205 link \"Government Digital Service\" url=\"https://www.gov.uk/government/organisations/government-digital-service\"\n    uid=4_207 \"All content is available under the \"\n    uid=4_208 link \"Open Government Licence v3.0\" url=\"https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\"\n    uid=4_210 \", except where otherwise stated\"\n    uid=4_211 link \"© Crown copyright\" url=\"https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/\"\n"
+      },
+      {
+        "step": 7,
+        "tool": "type",
+        "tokens": 30,
+        "ms": 502,
+        "error": false,
+        "view": false,
+        "text": "Successfully filled out the element\nSuccessfully pressed key: Enter\nPage navigated to https://www.gov.uk/search/all?keywords=renew+passport."
+      },
+      {
+        "step": 8,
+        "tool": "observe",
+        "tokens": 2372,
+        "ms": 28,
+        "error": false,
+        "view": true,
+        "text": "## Latest page snapshot\nuid=5_0 RootWebArea \"renew passport - Search - GOV.UK\" url=\"https://www.gov.uk/search/all?keywords=renew+passport\"\n  uid=5_1 link \"Skip to main content\" url=\"https://www.gov.uk/search/all?keywords=renew+passport#content\"\n  uid=5_3 banner\n    uid=5_4 navigation \"  Navigation menu  \"\n      uid=5_5 link \"Go to the GOV.UK homepage\" url=\"https://www.gov.uk/\"\n        uid=5_6 image \"GOV.UK\" description=\"GOV.UK\"\n      uid=5_7 heading \"  Navigation menu  \" level=\"2\"\n      uid=5_8 button \"Show navigation menu\" expandable\n      uid=5_9 button \"Show search menu\" expandable\n  uid=5_10 navigation \"Breadcrumb\"\n    uid=5_11 link \"Home\" url=\"https://www.gov.uk/\"\n  uid=5_13 main\n    uid=5_14 form\n      uid=5_15 search \"Sitewide\"\n        uid=5_16 heading \"Search  all content on  GOV.UK\" level=\"1\"\n        uid=5_17 status atomic live=\"polite\" relevant=\"additions text\"\n        uid=5_18 status atomic live=\"polite\" relevant=\"additions text\"\n        uid=5_19 combobox \"Search  all content on  GOV.UK\" autocomplete=\"list\" description=\"When search suggestions are available use up and down arrows to review and enter to select. Touch device users, explore by touch or with swipe gestures.\" expandable haspopup=\"listbox\" value=\"renew passport\"\n        uid=5_20 button \"Search\"\n      uid=5_21 button \"Filter and sort\" expandable\n      uid=5_22 heading \"4,179 results\" level=\"2\"\n      uid=5_23 link \"Renew or replace your adult passport\" url=\"https://www.gov.uk/renew-adult-passport\"\n      uid=5_25 \"How to apply, how long it takes, how much it costs, track your application, unexpired visas, replacing a damaged passport.\"\n      uid=5_26 link \"Overview\" url=\"https://www.gov.uk/renew-adult-passport/overview\"\n      uid=5_28 \"It costs £102 to renew or replace your passport if you apply online or…\"\n      uid=5_29 link \"Renew\" url=\"https://www.gov.uk/renew-adult-passport/renew\"\n      uid=5_31 \"You must renew your passport before you can travel if either: your…\"\n      uid=5_32 link \"Replace a lost, stolen or damaged passport\" url=\"https://www.gov.uk/renew-adult-passport/replace\"\n      uid=5_34 \"If your passport has been lost or stolen, you must cancel it before…\"\n      uid=5_35 link \"Get a passport urgently\" url=\"https://www.gov.uk/get-a-passport-urgently\"\n      uid=5_37 \"Renew or replace a passport urgently with the 1 day Premium service or the 1 week Fast Track service.\"\n      uid=5_38 link \"Renew your passport online in 3 easy steps (accessible)\" url=\"https://www.gov.uk/government/publications/renew-your-passport-online-in-3-easy-steps/renew-your-passport-online-in-3-easy-steps-accessible\"\n      uid=5_40 \"Updated: \"\n      uid=5_41 \"18 May 2022\"\n      uid=5_42 link \"Apply online for a UK passport\" url=\"https://www.gov.uk/apply-renew-passport\"\n      uid=5_44 \"You can apply for, update, renew or replace a passport online.\"\n      uid=5_45 link \"Get a passport for your child\" url=\"https://www.gov.uk/get-a-child-passport\"\n      uid=5_47 \"Get a passport for your child or baby - renewals and first child passports, application form, supporting paperwork, eligibility, costs\"\n      uid=5_48 link \"Overseas British passport applications\" url=\"https://www.gov.uk/overseas-passports\"\n      uid=5_50 \"Renew, replace or apply for an adult or child British passport if you’re living abroad or working overseas - forms, prices, how long it takes\"\n      uid=5_51 link \"Apply for or renew a British passport if you're visiting the UK\" url=\"https://www.gov.uk/passport-application-while-visiting-uk\"\n      uid=5_53 \"You can apply for or renew a British passport while you're visiting the UK - as long as you expect to be in the UK for long enough\"\n      uid=5_54 link \"Renew your passport online in 3 easy steps\" url=\"https://www.gov.uk/government/publications/renew-your-passport-online-in-3-easy-steps\"\n      uid=5_56 \"Leaflet explaining how to renew an adult passport online in simple steps.\"\n      uid=5_57 \"Updated: \"\n      uid=5_58 \"18 May 2022\"\n      uid=5_59 link \"Applying for or renewing a passport online: step-by-step leaflets\" url=\"https://www.gov.uk/government/collections/applying-for-or-renewing-a-passport-online-step-by-step-leaflets\"\n      uid=5_61 \"Leaflets explaining how to apply for or renew an adult passport online in simple steps.\"\n      uid=5_62 \"Updated: \"\n      uid=5_63 \"25 January 2019\"\n      uid=5_64 link \"Change your name or personal details on your passport\" url=\"https://www.gov.uk/changing-passport-information\"\n      uid=5_66 \"To change your name or other personal details on your passport, send the standard passport application form with evidence about the change\"\n      uid=5_67 navigation \"Pagination\"\n        uid=5_68 link \"Next page  :  2 of 418\" url=\"https://www.gov.uk/search/all?keywords=renew+passport&page=2\"\n  uid=5_72 generic\n    uid=5_73 heading \"Is this page useful?\" level=\"2\"\n    uid=5_74 button \"Yes  this page is useful \"\n    uid=5_75 button \"No  this page is not useful \"\n    uid=5_76 button \"Report a problem with this page\"\n  uid=5_77 contentinfo\n    uid=5_78 heading \"Services and information\" level=\"2\"\n    uid=5_79 link \"Benefits\" url=\"https://www.gov.uk/browse/benefits\"\n    uid=5_81 link \"Births, death, marriages and care\" url=\"https://www.gov.uk/browse/births-deaths-marriages\"\n    uid=5_83 link \"Business and self-employed\" url=\"https://www.gov.uk/browse/business\"\n    uid=5_85 link \"Childcare and parenting\" url=\"https://www.gov.uk/browse/childcare-parenting\"\n    uid=5_87 link \"Citizenship and living in the UK\" url=\"https://www.gov.uk/browse/citizenship\"\n    uid=5_89 link \"Crime, justice and the law\" url=\"https://www.gov.uk/browse/justice\"\n    uid=5_91 link \"Disabled people\" url=\"https://www.gov.uk/browse/disabilities\"\n    uid=5_93 link \"Driving and transport\" url=\"https://www.gov.uk/browse/driving\"\n    uid=5_95 link \"Education and learning\" url=\"https://www.gov.uk/browse/education\"\n    uid=5_97 link \"Employing people\" url=\"https://www.gov.uk/browse/employing-people\"\n    uid=5_99 link \"Environment and countryside\" url=\"https://www.gov.uk/browse/environment-countryside\"\n    uid=5_101 link \"Housing and local services\" url=\"https://www.gov.uk/browse/housing-local-services\"\n    uid=5_103 link \"Money and tax\" url=\"https://www.gov.uk/browse/tax\"\n    uid=5_105 link \"Passports, travel and living abroad\" url=\"https://www.gov.uk/browse/abroad\"\n    uid=5_107 link \"Visas and immigration\" url=\"https://www.gov.uk/browse/visas-immigration\"\n    uid=5_109 link \"Working, jobs and pensions\" url=\"https://www.gov.uk/browse/working\"\n    uid=5_111 heading \"Government activity\" level=\"2\"\n    uid=5_112 link \"Departments\" url=\"https://www.gov.uk/government/organisations\"\n    uid=5_114 link \"News\" url=\"https://www.gov.uk/search/news-and-communications\"\n    uid=5_116 link \"Guidance and regulation\" url=\"https://www.gov.uk/search/guidance-and-regulation\"\n    uid=5_118 link \"Research and statistics\" url=\"https://www.gov.uk/search/research-and-statistics\"\n    uid=5_120 link \"Policy papers and consultations\" url=\"https://www.gov.uk/search/policy-papers-and-consultations\"\n    uid=5_122 link \"Transparency\" url=\"https://www.gov.uk/search/transparency-and-freedom-of-information-releases\"\n    uid=5_124 link \"How government works\" url=\"https://www.gov.uk/government/how-government-works\"\n    uid=5_126 link \"Get involved\" url=\"https://www.gov.uk/government/get-involved\"\n    uid=5_128 heading \" Support links \" level=\"2\"\n    uid=5_129 link \"Help\" url=\"https://www.gov.uk/help\"\n    uid=5_131 link \"Privacy\" url=\"https://www.gov.uk/help/privacy-notice\"\n    uid=5_133 link \"Cookies\" url=\"https://www.gov.uk/help/cookies\"\n    uid=5_135 link \"Accessibility statement\" url=\"https://www.gov.uk/help/accessibility-statement\"\n    uid=5_137 link \"Contact\" url=\"https://www.gov.uk/contact\"\n    uid=5_139 link \"Terms and conditions\" url=\"https://www.gov.uk/help/terms-conditions\"\n    uid=5_141 link \"Rhestr o Wasanaethau Cymraeg\" url=\"https://www.gov.uk/cymraeg\"\n    uid=5_143 link \"Government Digital Service\" url=\"https://www.gov.uk/government/organisations/government-digital-service\"\n    uid=5_145 \"All content is available under the \"\n    uid=5_146 link \"Open Government Licence v3.0\" url=\"https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\"\n    uid=5_148 \", except where otherwise stated\"\n    uid=5_149 link \"© Crown copyright\" url=\"https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/\"\n"
+      },
+      {
+        "step": 9,
+        "tool": "click",
+        "tokens": 22,
+        "ms": 222,
+        "error": false,
+        "view": false,
+        "text": "Successfully clicked on the element\nPage navigated to https://www.gov.uk/renew-adult-passport."
+      }
+    ]
+  }
+}

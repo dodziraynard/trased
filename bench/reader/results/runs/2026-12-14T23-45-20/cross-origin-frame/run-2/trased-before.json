@@ -1,0 +1,144 @@
+{
+  "coverage": {
+    "firstLook": 132,
+    "served": [
+      {
+        "url": "http://127.0.0.1:46601/checkout.html",
+        "title": "Checkout"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Order total: £42.50",
+        "found": true
+      },
+      {
+        "fact": "Payments are handled by Example Pay.",
+        "found": true
+      },
+      {
+        "fact": "Card number",
+        "found": true
+      },
+      {
+        "fact": "Name on card",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Card number"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Name on card"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Pay £42.50"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Back to basket"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 132,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 132,
+        "ms": 358,
+        "error": false,
+        "view": true,
+        "text": "session_id: PqAUejYOKMPqBw3l\nurl: http://127.0.0.1:46601/checkout.html\ntitle: Checkout\n\n  frame \"Example Pay\" (on top of the page)\n  text \"Payments are handled by Example Pay.\"\n  text \"Card number\"\n[10000000] textbox \"Card number\"\n  text \"Name on card\"\n[10000001] textbox \"Name on card\"\n[10000002] button \"Pay £42.50\"\n  heading \"Checkout\"\n  text \"Order total: £42.50\"\n[14] link \"Back to basket\""
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 2
+      },
+      {
+        "step": "state",
+        "ok": false,
+        "note": "",
+        "tokens": 0
+      }
+    ],
+    "success": false,
+    "finalUrls": [
+      "http://127.0.0.1:46601/checkout.html",
+      "about:blank"
+    ],
+    "tokens": 135,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 131,
+        "ms": 333,
+        "error": false,
+        "view": true,
+        "text": "session_id: srIH9UNmpXwsMHIW\nurl: http://127.0.0.1:46601/checkout.html\ntitle: Checkout\n\n  frame \"Example Pay\" (on top of the page)\n  text \"Payments are handled by Example Pay.\"\n  text \"Card number\"\n[10000000] textbox \"Card number\"\n  text \"Name on card\"\n[10000001] textbox \"Name on card\"\n[10000002] button \"Pay £42.50\"\n  heading \"Checkout\"\n  text \"Order total: £42.50\"\n[14] link \"Back to basket\""
+      },
+      {
+        "step": 3,
+        "tool": "type",
+        "tokens": 2,
+        "ms": 5,
+        "error": false,
+        "view": true,
+        "text": "Typed."
+      },
+      {
+        "step": 4,
+        "tool": "type",
+        "tokens": 2,
+        "ms": 4,
+        "error": false,
+        "view": true,
+        "text": "Typed."
+      }
+    ]
+  }
+}

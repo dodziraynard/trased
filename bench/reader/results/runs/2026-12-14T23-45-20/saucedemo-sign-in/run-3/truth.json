@@ -1,0 +1,115 @@
+{
+  "url": "https://www.saucedemo.com/",
+  "order": [
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools",
+    "trased",
+    "trased-before"
+  ],
+  "before": {
+    "facts": [
+      "Accepted usernames are:",
+      "Password for all users:"
+    ],
+    "controls": [
+      {
+        "name": "Username"
+      },
+      {
+        "name": "Password"
+      },
+      {
+        "name": "Login"
+      }
+    ],
+    "url": "https://www.saucedemo.com/",
+    "title": "Swag Labs"
+  },
+  "after": {
+    "facts": [
+      "Accepted usernames are:",
+      "Password for all users:"
+    ],
+    "controls": [
+      {
+        "name": "Username"
+      },
+      {
+        "name": "Password"
+      },
+      {
+        "name": "Login"
+      }
+    ],
+    "url": "https://www.saucedemo.com/",
+    "title": "Swag Labs"
+  },
+  "agreed": {
+    "facts": [
+      "Accepted usernames are:",
+      "Password for all users:"
+    ],
+    "controls": [
+      {
+        "name": "Username"
+      },
+      {
+        "name": "Password"
+      },
+      {
+        "name": "Login"
+      }
+    ],
+    "stable": true
+  },
+  "steps": [
+    {
+      "type": {
+        "role": "textbox",
+        "name": "/username/i"
+      },
+      "text": "standard_user"
+    },
+    {
+      "type": {
+        "role": "textbox",
+        "name": "/password/i"
+      },
+      "text": "secret_sauce"
+    },
+    {
+      "click": {
+        "name": "Login"
+      }
+    },
+    {
+      "read": "Sauce Labs Backpack"
+    },
+    {
+      "click": {
+        "name": "/add to cart/i",
+        "after": "Sauce Labs Backpack"
+      }
+    },
+    {
+      "click": {
+        "name": "/^cart\\b|shopping cart/i",
+        "hint": "/cart/i"
+      }
+    },
+    {
+      "read": "Your Cart"
+    },
+    {
+      "click": {
+        "name": "Checkout"
+      }
+    },
+    {
+      "read": "/Checkout: Your Information/"
+    }
+  ]
+}

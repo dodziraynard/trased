@@ -1,0 +1,1562 @@
+{
+  "coverage": {
+    "firstLook": 430,
+    "served": [
+      {
+        "url": "https://www.theguardian.com/uk",
+        "title": "Latest news, sport and opinion from the Guardian"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "News",
+        "found": true
+      },
+      {
+        "fact": "Music The 50 best albums of 2026: No 5 – Charli xcx: Music, Fashion, Film",
+        "found": true
+      },
+      {
+        "fact": "A horrible new flu season is here – so why are vaccination rates so low?",
+        "found": true
+      },
+      {
+        "fact": "EnglandCarse lands double recall to end exile after disciplinary issues",
+        "found": true
+      },
+      {
+        "fact": "More top stories",
+        "found": true
+      },
+      {
+        "fact": "India Explosion traps at least 50 miners in coalmine",
+        "found": true
+      },
+      {
+        "fact": "Games GTA VI sweeps the board at Game Awards 2026 with eight wins",
+        "found": true
+      },
+      {
+        "fact": "Felicity Cloake's masterclass How to make a quick Christmas trifle – recipe",
+        "found": true
+      },
+      {
+        "fact": "More lifestyle",
+        "found": true
+      },
+      {
+        "fact": "In pictures",
+        "found": true
+      },
+      {
+        "fact": "Social care in England ‘fundamentally flawed’, Louise Casey’s",
+        "found": true
+      },
+      {
+        "fact": "Indigenous leader who became a global symbol of",
+        "found": true
+      },
+      {
+        "fact": "Warren Buffett’s will sets aside millions for his",
+        "found": true
+      },
+      {
+        "fact": "The 50 best films of 2026 in the",
+        "found": true
+      },
+      {
+        "fact": "How to understand Kemi Badenoch? As an improv",
+        "found": true
+      },
+      {
+        "fact": "Health inequality must be tackled – it is",
+        "found": true
+      },
+      {
+        "fact": "Netflix’s paywall World Cups in the US push",
+        "found": true
+      },
+      {
+        "fact": "Lawyer Pannick confident of winning appeal as hearing",
+        "found": true
+      },
+      {
+        "fact": "Morocco appoints first ambassador to Israel to deepen",
+        "found": true
+      },
+      {
+        "fact": "Manchester residents to be at heart of city’s",
+        "found": true
+      },
+      {
+        "fact": "BP announces $3.6bn deal to exit North Sea",
+        "found": true
+      },
+      {
+        "fact": "Jamie Oliver’s easy and delicious Christmas treats",
+        "found": true
+      },
+      {
+        "fact": "The books of my life",
+        "found": true
+      },
+      {
+        "fact": "Matthew Bourne’s sumptuous Cinderella has Blitz spirit, Hollywood",
+        "found": true
+      },
+      {
+        "fact": "From sofa slobbing to sleeping in style: 15",
+        "found": true
+      },
+      {
+        "fact": "How to make a quick Christmas trifle –",
+        "found": true
+      },
+      {
+        "fact": "Is it true that …",
+        "found": true
+      },
+      {
+        "fact": "Towel waving, trancey drum beats and naked bodies:",
+        "found": true
+      },
+      {
+        "fact": "Saying the quiet bit out loud: AfD’s blood-and-soil",
+        "found": true
+      },
+      {
+        "fact": "Sign up to our free weekly buying advice",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Social care in England ‘fundamentally flawed’,"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "AIBurnham begins push for G20 deal"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Piers Morgan: Milwaukee gunman who cited"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Warren Buffett’s will sets aside millions"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The 50 best TV shows of"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The union jack beanie: why is"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The question for Burnham after BP’s"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Europe’s youthful far-right voters: mainstream political"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Ben Jennings on Andy Burnham at"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "ExclusiveFifa abandons plans to introduce Balogun"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Manchester United’s defensive disasterclass leaves Pochettino"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Ferrari team principal Vasseur resigns after"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Microsoft outages cancel flights in India"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "How conflict is changing bird migration"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "World news"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "BP announces $3.6bn deal to exit"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "From ice cathedrals to alien-like flora:"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "All I want for Christmas is"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "BioShock, The Simpsons and … Lady"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Evil Malania, Castle Brexit and a"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "The Filter"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Lifestyle"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Delegate, dim the lights and order"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "My elderly father is meeting a"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Is it true that … you"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "‘Incredibly chic’: how town hall weddings"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "15 grand hotels with great winter"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Marvel v Dune: who wins Dunesday?"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Iranians living abroad: are family and"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "In pictures"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 11596,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 430,
+        "ms": 16856,
+        "error": false,
+        "view": true,
+        "text": "session_id: nLKyF5vUE3OFL5S8\nurl: https://www.theguardian.com/uk\ntitle: Latest news, sport and opinion from the Guardian\nnote: A cookie banner was accepted for you (\"Accept all\").\n## Support the Guardian\nFund independent journalism\n[3 Support us]\n[4 Print subscriptions] [5 Sign in]\n### Wellbeing\n[6 What makes people happy? Researchers think they know] (image: Two older men chatting and laughing together.)\n### Best music of 2026\n[7 No 5 – Charli xcx: Music, Fashion, Film] (image: Charli XCX wears dramatic smoky eye makeup and an oversized shaggy fur coat over…)\n### Zoe Williams double quotation mark\n[8 I am ready to be more analogue than ever] (image: Zoe Williams)\n### Explained\n[9 Did Russia really try to hack the UK’s energy network?]\n[12 button Move highlight stories forwards]\n[13 button UK]\n[14 The Guardian - Back to home The Guardian]\n[15 News]\n[16 Opinion]\n[17 Sport]\n[18 Culture]\n[19 Lifestyle]\n[20 button Toggle main menu]\n[21 UK]\n[22 US politics]\n[23 World]\n[24 Climate crisis]\n[25 Middle East]\n[26 Ukraine]\n[27 Football]\n[28 Newsletters]\n[29 Business]\n[30 Environment]\n[31 UK politics]\n[32 Global development]\n[33 Obituaries]\n[34 The Filter]\n[35 Puzzles]\n## News\n[36 Social care in England ‘fundamentally flawed’, Louise Casey’s damning report fin…] (image: Casey shakes hands with a man in a wheelchair as members of staff smile in the b…) [37]\n### Health Social care in England ‘fundamentally flawed’, Louise Casey’s damning report finds\n[419 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsslIUX4K23mIDKLYooV40qzUKENywpw…]\n[420]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 114,
+        "ms": 787,
+        "error": false,
+        "view": true,
+        "text": "PM urged to overhaul broken and dysfunctional adult system that is far less generous than comparable countries 2h ago\n[38 Analysis Casey’s righteous anger at mountain of dysfunction propped up by unpaid…]\n[39 European leaders at G20 summit confront Vladimir Putin over Ukraine] [40 European leaders at G20 summit confront Vladimir Putin over Ukraine]\n### G20 European leaders at G20 summit confront Vladimir Putin over Ukraine\nUK’s Andy Burnham and Italy’s Giorgia Meloni among leaders to rebuke Russian president, who spoke at summit via video link\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 408,
+        "ms": 738,
+        "error": false,
+        "view": true,
+        "text": "[39 European leaders at G20 summit confront Vladimir Putin over Ukraine] [40 European leaders at G20 summit confront Vladimir Putin over Ukraine] [41 button Previous slide (disabled)] [42 button Next slide] 6h ago\n[43 Live Trump says ‘it takes two to tango’ on ending Russia-Ukraine war as Zelensky…]\n[44 AI Burnham begins push for G20 deal on AI but says getting US and China onboard …]\n[45 Ukraine war briefing Fresh EU sanctions take aim at Russia’s version of Starlink]\n[46 ‘She gave me the confidence to stand up and be strong’: Gisèle Pelicot and Joann…] (image: Joanne Young and Gisèle Pelicot stand close together, smiling at the camera) [47]\n### Society ‘She gave me the confidence to stand up and be strong’: Gisèle Pelicot and Joanne Young meet for first time\n6h ago\n[48 Revered Indigenous leader Raoni Metuktire dies in Brazil] (image: Indigenous leader Raoni Metuktire wears an elaborate green feathered headdress a…) [49]\n### Brazil Revered Indigenous leader Raoni Metuktire dies in Brazil\n5h ago\n[50 Obituary Indigenous leader who became a global symbol of the fight to save the A…]\n[51 Caesareans under general anaesthetic 60% more likely in deprived areas] (image: A pregnant woman in a hospital gown in a maternity ward with hands around her st…) [52]\n### Childbirth Caesareans under general anaesthetic 60% more likely in deprived areas\n3h ago\n[53 Piers Morgan: Milwaukee gunman who cited me in mosque attack was ‘sick, delusion…] (image: Piers Morgan addressing the camera on the set of Piers Morgan Uncensored) [54]\n### Media Piers Morgan: Milwaukee gunman who cited me in mosque attack was ‘sick, delusional loner’\n2h ago\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 275,
+        "ms": 756,
+        "error": false,
+        "view": true,
+        "text": "[55 UK has new plans to defend itself and Nato from Russian attack, defence chief sa…] (image: British soldiers aim rifles while advancing past coiled razor wire in snow durin…) [56]\n### Politics UK has new plans to defend itself and Nato from Russian attack, defence chief says\nSir Rich Knighton reveals ‘war-fighting readiness’ plans as it emerges Kremlin hackers had tried to attack British electricity network 6h ago\n[57 Security UK accuses Russia of launching major cyber-attack on energy sector]\n[58 Analysis How ‘FSB Centre 16’ has escalated Russian cyber-attacks against the UK]\n[59 Explained Did Russia really try to hack the UK’s energy network, and how do we k…]\n[60 Hull accept Tottenham’s festive gifts to climb into top six after Kinsky clanger] (image: Oli McBurnie is mobbed by his teammates after making it 2-0 to Hull from the spo…) [61]\n### Football Hull accept Tottenham’s festive gifts to climb into top six after Kinsky clanger\n3h ago [62 comments]\n[63 Warren Buffett’s will sets aside millions for his longtime employees] (image: An older man in suit and glasses smiles) [64]\n### US Warren Buffett’s will sets aside millions for his longtime employees\n1h ago\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 166,
+        "ms": 833,
+        "error": false,
+        "view": true,
+        "text": "[63 Warren Buffett’s will sets aside millions for his longtime employees] (image: An older man in suit and glasses smiles) [64] 1h ago\n## In focus\n[65 What really makes people happy? After analysing 1m data points, these researcher…] (image: Two older men chatting and laughing together.) [66]\n### Wellbeing What really makes people happy? After analysing 1m data points, these researchers think they know\nBy prioritising human needs rather than economic growth, countries can increase wellbeing, Lausanne team say 2h ago\n[421 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsvzDSLATBZrV8z30t3BFEJy6aGvPcMj…]\n[422]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 327,
+        "ms": 790,
+        "error": false,
+        "view": true,
+        "text": "[65 What really makes people happy? After analysing 1m data points, these researcher…] (image: Two older men chatting and laughing together.) [66] 2h ago\n[67 How Russian hackers are targeting UK infrastructure – The Latest] (image: The UK has accused Russia of a major cyber-attack on its energy network. Andy Bu…) [68]\n### Today in Focus How Russian hackers are targeting UK infrastructure – The Latest\nVideo 10:30\n[69 Can Andy Burnham’s 10-year plan fix the cost of living crisis?] (image: Kiran Stacey asks whether Andy Burnham’s plan to 'end 40 years of neoliberalism'…) [70]\n### Politics Weekly UK Can Andy Burnham’s 10-year plan fix the cost of living crisis?\nVideo 39:59\n(image: receipt reading Flash Flood Nepal-China, total cost immeasurable)\n## Help those paying the highest price for the climate crisis.\nDonate to the Guardian’s 2026 Charity Appeal and you’ll help bring emergency aid to people coping with life on the frontline of the climate crisis.\n[71 Donate Now] [72 button Donate Now]\n(image: charity logos)\n## Features\n[73 The 50 best albums of 2026: No 5 – Charli xcx: Music, Fashion, Film] (image: Charli XCX wears dramatic smoky eye makeup and an oversized shaggy fur coat over…)\n[75 The 50 best TV shows of 2026: 50-6] (image: 10-6 Youth and Time)\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 207,
+        "ms": 780,
+        "error": false,
+        "view": true,
+        "text": "### Music The 50 best albums of 2026: No 5 – Charli xcx: Music, Fashion, Film\n12h ago [74 comments]\n### Television The 50 best TV shows of 2026: 50-6\n[76 comments]\n## More features\n[77 Best films of 2026 in the UK: No 5 – Possible Love] (image: Sul Kyung-gu, Jeon Do-yeon, Cho Yeo-jeong and Zo In-sung stand in profile on a b…) [78]\n### Best films UK 2026 Best films of 2026 in the UK: No 5 – Possible Love\n[79 comments]\n[81 Zeus the train-loving cat, who travelled 37 miles to London alone] (image: Zeus half-British shorthair cat, London Liverpool Street station, supplied image) [82]\n### The pet I'll never forget Zeus the train-loving cat, who travelled 37 miles to London alone\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 315,
+        "ms": 1070,
+        "error": false,
+        "view": true,
+        "text": "[80 Film The 50 best films of 2026 in the UK: 50-5]\n[83 My ex forced me on to OnlyFans – and destroyed life as I knew it] (image: A woman with long blond hair and a calm expression sitting on a cream sofa weari…) [84]\n### Women My ex forced me on to OnlyFans – and destroyed life as I knew it\n[85 ‘Glamour, grandeur, glory. We wanted it all’: Karan Johar on Bollywood blockbust…] (image: Actors Kajol and Shahrukh Khan smile together, she in yellow embroidered attire …) [86]\n### Film ‘Glamour, grandeur, glory. We wanted it all’: Karan Johar on Bollywood blockbuster Kabhi Khushi Kabhie Gham at 25\n[87 The union jack beanie: why is this £10 hat flying off the shelves?] (image: Three young women wearing union jack beanies in Camden, London) [88]\n### Pass notes The union jack beanie: why is this £10 hat flying off the shelves?\n9h ago\n[89 Novelty mugs and autobiographies: charity shop workers on what not to gift this …] (image: A red Santa-themed mug sits beside stacked white mugs reading ‘Nice’ and ‘Naught…) [90]\n### The Filter Novelty mugs and autobiographies: charity shop workers on what not to gift this Christmas – and what to give instead\n11h ago\n[424]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 256,
+        "ms": 794,
+        "error": false,
+        "view": true,
+        "text": "[91 Opinion]\n[92 A debate has raged among Israelis about NAZA – sight unseen. Now it’s available,…] (image: Stills of soldiers interviewed for the film NAZA on a roof-top in Tel Aviv.) [93]\n### double quotation mark A debate has raged among Israelis about NAZA – sight unseen. Now it’s available, they should watch it\nDahlia Scheindlin I really hope they do. It shows some Israelis coming to terms with their actions in Gaza, something until now only done in private 10h ago\n[94 The age of tech-dread is here – and I am ready to be more analogue than ever] (image: Zoe Williams)\n### double quotation mark The age of tech-dread is here – and I am ready to be more analogue than ever\nHackers are coming for our savings, our data and our fridges, while I’m suddenly dreaming of vinyl records, battery-fuelled torches and five-pound notes, writes Zoe Williams 9h ago\n[423 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjssXZcpaM1z-ttibc2dAHPvoNeRjUNDE…]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 563,
+        "ms": 726,
+        "error": false,
+        "view": true,
+        "text": "Hackers are coming for our savings, our data and our fridges, while I’m suddenly dreaming of vinyl records, battery-fuelled torches and five-pound notes, writes Zoe Williams 9h ago [95 comments]\n[96 Burnham will take us from neoliberalism to total dystopia if he ignores AI’s con…] (image: Gaby Hinsliff)\n### double quotation mark Burnham will take us from neoliberalism to total dystopia if he ignores AI’s conquest of the world of work\nGaby Hinsliff 7h ago\n[97 How to understand Kemi Badenoch? As an improv comedian – without a punchline] (image: John Crace)\n### double quotation mark How to understand Kemi Badenoch? As an improv comedian – without a punchline\nJohn Crace 9h ago [98 comments]\n## More opinion\n[99 The question for Burnham after BP’s exit: how many barrels do you want from the …] (image: Nils Pratley)\n### double quotation mark The question for Burnham after BP’s exit: how many barrels do you want from the North Sea?\nNils Pratley 7h ago\n[100 A horrible new flu season is here – so why are vaccination rates so low?] (image: Devi Sridhar)\n### double quotation mark A horrible new flu season is here – so why are vaccination rates so low?\nDevi Sridhar [425 comments]\n[102 The hill I will die on: Don’t drag out your party exit – there’s nothing wrong w…] (image: Georgina McNamara)\n### double quotation mark The hill I will die on: Don’t drag out your party exit – there’s nothing wrong with an Irish goodbye\nGeorgina McNamara [426 comments]\n[104 What the medical profession got so wrong about HRT – and what it has cost women] (image: Ranjana Srivastava)\n### double quotation mark What the medical profession got so wrong about HRT – and what it has cost women\nRanjana Srivastava 12h ago [427 comments]\n[106 Editorials]\n### The Guardian view\n[107 Violence against women and girls: shame must change sides] 7h ago\n### The Guardian view\n[108 Europe’s youthful far-right voters: mainstream political leaders must wake up] 7h ago\n[109 Letters]\n[110 Andreas Malm entry ban is a serious attack on academic freedom. We must resist i…]\n### World Andreas Malm entry ban is a serious attack on academic freedom. We must resist it\n### Politics\n[111 Health inequality must be tackled – it is a choice, not an inevitability]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 142,
+        "ms": 739,
+        "error": false,
+        "view": true,
+        "text": "8h ago\n[111 Health inequality must be tackled – it is a choice, not an inevitability] 8h ago\n### London\n[112 A replica parliament would be cheaper] 8h ago\n### Pubs\n[113 Is it last orders for getting a round in at the pub?] 8h ago\n## Cartoon\n[114 Ben Jennings on Andy Burnham at the G20] (image: Ben Jennings on Andy Burnham at the G20 – cartoon) [115]\n### Ben Jennings on Andy Burnham at the G20\nThe prime minister is attending the G20 conference this week at Donald Trump’s Mar-a-Lago resort in Florida\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 171,
+        "ms": 788,
+        "error": false,
+        "view": true,
+        "text": "[114 Ben Jennings on Andy Burnham at the G20] (image: Ben Jennings on Andy Burnham at the G20 – cartoon) [115] 7h ago\n[116 Sport]\n[117 Brook’s request to pursue £7.75m Pakistan T20 league deal is rejected by ECB] (image: Harry Brook) [118]\n### Cricket Brook’s request to pursue £7.75m Pakistan T20 league deal is rejected by ECB\nThe ECB has rejected a request from Harry Brook to explore a franchise deal in Pakistan after he was offered a multi-year contract with the Multan Sultans\n[428 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsuhpYEHXBenKSR6lPfacLYVpis-Twp2…]\n[429]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 209,
+        "ms": 896,
+        "error": false,
+        "view": true,
+        "text": "The ECB has rejected a request from Harry Brook to explore a franchise deal in Pakistan after he was offered a multi-year contract with the Multan Sultans 4h ago\n[119 Exclusive ECB could face legal challenge to franchise commitments from Hales]\n[120 England Carse lands double recall to end exile after disciplinary issues]\n[121 Only two Fifa council members took chance to read World Cup sell-off documents] (image: Fifa's president Gianni Infantino holds the World Cup trophy at a press conferen…) [122]\n### Exclusive Only two Fifa council members took chance to read World Cup sell-off documents\nOnly two of 35 eligible Fifa council members read the confidential Fifa Forward Enterprise documents despite the huge controversy that has surrounded Gianni Infantino’s scheme 7h ago\n[123 Leander Schaerlaeckens Netflix’s paywall World Cups in the US push soccer furthe…]\n[124 Exclusive Fifa abandons plans to introduce Balogun amendment on red cards]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 318,
+        "ms": 845,
+        "error": false,
+        "view": true,
+        "text": "[121 Only two Fifa council members took chance to read World Cup sell-off documents] (image: Fifa's president Gianni Infantino holds the World Cup trophy at a press conferen…) [122] 7h ago\n[125 Michael Smith delivers vintage display to set up Ally Pally clash with Anderson] (image: Michael Smith celebrates a 167 checkout at Alexandra Palace with the “six-seven”…) [126]\n### Darts Michael Smith delivers vintage display to set up Ally Pally clash with Anderson\n[127 The Recap Sign up for our free weekly highlights newsletter]\n[128 Itauma understands boos at Joshua’s win over Fury: ‘People want to see someone h…] (image: Moses Itauma in Cardiff before Tyson Fury v Anthony Joshua) [129]\n### Boxing Itauma understands boos at Joshua’s win over Fury: ‘People want to see someone hurt’\n[130 Donald McRae Joshua-Fury delivered sham fight but boxers put safety first]\n[131 Thomas Hauser Joshua finally beat Fury. What more does he have to prove?]\n[132 Manchester United’s defensive disasterclass leaves Pochettino with no easy fixes] (image: Mauricio Pochettino trudges off the pitch after Manchester United’s 2-1 defeat a…) [133]\n### Football Manchester United’s defensive disasterclass leaves Pochettino with no easy fixes\nFans have no faith in the club hierarchy to get it right in the January transfer window even as the spectre of relegation looms larger with each passing week\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 377,
+        "ms": 1329,
+        "error": false,
+        "view": true,
+        "text": "[132 Manchester United’s defensive disasterclass leaves Pochettino with no easy fixes] (image: Mauricio Pochettino trudges off the pitch after Manchester United’s 2-1 defeat a…) [133] 10h ago\n[134 Manchester City Lawyer Pannick confident of winning appeal as hearing begins]\n[135 Football Weekly Mateta sinks Manchester United and Villa hit Coventry for six]\n[136 Football Daily Premier League pain for promoted Coventry and Ipswich]\n## More sport\n[137 ‘He’s tougher than people think’: what to expect from Fleming’s England] (image: Jofra Archer and Stephen Fleming of England laugh during a training session in J…) [138]\n### Cricket ‘He’s tougher than people think’: what to expect from Fleming’s England\n[139 VAR adds plenty of drama but is it worth the cost? Perhaps not] (image: Chelsea’s Levi Colwill collides with his goalkeeper Emiliano Martinez leading to…) [140]\n### double quotation mark VAR adds plenty of drama but is it worth the cost? Perhaps not\nJonathan Wilson 10h ago [141 comments]\n[142 Ferrari team principal Vasseur resigns after season of driver clashes] (image: Fred Vasseur, the Ferrari team principal) [143]\n### Formula One Ferrari team principal Vasseur resigns after season of driver clashes\n[144 Six months of work, six minutes of racing: Kempton prepares for King George show] (image: A general view of horses racing at Kempton) [145]\n### Talking Horses Six months of work, six minutes of racing: Kempton prepares for King George show\n[430 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsttzLkuo5Ikgp_57evtINeEPEL8BRhe…]\n[431]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 82,
+        "ms": 826,
+        "error": false,
+        "view": true,
+        "text": "(image: Rooftops and residential buildings in Tel Aviv at night) (image: Guardian Documentaries)\n(image: Venice Laurel) (image: NYFF Laurel) (image: SSIFF Laurel) (image: European Film Awards Laurel) (image: Critics Choice Laurel)\n(image: Naza: A Window into Systems of Mass Killing)\n[146 Watch free now]\n## More top stories\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 217,
+        "ms": 775,
+        "error": false,
+        "view": true,
+        "text": "(image: Rooftops and residential buildings in Tel Aviv at night) [146 Watch free now]\n[147 Serbians return to devastated homes to collect belongings after deadly factory b…] (image: Aerial view of the destroyed explosives factory in Barič, Serbia, with smoking r…) [148]\n### Serbia Serbians return to devastated homes to collect belongings after deadly factory blasts\nPolice escort evacuees wearing protective gear as investigation continues into explosions that killed at least 14 people 7h ago\n[149 Israel’s new government approves inquiry into 7 October 2023 attacks] (image: at the site of the Nova music festival, where hundreds of revelers were killed a…) [150]\n### Israel Israel’s new government approves inquiry into 7 October 2023 attacks\n[152 Judge dismisses Trump officials’ classified leak charges against James Comey] (image: James Comey stares ahead solemnly before a microphone during a Senate hearing) [153]\n### Law Judge dismisses Trump officials’ classified leak charges against James Comey\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 388,
+        "ms": 808,
+        "error": false,
+        "view": true,
+        "text": "[151 Morocco Morocco appoints first ambassador to Israel to deepen ties]\n[154 Microsoft outages cancel flights in India and disrupt range of services in Europ…] (image: passengers sit with their luggage in an airport) [155]\n### Technology Microsoft outages cancel flights in India and disrupt range of services in Europe\n7h ago\n[156 Wife of Killers’ guitarist jumps from window with baby to escape burglary] (image: Dave Keuning of The Killers plays a white electric guitar on stage) [157]\n### US Wife of Killers’ guitarist jumps from window with baby to escape burglary\n[158 Climate crisis & environment]\n[159 Storks and kingfishers to feature on redesigned euro banknotes] (image: A screen shows the new €50 note featuring a flying stork, photographed by onlook…) [160]\n### Environment Storks and kingfishers to feature on redesigned euro banknotes\n7h ago\n[161 Patrolled by wolves and grazed by bison: a walk in Europe’s last primeval forest] (image: Three hikers with backpacks walk through a sunlit forest covered in wild garlic …) [162]\n### The age of extinction Patrolled by wolves and grazed by bison: a walk in Europe’s last primeval forest\n[163 Trump’s approval of 1m datacentres in space without environmental review is ‘rec…] (image: a rocket launches) [164]\n### SpaceX Trump’s approval of 1m datacentres in space without environmental review is ‘reckless’, experts say\n[165 How conflict is changing bird migration in Nigeria as ‘Africa’s feathered locust…] (image: A flock of small birds in a rice field) [166]\n### The age of extinction How conflict is changing bird migration in Nigeria as ‘Africa’s feathered locusts’ strip crops\n[167 UK news]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 496,
+        "ms": 1123,
+        "error": false,
+        "view": true,
+        "text": "[168 Ex-Labour MP’s face ‘turned evil’ before allegedly groping colleague, court hear…] (image: Conor McGinn, in glasses and a dark coat, arrives outside Westminster magistrate…) [169]\n### UK Ex-Labour MP’s face ‘turned evil’ before allegedly groping colleague, court hears\n[170 Manchester residents to be at heart of city’s discussions on reparatory justice] (image: Print of Spinning Mills in Ancoats circa 1830) [171]\n### Cotton Capital Manchester residents to be at heart of city’s discussions on reparatory justice\n[172 Experts warn against pausing weight-loss jabs over Christmas] (image: A man carves a roasted Christmas turkey at a festive table set with wine, candle…) [173]\n### Science Experts warn against pausing weight-loss jabs over Christmas\n[174 Abuse of children by grooming gangs ‘still happening’, says inquiry chair] (image: Anne Longfield makes her opening statement. She sits at a desk with a microphone…) [175]\n### UK Abuse of children by grooming gangs ‘still happening’, says inquiry chair\n[176 World news]\n[177 New York to try 17-year-old as an adult for subway killing of Jacky Liang, judge…]\n### US New York to try 17-year-old as an adult for subway killing of Jacky Liang, judge rules\n### India\n[178 Explosion traps at least 50 miners in coalmine] 42m ago\n[179 Entire Oklahoma police force resigns after outrage over 70-year-old woman’s arre…]\n### US Entire Oklahoma police force resigns after outrage over 70-year-old woman’s arrest\n10h ago\n### Music\n[180 Journey drummer Deen Castronovo, 62, dies after performance in Arizona] 5h ago\n[181 Business & technology]\n[182 Half of UK’s restaurants and pubs cut or freeze Christmas menu prices to tempt c…]\n### Hospitality Half of UK’s restaurants and pubs cut or freeze Christmas menu prices to tempt customers\n### Oil\n[183 BP announces $3.6bn deal to exit North Sea after more than 60 years] 5h ago\n### Business\n[184 South East Water shelves cash plan as investors balk at regulatory uncertainty]\n### Telecommunications\n[185 Virgin owners’ £2bn plan for broadband rival to BT’s Openreach blocked]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 176,
+        "ms": 808,
+        "error": false,
+        "view": true,
+        "text": "[184 South East Water shelves cash plan as investors balk at regulatory uncertainty] 7h ago\n[186 Tip us off Share stories with the Guardian securely and confidentially]\n[187 Culture]\n[188 The Magic Flute review – the Royal Opera orchestra play beautifully for Stasevsk…] (image: Elena Villalón (Pamina) and Barry Banks (Monostatos) in The Magic Flute by Mozar…)\n[189 From ice cathedrals to alien-like flora: international landscape photographer of…] (image: A snow-covered mountain in Iceland rises above an icy lake under swirling lentic…)\n[432 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjssm_xj1zzCPggfMCxwSr9PRIwoc4xhX…]\n[433]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 328,
+        "ms": 823,
+        "error": false,
+        "view": true,
+        "text": "### Culture The Magic Flute review – the Royal Opera orchestra play beautifully for Stasevska\n### Photography From ice cathedrals to alien-like flora: international landscape photographer of the year 2026\nGallery 14\n## What to watch\n[190 Robert Pattinson is not a misogynist. Will this be a problem if he’s playing Jam…] (image: Actor Robert Pattinson wearing a black suit, shirt and tie, stands in front of a…) [191]\n### double quotation mark Robert Pattinson is not a misogynist. Will this be a problem if he’s playing James Bond?\nStuart Heritage [192 comments]\n[193 ‘The exact energy I put on to reset’: why Working Girl is my feelgood movie] (image: 1988, WORKING GIRLMELANIE GRIFFITH Character(s): Tess McGill Film 'WORKING GIRL'…) [194]\n### My feelgood movie ‘The exact energy I put on to reset’: why Working Girl is my feelgood movie\n[195 comments]\n[196 Jamie Oliver’s easy and delicious Christmas treats] (image: Jamie Oliver and his family at Christmas.) [197]\n### TV tonight Jamie Oliver’s easy and delicious Christmas treats\n[198 Two Seasons, Two Strangers review – pair of manga tales become an intriguing, in…] (image: A woman in a dark coat, scarf and bucket hat with a camera stands before a snowy…) [199]\n### Review Two Seasons, Two Strangers review – pair of manga tales become an intriguing, intricate and intelligent character study\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 586,
+        "ms": 845,
+        "error": false,
+        "view": true,
+        "text": "[190 Robert Pattinson is not a misogynist. Will this be a problem if he’s playing Jam…] (image: Actor Robert Pattinson wearing a black suit, shirt and tie, stands in front of a…) [191] [192 comments]\n[193 ‘The exact energy I put on to reset’: why Working Girl is my feelgood movie] (image: 1988, WORKING GIRLMELANIE GRIFFITH Character(s): Tess McGill Film 'WORKING GIRL'…) [194] [195 comments]\n## What to listen to\n[200 Pierrepoint: In the Balance review – her majesty’s executioner examines his cons…] (image: An orchestra, choir and conductor perform at LSO St Luke's, lit with red lightin…) [201]\n### Classical music Pierrepoint: In the Balance review – her majesty’s executioner examines his conscience in new cantata\n[202 comments]\n[203 All I want for Christmas is who? Writers on the best festive songs you might not…] (image: Composite of three people singing, with one also playing the guitar.) [204]\n### Music All I want for Christmas is who? Writers on the best festive songs you might not know\n[205 comments]\n[206 ‘Our dad played Satan. That’s maximum metal’: Horndal, the Swedish sludge metall…] (image: Band members stand in a row with the Skinripper character with a bloodied face) [207]\n### Metal ‘Our dad played Satan. That’s maximum metal’: Horndal, the Swedish sludge metallers with a very big conscience\n[208 Are you Jacob Reed? Meet the podcaster trying to meet all 751 of his namesakes, …] (image: Jacob Reed in his podcast studio.) [209]\n### Podcasts Are you Jacob Reed? Meet the podcaster trying to meet all 751 of his namesakes, from Nasa employees to porn stars\n## What to read\n[210 The Comets by Eoin McNamee review – powerful tales from Northern Ireland] (image: Beautiful Sunrise from Flagstaff View Point, Newry, County Dawn, Northern Irelan…) [211]\n### Book of the day The Comets by Eoin McNamee review – powerful tales from Northern Ireland\n[212 comments]\n[213 What Kitty, Mary and Lydia did next … Which of Jane Austen’s minor characters de…] (image: The Bennet sisters in the Netflix adaptation of Pride and Prejudice) [214]\n### Jane Austen What Kitty, Mary and Lydia did next … Which of Jane Austen’s minor characters deserves a main role?\n[215 comments]\n[216 The reader’s guide to prepping for an emergency]\n[218 Gillian Slovo: ‘Hammett and Chandler made me want to get a woman to walk those m…]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 654,
+        "ms": 866,
+        "error": false,
+        "view": true,
+        "text": "[216 The reader’s guide to prepping for an emergency] (image: cartoon image of torch book and blanket in red warning triangle) [217]\n### Tom Gauld's cultural cartoons The reader’s guide to prepping for an emergency\n[218 Gillian Slovo: ‘Hammett and Chandler made me want to get a woman to walk those m…] (image: Gillian Slovo.) [219]\n### The books of my life Gillian Slovo: ‘Hammett and Chandler made me want to get a woman to walk those mean streets’\n## What to play\n[220 BioShock, The Simpsons and … Lady Gaga? The biggest trailers and announcements f…] (image: Lady Gaga in Witcher IV) [221]\n### Games BioShock, The Simpsons and … Lady Gaga? The biggest trailers and announcements from the Game Awards 2026\n[222 GTA VI sweeps the board at Game Awards 2026 with eight wins] (image: Manni L. Perez shouts excitedly into a microphone while holding her award on sta…) [223]\n### Games GTA VI sweeps the board at Game Awards 2026 with eight wins\n[224 comments]\n[225 ‘It will force players to confront life, death, and human ambition’: after 13 ye…] (image: A Big Daddy, a hulking armoured figure with glowing lights, emerges from water i…) [226]\n### Games ‘It will force players to confront life, death, and human ambition’: after 13 years, what’s next for BioShock?\n[227 ‘He radiated power, knowledge, and cool’: the final work of a legendary video ga…] (image: Concept art of a derelict wooden mining complex with a curved elevated track and…) [228]\n### Viktor Antonov ‘He radiated power, knowledge, and cool’: the final work of a legendary video game artist\n[229 comments]\n## What to visit\n[230 Robin Hood rides again this winter – here’s why the legend still hits the target] (image: The Merry Adventures of Maid Marian) [231]\n### Christmas Robin Hood rides again this winter – here’s why the legend still hits the target\n[232 Green Wing’s Michelle Gomez dazzles in A Little Night Music, Sondheim’s waltz of…] (image: Desiree Armfeldt in a floral kimono touches the chin of Fredrik Egerman, seated …) [233]\n### Theatre Green Wing’s Michelle Gomez dazzles in A Little Night Music, Sondheim’s waltz of sex and power\n[234 Evil Malania, Castle Brexit and a coachload of cockroaches: it’s our bumper pant…] (image: The Little Mermaid, Belfast Grand Opera House) [235]\n### Panto season Evil Malania, Castle Brexit and a coachload of cockroaches: it’s our bumper panto guide!\n[236 Matthew Bourne’s sumptuous Cinderella has Blitz spirit, Hollywood glamour and a …] (image: Harry the Pilot lifts Cinderella in a dramatic pose before a red-lit cathedral b…) [237]\n### Stage Matthew Bourne’s sumptuous Cinderella has Blitz spirit, Hollywood glamour and a foot fetish\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 245,
+        "ms": 881,
+        "error": false,
+        "view": true,
+        "text": "## More culture\n[238 The Lord of the Rings: The Hunt for Gollum first trailer takes us back to Middle…] (image: Closeup of a hand with gold ring in palm) [239]\n### Film The Lord of the Rings: The Hunt for Gollum first trailer takes us back to Middle-earth\n[240 Rob Reiner’s son Jake says parents did not argue with his brother Nick before th…] (image: Teen Vogue's Back-to-School Saturday Kick-off Event At The GroveLOS ANGELES, CA …) [241]\n### US Rob Reiner’s son Jake says parents did not argue with his brother Nick before their killing\n[242 Frank Miller: artist and writer who reimagined comic-book heroes] (image: Frank Miller in 2008, the year in which he directed The Spirit, a film based on …) [243]\n### Obituaries Frank Miller: artist and writer who reimagined comic-book heroes\n[244 Rome’s ‘cinema kids’ battle to save historic venue from developers] (image: The facade of Cinema America) [245]\n### Italy Rome’s ‘cinema kids’ battle to save historic venue from developers\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 279,
+        "ms": 886,
+        "error": false,
+        "view": true,
+        "text": "[246 The Filter]\n[247 Want lippy that lasts? The eight best lip stains for party season and beyond] (image: Assorted lip stain and liner products, including tubes, a wand applicator and a …) [248]\n### Makeup Want lippy that lasts? The eight best lip stains for party season and beyond\nFrom peel-off tints that survive mealtimes to balms that plump and moisturise, these are the ones we rate\n[249 From coffee beans to cosy dressing gowns: 31 Christmas gifts you loved the most …] (image: An orange cast-iron pot, a dark cube timer, and a glowing portable lamp on a gre…) [250]\n### Gift guide From coffee beans to cosy dressing gowns: 31 Christmas gifts you loved the most in 2026\n[251 From yule logs to pavlova: Benjamina Ebuehi’s best supermarket Christmas dessert…] (image: Assorted festive desserts, including chocolate bars, iced cakes and pastries, ar…) [252]\n### Food From yule logs to pavlova: Benjamina Ebuehi’s best supermarket Christmas desserts\n[434 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsvtvbs3qdLxtLp-ZL6QAX5MVIJwT4aa…]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 177,
+        "ms": 875,
+        "error": false,
+        "view": true,
+        "text": "[253 comments]\n[254 From sofa slobbing to sleeping in style: 15 of the best men’s pyjamas for every …] (image: Four men model different men's pyjama sets in striped, plaid and solid patterns) [255]\n### Menswear From sofa slobbing to sleeping in style: 15 of the best men’s pyjamas for every budget\n[256 The Filter From silky sets to cosy cotton: 10 of the best women’s pyjamas]\n[257 The best gins for G&Ts, martinis and negronis, from our taste test of 75] (image: Five different gin bottles with varied colours and labels stand on an orange bac…) [258]\n### Drinks The best gins for G&Ts, martinis and negronis, from our taste test of 75\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 173,
+        "ms": 909,
+        "error": false,
+        "view": true,
+        "text": "[259 Lifestyle]\n[260 ‘A different way of connecting’: young people lead the boom in board games] (image: Kevin sits at a table playing a board game with colourful pieces and cards sprea…)\n### Board games ‘A different way of connecting’: young people lead the boom in board games\n[261 I started dancing in my seventies, won prizes – and healed my failing heart] (image: A woman wearing loose-fitting clothing holds a ballet barre, practising a dance …)\n### A new start after 60 I started dancing in my seventies, won prizes – and healed my failing heart\n[262 Food]\n[436 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsuuW-ltuEoGNDiuGQ7_b_JF1ygf99ju…]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 693,
+        "ms": 816,
+        "error": false,
+        "view": true,
+        "text": "[263 Go wild at Christmas: chefs’ tips on tasty alternatives to farmed smoked salmon] (image: A white plate with tiny pancakes topped with small pieces of pink fish and sprig…) [264]\n### On our plate Go wild at Christmas: chefs’ tips on tasty alternatives to farmed smoked salmon\n[265 Georgina Hayden’s recipe for fig, marzipan and pandoro pudding] (image: A baked fig and pandoro pudding topped with almonds and icing sugar sits beside …) [266]\n### Food Georgina Hayden’s recipe for fig, marzipan and pandoro pudding\n[267 comments]\n[268 Delegate, dim the lights and order takeaway: 17 tips for hosting at home – and l…] (image: A composite image on a colourful background showing a group of friends cheersing…) [269]\n### The experts Delegate, dim the lights and order takeaway: 17 tips for hosting at home – and loving it\n[270 How to make a quick Christmas trifle – recipe] (image: A footed glass dish holds layered Christmas trifle with fruit, custard, and whip…) [271]\n### Felicity Cloake's masterclass How to make a quick Christmas trifle – recipe\n[272 comments]\n[273 Relationships]\n[274 As the Guardian’s advice columnist I know words can heal – and harm. Why didn’t …] (image: Writer and advice columnist Annalisa Barbieri, in dark blue stripy shirt with cr…) [275]\n### double quotation mark As the Guardian’s advice columnist I know words can heal – and harm. Why didn’t the doctor who told me I had breast cancer?\nAnnalisa Barbieri\n[276 The train inspectors were approaching but a fellow passenger slipped me her tick…] (image: A man's arm reaches between train seats to hand a ticket to a passenger, with ot…) [277]\n### Kindness of strangers double quotation mark The train inspectors were approaching but a fellow passenger slipped me her ticket\n[278 comments]\n[279 If it feels tense, I’ll get naked to break the tension] (image: A laughing woman stands in front of a naked man with arms and legs outstretched,…) [280]\n### This is how we do it double quotation mark If it feels tense, I’ll get naked to break the tension\n[281 My elderly father is meeting a 25-year-old woman behind my mother’s back. What s…] (image: An illustration of a man with white hair turning away, arms folded, with a thoug…) [282]\n### Ask Annalisa Barbieri double quotation mark My elderly father is meeting a 25-year-old woman behind my mother’s back. What should I do?\n[283 comments]\n[284 Money & consumer]\n[285 ‘I can’t spend cash, just in case’: how your childhood can shape your attitude t…] (image: An illustration of a big piggybank and two small piggybanks all next to piles of…) [286]\n### Money ‘I can’t spend cash, just in case’: how your childhood can shape your attitude to money\n[287 Lambeth council’s failings left us with no heating or hot water for months] (image: A child warms her hand on a radiator) [288]\n### Consumer champions Lambeth council’s failings left us with no heating or hot water for months\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 624,
+        "ms": 827,
+        "error": false,
+        "view": true,
+        "text": "[289 comments]\n[290 Download with care: fake mobile apps can cost you dear] (image: Boy purchasing a mobile game on a smartphone) [291]\n### Scam watch Download with care: fake mobile apps can cost you dear\n[292 UK tenants ask landlords to house increasingly exotic pets] (image: A pale axolotl with feathery pink gills rests on gravel underwater) [293]\n### Axolotls to pythons UK tenants ask landlords to house increasingly exotic pets\n[294 Health & fitness]\n[295 Is it true that … you can bank sleep?] (image: A cartoon of a woman reading a book in bed while a man sleeps soundly beside her) [296]\n### Is it true that … Is it true that … you can bank sleep?\n[297 Falls can be fatal. Here is how to reduce your risks – however late you’ve left …] (image: A man with arms outstretched in front of him mid fall) [298]\n### Fit for ever Falls can be fatal. Here is how to reduce your risks – however late you’ve left it\n[299 The secrets to living a long and healthy life] (image: Two skeletal hands covered in scattered colourful pills and capsules, against a …) [300]\n### Health The secrets to living a long and healthy life\n[301 comments]\n[302 ‘The call is coming from inside the house’: how RFK Jr is mishandling the measle…] (image: A man speaks into a microphone) [303]\n### US ‘The call is coming from inside the house’: how RFK Jr is mishandling the measles response\n[304 Fashion & beauty]\n[305 ‘Equal parts comfort and cool’: how jeans returned to the fashion limelight] (image: Zohran Mamdani waves at a crowd, wearing wide-leg black jeans along with the res…) [306]\n### Fashion ‘Equal parts comfort and cool’: how jeans returned to the fashion limelight\n[307 ‘Incredibly chic’: how town hall weddings went from scandalous to super fashiona…] (image: Dua Lipa, wearing a white suit and brimmed hat, walks down the steps of a town h…) [308]\n### Weddings ‘Incredibly chic’: how town hall weddings went from scandalous to super fashionable\n[309 Method dressing: Zendaya shows she is fashion’s MVP in coveted McQueen look at D…] (image: Zendaya wears Alexander McQueen’s coveted look to the premiere of Dune: Part Thr…) [310]\n### Red carpet Method dressing: Zendaya shows she is fashion’s MVP in coveted McQueen look at Dune premiere\n[311 The secret’s out! Jackie Kennedy’s suit was indeed Chanel – my mother bought it …] (image: John F Kennedy and Jackie Kennedy as they arrive at Love Field in Dallas in 1963…) [312]\n### Letters double quotation mark The secret’s out! Jackie Kennedy’s suit was indeed Chanel – my mother bought it on her behalf\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 395,
+        "ms": 833,
+        "error": false,
+        "view": true,
+        "text": "[313 Travel]\n[314 Towel waving, trancey drum beats and naked bodies: my initiation into the world …] (image: A man in a sauna wearing a towel twirls another towel in front of another man in…) [315]\n### Spa breaks Towel waving, trancey drum beats and naked bodies: my initiation into the world of Aufguss sauna in the mountains of Italy\n[316 comments]\n[317 Viking festivals and glorious night skies: the dark drama of Shetland in winter] (image: Lunda Wick Bay, on the island of Unst, Shetland, Scotland2MGMFTC Lunda Wick Bay,…) [318]\n### Scotland holidays Viking festivals and glorious night skies: the dark drama of Shetland in winter\n[319 15 grand hotels with great winter deals in the UK, France, Spain, Italy and Port…] (image: Torel Palace Lisbon, Portugal) [320]\n### Spa breaks 15 grand hotels with great winter deals in the UK, France, Spain, Italy and Portugal\n[321 ‘A glorious pre-Christmas experience’: readers’ favourite winter breaks in the U…] (image: King's College Chapel in Cambridge.) [322]\n### Travel ‘A glorious pre-Christmas experience’: readers’ favourite winter breaks in the UK\n[323 comments]\n## More lifestyle\n[324 ‘It was abuse’: Paris Hilton leads charge against pornographic deepfakes] (image: Paris Hilton speaks) [325]\n### Deepfakes ‘It was abuse’: Paris Hilton leads charge against pornographic deepfakes\n[326 ‘What the hell is going on?’ Why ‘calming’ squishies came to rule the playground] (image: A NeeDoh squishy toy in a hand) [327]\n### Toys ‘What the hell is going on?’ Why ‘calming’ squishies came to rule the playground\n[328 comments]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 334,
+        "ms": 867,
+        "error": false,
+        "view": true,
+        "text": "[329 The rise and fall of Uncle Nearest: inside the alleged fraud of the billion-doll…] (image: A bartender in a sequinned jacket and feathered hat pours whiskey into a cup, sm…) [330]\n### Tennessee The rise and fall of Uncle Nearest: inside the alleged fraud of the billion-dollar whiskey brand\n[331 YouTube star Trisha Paytas looks back: ‘I was the perfect test subject for a ter…] (image: Trisha Paytas in 2026, recreating a childhood photo of her in black crop top) [332]\n### Flashback YouTube star Trisha Paytas looks back: ‘I was the perfect test subject for a terrible kind of mutant fame’\n## You may have missed\n[333 Saying the quiet bit out loud: AfD’s blood-and-soil outbursts have not inhibited…] (image: A police officer stands guard in front of the Saxony-Anhalt state chancellery at…)\n[334 Marvel v Dune: who wins Dunesday?] (image: Two heavyweight franchises are set to fight for box office glory – but before th…) 41:19\n[335 ‘You can’t tiptoe into a role like this’: Andy Burnham on ambition, stickability…] (image: Grid of repeated black and white portrait photos of Burnham in glasses and a sui…)\n[438 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsuYJ77F3FPc4aYtCVZnP13PKuWOC7Gl…]\n[439]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 470,
+        "ms": 829,
+        "error": false,
+        "view": true,
+        "text": "### Germany Saying the quiet bit out loud: AfD’s blood-and-soil outbursts have not inhibited its rise to power\n[334 Marvel v Dune: who wins Dunesday?] (image: Two heavyweight franchises are set to fight for box office glory – but before th…)\n### The Close Up Marvel v Dune: who wins Dunesday?\nVideo 41:19\n### Politics ‘You can’t tiptoe into a role like this’: Andy Burnham on ambition, stickability and being himself\n[336 Take part]\n[337 Tell us your favourite lesser-known Christmas songs] (image: Let us know your favourite lesser-known Christmas song below.) [338]\n### Music Tell us your favourite lesser-known Christmas songs\n[339 Tell us: are you affected by UK’s ban on entries from Eritrea?] (image: A sign reading \"Home Office UK Visas & Immigration\" stands before a tall buildin…) [340]\n### Immigration and visas Tell us: are you affected by UK’s ban on entries from Eritrea?\n[341 Have you taken up a craft in recent years? We would like to hear from you] (image: Experienced hands of an artisan sketching the outlines of a sculpture with a pen…) [342]\n### Craft Have you taken up a craft in recent years? We would like to hear from you\n[343 Iranians living abroad: are family and friends in Iran affected by soaring costs…] (image: A man checks his phone in Tehran in front of a currency exchange board showing r…) [344]\n### Iran Iranians living abroad: are family and friends in Iran affected by soaring costs?\n[345 Newsletters]\n[346 Sign up for the First Edition newsletter] (image: First Edition) [347]\n### News Sign up for the First Edition newsletter\nNewsletter\n[348 Sign up to our free weekly buying advice newsletter] (image: The Filter) [349]\n### The Filter Sign up to our free weekly buying advice newsletter\nNewsletter\n[350 Sign up for the Feast newsletter] (image: Feast) [351]\n### Food Sign up for the Feast newsletter\n[352 Sign up to House to Home] (image: House to Home sign up.) [353]\n### Interior design Sign up to House to Home\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 156,
+        "ms": 845,
+        "error": false,
+        "view": true,
+        "text": "[346 Sign up for the First Edition newsletter] (image: First Edition) [347] Newsletter\n[348 Sign up to our free weekly buying advice newsletter] (image: The Filter) [349] Newsletter\n[354 In pictures]\n[355 Bondi remembrance and young choristers rehearsing] [356 Bondi remembrance and young choristers rehearsing]\n### Photos of the day Bondi remembrance and young choristers rehearsing\nThe Guardian’s picture editors select photographs, updated throughout the day, from around the world\n[440 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjst88_3W0dxN6hMm7Jx9YcvkjCbLIoPJ…]\n[441]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 208,
+        "ms": 812,
+        "error": false,
+        "view": true,
+        "text": "[355 Bondi remembrance and young choristers rehearsing] [356 Bondi remembrance and young choristers rehearsing] [357 button Previous slide (disabled)] [358 button Next slide]\nThe Guardian’s picture editors select photographs, updated throughout the day, from around the world Gallery 17\n## Most popular\n### Most viewed\nWhat readers are clicking on\n[359 Entire Oklahoma police force resigns after outrage over 70-year-old woman’s arre…]\n[360 European leaders at G20 summit confront Vladimir Putin over Ukraine]\n[361 Live G20 live updates: Trump says ‘it takes two to tango’ on ending Russia-Ukrai…]\n### Deeply read\nWhat readers are spending time with ( [369 Learn more]\n[370 double quotation mark How to understand Kemi Badenoch? As an improv comedian – w…]\n[371 Charlie Nicholas: ‘I knew my days were numbered when George Graham got the Arsen…]\n[372 European leaders at G20 summit confront Vladimir Putin over Ukraine]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 320,
+        "ms": 867,
+        "error": false,
+        "view": true,
+        "text": "[362 The union jack beanie: why is this £10 hat flying off the shelves?]\n[363 double quotation mark What the medical profession got so wrong about HRT – and w…]\n[364 My ex forced me on to OnlyFans – and destroyed life as I knew it]\n[365 Wife of Killers’ guitarist jumps from window with baby to escape burglary]\n[366 Hull accept Tottenham’s festive gifts to climb into top six after Kinsky clanger]\n[367 The 50 best TV shows of 2026: 50-6]\n[368 double quotation mark The age of tech-dread is here – and I am ready to be more …]\n[373 double quotation mark What the medical profession got so wrong about HRT – and w…]\n[374 Manchester United’s defensive disasterclass leaves Pochettino with no easy fixes]\n[375 Joshua-Fury delivered a sham fight but boxers recognised limitations to put safe…]\n[376 The pet I’ll never forget: Zeus the train-loving cat, who travelled 37 miles to …]\n[377 VAR adds plenty of drama but is it worth the cost? Perhaps not]\n[378 Itauma understands boos at Joshua’s win over Fury: ‘People want to see someone h…]\n[379 Rob Reiner’s son Jake says parents did not argue with his brother Nick before th…]\n[442 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsvcxPpirR41oz3oilnhiMaGm8wDYrPi…]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 221,
+        "ms": 862,
+        "error": false,
+        "view": true,
+        "text": "Explore more on these topics\n[380 Christmas]\n[381 Europe]\n[382 Health]\n[383 Health & wellbeing]\n[384 Christmas food and drink]\n[385 News]\n[386 Opinion]\n[387 Sport]\n[388 Culture]\n[389 Lifestyle]\nOriginal reporting and incisive analysis, direct from the Guardian every morning\n[390 Sign up for our email]\n[391 About us]\n[392 Help]\n[393 Complaints & corrections]\n[394 Contact us]\n[395 Tip us off]\n[402 All topics]\n[403 All writers]\n[404 Newsletters]\n[405 Digital newspaper archive]\n[406 Bluesky]\n[413 Advertise with us]\n[414 Guardian Labs]\n[415 Patrons]\n[416 Work with us]\n[417 Accessibility settings]\nSupport the Guardian\nAvailable for everyone, funded by readers\n[444 Support us]\n[445 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsvXbQVd2X-c4TdQktKjcxi0XrbxO05G…]\n[446]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 92,
+        "ms": 889,
+        "error": false,
+        "view": true,
+        "text": "[396 SecureDrop]\n[397 Privacy policy]\n[398 Cookie policy]\n[399 Modern Slavery Act]\n[400 Tax strategy]\n[401 Terms & conditions]\n[407 Facebook]\n[408 Instagram]\n[409 LinkedIn]\n[410 Threads]\n[411 TikTok]\n[412 YouTube]\n[447 button Privacy settings]\n[418 Back to top]\n2026 Guardian News & Media Limited or its affiliated companies. All rights reserved. dcr, a"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 815,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "consent",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 17
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 12122
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "navigate",
+        "ok": true,
+        "note": "",
+        "tokens": 499
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 12234
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": false,
+        "note": "",
+        "tokens": 29
+      }
+    ],
+    "success": false,
+    "finalUrls": [
+      "https://www.theguardian.com/technology/2026/dec/14/uk-accuses-russia-of-launching-major-cyber-attack-on-energy-sector",
+      "about:blank"
+    ],
+    "tokens": 25327,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 426,
+        "ms": 16734,
+        "error": false,
+        "view": true,
+        "text": "session_id: LJEuBVmdBFeqF3PC\nurl: https://www.theguardian.com/uk\ntitle: Latest news, sport and opinion from the Guardian\nnote: A cookie banner was accepted for you (\"Accept all\").\n## Support the Guardian\nFund independent journalism\n[3 Support us]\n[4 Print subscriptions] [5 Sign in]\n### Wellbeing\n[6 What makes people happy? Researchers think they know] (image: Two older men chatting and laughing together.)\n### Best music of 2026\n[7 No 5 – Charli xcx: Music, Fashion, Film] (image: Charli XCX wears dramatic smoky eye makeup and an oversized shaggy fur coat over…)\n### Zoe Williams double quotation mark\n[8 I am ready to be more analogue than ever] (image: Zoe Williams)\n### Explained\n[9 Did Russia really try to hack the UK’s energy network?]\n[12 button Move highlight stories forwards]\n[13 button UK]\n[14 The Guardian - Back to home The Guardian]\n[15 News]\n[16 Opinion]\n[17 Sport]\n[18 Culture]\n[19 Lifestyle]\n[20 button Toggle main menu]\n[21 UK]\n[22 US politics]\n[23 World]\n[24 Climate crisis]\n[25 Middle East]\n[26 Ukraine]\n[27 Football]\n[28 Newsletters]\n[29 Business]\n[30 Environment]\n[31 UK politics]\n[32 Global development]\n[33 Obituaries]\n[34 The Filter]\n[35 Puzzles]\n## News\n[36 Social care in England ‘fundamentally flawed’, Louise Casey’s damning report fin…] (image: Casey shakes hands with a man in a wheelchair as members of staff smile in the b…) [37]\n### Health Social care in England ‘fundamentally flawed’, Louise Casey’s damning report finds\n[419 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjstfhRYiTFTW7aaAsAyvjxDr71OWlRw5…]\n[420]\n↓ more below"
+      },
+      {
+        "step": 3,
+        "tool": "find",
+        "tokens": 17,
+        "ms": 272,
+        "error": false,
+        "view": true,
+        "text": "Nothing on this page has all of \"SecurityUK accuses Russia of launching major\"."
+      },
+      {
+        "step": 4,
+        "tool": "find",
+        "tokens": 86,
+        "ms": 279,
+        "error": false,
+        "view": true,
+        "text": "[36 Social care in England ‘fundamentally flawed’, Louise Casey’s damning report fin…] (image: Casey shakes hands with a man in a wheelchair as members of staff smile in the b…) [37]\n### Health Social care in England ‘fundamentally flawed’, Louise Casey’s damning report finds\nPM urged to overhaul broken and dysfunctional adult system that is far less generous than comparable countries 2h ago"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 399,
+        "ms": 265,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.theguardian.com/uk\ntitle: Latest news, sport and opinion from the Guardian\n## Support the Guardian\nFund independent journalism\n[3 Support us]\n[4 Print subscriptions] [5 Sign in]\n### Wellbeing\n[6 What makes people happy? Researchers think they know] (image: Two older men chatting and laughing together.)\n### Best music of 2026\n[7 No 5 – Charli xcx: Music, Fashion, Film] (image: Charli XCX wears dramatic smoky eye makeup and an oversized shaggy fur coat over…)\n### Zoe Williams double quotation mark\n[8 I am ready to be more analogue than ever] (image: Zoe Williams)\n### Explained\n[9 Did Russia really try to hack the UK’s energy network?]\n[12 button Move highlight stories forwards]\n[13 button UK]\n[14 The Guardian - Back to home The Guardian]\n[15 News]\n[16 Opinion]\n[17 Sport]\n[18 Culture]\n[19 Lifestyle]\n[20 button Toggle main menu]\n[21 UK]\n[22 US politics]\n[23 World]\n[24 Climate crisis]\n[25 Middle East]\n[26 Ukraine]\n[27 Football]\n[28 Newsletters]\n[29 Business]\n[30 Environment]\n[31 UK politics]\n[32 Global development]\n[33 Obituaries]\n[34 The Filter]\n[35 Puzzles]\n## News\n[36 Social care in England ‘fundamentally flawed’, Louise Casey’s damning report fin…] (image: Casey shakes hands with a man in a wheelchair as members of staff smile in the b…) [37]\n### Health Social care in England ‘fundamentally flawed’, Louise Casey’s damning report finds\n[419 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjstfhRYiTFTW7aaAsAyvjxDr71OWlRw5…]\n[420]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 114,
+        "ms": 761,
+        "error": false,
+        "view": true,
+        "text": "PM urged to overhaul broken and dysfunctional adult system that is far less generous than comparable countries 2h ago\n[38 Analysis Casey’s righteous anger at mountain of dysfunction propped up by unpaid…]\n[39 European leaders at G20 summit confront Vladimir Putin over Ukraine] [40 European leaders at G20 summit confront Vladimir Putin over Ukraine]\n### G20 European leaders at G20 summit confront Vladimir Putin over Ukraine\nUK’s Andy Burnham and Italy’s Giorgia Meloni among leaders to rebuke Russian president, who spoke at summit via video link\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 408,
+        "ms": 739,
+        "error": false,
+        "view": true,
+        "text": "[39 European leaders at G20 summit confront Vladimir Putin over Ukraine] [40 European leaders at G20 summit confront Vladimir Putin over Ukraine] [41 button Previous slide (disabled)] [42 button Next slide] 6h ago\n[43 Live Trump says ‘it takes two to tango’ on ending Russia-Ukraine war as Zelensky…]\n[44 AI Burnham begins push for G20 deal on AI but says getting US and China onboard …]\n[45 Ukraine war briefing Fresh EU sanctions take aim at Russia’s version of Starlink]\n[46 ‘She gave me the confidence to stand up and be strong’: Gisèle Pelicot and Joann…] (image: Joanne Young and Gisèle Pelicot stand close together, smiling at the camera) [47]\n### Society ‘She gave me the confidence to stand up and be strong’: Gisèle Pelicot and Joanne Young meet for first time\n6h ago\n[48 Revered Indigenous leader Raoni Metuktire dies in Brazil] (image: Indigenous leader Raoni Metuktire wears an elaborate green feathered headdress a…) [49]\n### Brazil Revered Indigenous leader Raoni Metuktire dies in Brazil\n5h ago\n[50 Obituary Indigenous leader who became a global symbol of the fight to save the A…]\n[51 Caesareans under general anaesthetic 60% more likely in deprived areas] (image: A pregnant woman in a hospital gown in a maternity ward with hands around her st…) [52]\n### Childbirth Caesareans under general anaesthetic 60% more likely in deprived areas\n3h ago\n[53 Piers Morgan: Milwaukee gunman who cited me in mosque attack was ‘sick, delusion…] (image: Piers Morgan addressing the camera on the set of Piers Morgan Uncensored) [54]\n### Media Piers Morgan: Milwaukee gunman who cited me in mosque attack was ‘sick, delusional loner’\n2h ago\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 275,
+        "ms": 1244,
+        "error": false,
+        "view": true,
+        "text": "[55 UK has new plans to defend itself and Nato from Russian attack, defence chief sa…] (image: British soldiers aim rifles while advancing past coiled razor wire in snow durin…) [56]\n### Politics UK has new plans to defend itself and Nato from Russian attack, defence chief says\nSir Rich Knighton reveals ‘war-fighting readiness’ plans as it emerges Kremlin hackers had tried to attack British electricity network 6h ago\n[57 Security UK accuses Russia of launching major cyber-attack on energy sector]\n[58 Analysis How ‘FSB Centre 16’ has escalated Russian cyber-attacks against the UK]\n[59 Explained Did Russia really try to hack the UK’s energy network, and how do we k…]\n[60 Hull accept Tottenham’s festive gifts to climb into top six after Kinsky clanger] (image: Oli McBurnie is mobbed by his teammates after making it 2-0 to Hull from the spo…) [61]\n### Football Hull accept Tottenham’s festive gifts to climb into top six after Kinsky clanger\n3h ago [62 comments]\n[63 Warren Buffett’s will sets aside millions for his longtime employees] (image: An older man in suit and glasses smiles) [64]\n### US Warren Buffett’s will sets aside millions for his longtime employees\n1h ago\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 167,
+        "ms": 784,
+        "error": false,
+        "view": true,
+        "text": "[63 Warren Buffett’s will sets aside millions for his longtime employees] (image: An older man in suit and glasses smiles) [64] 1h ago\n## In focus\n[65 What really makes people happy? After analysing 1m data points, these researcher…] (image: Two older men chatting and laughing together.) [66]\n### Wellbeing What really makes people happy? After analysing 1m data points, these researchers think they know\nBy prioritising human needs rather than economic growth, countries can increase wellbeing, Lausanne team say 2h ago\n[421 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsssk8hN9O811UR5EKsa8VvcNRKJCM6G…]\n[422]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 327,
+        "ms": 815,
+        "error": false,
+        "view": true,
+        "text": "[65 What really makes people happy? After analysing 1m data points, these researcher…] (image: Two older men chatting and laughing together.) [66] 2h ago\n[67 How Russian hackers are targeting UK infrastructure – The Latest] (image: The UK has accused Russia of a major cyber-attack on its energy network. Andy Bu…) [68]\n### Today in Focus How Russian hackers are targeting UK infrastructure – The Latest\nVideo 10:30\n[69 Can Andy Burnham’s 10-year plan fix the cost of living crisis?] (image: Kiran Stacey asks whether Andy Burnham’s plan to 'end 40 years of neoliberalism'…) [70]\n### Politics Weekly UK Can Andy Burnham’s 10-year plan fix the cost of living crisis?\nVideo 39:59\n(image: receipt reading Flash Flood Nepal-China, total cost immeasurable)\n## Help those paying the highest price for the climate crisis.\nDonate to the Guardian’s 2026 Charity Appeal and you’ll help bring emergency aid to people coping with life on the frontline of the climate crisis.\n[71 Donate Now] [72 button Donate Now]\n(image: charity logos)\n## Features\n[73 The 50 best albums of 2026: No 5 – Charli xcx: Music, Fashion, Film] (image: Charli XCX wears dramatic smoky eye makeup and an oversized shaggy fur coat over…)\n[75 The 50 best TV shows of 2026: 50-6] (image: 10-6 Youth and Time)\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 207,
+        "ms": 800,
+        "error": false,
+        "view": true,
+        "text": "### Music The 50 best albums of 2026: No 5 – Charli xcx: Music, Fashion, Film\n12h ago [74 comments]\n### Television The 50 best TV shows of 2026: 50-6\n[76 comments]\n## More features\n[77 Best films of 2026 in the UK: No 5 – Possible Love] (image: Sul Kyung-gu, Jeon Do-yeon, Cho Yeo-jeong and Zo In-sung stand in profile on a b…) [78]\n### Best films UK 2026 Best films of 2026 in the UK: No 5 – Possible Love\n[79 comments]\n[81 Zeus the train-loving cat, who travelled 37 miles to London alone] (image: Zeus half-British shorthair cat, London Liverpool Street station, supplied image) [82]\n### The pet I'll never forget Zeus the train-loving cat, who travelled 37 miles to London alone\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 312,
+        "ms": 781,
+        "error": false,
+        "view": true,
+        "text": "[80 Film The 50 best films of 2026 in the UK: 50-5]\n[83 My ex forced me on to OnlyFans – and destroyed life as I knew it] (image: A woman with long blond hair and a calm expression sitting on a cream sofa weari…) [84]\n### Women My ex forced me on to OnlyFans – and destroyed life as I knew it\n[85 ‘Glamour, grandeur, glory. We wanted it all’: Karan Johar on Bollywood blockbust…] (image: Actors Kajol and Shahrukh Khan smile together, she in yellow embroidered attire …) [86]\n### Film ‘Glamour, grandeur, glory. We wanted it all’: Karan Johar on Bollywood blockbuster Kabhi Khushi Kabhie Gham at 25\n[87 The union jack beanie: why is this £10 hat flying off the shelves?] (image: Three young women wearing union jack beanies in Camden, London) [88]\n### Pass notes The union jack beanie: why is this £10 hat flying off the shelves?\n9h ago\n[89 Novelty mugs and autobiographies: charity shop workers on what not to gift this …] (image: A red Santa-themed mug sits beside stacked white mugs reading ‘Nice’ and ‘Naught…) [90]\n### The Filter Novelty mugs and autobiographies: charity shop workers on what not to gift this Christmas – and what to give instead\n11h ago\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 254,
+        "ms": 827,
+        "error": false,
+        "view": true,
+        "text": "[91 Opinion]\n[92 A debate has raged among Israelis about NAZA – sight unseen. Now it’s available,…] (image: Stills of soldiers interviewed for the film NAZA on a roof-top in Tel Aviv.) [93]\n### double quotation mark A debate has raged among Israelis about NAZA – sight unseen. Now it’s available, they should watch it\nDahlia Scheindlin I really hope they do. It shows some Israelis coming to terms with their actions in Gaza, something until now only done in private 10h ago\n[94 The age of tech-dread is here – and I am ready to be more analogue than ever] (image: Zoe Williams)\n### double quotation mark The age of tech-dread is here – and I am ready to be more analogue than ever\nHackers are coming for our savings, our data and our fridges, while I’m suddenly dreaming of vinyl records, battery-fuelled torches and five-pound notes, writes Zoe Williams 9h ago\n[423 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsvcS_bTrjeri6mCjqKYQ_5eDSJ78opX…]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 563,
+        "ms": 801,
+        "error": false,
+        "view": true,
+        "text": "Hackers are coming for our savings, our data and our fridges, while I’m suddenly dreaming of vinyl records, battery-fuelled torches and five-pound notes, writes Zoe Williams 9h ago [95 comments]\n[96 Burnham will take us from neoliberalism to total dystopia if he ignores AI’s con…] (image: Gaby Hinsliff)\n### double quotation mark Burnham will take us from neoliberalism to total dystopia if he ignores AI’s conquest of the world of work\nGaby Hinsliff 7h ago\n[97 How to understand Kemi Badenoch? As an improv comedian – without a punchline] (image: John Crace)\n### double quotation mark How to understand Kemi Badenoch? As an improv comedian – without a punchline\nJohn Crace 9h ago [98 comments]\n## More opinion\n[99 The question for Burnham after BP’s exit: how many barrels do you want from the …] (image: Nils Pratley)\n### double quotation mark The question for Burnham after BP’s exit: how many barrels do you want from the North Sea?\nNils Pratley 7h ago\n[100 A horrible new flu season is here – so why are vaccination rates so low?] (image: Devi Sridhar)\n### double quotation mark A horrible new flu season is here – so why are vaccination rates so low?\nDevi Sridhar [425 comments]\n[102 The hill I will die on: Don’t drag out your party exit – there’s nothing wrong w…] (image: Georgina McNamara)\n### double quotation mark The hill I will die on: Don’t drag out your party exit – there’s nothing wrong with an Irish goodbye\nGeorgina McNamara [426 comments]\n[104 What the medical profession got so wrong about HRT – and what it has cost women] (image: Ranjana Srivastava)\n### double quotation mark What the medical profession got so wrong about HRT – and what it has cost women\nRanjana Srivastava 12h ago [427 comments]\n[106 Editorials]\n### The Guardian view\n[107 Violence against women and girls: shame must change sides] 7h ago\n### The Guardian view\n[108 Europe’s youthful far-right voters: mainstream political leaders must wake up] 7h ago\n[109 Letters]\n[110 Andreas Malm entry ban is a serious attack on academic freedom. We must resist i…]\n### World Andreas Malm entry ban is a serious attack on academic freedom. We must resist it\n### Politics\n[111 Health inequality must be tackled – it is a choice, not an inevitability]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 142,
+        "ms": 787,
+        "error": false,
+        "view": true,
+        "text": "8h ago\n[111 Health inequality must be tackled – it is a choice, not an inevitability] 8h ago\n### London\n[112 A replica parliament would be cheaper] 8h ago\n### Pubs\n[113 Is it last orders for getting a round in at the pub?] 8h ago\n## Cartoon\n[114 Ben Jennings on Andy Burnham at the G20] (image: Ben Jennings on Andy Burnham at the G20 – cartoon) [115]\n### Ben Jennings on Andy Burnham at the G20\nThe prime minister is attending the G20 conference this week at Donald Trump’s Mar-a-Lago resort in Florida\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 175,
+        "ms": 791,
+        "error": false,
+        "view": true,
+        "text": "[114 Ben Jennings on Andy Burnham at the G20] (image: Ben Jennings on Andy Burnham at the G20 – cartoon) [115] 7h ago\n[116 Sport]\n[117 Brook’s request to pursue £7.75m Pakistan T20 league deal is rejected by ECB] (image: Harry Brook) [118]\n### Cricket Brook’s request to pursue £7.75m Pakistan T20 league deal is rejected by ECB\nThe ECB has rejected a request from Harry Brook to explore a franchise deal in Pakistan after he was offered a multi-year contract with the Multan Sultans\n[428 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjss5MSwNp8EfGL5wSjGaOp3a6YtuFKq-…]\n[429]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 209,
+        "ms": 819,
+        "error": false,
+        "view": true,
+        "text": "The ECB has rejected a request from Harry Brook to explore a franchise deal in Pakistan after he was offered a multi-year contract with the Multan Sultans 4h ago\n[119 Exclusive ECB could face legal challenge to franchise commitments from Hales]\n[120 England Carse lands double recall to end exile after disciplinary issues]\n[121 Only two Fifa council members took chance to read World Cup sell-off documents] (image: Fifa's president Gianni Infantino holds the World Cup trophy at a press conferen…) [122]\n### Exclusive Only two Fifa council members took chance to read World Cup sell-off documents\nOnly two of 35 eligible Fifa council members read the confidential Fifa Forward Enterprise documents despite the huge controversy that has surrounded Gianni Infantino’s scheme 7h ago\n[123 Leander Schaerlaeckens Netflix’s paywall World Cups in the US push soccer furthe…]\n[124 Exclusive Fifa abandons plans to introduce Balogun amendment on red cards]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 318,
+        "ms": 798,
+        "error": false,
+        "view": true,
+        "text": "[121 Only two Fifa council members took chance to read World Cup sell-off documents] (image: Fifa's president Gianni Infantino holds the World Cup trophy at a press conferen…) [122] 7h ago\n[125 Michael Smith delivers vintage display to set up Ally Pally clash with Anderson] (image: Michael Smith celebrates a 167 checkout at Alexandra Palace with the “six-seven”…) [126]\n### Darts Michael Smith delivers vintage display to set up Ally Pally clash with Anderson\n[127 The Recap Sign up for our free weekly highlights newsletter]\n[128 Itauma understands boos at Joshua’s win over Fury: ‘People want to see someone h…] (image: Moses Itauma in Cardiff before Tyson Fury v Anthony Joshua) [129]\n### Boxing Itauma understands boos at Joshua’s win over Fury: ‘People want to see someone hurt’\n[130 Donald McRae Joshua-Fury delivered sham fight but boxers put safety first]\n[131 Thomas Hauser Joshua finally beat Fury. What more does he have to prove?]\n[132 Manchester United’s defensive disasterclass leaves Pochettino with no easy fixes] (image: Mauricio Pochettino trudges off the pitch after Manchester United’s 2-1 defeat a…) [133]\n### Football Manchester United’s defensive disasterclass leaves Pochettino with no easy fixes\nFans have no faith in the club hierarchy to get it right in the January transfer window even as the spectre of relegation looms larger with each passing week\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 380,
+        "ms": 1085,
+        "error": false,
+        "view": true,
+        "text": "[132 Manchester United’s defensive disasterclass leaves Pochettino with no easy fixes] (image: Mauricio Pochettino trudges off the pitch after Manchester United’s 2-1 defeat a…) [133] 10h ago\n[134 Manchester City Lawyer Pannick confident of winning appeal as hearing begins]\n[135 Football Weekly Mateta sinks Manchester United and Villa hit Coventry for six]\n[136 Football Daily Premier League pain for promoted Coventry and Ipswich]\n## More sport\n[137 ‘He’s tougher than people think’: what to expect from Fleming’s England] (image: Jofra Archer and Stephen Fleming of England laugh during a training session in J…) [138]\n### Cricket ‘He’s tougher than people think’: what to expect from Fleming’s England\n[139 VAR adds plenty of drama but is it worth the cost? Perhaps not] (image: Chelsea’s Levi Colwill collides with his goalkeeper Emiliano Martinez leading to…) [140]\n### double quotation mark VAR adds plenty of drama but is it worth the cost? Perhaps not\nJonathan Wilson 10h ago [141 comments]\n[142 Ferrari team principal Vasseur resigns after season of driver clashes] (image: Fred Vasseur, the Ferrari team principal) [143]\n### Formula One Ferrari team principal Vasseur resigns after season of driver clashes\n[144 Six months of work, six minutes of racing: Kempton prepares for King George show] (image: A general view of horses racing at Kempton) [145]\n### Talking Horses Six months of work, six minutes of racing: Kempton prepares for King George show\n[430 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjssecV6osspAwIraCQN2uJ2_V5u4D3C2…]\n[431]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 82,
+        "ms": 791,
+        "error": false,
+        "view": true,
+        "text": "(image: Rooftops and residential buildings in Tel Aviv at night) (image: Guardian Documentaries)\n(image: Venice Laurel) (image: NYFF Laurel) (image: SSIFF Laurel) (image: European Film Awards Laurel) (image: Critics Choice Laurel)\n(image: Naza: A Window into Systems of Mass Killing)\n[146 Watch free now]\n## More top stories\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 217,
+        "ms": 827,
+        "error": false,
+        "view": true,
+        "text": "(image: Rooftops and residential buildings in Tel Aviv at night) [146 Watch free now]\n[147 Serbians return to devastated homes to collect belongings after deadly factory b…] (image: Aerial view of the destroyed explosives factory in Barič, Serbia, with smoking r…) [148]\n### Serbia Serbians return to devastated homes to collect belongings after deadly factory blasts\nPolice escort evacuees wearing protective gear as investigation continues into explosions that killed at least 14 people 7h ago\n[149 Israel’s new government approves inquiry into 7 October 2023 attacks] (image: at the site of the Nova music festival, where hundreds of revelers were killed a…) [150]\n### Israel Israel’s new government approves inquiry into 7 October 2023 attacks\n[152 Judge dismisses Trump officials’ classified leak charges against James Comey] (image: James Comey stares ahead solemnly before a microphone during a Senate hearing) [153]\n### Law Judge dismisses Trump officials’ classified leak charges against James Comey\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 392,
+        "ms": 854,
+        "error": false,
+        "view": true,
+        "text": "12h ago\n[151 Morocco Morocco appoints first ambassador to Israel to deepen ties]\n[154 Microsoft outages cancel flights in India and disrupt range of services in Europ…] (image: passengers sit with their luggage in an airport) [155]\n### Technology Microsoft outages cancel flights in India and disrupt range of services in Europe\n7h ago\n[156 Wife of Killers’ guitarist jumps from window with baby to escape burglary] (image: Dave Keuning of The Killers plays a white electric guitar on stage) [157]\n### US Wife of Killers’ guitarist jumps from window with baby to escape burglary\n[158 Climate crisis & environment]\n[159 Storks and kingfishers to feature on redesigned euro banknotes] (image: A screen shows the new €50 note featuring a flying stork, photographed by onlook…) [160]\n### Environment Storks and kingfishers to feature on redesigned euro banknotes\n7h ago\n[161 Patrolled by wolves and grazed by bison: a walk in Europe’s last primeval forest] (image: Three hikers with backpacks walk through a sunlit forest covered in wild garlic …) [162]\n### The age of extinction Patrolled by wolves and grazed by bison: a walk in Europe’s last primeval forest\n[163 Trump’s approval of 1m datacentres in space without environmental review is ‘rec…] (image: a rocket launches) [164]\n### SpaceX Trump’s approval of 1m datacentres in space without environmental review is ‘reckless’, experts say\n[165 How conflict is changing bird migration in Nigeria as ‘Africa’s feathered locust…] (image: A flock of small birds in a rice field) [166]\n### The age of extinction How conflict is changing bird migration in Nigeria as ‘Africa’s feathered locusts’ strip crops\n[167 UK news]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 496,
+        "ms": 871,
+        "error": false,
+        "view": true,
+        "text": "[168 Ex-Labour MP’s face ‘turned evil’ before allegedly groping colleague, court hear…] (image: Conor McGinn, in glasses and a dark coat, arrives outside Westminster magistrate…) [169]\n### UK Ex-Labour MP’s face ‘turned evil’ before allegedly groping colleague, court hears\n[170 Manchester residents to be at heart of city’s discussions on reparatory justice] (image: Print of Spinning Mills in Ancoats circa 1830) [171]\n### Cotton Capital Manchester residents to be at heart of city’s discussions on reparatory justice\n[172 Experts warn against pausing weight-loss jabs over Christmas] (image: A man carves a roasted Christmas turkey at a festive table set with wine, candle…) [173]\n### Science Experts warn against pausing weight-loss jabs over Christmas\n[174 Abuse of children by grooming gangs ‘still happening’, says inquiry chair] (image: Anne Longfield makes her opening statement. She sits at a desk with a microphone…) [175]\n### UK Abuse of children by grooming gangs ‘still happening’, says inquiry chair\n[176 World news]\n[177 New York to try 17-year-old as an adult for subway killing of Jacky Liang, judge…]\n### US New York to try 17-year-old as an adult for subway killing of Jacky Liang, judge rules\n### India\n[178 Explosion traps at least 50 miners in coalmine] 43m ago\n[179 Entire Oklahoma police force resigns after outrage over 70-year-old woman’s arre…]\n### US Entire Oklahoma police force resigns after outrage over 70-year-old woman’s arrest\n10h ago\n### Music\n[180 Journey drummer Deen Castronovo, 62, dies after performance in Arizona] 5h ago\n[181 Business & technology]\n[182 Half of UK’s restaurants and pubs cut or freeze Christmas menu prices to tempt c…]\n### Hospitality Half of UK’s restaurants and pubs cut or freeze Christmas menu prices to tempt customers\n### Oil\n[183 BP announces $3.6bn deal to exit North Sea after more than 60 years] 5h ago\n### Business\n[184 South East Water shelves cash plan as investors balk at regulatory uncertainty]\n### Telecommunications\n[185 Virgin owners’ £2bn plan for broadband rival to BT’s Openreach blocked]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 177,
+        "ms": 816,
+        "error": false,
+        "view": true,
+        "text": "[184 South East Water shelves cash plan as investors balk at regulatory uncertainty] 7h ago\n[186 Tip us off Share stories with the Guardian securely and confidentially]\n[187 Culture]\n[188 The Magic Flute review – the Royal Opera orchestra play beautifully for Stasevsk…] (image: Elena Villalón (Pamina) and Barry Banks (Monostatos) in The Magic Flute by Mozar…)\n[189 From ice cathedrals to alien-like flora: international landscape photographer of…] (image: A snow-covered mountain in Iceland rises above an icy lake under swirling lentic…)\n[432 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsvGRS0xOH37bq9PdW5Cn3q98KYzkyYH…]\n[433]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 328,
+        "ms": 852,
+        "error": false,
+        "view": true,
+        "text": "### Culture The Magic Flute review – the Royal Opera orchestra play beautifully for Stasevska\n### Photography From ice cathedrals to alien-like flora: international landscape photographer of the year 2026\nGallery 14\n## What to watch\n[190 Robert Pattinson is not a misogynist. Will this be a problem if he’s playing Jam…] (image: Actor Robert Pattinson wearing a black suit, shirt and tie, stands in front of a…) [191]\n### double quotation mark Robert Pattinson is not a misogynist. Will this be a problem if he’s playing James Bond?\nStuart Heritage [192 comments]\n[193 ‘The exact energy I put on to reset’: why Working Girl is my feelgood movie] (image: 1988, WORKING GIRLMELANIE GRIFFITH Character(s): Tess McGill Film 'WORKING GIRL'…) [194]\n### My feelgood movie ‘The exact energy I put on to reset’: why Working Girl is my feelgood movie\n[195 comments]\n[196 Jamie Oliver’s easy and delicious Christmas treats] (image: Jamie Oliver and his family at Christmas.) [197]\n### TV tonight Jamie Oliver’s easy and delicious Christmas treats\n[198 Two Seasons, Two Strangers review – pair of manga tales become an intriguing, in…] (image: A woman in a dark coat, scarf and bucket hat with a camera stands before a snowy…) [199]\n### Review Two Seasons, Two Strangers review – pair of manga tales become an intriguing, intricate and intelligent character study\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 586,
+        "ms": 848,
+        "error": false,
+        "view": true,
+        "text": "[190 Robert Pattinson is not a misogynist. Will this be a problem if he’s playing Jam…] (image: Actor Robert Pattinson wearing a black suit, shirt and tie, stands in front of a…) [191] [192 comments]\n[193 ‘The exact energy I put on to reset’: why Working Girl is my feelgood movie] (image: 1988, WORKING GIRLMELANIE GRIFFITH Character(s): Tess McGill Film 'WORKING GIRL'…) [194] [195 comments]\n## What to listen to\n[200 Pierrepoint: In the Balance review – her majesty’s executioner examines his cons…] (image: An orchestra, choir and conductor perform at LSO St Luke's, lit with red lightin…) [201]\n### Classical music Pierrepoint: In the Balance review – her majesty’s executioner examines his conscience in new cantata\n[202 comments]\n[203 All I want for Christmas is who? Writers on the best festive songs you might not…] (image: Composite of three people singing, with one also playing the guitar.) [204]\n### Music All I want for Christmas is who? Writers on the best festive songs you might not know\n[205 comments]\n[206 ‘Our dad played Satan. That’s maximum metal’: Horndal, the Swedish sludge metall…] (image: Band members stand in a row with the Skinripper character with a bloodied face) [207]\n### Metal ‘Our dad played Satan. That’s maximum metal’: Horndal, the Swedish sludge metallers with a very big conscience\n[208 Are you Jacob Reed? Meet the podcaster trying to meet all 751 of his namesakes, …] (image: Jacob Reed in his podcast studio.) [209]\n### Podcasts Are you Jacob Reed? Meet the podcaster trying to meet all 751 of his namesakes, from Nasa employees to porn stars\n## What to read\n[210 The Comets by Eoin McNamee review – powerful tales from Northern Ireland] (image: Beautiful Sunrise from Flagstaff View Point, Newry, County Dawn, Northern Irelan…) [211]\n### Book of the day The Comets by Eoin McNamee review – powerful tales from Northern Ireland\n[212 comments]\n[213 What Kitty, Mary and Lydia did next … Which of Jane Austen’s minor characters de…] (image: The Bennet sisters in the Netflix adaptation of Pride and Prejudice) [214]\n### Jane Austen What Kitty, Mary and Lydia did next … Which of Jane Austen’s minor characters deserves a main role?\n[215 comments]\n[216 The reader’s guide to prepping for an emergency]\n[218 Gillian Slovo: ‘Hammett and Chandler made me want to get a woman to walk those m…]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 654,
+        "ms": 859,
+        "error": false,
+        "view": true,
+        "text": "[216 The reader’s guide to prepping for an emergency] (image: cartoon image of torch book and blanket in red warning triangle) [217]\n### Tom Gauld's cultural cartoons The reader’s guide to prepping for an emergency\n[218 Gillian Slovo: ‘Hammett and Chandler made me want to get a woman to walk those m…] (image: Gillian Slovo.) [219]\n### The books of my life Gillian Slovo: ‘Hammett and Chandler made me want to get a woman to walk those mean streets’\n## What to play\n[220 BioShock, The Simpsons and … Lady Gaga? The biggest trailers and announcements f…] (image: Lady Gaga in Witcher IV) [221]\n### Games BioShock, The Simpsons and … Lady Gaga? The biggest trailers and announcements from the Game Awards 2026\n[222 GTA VI sweeps the board at Game Awards 2026 with eight wins] (image: Manni L. Perez shouts excitedly into a microphone while holding her award on sta…) [223]\n### Games GTA VI sweeps the board at Game Awards 2026 with eight wins\n[224 comments]\n[225 ‘It will force players to confront life, death, and human ambition’: after 13 ye…] (image: A Big Daddy, a hulking armoured figure with glowing lights, emerges from water i…) [226]\n### Games ‘It will force players to confront life, death, and human ambition’: after 13 years, what’s next for BioShock?\n[227 ‘He radiated power, knowledge, and cool’: the final work of a legendary video ga…] (image: Concept art of a derelict wooden mining complex with a curved elevated track and…) [228]\n### Viktor Antonov ‘He radiated power, knowledge, and cool’: the final work of a legendary video game artist\n[229 comments]\n## What to visit\n[230 Robin Hood rides again this winter – here’s why the legend still hits the target] (image: The Merry Adventures of Maid Marian) [231]\n### Christmas Robin Hood rides again this winter – here’s why the legend still hits the target\n[232 Green Wing’s Michelle Gomez dazzles in A Little Night Music, Sondheim’s waltz of…] (image: Desiree Armfeldt in a floral kimono touches the chin of Fredrik Egerman, seated …) [233]\n### Theatre Green Wing’s Michelle Gomez dazzles in A Little Night Music, Sondheim’s waltz of sex and power\n[234 Evil Malania, Castle Brexit and a coachload of cockroaches: it’s our bumper pant…] (image: The Little Mermaid, Belfast Grand Opera House) [235]\n### Panto season Evil Malania, Castle Brexit and a coachload of cockroaches: it’s our bumper panto guide!\n[236 Matthew Bourne’s sumptuous Cinderella has Blitz spirit, Hollywood glamour and a …] (image: Harry the Pilot lifts Cinderella in a dramatic pose before a red-lit cathedral b…) [237]\n### Stage Matthew Bourne’s sumptuous Cinderella has Blitz spirit, Hollywood glamour and a foot fetish\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 248,
+        "ms": 1341,
+        "error": false,
+        "view": true,
+        "text": "## More culture\n[238 The Lord of the Rings: The Hunt for Gollum first trailer takes us back to Middle…] (image: Closeup of a hand with gold ring in palm) [239]\n### Film The Lord of the Rings: The Hunt for Gollum first trailer takes us back to Middle-earth\n[240 Rob Reiner’s son Jake says parents did not argue with his brother Nick before th…] (image: Teen Vogue's Back-to-School Saturday Kick-off Event At The GroveLOS ANGELES, CA …) [241]\n### US Rob Reiner’s son Jake says parents did not argue with his brother Nick before their killing\n[242 Frank Miller: artist and writer who reimagined comic-book heroes] (image: Frank Miller in 2008, the year in which he directed The Spirit, a film based on …) [243]\n### Obituaries Frank Miller: artist and writer who reimagined comic-book heroes\n[244 Rome’s ‘cinema kids’ battle to save historic venue from developers] (image: The facade of Cinema America) [245]\n### Italy Rome’s ‘cinema kids’ battle to save historic venue from developers\n[435]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 281,
+        "ms": 799,
+        "error": false,
+        "view": true,
+        "text": "[246 The Filter]\n[247 Want lippy that lasts? The eight best lip stains for party season and beyond] (image: Assorted lip stain and liner products, including tubes, a wand applicator and a …) [248]\n### Makeup Want lippy that lasts? The eight best lip stains for party season and beyond\nFrom peel-off tints that survive mealtimes to balms that plump and moisturise, these are the ones we rate\n[249 From coffee beans to cosy dressing gowns: 31 Christmas gifts you loved the most …] (image: An orange cast-iron pot, a dark cube timer, and a glowing portable lamp on a gre…) [250]\n### Gift guide From coffee beans to cosy dressing gowns: 31 Christmas gifts you loved the most in 2026\n[251 From yule logs to pavlova: Benjamina Ebuehi’s best supermarket Christmas dessert…] (image: Assorted festive desserts, including chocolate bars, iced cakes and pastries, ar…) [252]\n### Food From yule logs to pavlova: Benjamina Ebuehi’s best supermarket Christmas desserts\n[434 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjssK02lC-yJ9dKcHi86IzpYtOHZc0kRn…]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 180,
+        "ms": 1094,
+        "error": false,
+        "view": true,
+        "text": "[253 comments]\n[254 From sofa slobbing to sleeping in style: 15 of the best men’s pyjamas for every …] (image: Four men model different men's pyjama sets in striped, plaid and solid patterns) [255]\n### Menswear From sofa slobbing to sleeping in style: 15 of the best men’s pyjamas for every budget\n[256 The Filter From silky sets to cosy cotton: 10 of the best women’s pyjamas]\n[257 The best gins for G&Ts, martinis and negronis, from our taste test of 75] (image: Five different gin bottles with varied colours and labels stand on an orange bac…) [258]\n### Drinks The best gins for G&Ts, martinis and negronis, from our taste test of 75\n[437]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 176,
+        "ms": 805,
+        "error": false,
+        "view": true,
+        "text": "[259 Lifestyle]\n[260 ‘A different way of connecting’: young people lead the boom in board games] (image: Kevin sits at a table playing a board game with colourful pieces and cards sprea…)\n### Board games ‘A different way of connecting’: young people lead the boom in board games\n[261 I started dancing in my seventies, won prizes – and healed my failing heart] (image: A woman wearing loose-fitting clothing holds a ballet barre, practising a dance …)\n### A new start after 60 I started dancing in my seventies, won prizes – and healed my failing heart\n[262 Food]\n[436 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsu0yL6UWJxM_gKTXDlXhDCXbqFOnDUT…]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 693,
+        "ms": 808,
+        "error": false,
+        "view": true,
+        "text": "[263 Go wild at Christmas: chefs’ tips on tasty alternatives to farmed smoked salmon] (image: A white plate with tiny pancakes topped with small pieces of pink fish and sprig…) [264]\n### On our plate Go wild at Christmas: chefs’ tips on tasty alternatives to farmed smoked salmon\n[265 Georgina Hayden’s recipe for fig, marzipan and pandoro pudding] (image: A baked fig and pandoro pudding topped with almonds and icing sugar sits beside …) [266]\n### Food Georgina Hayden’s recipe for fig, marzipan and pandoro pudding\n[267 comments]\n[268 Delegate, dim the lights and order takeaway: 17 tips for hosting at home – and l…] (image: A composite image on a colourful background showing a group of friends cheersing…) [269]\n### The experts Delegate, dim the lights and order takeaway: 17 tips for hosting at home – and loving it\n[270 How to make a quick Christmas trifle – recipe] (image: A footed glass dish holds layered Christmas trifle with fruit, custard, and whip…) [271]\n### Felicity Cloake's masterclass How to make a quick Christmas trifle – recipe\n[272 comments]\n[273 Relationships]\n[274 As the Guardian’s advice columnist I know words can heal – and harm. Why didn’t …] (image: Writer and advice columnist Annalisa Barbieri, in dark blue stripy shirt with cr…) [275]\n### double quotation mark As the Guardian’s advice columnist I know words can heal – and harm. Why didn’t the doctor who told me I had breast cancer?\nAnnalisa Barbieri\n[276 The train inspectors were approaching but a fellow passenger slipped me her tick…] (image: A man's arm reaches between train seats to hand a ticket to a passenger, with ot…) [277]\n### Kindness of strangers double quotation mark The train inspectors were approaching but a fellow passenger slipped me her ticket\n[278 comments]\n[279 If it feels tense, I’ll get naked to break the tension] (image: A laughing woman stands in front of a naked man with arms and legs outstretched,…) [280]\n### This is how we do it double quotation mark If it feels tense, I’ll get naked to break the tension\n[281 My elderly father is meeting a 25-year-old woman behind my mother’s back. What s…] (image: An illustration of a man with white hair turning away, arms folded, with a thoug…) [282]\n### Ask Annalisa Barbieri double quotation mark My elderly father is meeting a 25-year-old woman behind my mother’s back. What should I do?\n[283 comments]\n[284 Money & consumer]\n[285 ‘I can’t spend cash, just in case’: how your childhood can shape your attitude t…] (image: An illustration of a big piggybank and two small piggybanks all next to piles of…) [286]\n### Money ‘I can’t spend cash, just in case’: how your childhood can shape your attitude to money\n[287 Lambeth council’s failings left us with no heating or hot water for months] (image: A child warms her hand on a radiator) [288]\n### Consumer champions Lambeth council’s failings left us with no heating or hot water for months\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 624,
+        "ms": 849,
+        "error": false,
+        "view": true,
+        "text": "[289 comments]\n[290 Download with care: fake mobile apps can cost you dear] (image: Boy purchasing a mobile game on a smartphone) [291]\n### Scam watch Download with care: fake mobile apps can cost you dear\n[292 UK tenants ask landlords to house increasingly exotic pets] (image: A pale axolotl with feathery pink gills rests on gravel underwater) [293]\n### Axolotls to pythons UK tenants ask landlords to house increasingly exotic pets\n[294 Health & fitness]\n[295 Is it true that … you can bank sleep?] (image: A cartoon of a woman reading a book in bed while a man sleeps soundly beside her) [296]\n### Is it true that … Is it true that … you can bank sleep?\n[297 Falls can be fatal. Here is how to reduce your risks – however late you’ve left …] (image: A man with arms outstretched in front of him mid fall) [298]\n### Fit for ever Falls can be fatal. Here is how to reduce your risks – however late you’ve left it\n[299 The secrets to living a long and healthy life] (image: Two skeletal hands covered in scattered colourful pills and capsules, against a …) [300]\n### Health The secrets to living a long and healthy life\n[301 comments]\n[302 ‘The call is coming from inside the house’: how RFK Jr is mishandling the measle…] (image: A man speaks into a microphone) [303]\n### US ‘The call is coming from inside the house’: how RFK Jr is mishandling the measles response\n[304 Fashion & beauty]\n[305 ‘Equal parts comfort and cool’: how jeans returned to the fashion limelight] (image: Zohran Mamdani waves at a crowd, wearing wide-leg black jeans along with the res…) [306]\n### Fashion ‘Equal parts comfort and cool’: how jeans returned to the fashion limelight\n[307 ‘Incredibly chic’: how town hall weddings went from scandalous to super fashiona…] (image: Dua Lipa, wearing a white suit and brimmed hat, walks down the steps of a town h…) [308]\n### Weddings ‘Incredibly chic’: how town hall weddings went from scandalous to super fashionable\n[309 Method dressing: Zendaya shows she is fashion’s MVP in coveted McQueen look at D…] (image: Zendaya wears Alexander McQueen’s coveted look to the premiere of Dune: Part Thr…) [310]\n### Red carpet Method dressing: Zendaya shows she is fashion’s MVP in coveted McQueen look at Dune premiere\n[311 The secret’s out! Jackie Kennedy’s suit was indeed Chanel – my mother bought it …] (image: John F Kennedy and Jackie Kennedy as they arrive at Love Field in Dallas in 1963…) [312]\n### Letters double quotation mark The secret’s out! Jackie Kennedy’s suit was indeed Chanel – my mother bought it on her behalf\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 395,
+        "ms": 822,
+        "error": false,
+        "view": true,
+        "text": "[313 Travel]\n[314 Towel waving, trancey drum beats and naked bodies: my initiation into the world …] (image: A man in a sauna wearing a towel twirls another towel in front of another man in…) [315]\n### Spa breaks Towel waving, trancey drum beats and naked bodies: my initiation into the world of Aufguss sauna in the mountains of Italy\n[316 comments]\n[317 Viking festivals and glorious night skies: the dark drama of Shetland in winter] (image: Lunda Wick Bay, on the island of Unst, Shetland, Scotland2MGMFTC Lunda Wick Bay,…) [318]\n### Scotland holidays Viking festivals and glorious night skies: the dark drama of Shetland in winter\n[319 15 grand hotels with great winter deals in the UK, France, Spain, Italy and Port…] (image: Torel Palace Lisbon, Portugal) [320]\n### Spa breaks 15 grand hotels with great winter deals in the UK, France, Spain, Italy and Portugal\n[321 ‘A glorious pre-Christmas experience’: readers’ favourite winter breaks in the U…] (image: King's College Chapel in Cambridge.) [322]\n### Travel ‘A glorious pre-Christmas experience’: readers’ favourite winter breaks in the UK\n[323 comments]\n## More lifestyle\n[324 ‘It was abuse’: Paris Hilton leads charge against pornographic deepfakes] (image: Paris Hilton speaks) [325]\n### Deepfakes ‘It was abuse’: Paris Hilton leads charge against pornographic deepfakes\n[326 ‘What the hell is going on?’ Why ‘calming’ squishies came to rule the playground] (image: A NeeDoh squishy toy in a hand) [327]\n### Toys ‘What the hell is going on?’ Why ‘calming’ squishies came to rule the playground\n[328 comments]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 332,
+        "ms": 856,
+        "error": false,
+        "view": true,
+        "text": "[329 The rise and fall of Uncle Nearest: inside the alleged fraud of the billion-doll…] (image: A bartender in a sequinned jacket and feathered hat pours whiskey into a cup, sm…) [330]\n### Tennessee The rise and fall of Uncle Nearest: inside the alleged fraud of the billion-dollar whiskey brand\n[331 YouTube star Trisha Paytas looks back: ‘I was the perfect test subject for a ter…] (image: Trisha Paytas in 2026, recreating a childhood photo of her in black crop top) [332]\n### Flashback YouTube star Trisha Paytas looks back: ‘I was the perfect test subject for a terrible kind of mutant fame’\n## You may have missed\n[333 Saying the quiet bit out loud: AfD’s blood-and-soil outbursts have not inhibited…] (image: A police officer stands guard in front of the Saxony-Anhalt state chancellery at…)\n[334 Marvel v Dune: who wins Dunesday?] (image: Two heavyweight franchises are set to fight for box office glory – but before th…) 41:19\n[335 ‘You can’t tiptoe into a role like this’: Andy Burnham on ambition, stickability…] (image: Grid of repeated black and white portrait photos of Burnham in glasses and a sui…)\n[438 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsuIsYrYeQ9cQMA0VFvgfFXxg075bzq7…]\n[439]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 470,
+        "ms": 831,
+        "error": false,
+        "view": true,
+        "text": "### Germany Saying the quiet bit out loud: AfD’s blood-and-soil outbursts have not inhibited its rise to power\n[334 Marvel v Dune: who wins Dunesday?] (image: Two heavyweight franchises are set to fight for box office glory – but before th…)\n### The Close Up Marvel v Dune: who wins Dunesday?\nVideo 41:19\n### Politics ‘You can’t tiptoe into a role like this’: Andy Burnham on ambition, stickability and being himself\n[336 Take part]\n[337 Tell us your favourite lesser-known Christmas songs] (image: Let us know your favourite lesser-known Christmas song below.) [338]\n### Music Tell us your favourite lesser-known Christmas songs\n[339 Tell us: are you affected by UK’s ban on entries from Eritrea?] (image: A sign reading \"Home Office UK Visas & Immigration\" stands before a tall buildin…) [340]\n### Immigration and visas Tell us: are you affected by UK’s ban on entries from Eritrea?\n[341 Have you taken up a craft in recent years? We would like to hear from you] (image: Experienced hands of an artisan sketching the outlines of a sculpture with a pen…) [342]\n### Craft Have you taken up a craft in recent years? We would like to hear from you\n[343 Iranians living abroad: are family and friends in Iran affected by soaring costs…] (image: A man checks his phone in Tehran in front of a currency exchange board showing r…) [344]\n### Iran Iranians living abroad: are family and friends in Iran affected by soaring costs?\n[345 Newsletters]\n[346 Sign up for the First Edition newsletter] (image: First Edition) [347]\n### News Sign up for the First Edition newsletter\nNewsletter\n[348 Sign up to our free weekly buying advice newsletter] (image: The Filter) [349]\n### The Filter Sign up to our free weekly buying advice newsletter\nNewsletter\n[350 Sign up for the Feast newsletter] (image: Feast) [351]\n### Food Sign up for the Feast newsletter\n[352 Sign up to House to Home] (image: House to Home sign up.) [353]\n### Interior design Sign up to House to Home\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 155,
+        "ms": 834,
+        "error": false,
+        "view": true,
+        "text": "[346 Sign up for the First Edition newsletter] (image: First Edition) [347] Newsletter\n[348 Sign up to our free weekly buying advice newsletter] (image: The Filter) [349] Newsletter\n[354 In pictures]\n[355 Bondi remembrance and young choristers rehearsing] [356 Bondi remembrance and young choristers rehearsing]\n### Photos of the day Bondi remembrance and young choristers rehearsing\nThe Guardian’s picture editors select photographs, updated throughout the day, from around the world\n[440 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsusg9ECdpvDZI9FwoirHnnt48XizcLw…]\n[441]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 208,
+        "ms": 905,
+        "error": false,
+        "view": true,
+        "text": "[355 Bondi remembrance and young choristers rehearsing] [356 Bondi remembrance and young choristers rehearsing] [357 button Previous slide (disabled)] [358 button Next slide]\nThe Guardian’s picture editors select photographs, updated throughout the day, from around the world Gallery 17\n## Most popular\n### Most viewed\nWhat readers are clicking on\n[359 Entire Oklahoma police force resigns after outrage over 70-year-old woman’s arre…]\n[360 European leaders at G20 summit confront Vladimir Putin over Ukraine]\n[361 Live G20 live updates: Trump says ‘it takes two to tango’ on ending Russia-Ukrai…]\n### Deeply read\nWhat readers are spending time with ( [369 Learn more]\n[370 double quotation mark How to understand Kemi Badenoch? As an improv comedian – w…]\n[371 Charlie Nicholas: ‘I knew my days were numbered when George Graham got the Arsen…]\n[372 European leaders at G20 summit confront Vladimir Putin over Ukraine]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 323,
+        "ms": 892,
+        "error": false,
+        "view": true,
+        "text": "[362 The union jack beanie: why is this £10 hat flying off the shelves?]\n[363 double quotation mark What the medical profession got so wrong about HRT – and w…]\n[364 My ex forced me on to OnlyFans – and destroyed life as I knew it]\n[365 Wife of Killers’ guitarist jumps from window with baby to escape burglary]\n[366 Hull accept Tottenham’s festive gifts to climb into top six after Kinsky clanger]\n[367 The 50 best TV shows of 2026: 50-6]\n[368 double quotation mark The age of tech-dread is here – and I am ready to be more …]\n[373 double quotation mark What the medical profession got so wrong about HRT – and w…]\n[374 Manchester United’s defensive disasterclass leaves Pochettino with no easy fixes]\n[375 Joshua-Fury delivered a sham fight but boxers recognised limitations to put safe…]\n[376 The pet I’ll never forget: Zeus the train-loving cat, who travelled 37 miles to …]\n[377 VAR adds plenty of drama but is it worth the cost? Perhaps not]\n[378 Itauma understands boos at Joshua’s win over Fury: ‘People want to see someone h…]\n[379 Rob Reiner’s son Jake says parents did not argue with his brother Nick before th…]\n[442 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjst_HwSgbg0xutpz2oHnv2RZQ6IiHuHN…]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 220,
+        "ms": 830,
+        "error": false,
+        "view": true,
+        "text": "Explore more on these topics\n[380 Christmas]\n[381 Europe]\n[382 Health]\n[383 Health & wellbeing]\n[384 Christmas food and drink]\n[385 News]\n[386 Opinion]\n[387 Sport]\n[388 Culture]\n[389 Lifestyle]\nOriginal reporting and incisive analysis, direct from the Guardian every morning\n[390 Sign up for our email]\n[391 About us]\n[392 Help]\n[393 Complaints & corrections]\n[394 Contact us]\n[395 Tip us off]\n[402 All topics]\n[403 All writers]\n[404 Newsletters]\n[405 Digital newspaper archive]\n[406 Bluesky]\n[413 Advertise with us]\n[414 Guardian Labs]\n[415 Patrons]\n[416 Work with us]\n[417 Accessibility settings]\nSupport the Guardian\nAvailable for everyone, funded by readers\n[444 Support us]\n[445 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjst1adI1eEmbAydV7xu8vMziXxAtCnBP…]\n[446]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 92,
+        "ms": 846,
+        "error": false,
+        "view": true,
+        "text": "[396 SecureDrop]\n[397 Privacy policy]\n[398 Cookie policy]\n[399 Modern Slavery Act]\n[400 Tax strategy]\n[401 Terms & conditions]\n[407 Facebook]\n[408 Instagram]\n[409 LinkedIn]\n[410 Threads]\n[411 TikTok]\n[412 YouTube]\n[447 button Privacy settings]\n[418 Back to top]\n2026 Guardian News & Media Limited or its affiliated companies. All rights reserved. dcr, b"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 857,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 832,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 48,
+        "ms": 823,
+        "error": false,
+        "view": true,
+        "text": "[355 Bondi remembrance and young choristers rehearsing] [356 Bondi remembrance and young choristers rehearsing] [357 button Previous slide (disabled)] [358 button Next slide] Gallery 17\n[443]\n↑ more above"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 810,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 854,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 4,
+        "tool": "click",
+        "tokens": 378,
+        "ms": 1417,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.theguardian.com/society/2026/dec/15/social-care-england-fundamentally-flawed-louise-casey-damning-report\ntitle: Social care in England ‘fundamentally flawed’, Louise Casey’s damning report finds | Social care | The Guardian\n## Support the Guardian\nFund independent journalism\n[3 Support us]\n[4 Print subscriptions] [5 Sign in]\n[6 button UK]\n[7 The Guardian - Back to home The Guardian]\n[8 News]\n[9 Opinion]\n[10 Sport]\n[11 Culture]\n[12 Lifestyle]\n[13 button Toggle main menu]\n[14 UK]\n[15 UK politics]\n[16 Education]\n[17 Media]\n[18 Society]\n[19 Law]\n[20 Scotland]\n[21 Wales]\n[22 Northern Ireland]\n[23 Social care]\n# Social care in England ‘fundamentally flawed’, Louise Casey’s damning report finds\nPM urged to overhaul broken and dysfunctional adult system that is far less generous than comparable countries\n[24 Analysis: Casey’s righteous anger at mountain of dysfunction propped up by unpai…]\nThe Guardian\n## Support the Guardian\nThe urgent threats facing the free press today would have been unimaginable for most of the Guardian’s 204-year history. With big tech, billionaires, and authoritarians seizing more control of the wor…\nWe value whatever you can spare, but a monthly subscription makes the most impact, enabling greater investment in our most crucial, fearless journalism. Thank you.\n[82 radio Support once from just £1] [83 radio Support £12/month Far fewer asks for support Ad-free reading on all your devices]\nFar fewer asks for support\nAd-free reading on all your devices\nIntro offer [84 radio Support £4/month] [85 Continue] [86 button Collapse banner]\n↓ more below"
+      },
+      {
+        "step": 6,
+        "tool": "navigate",
+        "tokens": 499,
+        "ms": 1464,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.theguardian.com/uk\ntitle: Latest news, sport and opinion from the Guardian\n## Support the Guardian\nFund independent journalism\n[3 Support us]\n[4 Print subscriptions] [5 Sign in]\n### Wellbeing\n[6 What makes people happy? Researchers think they know] (image: Two older men chatting and laughing together.)\n### Best music of 2026\n[7 No 5 – Charli xcx: Music, Fashion, Film] (image: Charli XCX wears dramatic smoky eye makeup and an oversized shaggy fur coat over…)\n### Zoe Williams double quotation mark\n[8 I am ready to be more analogue than ever] (image: Zoe Williams)\n### Explained\n[9 Did Russia really try to hack the UK’s energy network?]\n[12 button Move highlight stories forwards]\n[13 button UK]\n[14 The Guardian - Back to home The Guardian]\n[15 News]\n[16 Opinion]\n[17 Sport]\n[18 Culture]\n[19 Lifestyle]\n[20 button Toggle main menu]\n[21 UK]\n[22 US politics]\n[23 World]\n[24 Climate crisis]\n[25 Middle East]\n[26 Ukraine]\n[27 Football]\n[28 Newsletters]\n[29 Business]\n[30 Environment]\n[31 UK politics]\n[32 Global development]\n[33 Obituaries]\n[34 The Filter]\n[35 Puzzles]\n## News\n[36 Social care in England ‘fundamentally flawed’, Louise Casey’s damning report fin…] (image: Casey shakes hands with a man in a wheelchair as members of staff smile in the b…) [37]\n### Health Social care in England ‘fundamentally flawed’, Louise Casey’s damning report finds\nThe Guardian\n## Support the Guardian\nThe urgent threats facing the free press today would have been unimaginable for most of the Guardian’s 204-year history. With big tech, billionaires, and authoritarians seizing more control of the wor…\nWe value whatever you can spare, but a monthly subscription makes the most impact, enabling greater investment in our most crucial, fearless journalism. Thank you.\n[419 radio Support once from just £1] [420 radio Support £12/month Far fewer asks for support Ad-free reading on all your devices]\nFar fewer asks for support\nAd-free reading on all your devices\nIntro offer [421 radio Support £4/month] [422 Continue] [423 button Collapse banner]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "find",
+        "tokens": 17,
+        "ms": 257,
+        "error": false,
+        "view": true,
+        "text": "Nothing on this page has all of \"SecurityUK accuses Russia of launching major\"."
+      },
+      {
+        "step": 7,
+        "tool": "observe",
+        "tokens": 545,
+        "ms": 262,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.theguardian.com/uk\ntitle: Latest news, sport and opinion from the Guardian\n## Support the Guardian\nFund independent journalism\n[3 Support us]\n[4 Print subscriptions] [5 Sign in]\n### Wellbeing\n[6 What makes people happy? Researchers think they know] (image: Two older men chatting and laughing together.)\n### Best music of 2026\n[7 No 5 – Charli xcx: Music, Fashion, Film] (image: Charli XCX wears dramatic smoky eye makeup and an oversized shaggy fur coat over…)\n### Zoe Williams double quotation mark\n[8 I am ready to be more analogue than ever] (image: Zoe Williams)\n### Explained\n[9 Did Russia really try to hack the UK’s energy network?]\n[12 button Move highlight stories forwards]\n[13 button UK]\n[14 The Guardian - Back to home The Guardian]\n[15 News]\n[16 Opinion]\n[17 Sport]\n[18 Culture]\n[19 Lifestyle]\n[20 button Toggle main menu]\n[21 UK]\n[22 US politics]\n[23 World]\n[24 Climate crisis]\n[25 Middle East]\n[26 Ukraine]\n[27 Football]\n[28 Newsletters]\n[29 Business]\n[30 Environment]\n[31 UK politics]\n[32 Global development]\n[33 Obituaries]\n[34 The Filter]\n[35 Puzzles]\n## News\n[36 Social care in England ‘fundamentally flawed’, Louise Casey’s damning report fin…] (image: Casey shakes hands with a man in a wheelchair as members of staff smile in the b…) [37]\n### Health Social care in England ‘fundamentally flawed’, Louise Casey’s damning report finds\nThe Guardian\n## Support the Guardian\nThe urgent threats facing the free press today would have been unimaginable for most of the Guardian’s 204-year history. With big tech, billionaires, and authoritarians seizing more control of the wor…\nWe value whatever you can spare, but a monthly subscription makes the most impact, enabling greater investment in our most crucial, fearless journalism. Thank you.\n[419 radio Support once from just £1] [420 radio Support £12/month Far fewer asks for support Ad-free reading on all your devices]\nFar fewer asks for support\nAd-free reading on all your devices\nIntro offer [421 radio Support £4/month] [422 Continue] [423 button Collapse banner]\n[424 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsuXU7GssvsguoBV_3GyYrazapu6u3YJ…]\n[425]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 114,
+        "ms": 761,
+        "error": false,
+        "view": true,
+        "text": "PM urged to overhaul broken and dysfunctional adult system that is far less generous than comparable countries 2h ago\n[38 Analysis Casey’s righteous anger at mountain of dysfunction propped up by unpaid…]\n[39 European leaders at G20 summit confront Vladimir Putin over Ukraine] [40 European leaders at G20 summit confront Vladimir Putin over Ukraine]\n### G20 European leaders at G20 summit confront Vladimir Putin over Ukraine\nUK’s Andy Burnham and Italy’s Giorgia Meloni among leaders to rebuke Russian president, who spoke at summit via video link\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 408,
+        "ms": 777,
+        "error": false,
+        "view": true,
+        "text": "[39 European leaders at G20 summit confront Vladimir Putin over Ukraine] [40 European leaders at G20 summit confront Vladimir Putin over Ukraine] [41 button Previous slide (disabled)] [42 button Next slide] 6h ago\n[43 Live Trump says ‘it takes two to tango’ on ending Russia-Ukraine war as Zelensky…]\n[44 AI Burnham begins push for G20 deal on AI but says getting US and China onboard …]\n[45 Ukraine war briefing Fresh EU sanctions take aim at Russia’s version of Starlink]\n[46 ‘She gave me the confidence to stand up and be strong’: Gisèle Pelicot and Joann…] (image: Joanne Young and Gisèle Pelicot stand close together, smiling at the camera) [47]\n### Society ‘She gave me the confidence to stand up and be strong’: Gisèle Pelicot and Joanne Young meet for first time\n6h ago\n[48 Revered Indigenous leader Raoni Metuktire dies in Brazil] (image: Indigenous leader Raoni Metuktire wears an elaborate green feathered headdress a…) [49]\n### Brazil Revered Indigenous leader Raoni Metuktire dies in Brazil\n5h ago\n[50 Obituary Indigenous leader who became a global symbol of the fight to save the A…]\n[51 Caesareans under general anaesthetic 60% more likely in deprived areas] (image: A pregnant woman in a hospital gown in a maternity ward with hands around her st…) [52]\n### Childbirth Caesareans under general anaesthetic 60% more likely in deprived areas\n3h ago\n[53 Piers Morgan: Milwaukee gunman who cited me in mosque attack was ‘sick, delusion…] (image: Piers Morgan addressing the camera on the set of Piers Morgan Uncensored) [54]\n### Media Piers Morgan: Milwaukee gunman who cited me in mosque attack was ‘sick, delusional loner’\n2h ago\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 275,
+        "ms": 1087,
+        "error": false,
+        "view": true,
+        "text": "[55 UK has new plans to defend itself and Nato from Russian attack, defence chief sa…] (image: British soldiers aim rifles while advancing past coiled razor wire in snow durin…) [56]\n### Politics UK has new plans to defend itself and Nato from Russian attack, defence chief says\nSir Rich Knighton reveals ‘war-fighting readiness’ plans as it emerges Kremlin hackers had tried to attack British electricity network 6h ago\n[57 Security UK accuses Russia of launching major cyber-attack on energy sector]\n[58 Analysis How ‘FSB Centre 16’ has escalated Russian cyber-attacks against the UK]\n[59 Explained Did Russia really try to hack the UK’s energy network, and how do we k…]\n[60 Hull accept Tottenham’s festive gifts to climb into top six after Kinsky clanger] (image: Oli McBurnie is mobbed by his teammates after making it 2-0 to Hull from the spo…) [61]\n### Football Hull accept Tottenham’s festive gifts to climb into top six after Kinsky clanger\n4h ago [62 comments]\n[63 Warren Buffett’s will sets aside millions for his longtime employees] (image: An older man in suit and glasses smiles) [64]\n### US Warren Buffett’s will sets aside millions for his longtime employees\n1h ago\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 169,
+        "ms": 797,
+        "error": false,
+        "view": true,
+        "text": "[63 Warren Buffett’s will sets aside millions for his longtime employees] (image: An older man in suit and glasses smiles) [64] 1h ago\n## In focus\n[65 What really makes people happy? After analysing 1m data points, these researcher…] (image: Two older men chatting and laughing together.) [66]\n### Wellbeing What really makes people happy? After analysing 1m data points, these researchers think they know\nBy prioritising human needs rather than economic growth, countries can increase wellbeing, Lausanne team say 2h ago\n[426 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjss-5g5Uzx8wCWOZrXApEkjmMs4brEUa…]\n[427]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 327,
+        "ms": 797,
+        "error": false,
+        "view": true,
+        "text": "[65 What really makes people happy? After analysing 1m data points, these researcher…] (image: Two older men chatting and laughing together.) [66] 2h ago\n[67 How Russian hackers are targeting UK infrastructure – The Latest] (image: The UK has accused Russia of a major cyber-attack on its energy network. Andy Bu…) [68]\n### Today in Focus How Russian hackers are targeting UK infrastructure – The Latest\nVideo 10:30\n[69 Can Andy Burnham’s 10-year plan fix the cost of living crisis?] (image: Kiran Stacey asks whether Andy Burnham’s plan to 'end 40 years of neoliberalism'…) [70]\n### Politics Weekly UK Can Andy Burnham’s 10-year plan fix the cost of living crisis?\nVideo 39:59\n(image: receipt reading Flash Flood Nepal-China, total cost immeasurable)\n## Help those paying the highest price for the climate crisis.\nDonate to the Guardian’s 2026 Charity Appeal and you’ll help bring emergency aid to people coping with life on the frontline of the climate crisis.\n[71 Donate Now] [72 button Donate Now]\n(image: charity logos)\n## Features\n[73 The 50 best albums of 2026: No 5 – Charli xcx: Music, Fashion, Film] (image: Charli XCX wears dramatic smoky eye makeup and an oversized shaggy fur coat over…)\n[75 The 50 best TV shows of 2026: 50-6] (image: 10-6 Youth and Time)\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 207,
+        "ms": 746,
+        "error": false,
+        "view": true,
+        "text": "### Music The 50 best albums of 2026: No 5 – Charli xcx: Music, Fashion, Film\n12h ago [74 comments]\n### Television The 50 best TV shows of 2026: 50-6\n[76 comments]\n## More features\n[77 Best films of 2026 in the UK: No 5 – Possible Love] (image: Sul Kyung-gu, Jeon Do-yeon, Cho Yeo-jeong and Zo In-sung stand in profile on a b…) [78]\n### Best films UK 2026 Best films of 2026 in the UK: No 5 – Possible Love\n[79 comments]\n[81 Zeus the train-loving cat, who travelled 37 miles to London alone] (image: Zeus half-British shorthair cat, London Liverpool Street station, supplied image) [82]\n### The pet I'll never forget Zeus the train-loving cat, who travelled 37 miles to London alone\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 315,
+        "ms": 1056,
+        "error": false,
+        "view": true,
+        "text": "[80 Film The 50 best films of 2026 in the UK: 50-5]\n[83 My ex forced me on to OnlyFans – and destroyed life as I knew it] (image: A woman with long blond hair and a calm expression sitting on a cream sofa weari…) [84]\n### Women My ex forced me on to OnlyFans – and destroyed life as I knew it\n[85 ‘Glamour, grandeur, glory. We wanted it all’: Karan Johar on Bollywood blockbust…] (image: Actors Kajol and Shahrukh Khan smile together, she in yellow embroidered attire …) [86]\n### Film ‘Glamour, grandeur, glory. We wanted it all’: Karan Johar on Bollywood blockbuster Kabhi Khushi Kabhie Gham at 25\n[87 The union jack beanie: why is this £10 hat flying off the shelves?] (image: Three young women wearing union jack beanies in Camden, London) [88]\n### Pass notes The union jack beanie: why is this £10 hat flying off the shelves?\n9h ago\n[89 Novelty mugs and autobiographies: charity shop workers on what not to gift this …] (image: A red Santa-themed mug sits beside stacked white mugs reading ‘Nice’ and ‘Naught…) [90]\n### The Filter Novelty mugs and autobiographies: charity shop workers on what not to gift this Christmas – and what to give instead\n11h ago\n[429]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 254,
+        "ms": 781,
+        "error": false,
+        "view": true,
+        "text": "[91 Opinion]\n[92 A debate has raged among Israelis about NAZA – sight unseen. Now it’s available,…] (image: Stills of soldiers interviewed for the film NAZA on a roof-top in Tel Aviv.) [93]\n### double quotation mark A debate has raged among Israelis about NAZA – sight unseen. Now it’s available, they should watch it\nDahlia Scheindlin I really hope they do. It shows some Israelis coming to terms with their actions in Gaza, something until now only done in private 10h ago\n[94 The age of tech-dread is here – and I am ready to be more analogue than ever] (image: Zoe Williams)\n### double quotation mark The age of tech-dread is here – and I am ready to be more analogue than ever\nHackers are coming for our savings, our data and our fridges, while I’m suddenly dreaming of vinyl records, battery-fuelled torches and five-pound notes, writes Zoe Williams 9h ago\n[428 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsul7xOpS-5jbNyOhn6RLgulAT4MUBTf…]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 563,
+        "ms": 784,
+        "error": false,
+        "view": true,
+        "text": "Hackers are coming for our savings, our data and our fridges, while I’m suddenly dreaming of vinyl records, battery-fuelled torches and five-pound notes, writes Zoe Williams 9h ago [95 comments]\n[96 Burnham will take us from neoliberalism to total dystopia if he ignores AI’s con…] (image: Gaby Hinsliff)\n### double quotation mark Burnham will take us from neoliberalism to total dystopia if he ignores AI’s conquest of the world of work\nGaby Hinsliff 7h ago\n[97 How to understand Kemi Badenoch? As an improv comedian – without a punchline] (image: John Crace)\n### double quotation mark How to understand Kemi Badenoch? As an improv comedian – without a punchline\nJohn Crace 9h ago [98 comments]\n## More opinion\n[99 The question for Burnham after BP’s exit: how many barrels do you want from the …] (image: Nils Pratley)\n### double quotation mark The question for Burnham after BP’s exit: how many barrels do you want from the North Sea?\nNils Pratley 7h ago\n[100 A horrible new flu season is here – so why are vaccination rates so low?] (image: Devi Sridhar)\n### double quotation mark A horrible new flu season is here – so why are vaccination rates so low?\nDevi Sridhar [430 comments]\n[102 The hill I will die on: Don’t drag out your party exit – there’s nothing wrong w…] (image: Georgina McNamara)\n### double quotation mark The hill I will die on: Don’t drag out your party exit – there’s nothing wrong with an Irish goodbye\nGeorgina McNamara [431 comments]\n[104 What the medical profession got so wrong about HRT – and what it has cost women] (image: Ranjana Srivastava)\n### double quotation mark What the medical profession got so wrong about HRT – and what it has cost women\nRanjana Srivastava 12h ago [432 comments]\n[106 Editorials]\n### The Guardian view\n[107 Violence against women and girls: shame must change sides] 7h ago\n### The Guardian view\n[108 Europe’s youthful far-right voters: mainstream political leaders must wake up] 7h ago\n[109 Letters]\n[110 Andreas Malm entry ban is a serious attack on academic freedom. We must resist i…]\n### World Andreas Malm entry ban is a serious attack on academic freedom. We must resist it\n### Politics\n[111 Health inequality must be tackled – it is a choice, not an inevitability]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 142,
+        "ms": 786,
+        "error": false,
+        "view": true,
+        "text": "8h ago\n[111 Health inequality must be tackled – it is a choice, not an inevitability] 8h ago\n### London\n[112 A replica parliament would be cheaper] 8h ago\n### Pubs\n[113 Is it last orders for getting a round in at the pub?] 8h ago\n## Cartoon\n[114 Ben Jennings on Andy Burnham at the G20] (image: Ben Jennings on Andy Burnham at the G20 – cartoon) [115]\n### Ben Jennings on Andy Burnham at the G20\nThe prime minister is attending the G20 conference this week at Donald Trump’s Mar-a-Lago resort in Florida\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 179,
+        "ms": 785,
+        "error": false,
+        "view": true,
+        "text": "[114 Ben Jennings on Andy Burnham at the G20] (image: Ben Jennings on Andy Burnham at the G20 – cartoon) [115] 7h ago\n[116 Sport]\n[117 Brook’s request to pursue £7.75m Pakistan T20 league deal is rejected by ECB] (image: Harry Brook) [118]\n### Cricket Brook’s request to pursue £7.75m Pakistan T20 league deal is rejected by ECB\nThe ECB has rejected a request from Harry Brook to explore a franchise deal in Pakistan after he was offered a multi-year contract with the Multan Sultans\n[433 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjssGz9ocInhTmWRXGJk8Z6qJc2yP9F68…]\n[434]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 209,
+        "ms": 778,
+        "error": false,
+        "view": true,
+        "text": "The ECB has rejected a request from Harry Brook to explore a franchise deal in Pakistan after he was offered a multi-year contract with the Multan Sultans 4h ago\n[119 Exclusive ECB could face legal challenge to franchise commitments from Hales]\n[120 England Carse lands double recall to end exile after disciplinary issues]\n[121 Only two Fifa council members took chance to read World Cup sell-off documents] (image: Fifa's president Gianni Infantino holds the World Cup trophy at a press conferen…) [122]\n### Exclusive Only two Fifa council members took chance to read World Cup sell-off documents\nOnly two of 35 eligible Fifa council members read the confidential Fifa Forward Enterprise documents despite the huge controversy that has surrounded Gianni Infantino’s scheme 7h ago\n[123 Leander Schaerlaeckens Netflix’s paywall World Cups in the US push soccer furthe…]\n[124 Exclusive Fifa abandons plans to introduce Balogun amendment on red cards]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 318,
+        "ms": 778,
+        "error": false,
+        "view": true,
+        "text": "[121 Only two Fifa council members took chance to read World Cup sell-off documents] (image: Fifa's president Gianni Infantino holds the World Cup trophy at a press conferen…) [122] 7h ago\n[125 Michael Smith delivers vintage display to set up Ally Pally clash with Anderson] (image: Michael Smith celebrates a 167 checkout at Alexandra Palace with the “six-seven”…) [126]\n### Darts Michael Smith delivers vintage display to set up Ally Pally clash with Anderson\n[127 The Recap Sign up for our free weekly highlights newsletter]\n[128 Itauma understands boos at Joshua’s win over Fury: ‘People want to see someone h…] (image: Moses Itauma in Cardiff before Tyson Fury v Anthony Joshua) [129]\n### Boxing Itauma understands boos at Joshua’s win over Fury: ‘People want to see someone hurt’\n[130 Donald McRae Joshua-Fury delivered sham fight but boxers put safety first]\n[131 Thomas Hauser Joshua finally beat Fury. What more does he have to prove?]\n[132 Manchester United’s defensive disasterclass leaves Pochettino with no easy fixes] (image: Mauricio Pochettino trudges off the pitch after Manchester United’s 2-1 defeat a…) [133]\n### Football Manchester United’s defensive disasterclass leaves Pochettino with no easy fixes\nFans have no faith in the club hierarchy to get it right in the January transfer window even as the spectre of relegation looms larger with each passing week\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 381,
+        "ms": 1070,
+        "error": false,
+        "view": true,
+        "text": "[132 Manchester United’s defensive disasterclass leaves Pochettino with no easy fixes] (image: Mauricio Pochettino trudges off the pitch after Manchester United’s 2-1 defeat a…) [133] 10h ago\n[134 Manchester City Lawyer Pannick confident of winning appeal as hearing begins]\n[135 Football Weekly Mateta sinks Manchester United and Villa hit Coventry for six]\n[136 Football Daily Premier League pain for promoted Coventry and Ipswich]\n## More sport\n[137 ‘He’s tougher than people think’: what to expect from Fleming’s England] (image: Jofra Archer and Stephen Fleming of England laugh during a training session in J…) [138]\n### Cricket ‘He’s tougher than people think’: what to expect from Fleming’s England\n[139 VAR adds plenty of drama but is it worth the cost? Perhaps not] (image: Chelsea’s Levi Colwill collides with his goalkeeper Emiliano Martinez leading to…) [140]\n### double quotation mark VAR adds plenty of drama but is it worth the cost? Perhaps not\nJonathan Wilson 10h ago [141 comments]\n[142 Ferrari team principal Vasseur resigns after season of driver clashes] (image: Fred Vasseur, the Ferrari team principal) [143]\n### Formula One Ferrari team principal Vasseur resigns after season of driver clashes\n[144 Six months of work, six minutes of racing: Kempton prepares for King George show] (image: A general view of horses racing at Kempton) [145]\n### Talking Horses Six months of work, six minutes of racing: Kempton prepares for King George show\n[435 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjssfnCytU8FQT__Uqv0uBNj7rjYLVa7p…]\n[436]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 82,
+        "ms": 776,
+        "error": false,
+        "view": true,
+        "text": "(image: Rooftops and residential buildings in Tel Aviv at night) (image: Guardian Documentaries)\n(image: Venice Laurel) (image: NYFF Laurel) (image: SSIFF Laurel) (image: European Film Awards Laurel) (image: Critics Choice Laurel)\n(image: Naza: A Window into Systems of Mass Killing)\n[146 Watch free now]\n## More top stories\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 217,
+        "ms": 804,
+        "error": false,
+        "view": true,
+        "text": "(image: Rooftops and residential buildings in Tel Aviv at night) [146 Watch free now]\n[147 Serbians return to devastated homes to collect belongings after deadly factory b…] (image: Aerial view of the destroyed explosives factory in Barič, Serbia, with smoking r…) [148]\n### Serbia Serbians return to devastated homes to collect belongings after deadly factory blasts\nPolice escort evacuees wearing protective gear as investigation continues into explosions that killed at least 14 people 7h ago\n[149 Israel’s new government approves inquiry into 7 October 2023 attacks] (image: at the site of the Nova music festival, where hundreds of revelers were killed a…) [150]\n### Israel Israel’s new government approves inquiry into 7 October 2023 attacks\n[152 Judge dismisses Trump officials’ classified leak charges against James Comey] (image: James Comey stares ahead solemnly before a microphone during a Senate hearing) [153]\n### Law Judge dismisses Trump officials’ classified leak charges against James Comey\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 392,
+        "ms": 773,
+        "error": false,
+        "view": true,
+        "text": "12h ago\n[151 Morocco Morocco appoints first ambassador to Israel to deepen ties]\n[154 Microsoft outages cancel flights in India and disrupt range of services in Europ…] (image: passengers sit with their luggage in an airport) [155]\n### Technology Microsoft outages cancel flights in India and disrupt range of services in Europe\n7h ago\n[156 Wife of Killers’ guitarist jumps from window with baby to escape burglary] (image: Dave Keuning of The Killers plays a white electric guitar on stage) [157]\n### US Wife of Killers’ guitarist jumps from window with baby to escape burglary\n[158 Climate crisis & environment]\n[159 Storks and kingfishers to feature on redesigned euro banknotes] (image: A screen shows the new €50 note featuring a flying stork, photographed by onlook…) [160]\n### Environment Storks and kingfishers to feature on redesigned euro banknotes\n7h ago\n[161 Patrolled by wolves and grazed by bison: a walk in Europe’s last primeval forest] (image: Three hikers with backpacks walk through a sunlit forest covered in wild garlic …) [162]\n### The age of extinction Patrolled by wolves and grazed by bison: a walk in Europe’s last primeval forest\n[163 Trump’s approval of 1m datacentres in space without environmental review is ‘rec…] (image: a rocket launches) [164]\n### SpaceX Trump’s approval of 1m datacentres in space without environmental review is ‘reckless’, experts say\n[165 How conflict is changing bird migration in Nigeria as ‘Africa’s feathered locust…] (image: A flock of small birds in a rice field) [166]\n### The age of extinction How conflict is changing bird migration in Nigeria as ‘Africa’s feathered locusts’ strip crops\n[167 UK news]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 496,
+        "ms": 1080,
+        "error": false,
+        "view": true,
+        "text": "[168 Ex-Labour MP’s face ‘turned evil’ before allegedly groping colleague, court hear…] (image: Conor McGinn, in glasses and a dark coat, arrives outside Westminster magistrate…) [169]\n### UK Ex-Labour MP’s face ‘turned evil’ before allegedly groping colleague, court hears\n[170 Manchester residents to be at heart of city’s discussions on reparatory justice] (image: Print of Spinning Mills in Ancoats circa 1830) [171]\n### Cotton Capital Manchester residents to be at heart of city’s discussions on reparatory justice\n[172 Experts warn against pausing weight-loss jabs over Christmas] (image: A man carves a roasted Christmas turkey at a festive table set with wine, candle…) [173]\n### Science Experts warn against pausing weight-loss jabs over Christmas\n[174 Abuse of children by grooming gangs ‘still happening’, says inquiry chair] (image: Anne Longfield makes her opening statement. She sits at a desk with a microphone…) [175]\n### UK Abuse of children by grooming gangs ‘still happening’, says inquiry chair\n[176 World news]\n[177 New York to try 17-year-old as an adult for subway killing of Jacky Liang, judge…]\n### US New York to try 17-year-old as an adult for subway killing of Jacky Liang, judge rules\n### India\n[178 Explosion traps at least 50 miners in coalmine] 43m ago\n[179 Entire Oklahoma police force resigns after outrage over 70-year-old woman’s arre…]\n### US Entire Oklahoma police force resigns after outrage over 70-year-old woman’s arrest\n10h ago\n### Music\n[180 Journey drummer Deen Castronovo, 62, dies after performance in Arizona] 5h ago\n[181 Business & technology]\n[182 Half of UK’s restaurants and pubs cut or freeze Christmas menu prices to tempt c…]\n### Hospitality Half of UK’s restaurants and pubs cut or freeze Christmas menu prices to tempt customers\n### Oil\n[183 BP announces $3.6bn deal to exit North Sea after more than 60 years] 5h ago\n### Business\n[184 South East Water shelves cash plan as investors balk at regulatory uncertainty]\n### Telecommunications\n[185 Virgin owners’ £2bn plan for broadband rival to BT’s Openreach blocked]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 175,
+        "ms": 884,
+        "error": false,
+        "view": true,
+        "text": "[184 South East Water shelves cash plan as investors balk at regulatory uncertainty] 7h ago\n[186 Tip us off Share stories with the Guardian securely and confidentially]\n[187 Culture]\n[188 The Magic Flute review – the Royal Opera orchestra play beautifully for Stasevsk…] (image: Elena Villalón (Pamina) and Barry Banks (Monostatos) in The Magic Flute by Mozar…)\n[189 From ice cathedrals to alien-like flora: international landscape photographer of…] (image: A snow-covered mountain in Iceland rises above an icy lake under swirling lentic…)\n[437 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsvQn3rv6VFyppfs35V324le4lMjpil2…]\n[438]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 328,
+        "ms": 872,
+        "error": false,
+        "view": true,
+        "text": "### Culture The Magic Flute review – the Royal Opera orchestra play beautifully for Stasevska\n### Photography From ice cathedrals to alien-like flora: international landscape photographer of the year 2026\nGallery 14\n## What to watch\n[190 Robert Pattinson is not a misogynist. Will this be a problem if he’s playing Jam…] (image: Actor Robert Pattinson wearing a black suit, shirt and tie, stands in front of a…) [191]\n### double quotation mark Robert Pattinson is not a misogynist. Will this be a problem if he’s playing James Bond?\nStuart Heritage [192 comments]\n[193 ‘The exact energy I put on to reset’: why Working Girl is my feelgood movie] (image: 1988, WORKING GIRLMELANIE GRIFFITH Character(s): Tess McGill Film 'WORKING GIRL'…) [194]\n### My feelgood movie ‘The exact energy I put on to reset’: why Working Girl is my feelgood movie\n[195 comments]\n[196 Jamie Oliver’s easy and delicious Christmas treats] (image: Jamie Oliver and his family at Christmas.) [197]\n### TV tonight Jamie Oliver’s easy and delicious Christmas treats\n[198 Two Seasons, Two Strangers review – pair of manga tales become an intriguing, in…] (image: A woman in a dark coat, scarf and bucket hat with a camera stands before a snowy…) [199]\n### Review Two Seasons, Two Strangers review – pair of manga tales become an intriguing, intricate and intelligent character study\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 586,
+        "ms": 859,
+        "error": false,
+        "view": true,
+        "text": "[190 Robert Pattinson is not a misogynist. Will this be a problem if he’s playing Jam…] (image: Actor Robert Pattinson wearing a black suit, shirt and tie, stands in front of a…) [191] [192 comments]\n[193 ‘The exact energy I put on to reset’: why Working Girl is my feelgood movie] (image: 1988, WORKING GIRLMELANIE GRIFFITH Character(s): Tess McGill Film 'WORKING GIRL'…) [194] [195 comments]\n## What to listen to\n[200 Pierrepoint: In the Balance review – her majesty’s executioner examines his cons…] (image: An orchestra, choir and conductor perform at LSO St Luke's, lit with red lightin…) [201]\n### Classical music Pierrepoint: In the Balance review – her majesty’s executioner examines his conscience in new cantata\n[202 comments]\n[203 All I want for Christmas is who? Writers on the best festive songs you might not…] (image: Composite of three people singing, with one also playing the guitar.) [204]\n### Music All I want for Christmas is who? Writers on the best festive songs you might not know\n[205 comments]\n[206 ‘Our dad played Satan. That’s maximum metal’: Horndal, the Swedish sludge metall…] (image: Band members stand in a row with the Skinripper character with a bloodied face) [207]\n### Metal ‘Our dad played Satan. That’s maximum metal’: Horndal, the Swedish sludge metallers with a very big conscience\n[208 Are you Jacob Reed? Meet the podcaster trying to meet all 751 of his namesakes, …] (image: Jacob Reed in his podcast studio.) [209]\n### Podcasts Are you Jacob Reed? Meet the podcaster trying to meet all 751 of his namesakes, from Nasa employees to porn stars\n## What to read\n[210 The Comets by Eoin McNamee review – powerful tales from Northern Ireland] (image: Beautiful Sunrise from Flagstaff View Point, Newry, County Dawn, Northern Irelan…) [211]\n### Book of the day The Comets by Eoin McNamee review – powerful tales from Northern Ireland\n[212 comments]\n[213 What Kitty, Mary and Lydia did next … Which of Jane Austen’s minor characters de…] (image: The Bennet sisters in the Netflix adaptation of Pride and Prejudice) [214]\n### Jane Austen What Kitty, Mary and Lydia did next … Which of Jane Austen’s minor characters deserves a main role?\n[215 comments]\n[216 The reader’s guide to prepping for an emergency]\n[218 Gillian Slovo: ‘Hammett and Chandler made me want to get a woman to walk those m…]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 654,
+        "ms": 810,
+        "error": false,
+        "view": true,
+        "text": "[216 The reader’s guide to prepping for an emergency] (image: cartoon image of torch book and blanket in red warning triangle) [217]\n### Tom Gauld's cultural cartoons The reader’s guide to prepping for an emergency\n[218 Gillian Slovo: ‘Hammett and Chandler made me want to get a woman to walk those m…] (image: Gillian Slovo.) [219]\n### The books of my life Gillian Slovo: ‘Hammett and Chandler made me want to get a woman to walk those mean streets’\n## What to play\n[220 BioShock, The Simpsons and … Lady Gaga? The biggest trailers and announcements f…] (image: Lady Gaga in Witcher IV) [221]\n### Games BioShock, The Simpsons and … Lady Gaga? The biggest trailers and announcements from the Game Awards 2026\n[222 GTA VI sweeps the board at Game Awards 2026 with eight wins] (image: Manni L. Perez shouts excitedly into a microphone while holding her award on sta…) [223]\n### Games GTA VI sweeps the board at Game Awards 2026 with eight wins\n[224 comments]\n[225 ‘It will force players to confront life, death, and human ambition’: after 13 ye…] (image: A Big Daddy, a hulking armoured figure with glowing lights, emerges from water i…) [226]\n### Games ‘It will force players to confront life, death, and human ambition’: after 13 years, what’s next for BioShock?\n[227 ‘He radiated power, knowledge, and cool’: the final work of a legendary video ga…] (image: Concept art of a derelict wooden mining complex with a curved elevated track and…) [228]\n### Viktor Antonov ‘He radiated power, knowledge, and cool’: the final work of a legendary video game artist\n[229 comments]\n## What to visit\n[230 Robin Hood rides again this winter – here’s why the legend still hits the target] (image: The Merry Adventures of Maid Marian) [231]\n### Christmas Robin Hood rides again this winter – here’s why the legend still hits the target\n[232 Green Wing’s Michelle Gomez dazzles in A Little Night Music, Sondheim’s waltz of…] (image: Desiree Armfeldt in a floral kimono touches the chin of Fredrik Egerman, seated …) [233]\n### Theatre Green Wing’s Michelle Gomez dazzles in A Little Night Music, Sondheim’s waltz of sex and power\n[234 Evil Malania, Castle Brexit and a coachload of cockroaches: it’s our bumper pant…] (image: The Little Mermaid, Belfast Grand Opera House) [235]\n### Panto season Evil Malania, Castle Brexit and a coachload of cockroaches: it’s our bumper panto guide!\n[236 Matthew Bourne’s sumptuous Cinderella has Blitz spirit, Hollywood glamour and a …] (image: Harry the Pilot lifts Cinderella in a dramatic pose before a red-lit cathedral b…) [237]\n### Stage Matthew Bourne’s sumptuous Cinderella has Blitz spirit, Hollywood glamour and a foot fetish\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 248,
+        "ms": 1086,
+        "error": false,
+        "view": true,
+        "text": "## More culture\n[238 The Lord of the Rings: The Hunt for Gollum first trailer takes us back to Middle…] (image: Closeup of a hand with gold ring in palm) [239]\n### Film The Lord of the Rings: The Hunt for Gollum first trailer takes us back to Middle-earth\n[240 Rob Reiner’s son Jake says parents did not argue with his brother Nick before th…] (image: Teen Vogue's Back-to-School Saturday Kick-off Event At The GroveLOS ANGELES, CA …) [241]\n### US Rob Reiner’s son Jake says parents did not argue with his brother Nick before their killing\n[242 Frank Miller: artist and writer who reimagined comic-book heroes] (image: Frank Miller in 2008, the year in which he directed The Spirit, a film based on …) [243]\n### Obituaries Frank Miller: artist and writer who reimagined comic-book heroes\n[244 Rome’s ‘cinema kids’ battle to save historic venue from developers] (image: The facade of Cinema America) [245]\n### Italy Rome’s ‘cinema kids’ battle to save historic venue from developers\n[440]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 278,
+        "ms": 803,
+        "error": false,
+        "view": true,
+        "text": "[246 The Filter]\n[247 Want lippy that lasts? The eight best lip stains for party season and beyond] (image: Assorted lip stain and liner products, including tubes, a wand applicator and a …) [248]\n### Makeup Want lippy that lasts? The eight best lip stains for party season and beyond\nFrom peel-off tints that survive mealtimes to balms that plump and moisturise, these are the ones we rate\n[249 From coffee beans to cosy dressing gowns: 31 Christmas gifts you loved the most …] (image: An orange cast-iron pot, a dark cube timer, and a glowing portable lamp on a gre…) [250]\n### Gift guide From coffee beans to cosy dressing gowns: 31 Christmas gifts you loved the most in 2026\n[251 From yule logs to pavlova: Benjamina Ebuehi’s best supermarket Christmas dessert…] (image: Assorted festive desserts, including chocolate bars, iced cakes and pastries, ar…) [252]\n### Food From yule logs to pavlova: Benjamina Ebuehi’s best supermarket Christmas desserts\n[439 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsvJ9bzAdueruUtiGDg1HYHkFUubD-sK…]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 180,
+        "ms": 1094,
+        "error": false,
+        "view": true,
+        "text": "[253 comments]\n[254 From sofa slobbing to sleeping in style: 15 of the best men’s pyjamas for every …] (image: Four men model different men's pyjama sets in striped, plaid and solid patterns) [255]\n### Menswear From sofa slobbing to sleeping in style: 15 of the best men’s pyjamas for every budget\n[256 The Filter From silky sets to cosy cotton: 10 of the best women’s pyjamas]\n[257 The best gins for G&Ts, martinis and negronis, from our taste test of 75] (image: Five different gin bottles with varied colours and labels stand on an orange bac…) [258]\n### Drinks The best gins for G&Ts, martinis and negronis, from our taste test of 75\n[442]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 173,
+        "ms": 864,
+        "error": false,
+        "view": true,
+        "text": "[259 Lifestyle]\n[260 ‘A different way of connecting’: young people lead the boom in board games] (image: Kevin sits at a table playing a board game with colourful pieces and cards sprea…)\n### Board games ‘A different way of connecting’: young people lead the boom in board games\n[261 I started dancing in my seventies, won prizes – and healed my failing heart] (image: A woman wearing loose-fitting clothing holds a ballet barre, practising a dance …)\n### A new start after 60 I started dancing in my seventies, won prizes – and healed my failing heart\n[262 Food]\n[441 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsuqrrYbu6CSc_6ty-KuAtZT31X5ey5M…]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 693,
+        "ms": 842,
+        "error": false,
+        "view": true,
+        "text": "[263 Go wild at Christmas: chefs’ tips on tasty alternatives to farmed smoked salmon] (image: A white plate with tiny pancakes topped with small pieces of pink fish and sprig…) [264]\n### On our plate Go wild at Christmas: chefs’ tips on tasty alternatives to farmed smoked salmon\n[265 Georgina Hayden’s recipe for fig, marzipan and pandoro pudding] (image: A baked fig and pandoro pudding topped with almonds and icing sugar sits beside …) [266]\n### Food Georgina Hayden’s recipe for fig, marzipan and pandoro pudding\n[267 comments]\n[268 Delegate, dim the lights and order takeaway: 17 tips for hosting at home – and l…] (image: A composite image on a colourful background showing a group of friends cheersing…) [269]\n### The experts Delegate, dim the lights and order takeaway: 17 tips for hosting at home – and loving it\n[270 How to make a quick Christmas trifle – recipe] (image: A footed glass dish holds layered Christmas trifle with fruit, custard, and whip…) [271]\n### Felicity Cloake's masterclass How to make a quick Christmas trifle – recipe\n[272 comments]\n[273 Relationships]\n[274 As the Guardian’s advice columnist I know words can heal – and harm. Why didn’t …] (image: Writer and advice columnist Annalisa Barbieri, in dark blue stripy shirt with cr…) [275]\n### double quotation mark As the Guardian’s advice columnist I know words can heal – and harm. Why didn’t the doctor who told me I had breast cancer?\nAnnalisa Barbieri\n[276 The train inspectors were approaching but a fellow passenger slipped me her tick…] (image: A man's arm reaches between train seats to hand a ticket to a passenger, with ot…) [277]\n### Kindness of strangers double quotation mark The train inspectors were approaching but a fellow passenger slipped me her ticket\n[278 comments]\n[279 If it feels tense, I’ll get naked to break the tension] (image: A laughing woman stands in front of a naked man with arms and legs outstretched,…) [280]\n### This is how we do it double quotation mark If it feels tense, I’ll get naked to break the tension\n[281 My elderly father is meeting a 25-year-old woman behind my mother’s back. What s…] (image: An illustration of a man with white hair turning away, arms folded, with a thoug…) [282]\n### Ask Annalisa Barbieri double quotation mark My elderly father is meeting a 25-year-old woman behind my mother’s back. What should I do?\n[283 comments]\n[284 Money & consumer]\n[285 ‘I can’t spend cash, just in case’: how your childhood can shape your attitude t…] (image: An illustration of a big piggybank and two small piggybanks all next to piles of…) [286]\n### Money ‘I can’t spend cash, just in case’: how your childhood can shape your attitude to money\n[287 Lambeth council’s failings left us with no heating or hot water for months] (image: A child warms her hand on a radiator) [288]\n### Consumer champions Lambeth council’s failings left us with no heating or hot water for months\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 624,
+        "ms": 790,
+        "error": false,
+        "view": true,
+        "text": "[289 comments]\n[290 Download with care: fake mobile apps can cost you dear] (image: Boy purchasing a mobile game on a smartphone) [291]\n### Scam watch Download with care: fake mobile apps can cost you dear\n[292 UK tenants ask landlords to house increasingly exotic pets] (image: A pale axolotl with feathery pink gills rests on gravel underwater) [293]\n### Axolotls to pythons UK tenants ask landlords to house increasingly exotic pets\n[294 Health & fitness]\n[295 Is it true that … you can bank sleep?] (image: A cartoon of a woman reading a book in bed while a man sleeps soundly beside her) [296]\n### Is it true that … Is it true that … you can bank sleep?\n[297 Falls can be fatal. Here is how to reduce your risks – however late you’ve left …] (image: A man with arms outstretched in front of him mid fall) [298]\n### Fit for ever Falls can be fatal. Here is how to reduce your risks – however late you’ve left it\n[299 The secrets to living a long and healthy life] (image: Two skeletal hands covered in scattered colourful pills and capsules, against a …) [300]\n### Health The secrets to living a long and healthy life\n[301 comments]\n[302 ‘The call is coming from inside the house’: how RFK Jr is mishandling the measle…] (image: A man speaks into a microphone) [303]\n### US ‘The call is coming from inside the house’: how RFK Jr is mishandling the measles response\n[304 Fashion & beauty]\n[305 ‘Equal parts comfort and cool’: how jeans returned to the fashion limelight] (image: Zohran Mamdani waves at a crowd, wearing wide-leg black jeans along with the res…) [306]\n### Fashion ‘Equal parts comfort and cool’: how jeans returned to the fashion limelight\n[307 ‘Incredibly chic’: how town hall weddings went from scandalous to super fashiona…] (image: Dua Lipa, wearing a white suit and brimmed hat, walks down the steps of a town h…) [308]\n### Weddings ‘Incredibly chic’: how town hall weddings went from scandalous to super fashionable\n[309 Method dressing: Zendaya shows she is fashion’s MVP in coveted McQueen look at D…] (image: Zendaya wears Alexander McQueen’s coveted look to the premiere of Dune: Part Thr…) [310]\n### Red carpet Method dressing: Zendaya shows she is fashion’s MVP in coveted McQueen look at Dune premiere\n[311 The secret’s out! Jackie Kennedy’s suit was indeed Chanel – my mother bought it …] (image: John F Kennedy and Jackie Kennedy as they arrive at Love Field in Dallas in 1963…) [312]\n### Letters double quotation mark The secret’s out! Jackie Kennedy’s suit was indeed Chanel – my mother bought it on her behalf\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 395,
+        "ms": 902,
+        "error": false,
+        "view": true,
+        "text": "[313 Travel]\n[314 Towel waving, trancey drum beats and naked bodies: my initiation into the world …] (image: A man in a sauna wearing a towel twirls another towel in front of another man in…) [315]\n### Spa breaks Towel waving, trancey drum beats and naked bodies: my initiation into the world of Aufguss sauna in the mountains of Italy\n[316 comments]\n[317 Viking festivals and glorious night skies: the dark drama of Shetland in winter] (image: Lunda Wick Bay, on the island of Unst, Shetland, Scotland2MGMFTC Lunda Wick Bay,…) [318]\n### Scotland holidays Viking festivals and glorious night skies: the dark drama of Shetland in winter\n[319 15 grand hotels with great winter deals in the UK, France, Spain, Italy and Port…] (image: Torel Palace Lisbon, Portugal) [320]\n### Spa breaks 15 grand hotels with great winter deals in the UK, France, Spain, Italy and Portugal\n[321 ‘A glorious pre-Christmas experience’: readers’ favourite winter breaks in the U…] (image: King's College Chapel in Cambridge.) [322]\n### Travel ‘A glorious pre-Christmas experience’: readers’ favourite winter breaks in the UK\n[323 comments]\n## More lifestyle\n[324 ‘It was abuse’: Paris Hilton leads charge against pornographic deepfakes] (image: Paris Hilton speaks) [325]\n### Deepfakes ‘It was abuse’: Paris Hilton leads charge against pornographic deepfakes\n[326 ‘What the hell is going on?’ Why ‘calming’ squishies came to rule the playground] (image: A NeeDoh squishy toy in a hand) [327]\n### Toys ‘What the hell is going on?’ Why ‘calming’ squishies came to rule the playground\n[328 comments]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 335,
+        "ms": 810,
+        "error": false,
+        "view": true,
+        "text": "[329 The rise and fall of Uncle Nearest: inside the alleged fraud of the billion-doll…] (image: A bartender in a sequinned jacket and feathered hat pours whiskey into a cup, sm…) [330]\n### Tennessee The rise and fall of Uncle Nearest: inside the alleged fraud of the billion-dollar whiskey brand\n[331 YouTube star Trisha Paytas looks back: ‘I was the perfect test subject for a ter…] (image: Trisha Paytas in 2026, recreating a childhood photo of her in black crop top) [332]\n### Flashback YouTube star Trisha Paytas looks back: ‘I was the perfect test subject for a terrible kind of mutant fame’\n## You may have missed\n[333 Saying the quiet bit out loud: AfD’s blood-and-soil outbursts have not inhibited…] (image: A police officer stands guard in front of the Saxony-Anhalt state chancellery at…)\n[334 Marvel v Dune: who wins Dunesday?] (image: Two heavyweight franchises are set to fight for box office glory – but before th…) 41:19\n[335 ‘You can’t tiptoe into a role like this’: Andy Burnham on ambition, stickability…] (image: Grid of repeated black and white portrait photos of Burnham in glasses and a sui…)\n[443 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjstNYXZU3mZWWMi7bZUflMW6eXH9D8tR…]\n[444]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 470,
+        "ms": 829,
+        "error": false,
+        "view": true,
+        "text": "### Germany Saying the quiet bit out loud: AfD’s blood-and-soil outbursts have not inhibited its rise to power\n[334 Marvel v Dune: who wins Dunesday?] (image: Two heavyweight franchises are set to fight for box office glory – but before th…)\n### The Close Up Marvel v Dune: who wins Dunesday?\nVideo 41:19\n### Politics ‘You can’t tiptoe into a role like this’: Andy Burnham on ambition, stickability and being himself\n[336 Take part]\n[337 Tell us your favourite lesser-known Christmas songs] (image: Let us know your favourite lesser-known Christmas song below.) [338]\n### Music Tell us your favourite lesser-known Christmas songs\n[339 Tell us: are you affected by UK’s ban on entries from Eritrea?] (image: A sign reading \"Home Office UK Visas & Immigration\" stands before a tall buildin…) [340]\n### Immigration and visas Tell us: are you affected by UK’s ban on entries from Eritrea?\n[341 Have you taken up a craft in recent years? We would like to hear from you] (image: Experienced hands of an artisan sketching the outlines of a sculpture with a pen…) [342]\n### Craft Have you taken up a craft in recent years? We would like to hear from you\n[343 Iranians living abroad: are family and friends in Iran affected by soaring costs…] (image: A man checks his phone in Tehran in front of a currency exchange board showing r…) [344]\n### Iran Iranians living abroad: are family and friends in Iran affected by soaring costs?\n[345 Newsletters]\n[346 Sign up for the First Edition newsletter] (image: First Edition) [347]\n### News Sign up for the First Edition newsletter\nNewsletter\n[348 Sign up to our free weekly buying advice newsletter] (image: The Filter) [349]\n### The Filter Sign up to our free weekly buying advice newsletter\nNewsletter\n[350 Sign up for the Feast newsletter] (image: Feast) [351]\n### Food Sign up for the Feast newsletter\n[352 Sign up to House to Home] (image: House to Home sign up.) [353]\n### Interior design Sign up to House to Home\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 156,
+        "ms": 880,
+        "error": false,
+        "view": true,
+        "text": "[346 Sign up for the First Edition newsletter] (image: First Edition) [347] Newsletter\n[348 Sign up to our free weekly buying advice newsletter] (image: The Filter) [349] Newsletter\n[354 In pictures]\n[355 Bondi remembrance and young choristers rehearsing] [356 Bondi remembrance and young choristers rehearsing]\n### Photos of the day Bondi remembrance and young choristers rehearsing\nThe Guardian’s picture editors select photographs, updated throughout the day, from around the world\n[445 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsu3E0cTDyi5LBciChCgwd2l7LMeL0kZ…]\n[446]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 211,
+        "ms": 1150,
+        "error": false,
+        "view": true,
+        "text": "[355 Bondi remembrance and young choristers rehearsing] [356 Bondi remembrance and young choristers rehearsing] [357 button Previous slide (disabled)] [358 button Next slide]\nThe Guardian’s picture editors select photographs, updated throughout the day, from around the world Gallery 17\n## Most popular\n### Most viewed\nWhat readers are clicking on\n[359 Entire Oklahoma police force resigns after outrage over 70-year-old woman’s arre…]\n[360 European leaders at G20 summit confront Vladimir Putin over Ukraine]\n[361 Live G20 live updates: Trump says ‘it takes two to tango’ on ending Russia-Ukrai…]\n### Deeply read\nWhat readers are spending time with ( [369 Learn more]\n[370 double quotation mark How to understand Kemi Badenoch? As an improv comedian – w…]\n[371 Charlie Nicholas: ‘I knew my days were numbered when George Graham got the Arsen…]\n[372 European leaders at G20 summit confront Vladimir Putin over Ukraine]\n[448]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 319,
+        "ms": 862,
+        "error": false,
+        "view": true,
+        "text": "[362 The union jack beanie: why is this £10 hat flying off the shelves?]\n[363 double quotation mark What the medical profession got so wrong about HRT – and w…]\n[364 My ex forced me on to OnlyFans – and destroyed life as I knew it]\n[365 Wife of Killers’ guitarist jumps from window with baby to escape burglary]\n[366 Hull accept Tottenham’s festive gifts to climb into top six after Kinsky clanger]\n[367 The 50 best TV shows of 2026: 50-6]\n[368 double quotation mark The age of tech-dread is here – and I am ready to be more …]\n[373 double quotation mark What the medical profession got so wrong about HRT – and w…]\n[374 Manchester United’s defensive disasterclass leaves Pochettino with no easy fixes]\n[375 Joshua-Fury delivered a sham fight but boxers recognised limitations to put safe…]\n[376 The pet I’ll never forget: Zeus the train-loving cat, who travelled 37 miles to …]\n[377 VAR adds plenty of drama but is it worth the cost? Perhaps not]\n[378 Itauma understands boos at Joshua’s win over Fury: ‘People want to see someone h…]\n[379 Rob Reiner’s son Jake says parents did not argue with his brother Nick before th…]\n[447 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsshQ6NzaeeDFb3J0adAJHEuimoNFTTF…]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 219,
+        "ms": 915,
+        "error": false,
+        "view": true,
+        "text": "Explore more on these topics\n[380 Christmas]\n[381 Europe]\n[382 Health]\n[383 Health & wellbeing]\n[384 Christmas food and drink]\n[385 News]\n[386 Opinion]\n[387 Sport]\n[388 Culture]\n[389 Lifestyle]\nOriginal reporting and incisive analysis, direct from the Guardian every morning\n[390 Sign up for our email]\n[391 About us]\n[392 Help]\n[393 Complaints & corrections]\n[394 Contact us]\n[395 Tip us off]\n[402 All topics]\n[403 All writers]\n[404 Newsletters]\n[405 Digital newspaper archive]\n[406 Bluesky]\n[413 Advertise with us]\n[414 Guardian Labs]\n[415 Patrons]\n[416 Work with us]\n[417 Accessibility settings]\nSupport the Guardian\nAvailable for everyone, funded by readers\n[449 Support us]\n[450 → googleads.g.doubleclick.net/pcs/click?xai=AKAOjsvMnJfMOuGn0SHygzVmFLRP8FZAE7FE…]\n[451]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 92,
+        "ms": 861,
+        "error": false,
+        "view": true,
+        "text": "[396 SecureDrop]\n[397 Privacy policy]\n[398 Cookie policy]\n[399 Modern Slavery Act]\n[400 Tax strategy]\n[401 Terms & conditions]\n[407 Facebook]\n[408 Instagram]\n[409 LinkedIn]\n[410 Threads]\n[411 TikTok]\n[412 YouTube]\n[452 button Privacy settings]\n[418 Back to top]\n2026 Guardian News & Media Limited or its affiliated companies. All rights reserved. dcr, b"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 884,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 897,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 45,
+        "ms": 916,
+        "error": false,
+        "view": true,
+        "text": "[355 Bondi remembrance and young choristers rehearsing] [356 Bondi remembrance and young choristers rehearsing] [357 button Previous slide (disabled)] [358 button Next slide] Gallery 17\n↑ more above"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 889,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 988,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 7,
+        "tool": "click",
+        "tokens": 412,
+        "ms": 1480,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.theguardian.com/technology/2026/dec/14/uk-accuses-russia-of-launching-major-cyber-attack-on-energy-sector\ntitle: UK accuses Russia of launching major cyber-attack on energy sector | UK security and counter-terrorism | The Guardian\n## Support the Guardian\nFund independent journalism\n[3 Support us]\n[4 Print subscriptions] [5 Sign in]\n[6 button UK]\n[7 The Guardian - Back to home The Guardian]\n[8 News]\n[9 Opinion]\n[10 Sport]\n[11 Culture]\n[12 Lifestyle]\n[13 button Toggle main menu]\n[14 World]\n[15 Europe]\n[16 US news]\n[17 Americas]\n[18 Asia]\n[19 Australia]\n[20 Middle East]\n[21 Africa]\n[22 Inequality]\n[23 Global development]\n(image: Andy Burnham walking alongside Sir Harvey Smyth) [24 UK security and counter-terrorism]\n# UK accuses Russia of launching major cyber-attack on energy sector\nPM promises ‘robust response’ to first known attack of its kind against Britain by hacking group linked to FSB\n[25 How ‘FSB Centre 16’ has escalated Russian cyber-attacks against UK]\n[26 Jessica Elgot] in Miami,\nThe Guardian\n## Support the Guardian\nThe urgent threats facing the free press today would have been unimaginable for most of the Guardian’s 204-year history. With big tech, billionaires, and authoritarians seizing more control of the wor…\nWe value whatever you can spare, but a monthly subscription makes the most impact, enabling greater investment in our most crucial, fearless journalism. Thank you.\n[110 radio Support once from just £1] [111 radio Support £12/month Far fewer asks for support Ad-free reading on all your devices]\nFar fewer asks for support\nAd-free reading on all your devices\nIntro offer [112 radio Support £4/month] [113 Continue] [114 button Collapse banner]\n↓ more below"
+      },
+      {
+        "step": 9,
+        "tool": "click",
+        "tokens": 29,
+        "ms": 47,
+        "error": true,
+        "view": false,
+        "text": "covered: something fixed to the screen (\"Support the Guardian\") is on top of this element. Close it with [114 Collapse banner] first."
+      }
+    ]
+  }
+}

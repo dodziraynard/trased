@@ -44,7 +44,14 @@ out.push(`# Reader benchmark: ${run.started}`, '');
 const changed = (run.uncommitted ?? []).filter((l) => !l.startsWith('??'));
 const untracked = (run.uncommitted ?? []).filter((l) => l.startsWith('??')).map((l) => l.slice(3));
 out.push(`Chrome ${run.chrome.replace('Chrome/', '')}, tokens counted with ${run.tokenizer}. Trased built from ${run.commit?.slice(0, 7) ?? 'an unrecorded commit'}${changed.length ? ' with uncommitted changes' : ''}.${untracked.length ? ` Files present but not in the repository: ${untracked.join(', ')}.` : ''}`);
-for (const [page, again] of Object.entries(run.rerun ?? {})) out.push(`${page} was run again, every reader, on ${again.commit.slice(0, 7)} (${again.started}): ${again.why}`);
+// Pages run again later, grouped by the run that replaced them.
+const again = Object.groupBy(Object.entries(run.rerun ?? {}), ([, r]) => `${r.commit} ${r.started}`);
+for (const group of Object.values(again)) {
+  const names = group.map(([page]) => page);
+  const r = group[0][1];
+  const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
+  out.push(`${list} ${names.length > 1 ? 'were' : 'was'} run again, every reader, on ${r.commit.slice(0, 7)} (${r.started}): ${r.why}`);
+}
 out.push(`${pages.length} pages, ${runCount} runs of each. In each run the readers go one at a time, and the first of them changes from run to run. A figure is the median of the runs, with the lowest and highest in brackets when they differ.`, '');
 
 out.push('## First look and the whole page', '', 'First look: tokens to open the page and see it. Whole page: tokens to see all of it, scrolling where the reader can (for a reader that returns the whole page at once, the two are the same).', '');

@@ -1,0 +1,450 @@
+{
+  "url": "https://www.gov.uk/",
+  "order": [
+    "trased-before",
+    "playwright",
+    "playwright-tuned",
+    "agent-browser-i",
+    "agent-browser",
+    "devtools",
+    "trased"
+  ],
+  "before": {
+    "facts": [
+      "The best place to find government services and information",
+      "Benefits",
+      "Childcare and parenting",
+      "Disabled people",
+      "Employing people",
+      "Passports, travel and living abroad",
+      "Featured",
+      "Cost of living support",
+      "Departments",
+      "Research and statistics",
+      "HMRC account: sign in or set up",
+      "Universal Credit account: sign in",
+      "Childcare account: sign in",
+      "Includes eligibility, appeals, tax credits and Universal Credit",
+      "Parenting, civil partnerships, divorce and Lasting Power of",
+      "Includes giving birth, fostering, adopting, benefits for children,",
+      "Voting, community participation, life in the UK, international",
+      "Legal processes, courts and the police",
+      "Includes vehicle tax, MOT and driving licences",
+      "Includes pay, contracts, hiring and redundancies",
+      "Housing and local services",
+      "Includes debt and Self Assessment",
+      "Includes renewing passports and travel advice by country",
+      "Working, jobs and pensions",
+      "Find out what the government is doing",
+      "News stories, speeches, letters and notices",
+      "Reports, analysis and official statistics",
+      "Data, Freedom of Information releases and corporate reports",
+      "Check MOT history of a vehicle",
+      "Student finance: sign in"
+    ],
+    "controls": [
+      {
+        "name": "Search GOV.UK"
+      },
+      {
+        "name": "HMRC account: sign in or set"
+      },
+      {
+        "name": "eVisas: access and use your online"
+      },
+      {
+        "name": "Personal tax account: sign in or"
+      },
+      {
+        "name": "Childcare account: sign in"
+      },
+      {
+        "name": "Benefits"
+      },
+      {
+        "name": "Births, deaths, marriages and care"
+      },
+      {
+        "name": "Business and self-employed"
+      },
+      {
+        "name": "Citizenship and living in the UK"
+      },
+      {
+        "name": "Crime, justice and the law"
+      },
+      {
+        "name": "Driving and transport"
+      },
+      {
+        "name": "Education and learning"
+      },
+      {
+        "name": "Employing people"
+      },
+      {
+        "name": "Housing and local services"
+      },
+      {
+        "name": "Money and tax"
+      },
+      {
+        "name": "Visas and immigration"
+      },
+      {
+        "name": "Working, jobs and pensions"
+      },
+      {
+        "name": "Find a job"
+      },
+      {
+        "name": "Cost of living support"
+      },
+      {
+        "name": "Get the GOV.UK app"
+      },
+      {
+        "name": "News"
+      },
+      {
+        "name": "Guidance and regulation"
+      },
+      {
+        "name": "Research and statistics"
+      },
+      {
+        "name": "Transparency documents"
+      },
+      {
+        "name": "HMRC services: sign in"
+      },
+      {
+        "name": "Tax your vehicle"
+      },
+      {
+        "name": "Universal Credit"
+      },
+      {
+        "name": "Foreign travel advice"
+      },
+      {
+        "name": "Student finance: sign in"
+      },
+      {
+        "name": "Self Assessment tax returns"
+      }
+    ],
+    "values": {
+      "first": "The best place to find government services and information",
+      "deep": "Student finance: sign in"
+    },
+    "url": "https://www.gov.uk/",
+    "title": "Welcome to GOV.UK"
+  },
+  "after": {
+    "facts": [
+      "The best place to find government services and information",
+      "Benefits",
+      "Childcare and parenting",
+      "Disabled people",
+      "Employing people",
+      "Passports, travel and living abroad",
+      "Featured",
+      "Cost of living support",
+      "Departments",
+      "Research and statistics",
+      "HMRC account: sign in or set up",
+      "Universal Credit account: sign in",
+      "Childcare account: sign in",
+      "Includes eligibility, appeals, tax credits and Universal Credit",
+      "Parenting, civil partnerships, divorce and Lasting Power of",
+      "Includes giving birth, fostering, adopting, benefits for children,",
+      "Voting, community participation, life in the UK, international",
+      "Legal processes, courts and the police",
+      "Includes vehicle tax, MOT and driving licences",
+      "Includes pay, contracts, hiring and redundancies",
+      "Housing and local services",
+      "Includes debt and Self Assessment",
+      "Includes renewing passports and travel advice by country",
+      "Working, jobs and pensions",
+      "Find out what the government is doing",
+      "News stories, speeches, letters and notices",
+      "Reports, analysis and official statistics",
+      "Data, Freedom of Information releases and corporate reports",
+      "Check MOT history of a vehicle",
+      "Student finance: sign in"
+    ],
+    "controls": [
+      {
+        "name": "Search GOV.UK"
+      },
+      {
+        "name": "HMRC account: sign in or set"
+      },
+      {
+        "name": "eVisas: access and use your online"
+      },
+      {
+        "name": "Personal tax account: sign in or"
+      },
+      {
+        "name": "Childcare account: sign in"
+      },
+      {
+        "name": "Benefits"
+      },
+      {
+        "name": "Births, deaths, marriages and care"
+      },
+      {
+        "name": "Business and self-employed"
+      },
+      {
+        "name": "Citizenship and living in the UK"
+      },
+      {
+        "name": "Crime, justice and the law"
+      },
+      {
+        "name": "Driving and transport"
+      },
+      {
+        "name": "Education and learning"
+      },
+      {
+        "name": "Employing people"
+      },
+      {
+        "name": "Housing and local services"
+      },
+      {
+        "name": "Money and tax"
+      },
+      {
+        "name": "Visas and immigration"
+      },
+      {
+        "name": "Working, jobs and pensions"
+      },
+      {
+        "name": "Find a job"
+      },
+      {
+        "name": "Cost of living support"
+      },
+      {
+        "name": "Get the GOV.UK app"
+      },
+      {
+        "name": "News"
+      },
+      {
+        "name": "Guidance and regulation"
+      },
+      {
+        "name": "Research and statistics"
+      },
+      {
+        "name": "Transparency documents"
+      },
+      {
+        "name": "HMRC services: sign in"
+      },
+      {
+        "name": "Tax your vehicle"
+      },
+      {
+        "name": "Universal Credit"
+      },
+      {
+        "name": "Foreign travel advice"
+      },
+      {
+        "name": "Student finance: sign in"
+      },
+      {
+        "name": "Self Assessment tax returns"
+      }
+    ],
+    "values": {
+      "first": "The best place to find government services and information",
+      "deep": "Student finance: sign in"
+    },
+    "url": "https://www.gov.uk/",
+    "title": "Welcome to GOV.UK"
+  },
+  "agreed": {
+    "facts": [
+      "The best place to find government services and information",
+      "Benefits",
+      "Childcare and parenting",
+      "Disabled people",
+      "Employing people",
+      "Passports, travel and living abroad",
+      "Featured",
+      "Cost of living support",
+      "Departments",
+      "Research and statistics",
+      "HMRC account: sign in or set up",
+      "Universal Credit account: sign in",
+      "Childcare account: sign in",
+      "Includes eligibility, appeals, tax credits and Universal Credit",
+      "Parenting, civil partnerships, divorce and Lasting Power of",
+      "Includes giving birth, fostering, adopting, benefits for children,",
+      "Voting, community participation, life in the UK, international",
+      "Legal processes, courts and the police",
+      "Includes vehicle tax, MOT and driving licences",
+      "Includes pay, contracts, hiring and redundancies",
+      "Housing and local services",
+      "Includes debt and Self Assessment",
+      "Includes renewing passports and travel advice by country",
+      "Working, jobs and pensions",
+      "Find out what the government is doing",
+      "News stories, speeches, letters and notices",
+      "Reports, analysis and official statistics",
+      "Data, Freedom of Information releases and corporate reports",
+      "Check MOT history of a vehicle",
+      "Student finance: sign in"
+    ],
+    "controls": [
+      {
+        "name": "Search GOV.UK"
+      },
+      {
+        "name": "HMRC account: sign in or set"
+      },
+      {
+        "name": "eVisas: access and use your online"
+      },
+      {
+        "name": "Personal tax account: sign in or"
+      },
+      {
+        "name": "Childcare account: sign in"
+      },
+      {
+        "name": "Benefits"
+      },
+      {
+        "name": "Births, deaths, marriages and care"
+      },
+      {
+        "name": "Business and self-employed"
+      },
+      {
+        "name": "Citizenship and living in the UK"
+      },
+      {
+        "name": "Crime, justice and the law"
+      },
+      {
+        "name": "Driving and transport"
+      },
+      {
+        "name": "Education and learning"
+      },
+      {
+        "name": "Employing people"
+      },
+      {
+        "name": "Housing and local services"
+      },
+      {
+        "name": "Money and tax"
+      },
+      {
+        "name": "Visas and immigration"
+      },
+      {
+        "name": "Working, jobs and pensions"
+      },
+      {
+        "name": "Find a job"
+      },
+      {
+        "name": "Cost of living support"
+      },
+      {
+        "name": "Get the GOV.UK app"
+      },
+      {
+        "name": "News"
+      },
+      {
+        "name": "Guidance and regulation"
+      },
+      {
+        "name": "Research and statistics"
+      },
+      {
+        "name": "Transparency documents"
+      },
+      {
+        "name": "HMRC services: sign in"
+      },
+      {
+        "name": "Tax your vehicle"
+      },
+      {
+        "name": "Universal Credit"
+      },
+      {
+        "name": "Foreign travel advice"
+      },
+      {
+        "name": "Student finance: sign in"
+      },
+      {
+        "name": "Self Assessment tax returns"
+      }
+    ],
+    "values": {
+      "first": "The best place to find government services and information",
+      "deep": "Student finance: sign in"
+    },
+    "stable": true
+  },
+  "steps": [
+    {
+      "consent": true
+    },
+    {
+      "read": "The best place to find government services and information"
+    },
+    {
+      "read": "Student finance: sign in",
+      "anchor": "Student finance: sign in"
+    },
+    {
+      "click": {
+        "name": "Benefits"
+      }
+    },
+    {
+      "read": "/Universal Credit/"
+    },
+    {
+      "navigate": "https://www.gov.uk/"
+    },
+    {
+      "type": {
+        "role": [
+          "searchbox",
+          "combobox",
+          "textbox"
+        ],
+        "name": "/search/i"
+      },
+      "text": "renew passport",
+      "submit": true
+    },
+    {
+      "read": "/passport/i"
+    },
+    {
+      "click": {
+        "name": "/^Renew or replace your adult passport/i"
+      }
+    }
+  ]
+}

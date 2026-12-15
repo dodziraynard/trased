@@ -1,0 +1,882 @@
+{
+  "coverage": {
+    "firstLook": 1576,
+    "served": [
+      {
+        "url": "https://www.ikea.com/gb/en/search/?q=desk",
+        "title": "Search for &quot;desk&quot; - IKEA UK"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "262 items for \"desk\"",
+        "found": false
+      },
+      {
+        "fact": "Front",
+        "found": true
+      },
+      {
+        "fact": "MICKE Desk, white, 73x50 cm",
+        "found": false
+      },
+      {
+        "fact": "MITTZON Desk, walnut veneer/black, 160x80 cm",
+        "found": false
+      },
+      {
+        "fact": "TONSTAD Desk, oak veneer, 120x47 cm",
+        "found": false
+      },
+      {
+        "fact": "KALLAX / LINNMON Desk combination, white, 147x139x147 cm",
+        "found": false
+      },
+      {
+        "fact": "LAGKAPTEN / ALEX Desk, grey/wood effect, 140x60 cm",
+        "found": false
+      },
+      {
+        "fact": "LAGKAPTEN / ALEX Desk, white stained oak/white, 200x60 cm",
+        "found": false
+      },
+      {
+        "fact": "Design your own desk",
+        "found": true
+      },
+      {
+        "fact": "Mix & match tables, desks and other items",
+        "found": true
+      },
+      {
+        "fact": "Showing 24 of 264 results",
+        "found": true
+      },
+      {
+        "fact": "We have lowered the prices on more everyday",
+        "found": true
+      },
+      {
+        "fact": "Build Your Own Desk Planner",
+        "found": true
+      },
+      {
+        "fact": "Build Your Own Desk Chair Planner",
+        "found": true
+      },
+      {
+        "fact": "Design your own office space",
+        "found": false
+      },
+      {
+        "fact": "Desks & computer desks",
+        "found": false
+      },
+      {
+        "fact": "Desk organisers & accessories",
+        "found": true
+      },
+      {
+        "fact": "Desk and chair sets",
+        "found": false
+      },
+      {
+        "fact": "Desk & office plants",
+        "found": true
+      },
+      {
+        "fact": "Artificial desk & office plants",
+        "found": false
+      },
+      {
+        "fact": "Children's desk organisers & study accessories",
+        "found": false
+      },
+      {
+        "fact": "£165 £ 165 £135 Price £ 135",
+        "found": false
+      },
+      {
+        "fact": "£50 £ 50 £40 Price £ 40",
+        "found": false
+      },
+      {
+        "fact": "£119 Price £ 119",
+        "found": false
+      },
+      {
+        "fact": "£150 Price £ 150",
+        "found": false
+      },
+      {
+        "fact": "£90 Price £ 90",
+        "found": false
+      },
+      {
+        "fact": "£75 Price £ 75",
+        "found": false
+      },
+      {
+        "fact": "£169 £ 169 £139 Price £ 139",
+        "found": false
+      },
+      {
+        "fact": "£219 Previous price £ 219",
+        "found": false
+      },
+      {
+        "fact": "£179 £ 179 £149 Price £ 149",
+        "found": false
+      },
+      {
+        "fact": "£160 Previous price £ 160",
+        "found": false
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Design your own desk Get started"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Front"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Option: LAGKAPTEN / ALEX, Desk, grey/wood"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Option: LAGKAPTEN / ALEX, Desk, grey/wood"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Option: KALLAX, Desk, white stained/oak effect,"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Option: MICKE, Desk, black-brown, 105x50 cm"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Save \"MALM Dressing table\" to shopping"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Option: MALM, Dressing table, white high-gloss,"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "LINNMON white desk - modern, rectangular"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Option: LINNMON / ADILS, Table, white/black,"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Save \"TORALD Desk\" to shopping list"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Review: 4.5 out of 5 stars."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Save \"MITTZON Desk\" to shopping list"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Option: MITTZON, Desk, oak veneer/black, 160x80"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "LAGKAPTEN / ADILS, Desk, white, 120x60"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "+3 more options are available."
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "KALLAX / LOBERGET, Desk and chair,"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Save \"TONSTAD Desk\" to shopping list"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Save \"UTESPELARE Gaming desk\" to shopping"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Add \"ALEX Desk\" to cart"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Add \"LÄNGDHOPP Pull-out desk\" to cart"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Light wood KALLAX desk unit with"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Save \"KALLAX / LAGKAPTEN Desk combination\""
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Review: 4.8 out of 5 stars."
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "LAGKAPTEN / ALEX, Desk, grey/wood effect,"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Black ikea KALLAX desk, rectangular with"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Black desk, white chair. Rectangular desk"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Category Desk organisers & accessories"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "chair(239)"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "White LAGKAPTEN desk with two 5-drawer"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Option: KALLAX, Desk, white, 111x39 cm"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Option: MALM, Dressing table, white, 120x41x78"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Option: LINNMON / ADILS, Desk, white"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "LAGKAPTEN / ALEX, Desk, white, 140x60"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "A LAGKAPTEN desk, white, rectangular with"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Option: KALLAX / LOBERGET, Desk and"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "LÄNGDHOPP, Pull-out desk, white, 90x39/71 cm"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "KALLAX / LAGKAPTEN, Desk combination, white/white"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "KALLAX / LAGKAPTEN, Desk combination, white,"
+        },
+        "found": false
+      }
+    ],
+    "tokens": 7534,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 1576,
+        "ms": 1569,
+        "error": false,
+        "view": true,
+        "text": "session_id: NsLrscQbcgDhyhQx\nurl: https://www.ikea.com/gb/en/search/?q=desk\ntitle: Search for \"desk\" - IKEA UK\n## You are in control of your own cookies\nIKEA.co.uk and our digital partners use cookies on this site. Some are strictly necessary to run the site and cannot be disabled here* but below are the optional ones:\n* Click on 'Cookie settings' for more information\nUsed for measuring how the site is used\nEnabling personalisation of the site\nFor advertising marketing and social media\n[1 Read more and customise cookie settings (Opens in a new Tab)]\n[2 button Accept all] [3 button Reject all] [4 button Cookie settings]\nSkip to main content\n[5 button EN GB English, Change language or country/region, current language is English]\n[6 Skip updates]\n[7 Delivery services available]\n[8 Discover the new IKEA Family credit card]\n[12 button Enter postcode] [13 button Select store]\n[14 IKEA Home]\n[15 button Products] [16 button Rooms] [17 button Offers & deals] [18 button Design] [19 button Services]\n[20 combobox Search for products, inspiration or new arrivals = \"desk\"] [21 button Clear the search input field] [22 button Search]\n[23 Hej! Log in]\n[24 Wish list]\n[25 Shopping bag]\nShowing results for \"desk\". We found 262 products and 426 content results.\n# Showing results for \"desk\"\n[26 Design your own desk Get started]\n## Sort and Filter\n[27 Skip to results]\n[28 button Sort]\n[29 button Size]\n[30 button Colour]\n[31 button Type]\n[32 button Availability]\n[33 button Price]\n[34 button Material]\n[35 button Category]\n[36 button Features]\n[37 button Shape]\n[38 button Series]\n## Results list\n[44 checkbox Compare - Select for product comparison, Desk, 140x60 cm]\n[45 White LAGKAPTEN desk with two 5-drawer units, minimalist rectangle design. LAGKA…] [46 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\nNew lower price\n[47 LAGKAPTEN / ALEX, Desk, white, 140x60 cm]\nPrice £ 135\nPrevious price £ 165\n[48 button Add \"LAGKAPTEN / ALEX Desk\" to cart]\n[49 button Review: 4.5 out of 5 stars. Total reviews: (841)]\nMore options\nLAGKAPTEN / ALEX [50 radio Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm (checked)] [51 Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm White LAGKAPTEN desk with two 5…]\n[52 radio Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 140x60 cm] [53 Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 140x60 cm An ike…]\n[54 radio Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm] [55 Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm Black LAGKAPTEN desk…] [56 +2 more options are available.]\n[57 checkbox Compare - Select for product comparison, Desk, 120x60 cm]\n[58 LAGKAPTEN desk: white, rectangular, 5 drawers, metal legs. White LAGKAPTEN desk …] [59 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\nNew lower price\n[60 LAGKAPTEN / ALEX, Desk, white, 120x60 cm]\nPrice £ 85\nPrevious price £ 100\n[61 button Add \"LAGKAPTEN / ALEX Desk\" to cart]\n[62 button Review: 4.5 out of 5 stars. Total reviews: (880)]\nMore options\nLAGKAPTEN / ALEX [63 radio Option: LAGKAPTEN / ALEX, Desk, white, 120x60 cm (checked)] [64 Option: LAGKAPTEN / ALEX, Desk, white, 120x60 cm LAGKAPTEN desk: white, rectangu…]\n[65 radio Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 120x60 cm] [66 Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 120x60 cm An ike…]\n[67 radio Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 120x60 cm] [68 Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 120x60 cm An ikea LAGKAPTEN de…] [69 +2 more options are available.]\n[70 checkbox Compare - Select for product comparison, Desk, 111x39 cm]\n[71 A white KALLAX desk, minimalist, rectangular, with open storage compartments. Mi…] [72 button Save \"KALLAX Desk\" to shopping list]\nNew lower price\n[73 KALLAX, Desk, white, 111x39 cm]\nPrice £ 40\nPrevious price £ 50\n[74 button Add \"KALLAX Desk\" to cart]\n[75 button Review: 4.6 out of 5 stars. Total reviews: (420)]\nMore options\nKALLAX [76 radio Option: KALLAX, Desk, white, 111x39 cm (checked)] [77 Option: KALLAX, Desk, white, 111x39 cm A white KALLAX desk, minimalist, rectangu…]\n[78 radio Option: KALLAX, Desk, white stained/oak effect, 111x39 cm] [79 Option: KALLAX, Desk, white stained/oak effect, 111x39 cm A KALLAX light brown w…]\n[80 radio Option: KALLAX, Desk, black-brown, 111x39 cm] [81 Option: KALLAX, Desk, black-brown, 111x39 cm Black ikea KALLAX desk, rectangular…]\n[82 checkbox Compare - Select for product comparison, Desk, 105x50 cm]\nTop seller\n[83 A white MICKE desk with silver accents. It has a sleek, minimalist design with o…] [84 button Save \"MICKE Desk\" to shopping list]\n[85 MICKE, Desk, white, 105x50 cm]\nPrice £ 79\n[86 button Add \"MICKE Desk\" to cart]\n[87 button Review: 4.5 out of 5 stars. Total reviews: (6250)]\nMore options\nMICKE [88 radio Option: MICKE, Desk, white, 105x50 cm (checked)] [89 Option: MICKE, Desk, white, 105x50 cm A white MICKE desk with silver accents. It…]\n[90 radio Option: MICKE, Desk, black-brown, 105x50 cm] [91 Option: MICKE, Desk, black-brown, 105x50 cm Black MICKE desk with drawers & cabl…]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 1064,
+        "ms": 703,
+        "error": false,
+        "view": true,
+        "text": "Top seller 8 products\nSuitable for business 62 products\n[39 button Appearance]\n[40 button Customer ratings]\n[41 button Maximum Load]\nNew lower price 21 products\n[92 checkbox Compare - Select for product comparison, Desk, 73x50 cm]\n[93 White MICKE desk, minimalist, single drawer, cable management, rectangular shape…] [94 button Save \"MICKE Desk\" to shopping list]\n[95 MICKE, Desk, white, 73x50 cm]\nPrice £ 49\n£39 in store only - while stock lasts\nOffer valid from 01.09.26 until 20.12.26\n[96 button Add \"MICKE Desk\" to cart]\n[97 Save 20% in store: MICKE Desk]\n[98 button Review: 4.6 out of 5 stars. Total reviews: (4129)]\nMICKE [99 radio Option: MICKE, Desk, white, 73x50 cm (checked)] [100 Option: MICKE, Desk, white, 73x50 cm White MICKE desk, minimalist, single drawer…]\n[101 radio Option: MICKE, Desk, black-brown, 73x50 cm] [102 Option: MICKE, Desk, black-brown, 73x50 cm Black MICKE desk: sleek, small, recta…]\n[103 checkbox Compare - Select for product comparison, Dressing table, 120x41 cm]\n[104 MALM white desk, glass top, modern, minimalist design, clean lines. Modern bedro…] [105 button Save \"MALM Dressing table\" to shopping list]\n[106 MALM, Dressing table, white, 120x41 cm]\nPrice £ 89\n[107 button Add \"MALM Dressing table\" to cart]\n[108 Save 33% in store: MALM Dressing table]\n[109 button Review: 4.5 out of 5 stars. Total reviews: (1630)]\nMALM [110 radio Option: MALM, Dressing table, white, 120x41 cm (checked)] [111 Option: MALM, Dressing table, white, 120x41 cm MALM white desk, glass top, moder…]\n[112 radio Option: MALM, Dressing table, white, 120x41x78 cm] [113 Option: MALM, Dressing table, white, 120x41x78 cm MALM Dressing table, white, 12…]\n[114 radio Option: MALM, Dressing table, white high-gloss, 120x41 cm] [115 Option: MALM, Dressing table, white high-gloss, 120x41 cm MALM desk in white wit…] [116 +2 more options are available.]\n[117 checkbox Compare - Select for product comparison, Desk, 105x50 cm]\n[118 A white MICKE desk with storage. It has shelves, a cable outlet, and adjustable …] [119 button Save \"MICKE Desk\" to shopping list]\n[120 MICKE, Desk, white, 105x50 cm]\nPrice £ 119\n[121 button Add \"MICKE Desk\" to cart]\n[122 button Review: 4.6 out of 5 stars. Total reviews: (1744)]\n[123 checkbox Compare - Select for product comparison, Desk, 140x60 cm]\n[124 This image an all-white ikea LAGKAPTEN desk with a cabinet and drawers. It has a…] [125 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\n[126 LAGKAPTEN / ALEX, Desk, white, 140x60 cm]\nPrice £ 125\nPrevious price £ 140\n[127 button Add \"LAGKAPTEN / ALEX Desk\" to cart]\n[128 button Review: 4.5 out of 5 stars. Total reviews: (291)]\nLAGKAPTEN / ALEX [129 radio Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm (checked)] [130 Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm This image an all-white ikea LA…]\n[131 radio Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm] [132 Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm A grey LAGKAPTEN des…]\n[133 radio Option: LAGKAPTEN / ALEX, Desk, white stained/oak effect white, 140x60 cm] [134 Option: LAGKAPTEN / ALEX, Desk, white stained/oak effect white, 140x60 cm LAGKAP…]\n[135 radio Option: LAGKAPTEN / ALEX, Desk, white stained/oak effect white, 140x60 cm] [136 Option: LAGKAPTEN / ALEX, Desk, white stained/oak effect white, 140x60 cm LAGKAP…]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 863,
+        "ms": 692,
+        "error": false,
+        "view": true,
+        "text": "[137 IKEA Kreativ Mix & match tables, desks and other items]\n[138 checkbox Compare - Select for product comparison, Table, 100x60 cm]\n[139 LINNMON white desk - modern, rectangular shape, four metallic legs. Small white …] [140 button Save \"LINNMON / ADILS Table\" to shopping list]\n[141 LINNMON / ADILS, Table, white, 100x60 cm]\nPrice £ 35\n[142 button Add \"LINNMON / ADILS Table\" to cart]\n[143 button Review: 4.4 out of 5 stars. Total reviews: (1679)]\nLINNMON / ADILS [144 radio Option: LINNMON / ADILS, Table, white, 100x60 cm (checked)] [145 Option: LINNMON / ADILS, Table, white, 100x60 cm LINNMON white desk - modern, re…]\n[146 radio Option: LINNMON / ADILS, Desk, white stained oak effect/white, 100x60 cm] [147 Option: LINNMON / ADILS, Desk, white stained oak effect/white, 100x60 cm LINNMON…]\n[148 radio Option: LINNMON / ADILS, Desk, white stained oak effect/black, 100x60 cm] [149 Option: LINNMON / ADILS, Desk, white stained oak effect/black, 100x60 cm LINNMON…] [150 +3 more options are available.]\n[151 checkbox Compare - Select for product comparison, Desk, 200x60 cm]\n[152 Depicts a white LAGKAPTEN desk with two drawers on each side. Its made of fibreb…] [153 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\n[154 LAGKAPTEN / ALEX, Desk, white, 200x60 cm]\nPrice £ 150\nPrevious price £ 180\n[155 button Add \"LAGKAPTEN / ALEX Desk\" to cart]\n[156 button Review: 4.6 out of 5 stars. Total reviews: (357)]\nLAGKAPTEN / ALEX [157 radio Option: LAGKAPTEN / ALEX, Desk, white, 200x60 cm (checked)] [158 Option: LAGKAPTEN / ALEX, Desk, white, 200x60 cm Depicts a white LAGKAPTEN desk …]\n[159 radio Option: LAGKAPTEN / ALEX, Desk, white stained oak/white, 200x60 cm] [160 Option: LAGKAPTEN / ALEX, Desk, white stained oak/white, 200x60 cm LAGKAPTEN des…]\n[161 checkbox Compare - Select for product comparison, Desk, 65x40 cm]\n[162 TORALD white desk, sleek & minimal, melamine & particleboard, open back for cabl…] [163 button Save \"TORALD Desk\" to shopping list]\n[164 TORALD, Desk, white, 65x40 cm]\nPrice £ 19\n[165 button Add \"TORALD Desk\" to cart]\n[166 button Review: 4.5 out of 5 stars. Total reviews: (816)]\n[167 checkbox Compare - Select for product comparison, Drawer unit, 36x70 cm]\n[168 White ALEX 5-drawer chest. Minimalist design, smooth, square edges, black handle…]\n[179 checkbox Compare - Select for product comparison, Desk, 140x60 cm]\n[180 A white LAGKAPTEN desk with five drawers, featuring a minimalist design and a re…]\n[192 checkbox Compare - Select for product comparison, Desk, 160x80 cm]\n[193 MITTZON desk: brown wooden top, black metal base, adjustable height, modern offi…]\n[205 checkbox Compare - Select for product comparison, Corner desk, 138x130 cm]\n[206 KJELLARNE l-shaped desk - sturdy, space-efficient with shelves & drawers White l…]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 1111,
+        "ms": 689,
+        "error": false,
+        "view": true,
+        "text": "[168 White ALEX 5-drawer chest. Minimalist design, smooth, square edges, black handle…] [169 button Save \"ALEX Drawer unit\" to shopping list]\n[170 ALEX, Drawer unit, white, 36x70 cm]\nPrice £ 55\nPrevious price £ 70\n[171 button Add \"ALEX Drawer unit\" to cart]\n[172 button Review: 4.5 out of 5 stars. Total reviews: (3881)]\nALEX [173 radio Option: ALEX, Drawer unit, white, 36x70 cm (checked)] [174 Option: ALEX, Drawer unit, white, 36x70 cm White ALEX 5-drawer chest. Minimalist…]\n[175 radio Option: ALEX, Drawer unit, dark grey, 36x70 cm] [176 Option: ALEX, Drawer unit, dark grey, 36x70 cm Grey ALEX 5-drawer unit, sleek mo…]\n[177 radio Option: ALEX, Drawer unit, white stained/oak effect, 36x70 cm] [178 Option: ALEX, Drawer unit, white stained/oak effect, 36x70 cm Light oak ALEX dra…]\n[180 A white LAGKAPTEN desk with five drawers, featuring a minimalist design and a re…] [181 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\n[182 LAGKAPTEN / ALEX, Desk, white, 140x60 cm]\nPrice £ 90\nPrevious price £ 105\n[183 button Add \"LAGKAPTEN / ALEX Desk\" to cart]\n[184 button Review: 4.7 out of 5 stars. Total reviews: (448)]\nLAGKAPTEN / ALEX [185 radio Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm (checked)] [186 Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm A white LAGKAPTEN desk with fiv…]\n[187 radio Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 140x60 cm] [188 Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 140x60 cm A LAGK…]\n[189 radio Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm] [190 Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm Modern grey desk wit…] [191 +3 more options are available.]\n[193 MITTZON desk: brown wooden top, black metal base, adjustable height, modern offi…] [194 button Save \"MITTZON Desk\" to shopping list]\n[195 MITTZON, Desk, walnut veneer/black, 160x80 cm]\nPrice £ 190\n[196 button Add \"MITTZON Desk\" to cart]\n[197 button Review: 4.3 out of 5 stars. Total reviews: (118)]\nMITTZON [198 radio Option: MITTZON, Desk, walnut veneer/black, 160x80 cm (checked)] [199 Option: MITTZON, Desk, walnut veneer/black, 160x80 cm MITTZON desk: brown wooden…]\n[200 radio Option: MITTZON, Desk, white, 160x80 cm] [201 Option: MITTZON, Desk, white, 160x80 cm MITTZON white desk with height adjustmen…]\n[202 radio Option: MITTZON, Desk, black stained ash veneer/black, 160x80 cm] [203 Option: MITTZON, Desk, black stained ash veneer/black, 160x80 cm MITTZON black a…] [204 +8 more options are available.]\n[206 KJELLARNE l-shaped desk - sturdy, space-efficient with shelves & drawers White l…] [207 button Save \"KJELLARNE Corner desk\" to shopping list]\n[208 KJELLARNE, Corner desk, white, 138x130 cm]\nPrice £ 149\n[209 button Add \"KJELLARNE Corner desk\" to cart]\n[210 button Review: 4.3 out of 5 stars. Total reviews: (58)]\n[211 checkbox Compare - Select for product comparison, Desk, 120x60 cm]\n[212 A LAGKAPTEN desk, white, rectangular with metal legs. Modern, minimalist design …] [213 button Save \"LAGKAPTEN / ADILS Desk\" to shopping list]\n[224 checkbox Compare - Select for product comparison, Desk, 142x50 cm]\n[225 A white MICKE desk. It a simple, minimalist design with two drawers, a cable man…] [226 button Save \"MICKE Desk\" to shopping list]\n[234 checkbox Compare - Select for product comparison, Desk and chair]\n[235 A white KALLAX desk and chair set. The desk has an open design with storage spac…] [236 button Save \"KALLAX / LOBERGET Desk and chair\" to shopping list]\n[246 Planning tool Design your own desk]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 1033,
+        "ms": 674,
+        "error": false,
+        "view": true,
+        "text": "[214 LAGKAPTEN / ADILS, Desk, white, 120x60 cm]\n[215 button Add \"LAGKAPTEN / ADILS Desk\" to cart]\n[216 button Review: 4.4 out of 5 stars. Total reviews: (423)]\nLAGKAPTEN / ADILS [217 radio Option: LAGKAPTEN / ADILS, Desk, white, 120x60 cm (checked)] [218 Option: LAGKAPTEN / ADILS, Desk, white, 120x60 cm A LAGKAPTEN desk, white, recta…]\n[219 radio Option: LAGKAPTEN / ADILS, Desk, white stained oak effect/black, 120x60 cm] [220 Option: LAGKAPTEN / ADILS, Desk, white stained oak effect/black, 120x60 cm LAGKA…]\n[221 radio Option: LAGKAPTEN / ADILS, Desk, white stained oak effect/white, 120x60 cm] [222 Option: LAGKAPTEN / ADILS, Desk, white stained oak effect/white, 120x60 cm An IK…] [223 +5 more options are available.]\n[227 MICKE, Desk, white, 142x50 cm]\nPrice £ 99\n[228 button Add \"MICKE Desk\" to cart]\n[229 button Review: 4.4 out of 5 stars. Total reviews: (1473)]\nMICKE [230 radio Option: MICKE, Desk, white, 142x50 cm (checked)] [231 Option: MICKE, Desk, white, 142x50 cm A white MICKE desk. It a simple, minimalis…]\n[232 radio Option: MICKE, Desk, black-brown, 142x50 cm] [233 Option: MICKE, Desk, black-brown, 142x50 cm Black MICKE desk, modern minimalist,…]\n[237 KALLAX / LOBERGET, Desk and chair, white]\nPrice £ 75\nPrevious price £ 85\n[238 button Add \"KALLAX / LOBERGET Desk and chair\" to cart]\n[239 button Review: 4.6 out of 5 stars. Total reviews: (31)]\nKALLAX / LOBERGET [240 radio Option: KALLAX / LOBERGET, Desk and chair, white (checked)] [241 Option: KALLAX / LOBERGET, Desk and chair, white A white KALLAX desk and chair s…]\n[242 radio Option: KALLAX / LOBERGET, Desk and chair, white stained oak effect/white] [243 Option: KALLAX / LOBERGET, Desk and chair, white stained oak effect/white A ligh…]\n[244 radio Option: KALLAX / LOBERGET, Desk and chair, black-brown/white] [245 Option: KALLAX / LOBERGET, Desk and chair, black-brown/white Black desk, white c…]\n[247 checkbox Compare - Select for product comparison, Desk, 120x47 cm]\n[248 Wooden TONSTAD desk, light brown, rectangular, minimalist design with one drawer…] [249 button Save \"TONSTAD Desk\" to shopping list]\n[250 TONSTAD, Desk, oak veneer, 120x47 cm]\nPrice £ 169\n[251 button Add \"TONSTAD Desk\" to cart]\n[259 checkbox Compare - Select for product comparison, Gaming desk, 160x80 cm]\n[260 Black utesepare gaming desk, angled a-frame legs, wire mesh back, adjustable hei…] [261 button Save \"UTESPELARE Gaming desk\" to shopping list]\n[262 UTESPELARE, Gaming desk, black, 160x80 cm]\nPrice £ 129\n[263 button Add \"UTESPELARE Gaming desk\" to cart]\n[269 checkbox Compare - Select for product comparison, Desk, 100x48 cm]\n[270 White minimalist desk with metal legs and two drawers for compact storage. Moder…] [271 button Save \"ALEX Desk\" to shopping list]\n[272 ALEX, Desk, white, 100x48 cm]\nPrice £ 99\n[273 button Add \"ALEX Desk\" to cart]\n[281 checkbox Compare - Select for product comparison, Pull-out desk, 90x39/71 cm]\n[282 LÄNGDHOPP Pull-out desk, white, 90x39/71 cm LÄNGDHOPP Pull-out desk, white, 90x3…] [283 button Save \"LÄNGDHOPP Pull-out desk\" to shopping list]\n[284 LÄNGDHOPP, Pull-out desk, white, 90x39/71 cm]\n[285 button Add \"LÄNGDHOPP Pull-out desk\" to cart]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 658,
+        "ms": 699,
+        "error": false,
+        "view": true,
+        "text": "New products 45 products\n[42 button Form]\nLast chance 19 products\n[43 button Front]\n[252 button Review: 4.6 out of 5 stars. Total reviews: (141)]\nTONSTAD [253 radio Option: TONSTAD, Desk, oak veneer, 120x47 cm (checked)] [254 Option: TONSTAD, Desk, oak veneer, 120x47 cm Wooden TONSTAD desk, light brown, r…]\n[255 radio Option: TONSTAD, Desk, off-white, 120x47 cm] [256 Option: TONSTAD, Desk, off-white, 120x47 cm TONSTAD: white, rectangular desk wit…]\n[257 radio Option: TONSTAD, Desk, brown stained oak veneer, 120x47 cm] [258 Option: TONSTAD, Desk, brown stained oak veneer, 120x47 cm The TONSTAD desk in o…]\n[264 button Review: 4.7 out of 5 stars. Total reviews: (734)]\nUTESPELARE [265 radio Option: UTESPELARE, Gaming desk, black, 160x80 cm (checked)] [266 Option: UTESPELARE, Gaming desk, black, 160x80 cm Black utesepare gaming desk, a…]\n[267 radio Option: UTESPELARE, Gaming desk, ash effect/grey, 160x80 cm] [268 Option: UTESPELARE, Gaming desk, ash effect/grey, 160x80 cm UTESPELARE gaming de…]\n[274 button Review: 4.4 out of 5 stars. Total reviews: (716)]\nALEX [275 radio Option: ALEX, Desk, white, 100x48 cm (checked)] [276 Option: ALEX, Desk, white, 100x48 cm White minimalist desk with metal legs and t…]\n[277 radio Option: ALEX, Desk, dark grey, 100x48 cm] [278 Option: ALEX, Desk, dark grey, 100x48 cm Modern ALEX desk in black, featuring tw…]\n[279 radio Option: ALEX, Desk, white stained/oak effect, 100x48 cm] [280 Option: ALEX, Desk, white stained/oak effect, 100x48 cm Light oak ALEX desk with…]\n[286 button Review: 4.5 out of 5 stars. Total reviews: (86)]\nShowing 24 of 264 results\n[287 Results list Show more]\n## New lower price\nWe have lowered the prices on more everyday favourites\n[288 Skip listing]\n[289 A white ikea KALLAX shelving unit with an attached table top and adjustable legs…]\n[294 Light wood KALLAX desk unit with shelves, white legs, and angled top. Home offic…]\n[299 White KALLAX shelving unit with adjustable table and mix of open/closed storage.…]\n[304 A light wooden KALLAX bookshelf with storage cubes and a desk extension. It has …]\n[309 KALLAX light brown wooden bookshelf-desk combo with multiple shelves and adjusta…]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 616,
+        "ms": 708,
+        "error": false,
+        "view": true,
+        "text": "[289 A white ikea KALLAX shelving unit with an attached table top and adjustable legs…] [290 button Save \"KALLAX / LINNMON Desk combination\" to shopping list] New lower price [291 KALLAX / LINNMON, Desk combination, white, 147x139x147 cm] Price £ 139 Previous price £ 155\n[292 button Add \"KALLAX / LINNMON Desk combination\" to cart] [293 button Review: 5 out of 5 stars. Total reviews: (3)]\n[294 Light wood KALLAX desk unit with shelves, white legs, and angled top. Home offic…] [295 button Save \"KALLAX / LINNMON Desk combination\" to shopping list] New lower price [296 KALLAX / LINNMON, Desk combination, white/white stained oak effect, 147x139x147 …] Price £ 139 Previous price £ 169\n[297 button Add \"KALLAX / LINNMON Desk combination\" to cart] [298 button Review: 5 out of 5 stars. Total reviews: (3)]\n[299 White KALLAX shelving unit with adjustable table and mix of open/closed storage.…] [300 button Save \"KALLAX / LINNMON Desk combination\" to shopping list] New lower price [301 KALLAX / LINNMON, Desk combination, white, 182x139x182 cm] Price £ 189 Previous price £ 205\n[302 button Add \"KALLAX / LINNMON Desk combination\" to cart] [303 button Review: 5 out of 5 stars. Total reviews: (6)]\n[304 A light wooden KALLAX bookshelf with storage cubes and a desk extension. It has …] [305 button Save \"KALLAX / LINNMON Desk combination\" to shopping list] New lower price [306 KALLAX / LINNMON, Desk combination, white/white stained oak effect, 182x139x182 …] Price £ 189 Previous price £ 219\n[307 button Add \"KALLAX / LINNMON Desk combination\" to cart] [308 button Review: 5 out of 5 stars. Total reviews: (6)]\n[309 KALLAX light brown wooden bookshelf-desk combo with multiple shelves and adjusta…] New lower price [311 KALLAX / LAGKAPTEN, Desk combination, white/white stained oak effect, 182x159x18…] Price £ 194 Previous price £ 224 [313 button Review: 5 out of 5 stars. Total reviews: (7)]\n[503 button See next items]\n## Related Content\n426 content results\n[409 Skip listing]\n[410 IKEA Kreativ Mix & match tables, desks and other items]\n[411 Customer service Customer service]\n[412 Planning tool Design your own desk]\n[413 Page Build Your Own Desk Planner]\n[414 Page Build Your Own Desk Chair Planner]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 58,
+        "ms": 681,
+        "error": false,
+        "view": true,
+        "text": "[504 button See next items]\n## Go to category\n[422 Skip listing]\n[423 Category Desk chairs]\n[424 Category Desk lamps]\n[425 Category Desk & office plants]\n[426 Category Desk organisers & accessories]\n[427 Category GULLABERG desk series]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 101,
+        "ms": 678,
+        "error": false,
+        "view": true,
+        "text": "## Others also searched for\n[432 desk chair (112)]\n[433 chair (239)]\n[434 desk top (56)]\n[435 dressing table (23)]\n[436 drawers (1067)]\n[437 corner desk (4)]\n[438 gaming desk (47)]\n[439 mirror (66)]\n[440 table top (740)]\n[441 lagkapten (34)]\n## Footer\n### Download the IKEA app\n### Services\n### Help\n### About IKEA\n### IKEA Family\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 444,
+        "ms": 649,
+        "error": false,
+        "view": true,
+        "text": "Get inspired, explore personalised deals and offers, visualise your dream space, and use other great features like scanning as you shop in-store.\n[442 Download now]\n### Join IKEA Family\nCollect points, earn rewards and get instant benefits by joining our IKEA Family club for free today.\n[443 Learn more]\n[444 Sign up for free]\n[445 Delivery]\n[446 Click and collect]\n[447 Van hire]\n[448 Assembly]\n[449 Financial services]\n[450 Planning appointments and tools]\n[451 Kitchen planning & installation]\n[452 Buy and sell pre-loved furniture]\n[453 Removal & recycling services]\n[454 See all services]\n[455 Customer services]\n[456 Contact us]\n[457 Track my order]\n[458 Returns]\n[459 FAQs]\n[460 Order by phone or chat]\n[461 Product recalls]\n[462 Report a product safety issue]\n[463 Store locator]\n[464 Prepare for your visit]\n[465 About us]\n[466 Careers with IKEA]\n[467 IKEA Foundation]\n[468 IKEA UK Newsroom]\n[469 IKEA for Business]\n[470 Swedish Restaurant & Food]\n[471 Product guarantees]\n[472 Digital Accessibility Statement]\n[473 Welcome to IKEA Family]\n[474 Earn rewards]\n[475 Offers]\n[476 In-store events]\n[477 Benefits]\n[478 Become a member]\n[479 Follow IKEA on Facebook]\n[480 Follow IKEA on X]\n[481 Follow IKEA on Pinterest]\n[482 Follow IKEA on Instagram]\n[483 Follow IKEA on Youtube]\n[484 Visa]\n[485 MasterCard]\n[486 American Express]\n[487 PayPal]\n[488 ApplePay]\n[489 Google Pay]\n[490 IKEA Gift Card]\n[491 IKEA Finance]\n[492 IKEA Family Credit Card]\n[493 Pay by bank via our partner Trustly]\n[494 button Cookie settings]\n[495 button EN GB English, Change language or country/region, current language is English]\nIKEA United Kingdom - 1 Bow Churchyard, London, EC4M 9DQ © Inter IKEA Systems B.V 1999-2026\n[496 Privacy policy]\n[497 Cookie policy]\n[498 Terms & Conditions]\n[499 Responsible Disclosure policy]\n[500 Accessibility]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 6,
+        "ms": 668,
+        "error": false,
+        "view": true,
+        "text": "[501 Right of withdrawal]"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 624,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "consent",
+        "ok": true,
+        "note": "accepted Accept all",
+        "tokens": 122
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 149
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 8191
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "navigate",
+        "ok": true,
+        "note": "",
+        "tokens": 1446
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 8247
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://www.ikea.com/gb/en/p/linnmon-adils-table-white-s29932181/",
+      "about:blank"
+    ],
+    "tokens": 19731,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 1576,
+        "ms": 1697,
+        "error": false,
+        "view": true,
+        "text": "session_id: ReTBY6TeRm5W9Rzj\nurl: https://www.ikea.com/gb/en/search/?q=desk\ntitle: Search for \"desk\" - IKEA UK\n## You are in control of your own cookies\nIKEA.co.uk and our digital partners use cookies on this site. Some are strictly necessary to run the site and cannot be disabled here* but below are the optional ones:\n* Click on 'Cookie settings' for more information\nUsed for measuring how the site is used\nEnabling personalisation of the site\nFor advertising marketing and social media\n[1 Read more and customise cookie settings (Opens in a new Tab)]\n[2 button Accept all] [3 button Reject all] [4 button Cookie settings]\nSkip to main content\n[5 button EN GB English, Change language or country/region, current language is English]\n[6 Skip updates]\n[7 Delivery services available]\n[8 Discover the new IKEA Family credit card]\n[12 button Enter postcode] [13 button Select store]\n[14 IKEA Home]\n[15 button Products] [16 button Rooms] [17 button Offers & deals] [18 button Design] [19 button Services]\n[20 combobox Search for products, inspiration or new arrivals = \"desk\"] [21 button Clear the search input field] [22 button Search]\n[23 Hej! Log in]\n[24 Wish list]\n[25 Shopping bag]\nShowing results for \"desk\". We found 262 products and 426 content results.\n# Showing results for \"desk\"\n[26 Design your own desk Get started]\n## Sort and Filter\n[27 Skip to results]\n[28 button Sort]\n[29 button Size]\n[30 button Colour]\n[31 button Type]\n[32 button Material]\n[33 button Price]\n[34 button Category]\n[35 button Features]\n[36 button Shape]\n[37 button Availability]\n[38 button Series]\n## Results list\n[44 checkbox Compare - Select for product comparison, Desk, 140x60 cm]\n[45 White LAGKAPTEN desk with two 5-drawer units, minimalist rectangle design. LAGKA…] [46 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\nNew lower price\n[47 LAGKAPTEN / ALEX, Desk, white, 140x60 cm]\nPrice £ 135\nPrevious price £ 165\n[48 button Add \"LAGKAPTEN / ALEX Desk\" to cart]\n[49 button Review: 4.5 out of 5 stars. Total reviews: (841)]\nMore options\nLAGKAPTEN / ALEX [50 radio Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm (checked)] [51 Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm White LAGKAPTEN desk with two 5…]\n[52 radio Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 140x60 cm] [53 Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 140x60 cm An ike…]\n[54 radio Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm] [55 Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm Black LAGKAPTEN desk…] [56 +2 more options are available.]\n[57 checkbox Compare - Select for product comparison, Desk, 120x60 cm]\n[58 LAGKAPTEN desk: white, rectangular, 5 drawers, metal legs. White LAGKAPTEN desk …] [59 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\nNew lower price\n[60 LAGKAPTEN / ALEX, Desk, white, 120x60 cm]\nPrice £ 85\nPrevious price £ 100\n[61 button Add \"LAGKAPTEN / ALEX Desk\" to cart]\n[62 button Review: 4.5 out of 5 stars. Total reviews: (880)]\nMore options\nLAGKAPTEN / ALEX [63 radio Option: LAGKAPTEN / ALEX, Desk, white, 120x60 cm (checked)] [64 Option: LAGKAPTEN / ALEX, Desk, white, 120x60 cm LAGKAPTEN desk: white, rectangu…]\n[65 radio Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 120x60 cm] [66 Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 120x60 cm An ike…]\n[67 radio Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 120x60 cm] [68 Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 120x60 cm An ikea LAGKAPTEN de…] [69 +2 more options are available.]\n[70 checkbox Compare - Select for product comparison, Desk, 111x39 cm]\n[71 A white KALLAX desk, minimalist, rectangular, with open storage compartments. Mi…] [72 button Save \"KALLAX Desk\" to shopping list]\nNew lower price\n[73 KALLAX, Desk, white, 111x39 cm]\nPrice £ 40\nPrevious price £ 50\n[74 button Add \"KALLAX Desk\" to cart]\n[75 button Review: 4.6 out of 5 stars. Total reviews: (420)]\nMore options\nKALLAX [76 radio Option: KALLAX, Desk, white, 111x39 cm (checked)] [77 Option: KALLAX, Desk, white, 111x39 cm A white KALLAX desk, minimalist, rectangu…]\n[78 radio Option: KALLAX, Desk, white stained/oak effect, 111x39 cm] [79 Option: KALLAX, Desk, white stained/oak effect, 111x39 cm A KALLAX light brown w…]\n[80 radio Option: KALLAX, Desk, black-brown, 111x39 cm] [81 Option: KALLAX, Desk, black-brown, 111x39 cm Black ikea KALLAX desk, rectangular…]\n[82 checkbox Compare - Select for product comparison, Desk, 105x50 cm]\nTop seller\n[83 A white MICKE desk with silver accents. It has a sleek, minimalist design with o…] [84 button Save \"MICKE Desk\" to shopping list]\n[85 MICKE, Desk, white, 105x50 cm]\nPrice £ 79\n[86 button Add \"MICKE Desk\" to cart]\n[87 button Review: 4.5 out of 5 stars. Total reviews: (6250)]\nMore options\nMICKE [88 radio Option: MICKE, Desk, white, 105x50 cm (checked)] [89 Option: MICKE, Desk, white, 105x50 cm A white MICKE desk with silver accents. It…]\n[90 radio Option: MICKE, Desk, black-brown, 105x50 cm] [91 Option: MICKE, Desk, black-brown, 105x50 cm Black MICKE desk with drawers & cabl…]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "click",
+        "tokens": 122,
+        "ms": 15878,
+        "error": false,
+        "view": true,
+        "text": "[9 Want your order before Christmas? Book delivery by 17 December to get it befo...]\n[10 Book assembly via Taskrabbit, in store and online]\ngone: ## You are in control of your own cookies\ngone: IKEA.co.uk and our digital partners use cookies on this site. Some are strictly necessary to run the site and cannot be disabled here* but below are the optional ones:\ngone: * Click on 'Cookie settings' for more information\ngone: Used for measuring how the site is used\ngone: Enabling personalisation of the site\ngone: 3 more lines"
+      },
+      {
+        "step": 3,
+        "tool": "find",
+        "tokens": 149,
+        "ms": 219,
+        "error": false,
+        "view": true,
+        "text": "(below) [141 LINNMON / ADILS, Table, white, 100x60 cm]\nPrice £ 35\n…\n(below) LINNMON / ADILS [144 radio Option: LINNMON / ADILS, Table, white, 100x60 cm (checked)] [145 Option: LINNMON / ADILS, Table, white, 100x60 cm LINNMON white desk - modern, re…]\n[146 radio Option: LINNMON / ADILS, Desk, white stained oak effect/white, 100x60 cm] [147 Option: LINNMON / ADILS, Desk, white stained oak effect/white, 100x60 cm LINNMON…]"
+      },
+      {
+        "step": 4,
+        "tool": "find",
+        "tokens": 48,
+        "ms": 208,
+        "error": false,
+        "view": true,
+        "text": "[45 White LAGKAPTEN desk with two 5-drawer units, minimalist rectangle design. LAGKA…] [46 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\nNew lower price"
+      },
+      {
+        "step": 4,
+        "tool": "observe",
+        "tokens": 1474,
+        "ms": 201,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.ikea.com/gb/en/search/?q=desk\ntitle: Search for \"desk\" - IKEA UK\nSkip to main content\n[5 button EN GB English, Change language or country/region, current language is English]\n[6 Skip updates]\n[8 Discover the new IKEA Family credit card]\n[9 Want your order before Christmas? Book delivery by 17 December to get it befo...]\n[10 Book assembly via Taskrabbit, in store and online]\n[12 button Enter postcode] [13 button Select store]\n[14 IKEA Home]\n[15 button Products] [16 button Rooms] [17 button Offers & deals] [18 button Design] [19 button Services]\n[20 combobox Search for products, inspiration or new arrivals = \"desk\"] [21 button Clear the search input field] [22 button Search]\n[23 Hej! Log in]\n[24 Wish list]\n[25 Shopping bag]\nShowing results for \"desk\". We found 262 products and 426 content results.\n# Showing results for \"desk\"\n[26 Design your own desk Get started]\n## Sort and Filter\n[27 Skip to results]\n[28 button Sort]\n[29 button Size]\n[30 button Colour]\n[31 button Type]\n[32 button Material]\n[33 button Price]\n[34 button Category]\n[35 button Features]\n[36 button Shape]\n[37 button Availability]\n[38 button Series]\n## Results list\n[44 checkbox Compare - Select for product comparison, Desk, 140x60 cm]\n[45 White LAGKAPTEN desk with two 5-drawer units, minimalist rectangle design. LAGKA…] [46 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\nNew lower price\n[47 LAGKAPTEN / ALEX, Desk, white, 140x60 cm]\nPrice £ 135\nPrevious price £ 165\n[48 button Add \"LAGKAPTEN / ALEX Desk\" to cart]\n[49 button Review: 4.5 out of 5 stars. Total reviews: (841)]\nMore options\nLAGKAPTEN / ALEX [50 radio Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm (checked)] [51 Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm White LAGKAPTEN desk with two 5…]\n[52 radio Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 140x60 cm] [53 Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 140x60 cm An ike…]\n[54 radio Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm] [55 Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm Black LAGKAPTEN desk…] [56 +2 more options are available.]\n[57 checkbox Compare - Select for product comparison, Desk, 120x60 cm]\n[58 LAGKAPTEN desk: white, rectangular, 5 drawers, metal legs. White LAGKAPTEN desk …] [59 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\nNew lower price\n[60 LAGKAPTEN / ALEX, Desk, white, 120x60 cm]\nPrice £ 85\nPrevious price £ 100\n[61 button Add \"LAGKAPTEN / ALEX Desk\" to cart]\n[62 button Review: 4.5 out of 5 stars. Total reviews: (880)]\nMore options\nLAGKAPTEN / ALEX [63 radio Option: LAGKAPTEN / ALEX, Desk, white, 120x60 cm (checked)] [64 Option: LAGKAPTEN / ALEX, Desk, white, 120x60 cm LAGKAPTEN desk: white, rectangu…]\n[65 radio Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 120x60 cm] [66 Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 120x60 cm An ike…]\n[67 radio Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 120x60 cm] [68 Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 120x60 cm An ikea LAGKAPTEN de…] [69 +2 more options are available.]\n[70 checkbox Compare - Select for product comparison, Desk, 111x39 cm]\n[71 A white KALLAX desk, minimalist, rectangular, with open storage compartments. Mi…] [72 button Save \"KALLAX Desk\" to shopping list]\nNew lower price\n[73 KALLAX, Desk, white, 111x39 cm]\nPrice £ 40\nPrevious price £ 50\n[74 button Add \"KALLAX Desk\" to cart]\n[75 button Review: 4.6 out of 5 stars. Total reviews: (420)]\nMore options\nKALLAX [76 radio Option: KALLAX, Desk, white, 111x39 cm (checked)] [77 Option: KALLAX, Desk, white, 111x39 cm A white KALLAX desk, minimalist, rectangu…]\n[78 radio Option: KALLAX, Desk, white stained/oak effect, 111x39 cm] [79 Option: KALLAX, Desk, white stained/oak effect, 111x39 cm A KALLAX light brown w…]\n[80 radio Option: KALLAX, Desk, black-brown, 111x39 cm] [81 Option: KALLAX, Desk, black-brown, 111x39 cm Black ikea KALLAX desk, rectangular…]\n[82 checkbox Compare - Select for product comparison, Desk, 105x50 cm]\nTop seller\n[83 A white MICKE desk with silver accents. It has a sleek, minimalist design with o…] [84 button Save \"MICKE Desk\" to shopping list]\n[85 MICKE, Desk, white, 105x50 cm]\nPrice £ 79\n[86 button Add \"MICKE Desk\" to cart]\n[87 button Review: 4.5 out of 5 stars. Total reviews: (6250)]\nMore options\nMICKE [88 radio Option: MICKE, Desk, white, 105x50 cm (checked)] [89 Option: MICKE, Desk, white, 105x50 cm A white MICKE desk with silver accents. It…]\n[90 radio Option: MICKE, Desk, black-brown, 105x50 cm] [91 Option: MICKE, Desk, black-brown, 105x50 cm Black MICKE desk with drawers & cabl…]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 1064,
+        "ms": 681,
+        "error": false,
+        "view": true,
+        "text": "Top seller 8 products\nSuitable for business 62 products\n[39 button Appearance]\n[40 button Customer ratings]\n[41 button Maximum Load]\nNew lower price 21 products\n[92 checkbox Compare - Select for product comparison, Desk, 73x50 cm]\n[93 White MICKE desk, minimalist, single drawer, cable management, rectangular shape…] [94 button Save \"MICKE Desk\" to shopping list]\n[95 MICKE, Desk, white, 73x50 cm]\nPrice £ 49\n£39 in store only - while stock lasts\nOffer valid from 01.09.26 until 20.12.26\n[96 button Add \"MICKE Desk\" to cart]\n[97 Save 20% in store: MICKE Desk]\n[98 button Review: 4.6 out of 5 stars. Total reviews: (4129)]\nMICKE [99 radio Option: MICKE, Desk, white, 73x50 cm (checked)] [100 Option: MICKE, Desk, white, 73x50 cm White MICKE desk, minimalist, single drawer…]\n[101 radio Option: MICKE, Desk, black-brown, 73x50 cm] [102 Option: MICKE, Desk, black-brown, 73x50 cm Black MICKE desk: sleek, small, recta…]\n[103 checkbox Compare - Select for product comparison, Dressing table, 120x41 cm]\n[104 MALM white desk, glass top, modern, minimalist design, clean lines. Modern bedro…] [105 button Save \"MALM Dressing table\" to shopping list]\n[106 MALM, Dressing table, white, 120x41 cm]\nPrice £ 89\n[107 button Add \"MALM Dressing table\" to cart]\n[108 Save 33% in store: MALM Dressing table]\n[109 button Review: 4.5 out of 5 stars. Total reviews: (1630)]\nMALM [110 radio Option: MALM, Dressing table, white, 120x41 cm (checked)] [111 Option: MALM, Dressing table, white, 120x41 cm MALM white desk, glass top, moder…]\n[112 radio Option: MALM, Dressing table, white, 120x41x78 cm] [113 Option: MALM, Dressing table, white, 120x41x78 cm MALM Dressing table, white, 12…]\n[114 radio Option: MALM, Dressing table, white high-gloss, 120x41 cm] [115 Option: MALM, Dressing table, white high-gloss, 120x41 cm MALM desk in white wit…] [116 +2 more options are available.]\n[117 checkbox Compare - Select for product comparison, Desk, 105x50 cm]\n[118 A white MICKE desk with storage. It has shelves, a cable outlet, and adjustable …] [119 button Save \"MICKE Desk\" to shopping list]\n[120 MICKE, Desk, white, 105x50 cm]\nPrice £ 119\n[121 button Add \"MICKE Desk\" to cart]\n[122 button Review: 4.6 out of 5 stars. Total reviews: (1744)]\n[123 checkbox Compare - Select for product comparison, Desk, 140x60 cm]\n[124 This image an all-white ikea LAGKAPTEN desk with a cabinet and drawers. It has a…] [125 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\n[126 LAGKAPTEN / ALEX, Desk, white, 140x60 cm]\nPrice £ 125\nPrevious price £ 140\n[127 button Add \"LAGKAPTEN / ALEX Desk\" to cart]\n[128 button Review: 4.5 out of 5 stars. Total reviews: (291)]\nLAGKAPTEN / ALEX [129 radio Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm (checked)] [130 Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm This image an all-white ikea LA…]\n[131 radio Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm] [132 Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm A grey LAGKAPTEN des…]\n[133 radio Option: LAGKAPTEN / ALEX, Desk, white stained/oak effect white, 140x60 cm] [134 Option: LAGKAPTEN / ALEX, Desk, white stained/oak effect white, 140x60 cm LAGKAP…]\n[135 radio Option: LAGKAPTEN / ALEX, Desk, white stained/oak effect white, 140x60 cm] [136 Option: LAGKAPTEN / ALEX, Desk, white stained/oak effect white, 140x60 cm LAGKAP…]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 863,
+        "ms": 688,
+        "error": false,
+        "view": true,
+        "text": "[137 IKEA Kreativ Mix & match tables, desks and other items]\n[138 checkbox Compare - Select for product comparison, Table, 100x60 cm]\n[139 LINNMON white desk - modern, rectangular shape, four metallic legs. Small white …] [140 button Save \"LINNMON / ADILS Table\" to shopping list]\n[141 LINNMON / ADILS, Table, white, 100x60 cm]\nPrice £ 35\n[142 button Add \"LINNMON / ADILS Table\" to cart]\n[143 button Review: 4.4 out of 5 stars. Total reviews: (1679)]\nLINNMON / ADILS [144 radio Option: LINNMON / ADILS, Table, white, 100x60 cm (checked)] [145 Option: LINNMON / ADILS, Table, white, 100x60 cm LINNMON white desk - modern, re…]\n[146 radio Option: LINNMON / ADILS, Desk, white stained oak effect/white, 100x60 cm] [147 Option: LINNMON / ADILS, Desk, white stained oak effect/white, 100x60 cm LINNMON…]\n[148 radio Option: LINNMON / ADILS, Desk, white stained oak effect/black, 100x60 cm] [149 Option: LINNMON / ADILS, Desk, white stained oak effect/black, 100x60 cm LINNMON…] [150 +3 more options are available.]\n[151 checkbox Compare - Select for product comparison, Desk, 200x60 cm]\n[152 Depicts a white LAGKAPTEN desk with two drawers on each side. Its made of fibreb…] [153 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\n[154 LAGKAPTEN / ALEX, Desk, white, 200x60 cm]\nPrice £ 150\nPrevious price £ 180\n[155 button Add \"LAGKAPTEN / ALEX Desk\" to cart]\n[156 button Review: 4.6 out of 5 stars. Total reviews: (357)]\nLAGKAPTEN / ALEX [157 radio Option: LAGKAPTEN / ALEX, Desk, white, 200x60 cm (checked)] [158 Option: LAGKAPTEN / ALEX, Desk, white, 200x60 cm Depicts a white LAGKAPTEN desk …]\n[159 radio Option: LAGKAPTEN / ALEX, Desk, white stained oak/white, 200x60 cm] [160 Option: LAGKAPTEN / ALEX, Desk, white stained oak/white, 200x60 cm LAGKAPTEN des…]\n[161 checkbox Compare - Select for product comparison, Desk, 65x40 cm]\n[162 TORALD white desk, sleek & minimal, melamine & particleboard, open back for cabl…] [163 button Save \"TORALD Desk\" to shopping list]\n[164 TORALD, Desk, white, 65x40 cm]\nPrice £ 19\n[165 button Add \"TORALD Desk\" to cart]\n[166 button Review: 4.5 out of 5 stars. Total reviews: (816)]\n[167 checkbox Compare - Select for product comparison, Drawer unit, 36x70 cm]\n[168 White ALEX 5-drawer chest. Minimalist design, smooth, square edges, black handle…]\n[179 checkbox Compare - Select for product comparison, Desk, 140x60 cm]\n[180 A white LAGKAPTEN desk with five drawers, featuring a minimalist design and a re…]\n[192 checkbox Compare - Select for product comparison, Desk, 160x80 cm]\n[193 MITTZON desk: brown wooden top, black metal base, adjustable height, modern offi…]\n[205 checkbox Compare - Select for product comparison, Corner desk, 138x130 cm]\n[206 KJELLARNE l-shaped desk - sturdy, space-efficient with shelves & drawers White l…]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 1109,
+        "ms": 688,
+        "error": false,
+        "view": true,
+        "text": "[168 White ALEX 5-drawer chest. Minimalist design, smooth, square edges, black handle…] [169 button Save \"ALEX Drawer unit\" to shopping list]\n[170 ALEX, Drawer unit, white, 36x70 cm]\nPrice £ 55\nPrevious price £ 70\n[171 button Add \"ALEX Drawer unit\" to cart]\n[172 button Review: 4.5 out of 5 stars. Total reviews: (3881)]\nALEX [173 radio Option: ALEX, Drawer unit, white, 36x70 cm (checked)] [174 Option: ALEX, Drawer unit, white, 36x70 cm White ALEX 5-drawer chest. Minimalist…]\n[175 radio Option: ALEX, Drawer unit, dark grey, 36x70 cm] [176 Option: ALEX, Drawer unit, dark grey, 36x70 cm Grey ALEX 5-drawer unit, sleek mo…]\n[177 radio Option: ALEX, Drawer unit, white stained/oak effect, 36x70 cm] [178 Option: ALEX, Drawer unit, white stained/oak effect, 36x70 cm Light oak ALEX dra…]\n[180 A white LAGKAPTEN desk with five drawers, featuring a minimalist design and a re…] [181 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\n[182 LAGKAPTEN / ALEX, Desk, white, 140x60 cm]\nPrice £ 90\nPrevious price £ 105\n[183 button Add \"LAGKAPTEN / ALEX Desk\" to cart]\n[184 button Review: 4.7 out of 5 stars. Total reviews: (448)]\nLAGKAPTEN / ALEX [185 radio Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm (checked)] [186 Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm A white LAGKAPTEN desk with fiv…]\n[187 radio Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 140x60 cm] [188 Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 140x60 cm A LAGK…]\n[189 radio Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm] [190 Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm Modern grey desk wit…] [191 +3 more options are available.]\n[193 MITTZON desk: brown wooden top, black metal base, adjustable height, modern offi…] [194 button Save \"MITTZON Desk\" to shopping list]\n[195 MITTZON, Desk, walnut veneer/black, 160x80 cm]\nPrice £ 190\n[196 button Add \"MITTZON Desk\" to cart]\n[197 button Review: 4.3 out of 5 stars. Total reviews: (118)]\nMITTZON [198 radio Option: MITTZON, Desk, walnut veneer/black, 160x80 cm (checked)] [199 Option: MITTZON, Desk, walnut veneer/black, 160x80 cm MITTZON desk: brown wooden…]\n[200 radio Option: MITTZON, Desk, white, 160x80 cm] [201 Option: MITTZON, Desk, white, 160x80 cm MITTZON white desk with height adjustmen…]\n[202 radio Option: MITTZON, Desk, black stained ash veneer/black, 160x80 cm] [203 Option: MITTZON, Desk, black stained ash veneer/black, 160x80 cm MITTZON black a…] [204 +8 more options are available.]\n[206 KJELLARNE l-shaped desk - sturdy, space-efficient with shelves & drawers White l…] [207 button Save \"KJELLARNE Corner desk\" to shopping list]\n[208 KJELLARNE, Corner desk, white, 138x130 cm]\nPrice £ 149\n[209 button Add \"KJELLARNE Corner desk\" to cart]\n[210 button Review: 4.3 out of 5 stars. Total reviews: (58)]\n[211 checkbox Compare - Select for product comparison, Desk, 120x60 cm]\n[212 A LAGKAPTEN desk, white, rectangular with metal legs. Modern, minimalist design …] [213 button Save \"LAGKAPTEN / ADILS Desk\" to shopping list]\n[224 checkbox Compare - Select for product comparison, Desk, 142x50 cm]\n[225 A white MICKE desk. It a simple, minimalist design with two drawers, a cable man…] [226 button Save \"MICKE Desk\" to shopping list]\n[234 checkbox Compare - Select for product comparison, Desk and chair]\n[235 A white KALLAX desk and chair set. The desk has an open design with storage spac…] [236 button Save \"KALLAX / LOBERGET Desk and chair\" to shopping list]\n[246 Customer service Customer service]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 1033,
+        "ms": 682,
+        "error": false,
+        "view": true,
+        "text": "[214 LAGKAPTEN / ADILS, Desk, white, 120x60 cm]\n[215 button Add \"LAGKAPTEN / ADILS Desk\" to cart]\n[216 button Review: 4.4 out of 5 stars. Total reviews: (423)]\nLAGKAPTEN / ADILS [217 radio Option: LAGKAPTEN / ADILS, Desk, white, 120x60 cm (checked)] [218 Option: LAGKAPTEN / ADILS, Desk, white, 120x60 cm A LAGKAPTEN desk, white, recta…]\n[219 radio Option: LAGKAPTEN / ADILS, Desk, white stained oak effect/black, 120x60 cm] [220 Option: LAGKAPTEN / ADILS, Desk, white stained oak effect/black, 120x60 cm LAGKA…]\n[221 radio Option: LAGKAPTEN / ADILS, Desk, white stained oak effect/white, 120x60 cm] [222 Option: LAGKAPTEN / ADILS, Desk, white stained oak effect/white, 120x60 cm An IK…] [223 +5 more options are available.]\n[227 MICKE, Desk, white, 142x50 cm]\nPrice £ 99\n[228 button Add \"MICKE Desk\" to cart]\n[229 button Review: 4.4 out of 5 stars. Total reviews: (1473)]\nMICKE [230 radio Option: MICKE, Desk, white, 142x50 cm (checked)] [231 Option: MICKE, Desk, white, 142x50 cm A white MICKE desk. It a simple, minimalis…]\n[232 radio Option: MICKE, Desk, black-brown, 142x50 cm] [233 Option: MICKE, Desk, black-brown, 142x50 cm Black MICKE desk, modern minimalist,…]\n[237 KALLAX / LOBERGET, Desk and chair, white]\nPrice £ 75\nPrevious price £ 85\n[238 button Add \"KALLAX / LOBERGET Desk and chair\" to cart]\n[239 button Review: 4.6 out of 5 stars. Total reviews: (31)]\nKALLAX / LOBERGET [240 radio Option: KALLAX / LOBERGET, Desk and chair, white (checked)] [241 Option: KALLAX / LOBERGET, Desk and chair, white A white KALLAX desk and chair s…]\n[242 radio Option: KALLAX / LOBERGET, Desk and chair, white stained oak effect/white] [243 Option: KALLAX / LOBERGET, Desk and chair, white stained oak effect/white A ligh…]\n[244 radio Option: KALLAX / LOBERGET, Desk and chair, black-brown/white] [245 Option: KALLAX / LOBERGET, Desk and chair, black-brown/white Black desk, white c…]\n[247 checkbox Compare - Select for product comparison, Desk, 120x47 cm]\n[248 Wooden TONSTAD desk, light brown, rectangular, minimalist design with one drawer…] [249 button Save \"TONSTAD Desk\" to shopping list]\n[250 TONSTAD, Desk, oak veneer, 120x47 cm]\nPrice £ 169\n[251 button Add \"TONSTAD Desk\" to cart]\n[259 checkbox Compare - Select for product comparison, Gaming desk, 160x80 cm]\n[260 Black utesepare gaming desk, angled a-frame legs, wire mesh back, adjustable hei…] [261 button Save \"UTESPELARE Gaming desk\" to shopping list]\n[262 UTESPELARE, Gaming desk, black, 160x80 cm]\nPrice £ 129\n[263 button Add \"UTESPELARE Gaming desk\" to cart]\n[269 checkbox Compare - Select for product comparison, Desk, 100x48 cm]\n[270 White minimalist desk with metal legs and two drawers for compact storage. Moder…] [271 button Save \"ALEX Desk\" to shopping list]\n[272 ALEX, Desk, white, 100x48 cm]\nPrice £ 99\n[273 button Add \"ALEX Desk\" to cart]\n[281 checkbox Compare - Select for product comparison, Pull-out desk, 90x39/71 cm]\n[282 LÄNGDHOPP Pull-out desk, white, 90x39/71 cm LÄNGDHOPP Pull-out desk, white, 90x3…] [283 button Save \"LÄNGDHOPP Pull-out desk\" to shopping list]\n[284 LÄNGDHOPP, Pull-out desk, white, 90x39/71 cm]\n[285 button Add \"LÄNGDHOPP Pull-out desk\" to cart]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 658,
+        "ms": 671,
+        "error": false,
+        "view": true,
+        "text": "New products 45 products\n[42 button Form]\nLast chance 19 products\n[43 button Front]\n[252 button Review: 4.6 out of 5 stars. Total reviews: (141)]\nTONSTAD [253 radio Option: TONSTAD, Desk, oak veneer, 120x47 cm (checked)] [254 Option: TONSTAD, Desk, oak veneer, 120x47 cm Wooden TONSTAD desk, light brown, r…]\n[255 radio Option: TONSTAD, Desk, off-white, 120x47 cm] [256 Option: TONSTAD, Desk, off-white, 120x47 cm TONSTAD: white, rectangular desk wit…]\n[257 radio Option: TONSTAD, Desk, brown stained oak veneer, 120x47 cm] [258 Option: TONSTAD, Desk, brown stained oak veneer, 120x47 cm The TONSTAD desk in o…]\n[264 button Review: 4.7 out of 5 stars. Total reviews: (734)]\nUTESPELARE [265 radio Option: UTESPELARE, Gaming desk, black, 160x80 cm (checked)] [266 Option: UTESPELARE, Gaming desk, black, 160x80 cm Black utesepare gaming desk, a…]\n[267 radio Option: UTESPELARE, Gaming desk, ash effect/grey, 160x80 cm] [268 Option: UTESPELARE, Gaming desk, ash effect/grey, 160x80 cm UTESPELARE gaming de…]\n[274 button Review: 4.4 out of 5 stars. Total reviews: (716)]\nALEX [275 radio Option: ALEX, Desk, white, 100x48 cm (checked)] [276 Option: ALEX, Desk, white, 100x48 cm White minimalist desk with metal legs and t…]\n[277 radio Option: ALEX, Desk, dark grey, 100x48 cm] [278 Option: ALEX, Desk, dark grey, 100x48 cm Modern ALEX desk in black, featuring tw…]\n[279 radio Option: ALEX, Desk, white stained/oak effect, 100x48 cm] [280 Option: ALEX, Desk, white stained/oak effect, 100x48 cm Light oak ALEX desk with…]\n[286 button Review: 4.5 out of 5 stars. Total reviews: (86)]\nShowing 24 of 264 results\n[287 Results list Show more]\n## New lower price\nWe have lowered the prices on more everyday favourites\n[288 Skip listing]\n[289 A white ikea KALLAX shelving unit with an attached table top and adjustable legs…]\n[294 Light wood KALLAX desk unit with shelves, white legs, and angled top. Home offic…]\n[299 White KALLAX shelving unit with adjustable table and mix of open/closed storage.…]\n[304 A light wooden KALLAX bookshelf with storage cubes and a desk extension. It has …]\n[309 KALLAX light brown wooden bookshelf-desk combo with multiple shelves and adjusta…]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 609,
+        "ms": 694,
+        "error": false,
+        "view": true,
+        "text": "[289 A white ikea KALLAX shelving unit with an attached table top and adjustable legs…] [290 button Save \"KALLAX / LINNMON Desk combination\" to shopping list] New lower price [291 KALLAX / LINNMON, Desk combination, white, 147x139x147 cm] Price £ 139 Previous price £ 155\n[292 button Add \"KALLAX / LINNMON Desk combination\" to cart] [293 button Review: 5 out of 5 stars. Total reviews: (3)]\n[294 Light wood KALLAX desk unit with shelves, white legs, and angled top. Home offic…] [295 button Save \"KALLAX / LINNMON Desk combination\" to shopping list] New lower price [296 KALLAX / LINNMON, Desk combination, white/white stained oak effect, 147x139x147 …] Price £ 139 Previous price £ 169\n[297 button Add \"KALLAX / LINNMON Desk combination\" to cart] [298 button Review: 5 out of 5 stars. Total reviews: (3)]\n[299 White KALLAX shelving unit with adjustable table and mix of open/closed storage.…] [300 button Save \"KALLAX / LINNMON Desk combination\" to shopping list] New lower price [301 KALLAX / LINNMON, Desk combination, white, 182x139x182 cm] Price £ 189 Previous price £ 205\n[302 button Add \"KALLAX / LINNMON Desk combination\" to cart] [303 button Review: 5 out of 5 stars. Total reviews: (6)]\n[304 A light wooden KALLAX bookshelf with storage cubes and a desk extension. It has …] [305 button Save \"KALLAX / LINNMON Desk combination\" to shopping list] New lower price [306 KALLAX / LINNMON, Desk combination, white/white stained oak effect, 182x139x182 …] Price £ 189 Previous price £ 219\n[307 button Add \"KALLAX / LINNMON Desk combination\" to cart] [308 button Review: 5 out of 5 stars. Total reviews: (6)]\n[309 KALLAX light brown wooden bookshelf-desk combo with multiple shelves and adjusta…] New lower price [311 KALLAX / LAGKAPTEN, Desk combination, white/white stained oak effect, 182x159x18…] Price £ 194 Previous price £ 224 [313 button Review: 5 out of 5 stars. Total reviews: (7)]\n## Related Content\n426 content results\n[409 Skip listing]\n[410 IKEA Kreativ Mix & match tables, desks and other items]\n[411 Customer service Customer service]\n[412 Planning tool Design your own desk]\n[413 Page Build Your Own Desk Planner]\n[414 Page Build Your Own Desk Chair Planner]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 51,
+        "ms": 684,
+        "error": false,
+        "view": true,
+        "text": "## Go to category\n[422 Skip listing]\n[423 Category Desk chairs]\n[424 Category Desk lamps]\n[425 Category Desk & office plants]\n[426 Category Desk organisers & accessories]\n[427 Category GULLABERG desk series]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 90,
+        "ms": 684,
+        "error": false,
+        "view": true,
+        "text": "## Others also searched for\n[432 desk chair (112)]\n[433 chair (239)]\n[434 desk top (56)]\n[435 dressing table (23)]\n[436 drawers (1067)]\n[437 corner desk (4)]\n[438 gaming desk (47)]\n[439 mirror (66)]\n[440 table top (740)]\n[441 lagkapten (34)]\nTell us about your experience!\n[503 button Share feedback]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 409,
+        "ms": 674,
+        "error": false,
+        "view": true,
+        "text": "## Footer\n### Download the IKEA app\nGet inspired, explore personalised deals and offers, visualise your dream space, and use other great features like scanning as you shop in-store.\n[442 Download now]\n### Join IKEA Family\nCollect points, earn rewards and get instant benefits by joining our IKEA Family club for free today.\n[443 Learn more]\n[444 Sign up for free]\n### Services\n[445 Delivery]\n[446 Click and collect]\n[447 Van hire]\n[448 Assembly]\n[449 Financial services]\n[450 Planning appointments and tools]\n[451 Kitchen planning & installation]\n[452 Buy and sell pre-loved furniture]\n[453 Removal & recycling services]\n[454 See all services]\n### Help\n[455 Customer services]\n[456 Contact us]\n[457 Track my order]\n[458 Returns]\n[459 FAQs]\n[460 Order by phone or chat]\n[461 Product recalls]\n[462 Report a product safety issue]\n[463 Store locator]\n[464 Prepare for your visit]\n### About IKEA\n[465 About us]\n[466 Careers with IKEA]\n[467 IKEA Foundation]\n[468 IKEA UK Newsroom]\n[469 IKEA for Business]\n[470 Swedish Restaurant & Food]\n[471 Product guarantees]\n[472 Digital Accessibility Statement]\n### IKEA Family\n[473 Welcome to IKEA Family]\n[474 Earn rewards]\n[475 Offers]\n[476 In-store events]\n[477 Benefits]\n[478 Become a member]\n[479 Follow IKEA on Facebook]\n[480 Follow IKEA on X]\n[481 Follow IKEA on Pinterest]\n[482 Follow IKEA on Instagram]\n[483 Follow IKEA on Youtube]\n[484 Visa]\n[485 MasterCard]\n[486 American Express]\n[487 PayPal]\n[488 ApplePay]\n[489 Google Pay]\n[490 IKEA Gift Card]\n[491 IKEA Finance]\n[492 IKEA Family Credit Card]\n[493 Pay by bank via our partner Trustly]\n[494 button Cookie settings]\n[495 button EN GB English, Change language or country/region, current language is English]\n↓ more below"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 64,
+        "ms": 693,
+        "error": false,
+        "view": true,
+        "text": "IKEA United Kingdom - 1 Bow Churchyard, London, EC4M 9DQ © Inter IKEA Systems B.V 1999-2026\n[496 Privacy policy]\n[497 Cookie policy]\n[498 Terms & Conditions]\n[499 Responsible Disclosure policy]\n[500 Accessibility]\n[501 Right of withdrawal]"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 647,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 680,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 4,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 688,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 4,
+        "tool": "click",
+        "tokens": 697,
+        "ms": 1376,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.ikea.com/gb/en/p/lagkapten-alex-desk-white-s99431982/\ntitle: LAGKAPTEN / ALEX desk, white, 140x60 cm - IKEA UK\nSkip to main content\n[1 button EN GB English, Change language or country/region, current language is English]\n[2 Skip updates]\n[3 Delivery services available]\n[4 Discover the new IKEA Family credit card]\n[8 button Enter postcode] [9 button Select store]\n[10 IKEA Home]\n[11 button Products] [12 button Rooms] [13 button Offers & deals] [14 button Design] [15 button Services]\n[16 combobox Search for products, inspiration or new arrivals]\n[17 Hej! Log in]\n[18 Wish list]\n[19 Shopping bag]\n[20 button Open chat window]\n[21 Products]\n[22 Office furniture]\n[23 Desks & computer desks]\n[24 Table & desk systems]\n[25 Table bar system]\n[26 Table bar combinations]\nLAGKAPTEN / ALEX Desk\n7 LAGKAPTEN / ALEX images\n[27 Skip images]\n[28 button Select product photo 1 of 5, White LAGKAPTEN desk with two 5-drawer units, minim…] [29 button Select product video 1 of 2, LAGKAPTEN / ALEX Desk, white, 140x60 cm] [30 button Select product photo 2 of 5, LAGKAPTEN / ALEX Desk, white, 140x60 cm]\n[31 button Select product photo 3 of 5, LAGKAPTEN desk with storage, chair, art wall, origa…] [32 button Select product video 2 of 2, LAGKAPTEN / ALEX Desk, white, 140x60 cm] [33 button Select product photo 4 of 5, A white rectangular tabletop named LAGKAPTEN, made …]\n[34 button Select product photo 5 of 5, LAGKAPTEN desk: 5-drawer, clean white design with b…]\n[35 button Scroll down to see more product photos]\n(image: White LAGKAPTEN desk with two 5-drawer units, minimalist rectangle design.) [36 button Zoom in image] [37 button View next image]\n[38 button Show all media, open modal.] [39 button View in 3D]\n[40 More from the ALEX series]\nNew lower price\n# LAGKAPTEN / ALEX Desk, white,\n[41 button 140x60 cm. Show measurements specifications]\nPrevious price £ 165\nPrice £ 135\nPrevious price: £165\n[42 button Save to wish list]\n[43 button Review: 4.5 out of 5 stars. Total reviews: 841 (841)]\n[44 button Finance available from £45/month with IKEA Family Credit Card Instalment plan, T…]\n## Choose colour\nWhite\n[45 Grey/wood effect]\n[46 White stained oak effect]\n[47 White stained oak effect/white]\n[48 White/white stained oak effect]\n[49 Design your own Create a desk customised for your needs]\n## How to get it\n[50 button Check delivery and in-stock availability]\n[51 button Add to shopping bag]\n↓ more below"
+      },
+      {
+        "step": 6,
+        "tool": "navigate",
+        "tokens": 1446,
+        "ms": 1152,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.ikea.com/gb/en/search/?q=desk\ntitle: Search for \"desk\" - IKEA UK\nSkip to main content\n[1 button EN GB English, Change language or country/region, current language is English]\n[2 Skip updates]\n[3 Delivery services available]\n[4 Discover the new IKEA Family credit card]\n[8 button Enter postcode] [9 button Select store]\n[10 IKEA Home]\n[11 button Products] [12 button Rooms] [13 button Offers & deals] [14 button Design] [15 button Services]\n[16 combobox Search for products, inspiration or new arrivals = \"desk\"] [17 button Clear the search input field] [18 button Search]\n[19 Hej! Log in]\n[20 Wish list]\n[21 Shopping bag]\nShowing results for \"desk\". We found 262 products and 426 content results.\n# Showing results for \"desk\"\n[22 Design your own desk Get started]\n## Sort and Filter\n[23 Skip to results]\n[24 button Sort]\n[25 button Size]\n[26 button Colour]\n[27 button Type]\n[28 button Material]\n[29 button Price]\n[30 button Category]\n[31 button Features]\n[32 button Shape]\n[33 button Availability]\n[34 button Series]\n## Results list\n[40 checkbox Compare - Select for product comparison, Desk, 140x60 cm]\n[41 White LAGKAPTEN desk with two 5-drawer units, minimalist rectangle design. LAGKA…] [42 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\nNew lower price\n[43 LAGKAPTEN / ALEX, Desk, white, 140x60 cm]\nPrice £ 135\nPrevious price £ 165\n[44 button Add \"LAGKAPTEN / ALEX Desk\" to cart]\n[45 button Review: 4.5 out of 5 stars. Total reviews: (841)]\nMore options\nLAGKAPTEN / ALEX [46 radio Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm (checked)] [47 Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm White LAGKAPTEN desk with two 5…]\n[48 radio Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 140x60 cm] [49 Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 140x60 cm An ike…]\n[50 radio Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm] [51 Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm Black LAGKAPTEN desk…] [52 +2 more options are available.]\n[53 checkbox Compare - Select for product comparison, Desk, 120x60 cm]\n[54 LAGKAPTEN desk: white, rectangular, 5 drawers, metal legs. White LAGKAPTEN desk …] [55 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\nNew lower price\n[56 LAGKAPTEN / ALEX, Desk, white, 120x60 cm]\nPrice £ 85\nPrevious price £ 100\n[57 button Add \"LAGKAPTEN / ALEX Desk\" to cart]\n[58 button Review: 4.5 out of 5 stars. Total reviews: (880)]\nMore options\nLAGKAPTEN / ALEX [59 radio Option: LAGKAPTEN / ALEX, Desk, white, 120x60 cm (checked)] [60 Option: LAGKAPTEN / ALEX, Desk, white, 120x60 cm LAGKAPTEN desk: white, rectangu…]\n[61 radio Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 120x60 cm] [62 Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 120x60 cm An ike…]\n[63 radio Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 120x60 cm] [64 Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 120x60 cm An ikea LAGKAPTEN de…] [65 +2 more options are available.]\n[66 checkbox Compare - Select for product comparison, Desk, 111x39 cm]\n[67 A white KALLAX desk, minimalist, rectangular, with open storage compartments. Mi…] [68 button Save \"KALLAX Desk\" to shopping list]\nNew lower price\n[69 KALLAX, Desk, white, 111x39 cm]\nPrice £ 40\nPrevious price £ 50\n[70 button Add \"KALLAX Desk\" to cart]\n[71 button Review: 4.6 out of 5 stars. Total reviews: (420)]\nMore options\nKALLAX [72 radio Option: KALLAX, Desk, white, 111x39 cm (checked)] [73 Option: KALLAX, Desk, white, 111x39 cm A white KALLAX desk, minimalist, rectangu…]\n[74 radio Option: KALLAX, Desk, white stained/oak effect, 111x39 cm] [75 Option: KALLAX, Desk, white stained/oak effect, 111x39 cm A KALLAX light brown w…]\n[76 radio Option: KALLAX, Desk, black-brown, 111x39 cm] [77 Option: KALLAX, Desk, black-brown, 111x39 cm Black ikea KALLAX desk, rectangular…]\n[78 checkbox Compare - Select for product comparison, Desk, 105x50 cm]\nTop seller\n[79 A white MICKE desk with silver accents. It has a sleek, minimalist design with o…] [80 button Save \"MICKE Desk\" to shopping list]\n[81 MICKE, Desk, white, 105x50 cm]\nPrice £ 79\n[82 button Add \"MICKE Desk\" to cart]\n[83 button Review: 4.5 out of 5 stars. Total reviews: (6250)]\nMore options\nMICKE [84 radio Option: MICKE, Desk, white, 105x50 cm (checked)] [85 Option: MICKE, Desk, white, 105x50 cm A white MICKE desk with silver accents. It…]\n[86 radio Option: MICKE, Desk, black-brown, 105x50 cm] [87 Option: MICKE, Desk, black-brown, 105x50 cm Black MICKE desk with drawers & cabl…]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "find",
+        "tokens": 149,
+        "ms": 191,
+        "error": false,
+        "view": true,
+        "text": "(below) [137 LINNMON / ADILS, Table, white, 100x60 cm]\nPrice £ 35\n…\n(below) LINNMON / ADILS [140 radio Option: LINNMON / ADILS, Table, white, 100x60 cm (checked)] [141 Option: LINNMON / ADILS, Table, white, 100x60 cm LINNMON white desk - modern, re…]\n[142 radio Option: LINNMON / ADILS, Desk, white stained oak effect/white, 100x60 cm] [143 Option: LINNMON / ADILS, Desk, white stained oak effect/white, 100x60 cm LINNMON…]"
+      },
+      {
+        "step": 7,
+        "tool": "observe",
+        "tokens": 1446,
+        "ms": 193,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.ikea.com/gb/en/search/?q=desk\ntitle: Search for \"desk\" - IKEA UK\nSkip to main content\n[1 button EN GB English, Change language or country/region, current language is English]\n[2 Skip updates]\n[3 Delivery services available]\n[4 Discover the new IKEA Family credit card]\n[8 button Enter postcode] [9 button Select store]\n[10 IKEA Home]\n[11 button Products] [12 button Rooms] [13 button Offers & deals] [14 button Design] [15 button Services]\n[16 combobox Search for products, inspiration or new arrivals = \"desk\"] [17 button Clear the search input field] [18 button Search]\n[19 Hej! Log in]\n[20 Wish list]\n[21 Shopping bag]\nShowing results for \"desk\". We found 262 products and 426 content results.\n# Showing results for \"desk\"\n[22 Design your own desk Get started]\n## Sort and Filter\n[23 Skip to results]\n[24 button Sort]\n[25 button Size]\n[26 button Colour]\n[27 button Type]\n[28 button Material]\n[29 button Price]\n[30 button Category]\n[31 button Features]\n[32 button Shape]\n[33 button Availability]\n[34 button Series]\n## Results list\n[40 checkbox Compare - Select for product comparison, Desk, 140x60 cm]\n[41 White LAGKAPTEN desk with two 5-drawer units, minimalist rectangle design. LAGKA…] [42 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\nNew lower price\n[43 LAGKAPTEN / ALEX, Desk, white, 140x60 cm]\nPrice £ 135\nPrevious price £ 165\n[44 button Add \"LAGKAPTEN / ALEX Desk\" to cart]\n[45 button Review: 4.5 out of 5 stars. Total reviews: (841)]\nMore options\nLAGKAPTEN / ALEX [46 radio Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm (checked)] [47 Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm White LAGKAPTEN desk with two 5…]\n[48 radio Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 140x60 cm] [49 Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 140x60 cm An ike…]\n[50 radio Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm] [51 Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm Black LAGKAPTEN desk…] [52 +2 more options are available.]\n[53 checkbox Compare - Select for product comparison, Desk, 120x60 cm]\n[54 LAGKAPTEN desk: white, rectangular, 5 drawers, metal legs. White LAGKAPTEN desk …] [55 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\nNew lower price\n[56 LAGKAPTEN / ALEX, Desk, white, 120x60 cm]\nPrice £ 85\nPrevious price £ 100\n[57 button Add \"LAGKAPTEN / ALEX Desk\" to cart]\n[58 button Review: 4.5 out of 5 stars. Total reviews: (880)]\nMore options\nLAGKAPTEN / ALEX [59 radio Option: LAGKAPTEN / ALEX, Desk, white, 120x60 cm (checked)] [60 Option: LAGKAPTEN / ALEX, Desk, white, 120x60 cm LAGKAPTEN desk: white, rectangu…]\n[61 radio Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 120x60 cm] [62 Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 120x60 cm An ike…]\n[63 radio Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 120x60 cm] [64 Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 120x60 cm An ikea LAGKAPTEN de…] [65 +2 more options are available.]\n[66 checkbox Compare - Select for product comparison, Desk, 111x39 cm]\n[67 A white KALLAX desk, minimalist, rectangular, with open storage compartments. Mi…] [68 button Save \"KALLAX Desk\" to shopping list]\nNew lower price\n[69 KALLAX, Desk, white, 111x39 cm]\nPrice £ 40\nPrevious price £ 50\n[70 button Add \"KALLAX Desk\" to cart]\n[71 button Review: 4.6 out of 5 stars. Total reviews: (420)]\nMore options\nKALLAX [72 radio Option: KALLAX, Desk, white, 111x39 cm (checked)] [73 Option: KALLAX, Desk, white, 111x39 cm A white KALLAX desk, minimalist, rectangu…]\n[74 radio Option: KALLAX, Desk, white stained/oak effect, 111x39 cm] [75 Option: KALLAX, Desk, white stained/oak effect, 111x39 cm A KALLAX light brown w…]\n[76 radio Option: KALLAX, Desk, black-brown, 111x39 cm] [77 Option: KALLAX, Desk, black-brown, 111x39 cm Black ikea KALLAX desk, rectangular…]\n[78 checkbox Compare - Select for product comparison, Desk, 105x50 cm]\nTop seller\n[79 A white MICKE desk with silver accents. It has a sleek, minimalist design with o…] [80 button Save \"MICKE Desk\" to shopping list]\n[81 MICKE, Desk, white, 105x50 cm]\nPrice £ 79\n[82 button Add \"MICKE Desk\" to cart]\n[83 button Review: 4.5 out of 5 stars. Total reviews: (6250)]\nMore options\nMICKE [84 radio Option: MICKE, Desk, white, 105x50 cm (checked)] [85 Option: MICKE, Desk, white, 105x50 cm A white MICKE desk with silver accents. It…]\n[86 radio Option: MICKE, Desk, black-brown, 105x50 cm] [87 Option: MICKE, Desk, black-brown, 105x50 cm Black MICKE desk with drawers & cabl…]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 1064,
+        "ms": 695,
+        "error": false,
+        "view": true,
+        "text": "Top seller 8 products\nSuitable for business 62 products\n[35 button Appearance]\n[36 button Customer ratings]\n[37 button Maximum Load]\nNew lower price 21 products\n[88 checkbox Compare - Select for product comparison, Desk, 73x50 cm]\n[89 White MICKE desk, minimalist, single drawer, cable management, rectangular shape…] [90 button Save \"MICKE Desk\" to shopping list]\n[91 MICKE, Desk, white, 73x50 cm]\nPrice £ 49\n£39 in store only - while stock lasts\nOffer valid from 01.09.26 until 20.12.26\n[92 button Add \"MICKE Desk\" to cart]\n[93 Save 20% in store: MICKE Desk]\n[94 button Review: 4.6 out of 5 stars. Total reviews: (4129)]\nMICKE [95 radio Option: MICKE, Desk, white, 73x50 cm (checked)] [96 Option: MICKE, Desk, white, 73x50 cm White MICKE desk, minimalist, single drawer…]\n[97 radio Option: MICKE, Desk, black-brown, 73x50 cm] [98 Option: MICKE, Desk, black-brown, 73x50 cm Black MICKE desk: sleek, small, recta…]\n[99 checkbox Compare - Select for product comparison, Dressing table, 120x41 cm]\n[100 MALM white desk, glass top, modern, minimalist design, clean lines. Modern bedro…] [101 button Save \"MALM Dressing table\" to shopping list]\n[102 MALM, Dressing table, white, 120x41 cm]\nPrice £ 89\n[103 button Add \"MALM Dressing table\" to cart]\n[104 Save 33% in store: MALM Dressing table]\n[105 button Review: 4.5 out of 5 stars. Total reviews: (1630)]\nMALM [106 radio Option: MALM, Dressing table, white, 120x41 cm (checked)] [107 Option: MALM, Dressing table, white, 120x41 cm MALM white desk, glass top, moder…]\n[108 radio Option: MALM, Dressing table, white, 120x41x78 cm] [109 Option: MALM, Dressing table, white, 120x41x78 cm MALM Dressing table, white, 12…]\n[110 radio Option: MALM, Dressing table, white high-gloss, 120x41 cm] [111 Option: MALM, Dressing table, white high-gloss, 120x41 cm MALM desk in white wit…] [112 +2 more options are available.]\n[113 checkbox Compare - Select for product comparison, Desk, 105x50 cm]\n[114 A white MICKE desk with storage. It has shelves, a cable outlet, and adjustable …] [115 button Save \"MICKE Desk\" to shopping list]\n[116 MICKE, Desk, white, 105x50 cm]\nPrice £ 119\n[117 button Add \"MICKE Desk\" to cart]\n[118 button Review: 4.6 out of 5 stars. Total reviews: (1744)]\n[119 checkbox Compare - Select for product comparison, Desk, 140x60 cm]\n[120 This image an all-white ikea LAGKAPTEN desk with a cabinet and drawers. It has a…] [121 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\n[122 LAGKAPTEN / ALEX, Desk, white, 140x60 cm]\nPrice £ 125\nPrevious price £ 140\n[123 button Add \"LAGKAPTEN / ALEX Desk\" to cart]\n[124 button Review: 4.5 out of 5 stars. Total reviews: (291)]\nLAGKAPTEN / ALEX [125 radio Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm (checked)] [126 Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm This image an all-white ikea LA…]\n[127 radio Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm] [128 Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm A grey LAGKAPTEN des…]\n[129 radio Option: LAGKAPTEN / ALEX, Desk, white stained/oak effect white, 140x60 cm] [130 Option: LAGKAPTEN / ALEX, Desk, white stained/oak effect white, 140x60 cm LAGKAP…]\n[131 radio Option: LAGKAPTEN / ALEX, Desk, white stained/oak effect white, 140x60 cm] [132 Option: LAGKAPTEN / ALEX, Desk, white stained/oak effect white, 140x60 cm LAGKAP…]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 863,
+        "ms": 664,
+        "error": false,
+        "view": true,
+        "text": "[133 IKEA Kreativ Mix & match tables, desks and other items]\n[134 checkbox Compare - Select for product comparison, Table, 100x60 cm]\n[135 LINNMON white desk - modern, rectangular shape, four metallic legs. Small white …] [136 button Save \"LINNMON / ADILS Table\" to shopping list]\n[137 LINNMON / ADILS, Table, white, 100x60 cm]\nPrice £ 35\n[138 button Add \"LINNMON / ADILS Table\" to cart]\n[139 button Review: 4.4 out of 5 stars. Total reviews: (1679)]\nLINNMON / ADILS [140 radio Option: LINNMON / ADILS, Table, white, 100x60 cm (checked)] [141 Option: LINNMON / ADILS, Table, white, 100x60 cm LINNMON white desk - modern, re…]\n[142 radio Option: LINNMON / ADILS, Desk, white stained oak effect/white, 100x60 cm] [143 Option: LINNMON / ADILS, Desk, white stained oak effect/white, 100x60 cm LINNMON…]\n[144 radio Option: LINNMON / ADILS, Desk, white stained oak effect/black, 100x60 cm] [145 Option: LINNMON / ADILS, Desk, white stained oak effect/black, 100x60 cm LINNMON…] [146 +3 more options are available.]\n[147 checkbox Compare - Select for product comparison, Desk, 200x60 cm]\n[148 Depicts a white LAGKAPTEN desk with two drawers on each side. Its made of fibreb…] [149 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\n[150 LAGKAPTEN / ALEX, Desk, white, 200x60 cm]\nPrice £ 150\nPrevious price £ 180\n[151 button Add \"LAGKAPTEN / ALEX Desk\" to cart]\n[152 button Review: 4.6 out of 5 stars. Total reviews: (357)]\nLAGKAPTEN / ALEX [153 radio Option: LAGKAPTEN / ALEX, Desk, white, 200x60 cm (checked)] [154 Option: LAGKAPTEN / ALEX, Desk, white, 200x60 cm Depicts a white LAGKAPTEN desk …]\n[155 radio Option: LAGKAPTEN / ALEX, Desk, white stained oak/white, 200x60 cm] [156 Option: LAGKAPTEN / ALEX, Desk, white stained oak/white, 200x60 cm LAGKAPTEN des…]\n[157 checkbox Compare - Select for product comparison, Desk, 65x40 cm]\n[158 TORALD white desk, sleek & minimal, melamine & particleboard, open back for cabl…] [159 button Save \"TORALD Desk\" to shopping list]\n[160 TORALD, Desk, white, 65x40 cm]\nPrice £ 19\n[161 button Add \"TORALD Desk\" to cart]\n[162 button Review: 4.5 out of 5 stars. Total reviews: (816)]\n[163 checkbox Compare - Select for product comparison, Drawer unit, 36x70 cm]\n[164 White ALEX 5-drawer chest. Minimalist design, smooth, square edges, black handle…]\n[175 checkbox Compare - Select for product comparison, Desk, 140x60 cm]\n[176 A white LAGKAPTEN desk with five drawers, featuring a minimalist design and a re…]\n[188 checkbox Compare - Select for product comparison, Desk, 160x80 cm]\n[189 MITTZON desk: brown wooden top, black metal base, adjustable height, modern offi…]\n[201 checkbox Compare - Select for product comparison, Corner desk, 138x130 cm]\n[202 KJELLARNE l-shaped desk - sturdy, space-efficient with shelves & drawers White l…]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 1109,
+        "ms": 668,
+        "error": false,
+        "view": true,
+        "text": "[164 White ALEX 5-drawer chest. Minimalist design, smooth, square edges, black handle…] [165 button Save \"ALEX Drawer unit\" to shopping list]\n[166 ALEX, Drawer unit, white, 36x70 cm]\nPrice £ 55\nPrevious price £ 70\n[167 button Add \"ALEX Drawer unit\" to cart]\n[168 button Review: 4.5 out of 5 stars. Total reviews: (3881)]\nALEX [169 radio Option: ALEX, Drawer unit, white, 36x70 cm (checked)] [170 Option: ALEX, Drawer unit, white, 36x70 cm White ALEX 5-drawer chest. Minimalist…]\n[171 radio Option: ALEX, Drawer unit, dark grey, 36x70 cm] [172 Option: ALEX, Drawer unit, dark grey, 36x70 cm Grey ALEX 5-drawer unit, sleek mo…]\n[173 radio Option: ALEX, Drawer unit, white stained/oak effect, 36x70 cm] [174 Option: ALEX, Drawer unit, white stained/oak effect, 36x70 cm Light oak ALEX dra…]\n[176 A white LAGKAPTEN desk with five drawers, featuring a minimalist design and a re…] [177 button Save \"LAGKAPTEN / ALEX Desk\" to shopping list]\n[178 LAGKAPTEN / ALEX, Desk, white, 140x60 cm]\nPrice £ 90\nPrevious price £ 105\n[179 button Add \"LAGKAPTEN / ALEX Desk\" to cart]\n[180 button Review: 4.7 out of 5 stars. Total reviews: (448)]\nLAGKAPTEN / ALEX [181 radio Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm (checked)] [182 Option: LAGKAPTEN / ALEX, Desk, white, 140x60 cm A white LAGKAPTEN desk with fiv…]\n[183 radio Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 140x60 cm] [184 Option: LAGKAPTEN / ALEX, Desk, white stained oak effect/white, 140x60 cm A LAGK…]\n[185 radio Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm] [186 Option: LAGKAPTEN / ALEX, Desk, grey/wood effect, 140x60 cm Modern grey desk wit…] [187 +3 more options are available.]\n[189 MITTZON desk: brown wooden top, black metal base, adjustable height, modern offi…] [190 button Save \"MITTZON Desk\" to shopping list]\n[191 MITTZON, Desk, walnut veneer/black, 160x80 cm]\nPrice £ 190\n[192 button Add \"MITTZON Desk\" to cart]\n[193 button Review: 4.3 out of 5 stars. Total reviews: (118)]\nMITTZON [194 radio Option: MITTZON, Desk, walnut veneer/black, 160x80 cm (checked)] [195 Option: MITTZON, Desk, walnut veneer/black, 160x80 cm MITTZON desk: brown wooden…]\n[196 radio Option: MITTZON, Desk, white, 160x80 cm] [197 Option: MITTZON, Desk, white, 160x80 cm MITTZON white desk with height adjustmen…]\n[198 radio Option: MITTZON, Desk, black stained ash veneer/black, 160x80 cm] [199 Option: MITTZON, Desk, black stained ash veneer/black, 160x80 cm MITTZON black a…] [200 +8 more options are available.]\n[202 KJELLARNE l-shaped desk - sturdy, space-efficient with shelves & drawers White l…] [203 button Save \"KJELLARNE Corner desk\" to shopping list]\n[204 KJELLARNE, Corner desk, white, 138x130 cm]\nPrice £ 149\n[205 button Add \"KJELLARNE Corner desk\" to cart]\n[206 button Review: 4.3 out of 5 stars. Total reviews: (58)]\n[207 checkbox Compare - Select for product comparison, Desk, 120x60 cm]\n[208 A LAGKAPTEN desk, white, rectangular with metal legs. Modern, minimalist design …] [209 button Save \"LAGKAPTEN / ADILS Desk\" to shopping list]\n[220 checkbox Compare - Select for product comparison, Desk, 142x50 cm]\n[221 A white MICKE desk. It a simple, minimalist design with two drawers, a cable man…] [222 button Save \"MICKE Desk\" to shopping list]\n[230 checkbox Compare - Select for product comparison, Desk and chair]\n[231 A white KALLAX desk and chair set. The desk has an open design with storage spac…] [232 button Save \"KALLAX / LOBERGET Desk and chair\" to shopping list]\n[242 Customer service Customer service]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 1033,
+        "ms": 702,
+        "error": false,
+        "view": true,
+        "text": "[210 LAGKAPTEN / ADILS, Desk, white, 120x60 cm]\n[211 button Add \"LAGKAPTEN / ADILS Desk\" to cart]\n[212 button Review: 4.4 out of 5 stars. Total reviews: (423)]\nLAGKAPTEN / ADILS [213 radio Option: LAGKAPTEN / ADILS, Desk, white, 120x60 cm (checked)] [214 Option: LAGKAPTEN / ADILS, Desk, white, 120x60 cm A LAGKAPTEN desk, white, recta…]\n[215 radio Option: LAGKAPTEN / ADILS, Desk, white stained oak effect/black, 120x60 cm] [216 Option: LAGKAPTEN / ADILS, Desk, white stained oak effect/black, 120x60 cm LAGKA…]\n[217 radio Option: LAGKAPTEN / ADILS, Desk, white stained oak effect/white, 120x60 cm] [218 Option: LAGKAPTEN / ADILS, Desk, white stained oak effect/white, 120x60 cm An IK…] [219 +5 more options are available.]\n[223 MICKE, Desk, white, 142x50 cm]\nPrice £ 99\n[224 button Add \"MICKE Desk\" to cart]\n[225 button Review: 4.4 out of 5 stars. Total reviews: (1473)]\nMICKE [226 radio Option: MICKE, Desk, white, 142x50 cm (checked)] [227 Option: MICKE, Desk, white, 142x50 cm A white MICKE desk. It a simple, minimalis…]\n[228 radio Option: MICKE, Desk, black-brown, 142x50 cm] [229 Option: MICKE, Desk, black-brown, 142x50 cm Black MICKE desk, modern minimalist,…]\n[233 KALLAX / LOBERGET, Desk and chair, white]\nPrice £ 75\nPrevious price £ 85\n[234 button Add \"KALLAX / LOBERGET Desk and chair\" to cart]\n[235 button Review: 4.6 out of 5 stars. Total reviews: (31)]\nKALLAX / LOBERGET [236 radio Option: KALLAX / LOBERGET, Desk and chair, white (checked)] [237 Option: KALLAX / LOBERGET, Desk and chair, white A white KALLAX desk and chair s…]\n[238 radio Option: KALLAX / LOBERGET, Desk and chair, white stained oak effect/white] [239 Option: KALLAX / LOBERGET, Desk and chair, white stained oak effect/white A ligh…]\n[240 radio Option: KALLAX / LOBERGET, Desk and chair, black-brown/white] [241 Option: KALLAX / LOBERGET, Desk and chair, black-brown/white Black desk, white c…]\n[243 checkbox Compare - Select for product comparison, Desk, 120x47 cm]\n[244 Wooden TONSTAD desk, light brown, rectangular, minimalist design with one drawer…] [245 button Save \"TONSTAD Desk\" to shopping list]\n[246 TONSTAD, Desk, oak veneer, 120x47 cm]\nPrice £ 169\n[247 button Add \"TONSTAD Desk\" to cart]\n[255 checkbox Compare - Select for product comparison, Gaming desk, 160x80 cm]\n[256 Black utesepare gaming desk, angled a-frame legs, wire mesh back, adjustable hei…] [257 button Save \"UTESPELARE Gaming desk\" to shopping list]\n[258 UTESPELARE, Gaming desk, black, 160x80 cm]\nPrice £ 129\n[259 button Add \"UTESPELARE Gaming desk\" to cart]\n[265 checkbox Compare - Select for product comparison, Desk, 100x48 cm]\n[266 White minimalist desk with metal legs and two drawers for compact storage. Moder…] [267 button Save \"ALEX Desk\" to shopping list]\n[268 ALEX, Desk, white, 100x48 cm]\nPrice £ 99\n[269 button Add \"ALEX Desk\" to cart]\n[277 checkbox Compare - Select for product comparison, Pull-out desk, 90x39/71 cm]\n[278 LÄNGDHOPP Pull-out desk, white, 90x39/71 cm LÄNGDHOPP Pull-out desk, white, 90x3…] [279 button Save \"LÄNGDHOPP Pull-out desk\" to shopping list]\n[280 LÄNGDHOPP, Pull-out desk, white, 90x39/71 cm]\n[281 button Add \"LÄNGDHOPP Pull-out desk\" to cart]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 658,
+        "ms": 707,
+        "error": false,
+        "view": true,
+        "text": "New products 45 products\n[38 button Form]\nLast chance 19 products\n[39 button Front]\n[248 button Review: 4.6 out of 5 stars. Total reviews: (141)]\nTONSTAD [249 radio Option: TONSTAD, Desk, oak veneer, 120x47 cm (checked)] [250 Option: TONSTAD, Desk, oak veneer, 120x47 cm Wooden TONSTAD desk, light brown, r…]\n[251 radio Option: TONSTAD, Desk, off-white, 120x47 cm] [252 Option: TONSTAD, Desk, off-white, 120x47 cm TONSTAD: white, rectangular desk wit…]\n[253 radio Option: TONSTAD, Desk, brown stained oak veneer, 120x47 cm] [254 Option: TONSTAD, Desk, brown stained oak veneer, 120x47 cm The TONSTAD desk in o…]\n[260 button Review: 4.7 out of 5 stars. Total reviews: (734)]\nUTESPELARE [261 radio Option: UTESPELARE, Gaming desk, black, 160x80 cm (checked)] [262 Option: UTESPELARE, Gaming desk, black, 160x80 cm Black utesepare gaming desk, a…]\n[263 radio Option: UTESPELARE, Gaming desk, ash effect/grey, 160x80 cm] [264 Option: UTESPELARE, Gaming desk, ash effect/grey, 160x80 cm UTESPELARE gaming de…]\n[270 button Review: 4.4 out of 5 stars. Total reviews: (716)]\nALEX [271 radio Option: ALEX, Desk, white, 100x48 cm (checked)] [272 Option: ALEX, Desk, white, 100x48 cm White minimalist desk with metal legs and t…]\n[273 radio Option: ALEX, Desk, dark grey, 100x48 cm] [274 Option: ALEX, Desk, dark grey, 100x48 cm Modern ALEX desk in black, featuring tw…]\n[275 radio Option: ALEX, Desk, white stained/oak effect, 100x48 cm] [276 Option: ALEX, Desk, white stained/oak effect, 100x48 cm Light oak ALEX desk with…]\n[282 button Review: 4.5 out of 5 stars. Total reviews: (86)]\nShowing 24 of 264 results\n[283 Results list Show more]\n## New lower price\nWe have lowered the prices on more everyday favourites\n[284 Skip listing]\n[285 A white ikea KALLAX shelving unit with an attached table top and adjustable legs…]\n[290 Light wood KALLAX desk unit with shelves, white legs, and angled top. Home offic…]\n[295 White KALLAX shelving unit with adjustable table and mix of open/closed storage.…]\n[300 A light wooden KALLAX bookshelf with storage cubes and a desk extension. It has …]\n[305 KALLAX light brown wooden bookshelf-desk combo with multiple shelves and adjusta…]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 609,
+        "ms": 699,
+        "error": false,
+        "view": true,
+        "text": "[285 A white ikea KALLAX shelving unit with an attached table top and adjustable legs…] [286 button Save \"KALLAX / LINNMON Desk combination\" to shopping list] New lower price [287 KALLAX / LINNMON, Desk combination, white, 147x139x147 cm] Price £ 139 Previous price £ 155\n[288 button Add \"KALLAX / LINNMON Desk combination\" to cart] [289 button Review: 5 out of 5 stars. Total reviews: (3)]\n[290 Light wood KALLAX desk unit with shelves, white legs, and angled top. Home offic…] [291 button Save \"KALLAX / LINNMON Desk combination\" to shopping list] New lower price [292 KALLAX / LINNMON, Desk combination, white/white stained oak effect, 147x139x147 …] Price £ 139 Previous price £ 169\n[293 button Add \"KALLAX / LINNMON Desk combination\" to cart] [294 button Review: 5 out of 5 stars. Total reviews: (3)]\n[295 White KALLAX shelving unit with adjustable table and mix of open/closed storage.…] [296 button Save \"KALLAX / LINNMON Desk combination\" to shopping list] New lower price [297 KALLAX / LINNMON, Desk combination, white, 182x139x182 cm] Price £ 189 Previous price £ 205\n[298 button Add \"KALLAX / LINNMON Desk combination\" to cart] [299 button Review: 5 out of 5 stars. Total reviews: (6)]\n[300 A light wooden KALLAX bookshelf with storage cubes and a desk extension. It has …] [301 button Save \"KALLAX / LINNMON Desk combination\" to shopping list] New lower price [302 KALLAX / LINNMON, Desk combination, white/white stained oak effect, 182x139x182 …] Price £ 189 Previous price £ 219\n[303 button Add \"KALLAX / LINNMON Desk combination\" to cart] [304 button Review: 5 out of 5 stars. Total reviews: (6)]\n[305 KALLAX light brown wooden bookshelf-desk combo with multiple shelves and adjusta…] New lower price [307 KALLAX / LAGKAPTEN, Desk combination, white/white stained oak effect, 182x159x18…] Price £ 194 Previous price £ 224 [309 button Review: 5 out of 5 stars. Total reviews: (7)]\n## Related Content\n426 content results\n[405 Skip listing]\n[406 IKEA Kreativ Mix & match tables, desks and other items]\n[407 Customer service Customer service]\n[408 Planning tool Design your own desk]\n[409 Page Build Your Own Desk Planner]\n[410 Page Build Your Own Desk Chair Planner]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 51,
+        "ms": 683,
+        "error": false,
+        "view": true,
+        "text": "## Go to category\n[418 Skip listing]\n[419 Category Desk chairs]\n[420 Category Desk lamps]\n[421 Category Desk & office plants]\n[422 Category Desk organisers & accessories]\n[423 Category GULLABERG desk series]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 90,
+        "ms": 676,
+        "error": false,
+        "view": true,
+        "text": "## Others also searched for\n[428 desk chair (112)]\n[429 chair (239)]\n[430 desk top (56)]\n[431 dressing table (23)]\n[432 drawers (1067)]\n[433 corner desk (4)]\n[434 gaming desk (47)]\n[435 mirror (66)]\n[436 table top (740)]\n[437 lagkapten (34)]\nTell us about your experience!\n[438 button Share feedback]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 409,
+        "ms": 679,
+        "error": false,
+        "view": true,
+        "text": "## Footer\n### Download the IKEA app\nGet inspired, explore personalised deals and offers, visualise your dream space, and use other great features like scanning as you shop in-store.\n[439 Download now]\n### Join IKEA Family\nCollect points, earn rewards and get instant benefits by joining our IKEA Family club for free today.\n[440 Learn more]\n[441 Sign up for free]\n### Services\n[442 Delivery]\n[443 Click and collect]\n[444 Van hire]\n[445 Assembly]\n[446 Financial services]\n[447 Planning appointments and tools]\n[448 Kitchen planning & installation]\n[449 Buy and sell pre-loved furniture]\n[450 Removal & recycling services]\n[451 See all services]\n### Help\n[452 Customer services]\n[453 Contact us]\n[454 Track my order]\n[455 Returns]\n[456 FAQs]\n[457 Order by phone or chat]\n[458 Product recalls]\n[459 Report a product safety issue]\n[460 Store locator]\n[461 Prepare for your visit]\n### About IKEA\n[462 About us]\n[463 Careers with IKEA]\n[464 IKEA Foundation]\n[465 IKEA UK Newsroom]\n[466 IKEA for Business]\n[467 Swedish Restaurant & Food]\n[468 Product guarantees]\n[469 Digital Accessibility Statement]\n### IKEA Family\n[470 Welcome to IKEA Family]\n[471 Earn rewards]\n[472 Offers]\n[473 In-store events]\n[474 Benefits]\n[475 Become a member]\n[476 Follow IKEA on Facebook]\n[477 Follow IKEA on X]\n[478 Follow IKEA on Pinterest]\n[479 Follow IKEA on Instagram]\n[480 Follow IKEA on Youtube]\n[481 Visa]\n[482 MasterCard]\n[483 American Express]\n[484 PayPal]\n[485 ApplePay]\n[486 Google Pay]\n[487 IKEA Gift Card]\n[488 IKEA Finance]\n[489 IKEA Family Credit Card]\n[490 Pay by bank via our partner Trustly]\n[491 button Cookie settings]\n[492 button EN GB English, Change language or country/region, current language is English]\n↓ more below"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 64,
+        "ms": 657,
+        "error": false,
+        "view": true,
+        "text": "IKEA United Kingdom - 1 Bow Churchyard, London, EC4M 9DQ © Inter IKEA Systems B.V 1999-2026\n[493 Privacy policy]\n[494 Cookie policy]\n[495 Terms & Conditions]\n[496 Responsible Disclosure policy]\n[497 Accessibility]\n[498 Right of withdrawal]"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 656,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 702,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 7,
+        "tool": "scroll",
+        "tokens": 9,
+        "ms": 697,
+        "error": false,
+        "view": true,
+        "text": "Nothing new came into view.\n↑ more above"
+      },
+      {
+        "step": 7,
+        "tool": "click",
+        "tokens": 680,
+        "ms": 1870,
+        "error": false,
+        "view": true,
+        "text": "url: https://www.ikea.com/gb/en/p/linnmon-adils-table-white-s29932181/\ntitle: LINNMON / ADILS table, white, 100x60 cm - IKEA UK\nSkip to main content\n[1 button EN GB English, Change language or country/region, current language is English]\n[2 Skip updates]\n[3 Delivery services available]\n[4 Discover the new IKEA Family credit card]\n[8 button Enter postcode] [9 button Select store]\n[10 IKEA Home]\n[11 button Products] [12 button Rooms] [13 button Offers & deals] [14 button Design] [15 button Services]\n[16 combobox Search for products, inspiration or new arrivals]\n[17 Hej! Log in]\n[18 Wish list]\n[19 Shopping bag]\n[20 button Open chat window]\n[21 Products]\n[22 Office furniture]\n[23 Desks & computer desks]\n[24 Table & desk systems]\n[25 Table bar system]\n[26 Table bar combinations]\nLINNMON / ADILS Table\n8 LINNMON / ADILS images\n[27 Skip images]\n[28 button Select product photo 1 of 6, LINNMON white desk - modern, rectangular shape, fou…] [29 button Select product video 1 of 2, LINNMON / ADILS Table, white, 100x60 cm] [30 button Select product photo 2 of 6, LINNMON / ADILS Table, white, 100x60 cm]\n[31 button Select product photo 3 of 6, Small white l euro-style desk with chair and decor …] [32 button Select product video 2 of 2, LINNMON / ADILS Table, white, 100x60 cm] [33 button Select product photo 4 of 6, Minimalist home office with white desk, shelves, la…]\n[34 button Select product photo 5 of 6, LINNMON / ADILS Table, white, 100x60 cm]\n[36 button Scroll down to see more product photos]\n(image: LINNMON white desk - modern, rectangular shape, four metallic legs.) [37 button Zoom in image] Top seller\n[38 button View next image]\n[39 button Show all media, open modal.] [40 button View in 3D]\n# LINNMON / ADILS Table, white,\n[41 button 100x60 cm. Show measurements specifications]\nPrice £ 35\n[42 button Save to wish list]\n[43 button Review: 4.4 out of 5 stars. Total reviews: 1678 (1678)]\n[44 button Finance Available, T&Cs apply]\n## Choose colour\nWhite\n[45 White stained oak effect/black]\n[46 White stained oak effect/dark grey]\n[47 White stained oak effect/white]\n[48 White/black]\n[49 White/dark grey]\n[50 Design your own Create a desk customised for your needs]\n## How to get it\n[51 button Check delivery and in-stock availability]\n[52 button Add to shopping bag]\nRewards from IKEA Family\nCollect 7 points with IKEA Family. Pay with IKEA Family credit card and collect double points for every £5 spent\n[53 button Explore what you can get]\n↓ more below"
+      }
+    ]
+  }
+}

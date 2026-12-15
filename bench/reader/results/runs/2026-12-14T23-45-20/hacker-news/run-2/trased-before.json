@@ -1,0 +1,365 @@
+{
+  "coverage": {
+    "firstLook": 1641,
+    "served": [
+      {
+        "url": "https://news.ycombinator.com/",
+        "title": "Hacker News"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "Skydive",
+        "found": true
+      },
+      {
+        "fact": "MacBooks can feel what you type: read keystrokes from the built-in motion sensor",
+        "found": true
+      },
+      {
+        "fact": "Technical Review at Oxide",
+        "found": true
+      },
+      {
+        "fact": "Gemini Agent",
+        "found": true
+      },
+      {
+        "fact": "US cybersecurity firm Kryptos Logic provided code which powered Predator spyware",
+        "found": true
+      },
+      {
+        "fact": "I got hacked and now treat local security with more care",
+        "found": true
+      },
+      {
+        "fact": "Simulating iOS and Android",
+        "found": true
+      },
+      {
+        "fact": "Service Degradation on Microsoft 365",
+        "found": true
+      },
+      {
+        "fact": "Why the Vulnerability Flood Is 40 Years of Willful Technical Debt",
+        "found": true
+      },
+      {
+        "fact": "LLM Memory Calculator",
+        "found": true
+      },
+      {
+        "fact": "Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web",
+        "found": true
+      },
+      {
+        "fact": "How AI is impacting Math 55 at Harvard",
+        "found": true
+      },
+      {
+        "fact": "GPUI Kit 1.0",
+        "found": false
+      },
+      {
+        "fact": "Generating Images Without Neural Networks: A Probabilistic Approach",
+        "found": false
+      },
+      {
+        "fact": "German, Anyone? (2006)",
+        "found": false
+      },
+      {
+        "fact": "894 points",
+        "found": true
+      },
+      {
+        "fact": "128 points",
+        "found": true
+      },
+      {
+        "fact": "103 points",
+        "found": true
+      },
+      {
+        "fact": "362 points",
+        "found": true
+      },
+      {
+        "fact": "195 points",
+        "found": true
+      },
+      {
+        "fact": "128 points",
+        "found": true
+      },
+      {
+        "fact": "135 points",
+        "found": true
+      },
+      {
+        "fact": "245 points",
+        "found": true
+      },
+      {
+        "fact": "10 points",
+        "found": true
+      },
+      {
+        "fact": "9 points",
+        "found": true
+      },
+      {
+        "fact": "55 points",
+        "found": true
+      },
+      {
+        "fact": "70 points",
+        "found": true
+      },
+      {
+        "fact": "178 points",
+        "found": false
+      },
+      {
+        "fact": "55 points",
+        "found": true
+      },
+      {
+        "fact": "20 points",
+        "found": false
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Skydive"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "MacBooks can feel what you type:"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "No home"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "I cut GTA Online loading times"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "I got hacked and now treat"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Simulating iOS and Android"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Show HN: Grad – open-source post-training"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Google Antigravity CLI: 287 GB written"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Launch HN: AgentJam (YC W25) –"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "How AI is impacting Math 55"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "An offline computer fed through a"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Tell Congress: No ID Checks for"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "More"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "login"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "hint": [
+            "upvote",
+            "how=up"
+          ],
+          "after": "1."
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "hint": [
+            "upvote",
+            "how=up"
+          ],
+          "after": "6."
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "hint": [
+            "upvote",
+            "how=up"
+          ],
+          "after": "11."
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "hint": [
+            "upvote",
+            "how=up"
+          ],
+          "after": "16."
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "hint": [
+            "upvote",
+            "how=up"
+          ],
+          "after": "21."
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "hint": [
+            "upvote",
+            "how=up"
+          ],
+          "after": "26."
+        },
+        "found": false
+      }
+    ],
+    "tokens": 1641,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 1641,
+        "ms": 2491,
+        "error": false,
+        "view": true,
+        "text": "session_id: FQcrFC6euDHKiLHW\nurl: https://news.ycombinator.com/\ntitle: Hacker News\n\n[32] link \"\"\n[37] link \"Hacker News\"\n[38] link \"new\"\n[39] link \"past\"\n[40] link \"comments\"\n[41] link \"ask\"\n[42] link \"show\"\n[43] link \"jobs\"\n[44] link \"submit\"\n[47] link \"login\"\n  cell \"1.\"\n[57] link \"\"\n[61] link \"Skydive\"\n[63] link \"openai.com\"\n  text \"894 points by\"\n[70] link \"amima\"\n[72] link \"4 hours ago\"\n[74] link \"848 comments\"\n  cell \"2.\"\n[81] link \"\"\n[85] link \"DeepSeek-v4.1-Flash-1214\"\n[87] link \"deepseek.com\"\n  text \"1788 points\"\n[94] link \"dares2573\"\n[96] link \"11 hours ago\"\n[98] link \"773 comments\"\n  cell \"3.\"\n[105] link \"\"\n[109] link \"MacBooks can feel what you type: read keystrokes from the built-in motion sensor\"\n[111] link \"github.com/ds-kimi\"\n  text \"128 points\"\n[118] link \"daRealDodo\"\n[120] link \"3 hours ago\"\n[122] link \"45 comments\"\n  cell \"4.\"\n[129] link \"\"\n[133] link \"Unauthorized access to the information system of France's Ministry of Finance\"\n[135] link \"gouv.fr\"\n  text \"75 points\"\n[142] link \"LelouBil\"\n[144] link \"2 hours ago\"\n[146] link \"8 comments\"\n  cell \"5.\"\n[153] link \"\"\n[157] link \"Technical Review at Oxide\"\n[4] link \"oxide.computer\"\n  text \"103 points\"\n[165] link \"steveklabnik\"\n[167] link \"2 hours ago\"\n[169] link \"29 comments\"\n  cell \"6.\"\n[176] link \"\"\n[180] link \"No home\"\n[182] link \"ethanmarcotte.com\"\n  text \"270 points\"\n[189] link \"mikhael\"\n[191] link \"5 hours ago\"\n[193] link \"100 comments\"\n  cell \"7.\"\n[200] link \"\"\n[204] link \"Gemini Agent\"\n[206] link \"gemini.google\"\n  text \"362 points\"\n[213] link \"asdfologist\"\n[215] link \"6 hours ago\"\n[6] link \"192 comments\"\n  cell \"8.\"\n[223] link \"\"\n[227] link \"I cut GTA Online loading times by 70% (2021)\"\n[229] link \"nee.lv\"\n  text \"228 points\"\n[236] link \"ohy\"\n[238] link \"5 hours ago\"\n[240] link \"97 comments\"\n  cell \"9.\"\n[247] link \"\"\n[251] link \"US cybersecurity firm Kryptos Logic provided code which powered Predator spyware\"\n[253] link \"lighthousereports.com\"\n  text \"195 points\"\n[260] link \"bhrlady\"\n[262] link \"6 hours ago\"\n[264] link \"20 comments\"\n  cell \"10.\"\n[271] link \"\"\n[275] link \"Permission received from Arm to keep running this site\"\n[277] link \"jonpalmisc.com\"\n  text \"634 points\"\n[284] link \"tech234a\"\n[286] link \"5 hours ago\"\n[288] link \"77 comments\"\n  cell \"11.\"\n[295] link \"\"\n[298] link \"I got hacked and now treat local security with more care\"\n[300] link \"mrlokans.work\"\n[307] link \"MrLokans\"\n[309] link \"4 hours ago\"\n[311] link \"45 comments\"\n  cell \"12.\"\n[318] link \"\"\n[322] link \"HashiCorp HCP Terraform is still down after the weekend\"\n[324] link \"hashicorp.com\"\n  text \"522 points\"\n[331] link \"Atreiden\"\n[333] link \"10 hours ago\"\n[335] link \"323 comments\"\n  cell \"13.\"\n[342] link \"\"\n[346] link \"Simulating iOS and Android\"\n[348] link \"peachsim.com\"\n  text \"135 points\"\n[355] link \"nwienert\"\n[357] link \"5 hours ago\"\n[359] link \"18 comments\"\n  cell \"14.\"\n[366] link \"\"\n[370] link \"Ant Colony Simulation\"\n[372] link \"antcolonysimulation.com\"\n  text \"80 points\"\n[379] link \"mutexkid\"\n[381] link \"3 hours ago\"\n[383] link \"22 comments\"\n  cell \"15.\"\n[390] link \"\"\n[394] link \"Service Degradation on Microsoft 365\"\n[396] link \"cloud.microsoft\"\n  text \"245 points\"\n[403] link \"rmedaer\"\n[405] link \"8 hours ago\"\n[407] link \"104 comments\"\n  cell \"16.\"\n[414] link \"\"\n[418] link \"Show HN: Grad – open-source post-training stack for developers\"\n[420] link \"github.com/gradiated\"\n  text \"140 points\"\n[427] link \"james_impliu\"\n[429] link \"6 hours ago\"\n[431] link \"14 comments\"\n  cell \"17.\"\n[438] link \"\"\n[442] link \"Why the Vulnerability Flood Is 40 Years of Willful Technical Debt\"\n[444] link \"ieee.org\"\n  text \"10 points\"\n[451] link \"Tomte\"\n[453] link \"1 hour ago\"\n[455] link \"1 comment\"\n  cell \"18.\"\n[462] link \"\"\n[466] link \"Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log\"\n[468] link \"github.com/google-antigravity\"\n  text \"469 points\"\n[475] link \"paulgdp\"\n[477] link \"13 hours ago\"\n[479] link \"199 comments\"\n  cell \"19.\"\n[486] link \"\"\n[490] link \"LLM Memory Calculator\"\n[492] link \"sebastianraschka.com\"\n  text \"9 points\"\n[499] link \"sonabinu\"\n[501] link \"1 hour ago\"\n[503] link \"1 comment\"\n  cell \"20.\"\n[510] link \"\"\n[514] link \"NIH director says \"Havana syndrome\" research was manipulated, unethical\"\n[5] link \"arstechnica.com\"\n  text \"87 points\"\n[522] link \"rbanffy\"\n[524] link \"7 hours ago\"\n[526] link \"80 comments\"\n  cell \"21.\"\n[533] link \"\"\n[537] link \"Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web\"\n[539] link \"agentjam.com\"\n  text \"55 points\"\n[546] link \"4architmehta\"\n[3] link \"6 hours ago\"\n[549] link \"33 comments\"\n  cell \"22.\"\n[556] link \"\"\n[560] link \"Agent Orange associated with higher myelodysplastic syndromes in Vietnam vets\"\n[562] link \"miami.edu\"\n  text \"100 points\"\n[569] link \"gmays\"\n[571] link \"7 hours ago\"\n[573] link \"71 comments\"\n  cell \"23.\"\n[580] link \"\"\n[584] link \"How AI is impacting Math 55 at Harvard\"\n[586] link \"wsj.com\""
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 6733
+      },
+      {
+        "step": "click",
+        "ok": false,
+        "note": "not found",
+        "tokens": 1643
+      }
+    ],
+    "success": false,
+    "finalUrls": [
+      "https://news.ycombinator.com/",
+      "about:blank"
+    ],
+    "tokens": 10019,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 1643,
+        "ms": 5287,
+        "error": false,
+        "view": true,
+        "text": "session_id: PwwT9rgCufx3jlqR\nurl: https://news.ycombinator.com/\ntitle: Hacker News\n\n[28] link \"\"\n[33] link \"Hacker News\"\n[34] link \"new\"\n[35] link \"past\"\n[36] link \"comments\"\n[37] link \"ask\"\n[38] link \"show\"\n[39] link \"jobs\"\n[40] link \"submit\"\n[43] link \"login\"\n  cell \"1.\"\n[53] link \"\"\n[57] link \"Skydive\"\n[59] link \"openai.com\"\n  text \"894 points by\"\n[66] link \"amima\"\n[68] link \"4 hours ago\"\n[70] link \"848 comments\"\n  cell \"2.\"\n[77] link \"\"\n[81] link \"DeepSeek-v4.1-Flash-1214\"\n[83] link \"deepseek.com\"\n  text \"1788 points\"\n[90] link \"dares2573\"\n[92] link \"11 hours ago\"\n[94] link \"773 comments\"\n  cell \"3.\"\n[101] link \"\"\n[105] link \"MacBooks can feel what you type: read keystrokes from the built-in motion sensor\"\n[107] link \"github.com/ds-kimi\"\n  text \"128 points\"\n[114] link \"daRealDodo\"\n[116] link \"3 hours ago\"\n[118] link \"45 comments\"\n  cell \"4.\"\n[125] link \"\"\n[129] link \"Unauthorized access to the information system of France's Ministry of Finance\"\n[131] link \"gouv.fr\"\n  text \"75 points\"\n[138] link \"LelouBil\"\n[140] link \"2 hours ago\"\n[142] link \"8 comments\"\n  cell \"5.\"\n[149] link \"\"\n[153] link \"Technical Review at Oxide\"\n[155] link \"oxide.computer\"\n  text \"103 points\"\n[162] link \"steveklabnik\"\n[164] link \"2 hours ago\"\n[166] link \"29 comments\"\n  cell \"6.\"\n[173] link \"\"\n[177] link \"No home\"\n[179] link \"ethanmarcotte.com\"\n  text \"270 points\"\n[186] link \"mikhael\"\n[188] link \"5 hours ago\"\n[190] link \"100 comments\"\n  cell \"7.\"\n[197] link \"\"\n[201] link \"Gemini Agent\"\n[203] link \"gemini.google\"\n  text \"362 points\"\n[210] link \"asdfologist\"\n[212] link \"6 hours ago\"\n[214] link \"192 comments\"\n  cell \"8.\"\n[221] link \"\"\n[225] link \"I cut GTA Online loading times by 70% (2021)\"\n[227] link \"nee.lv\"\n  text \"228 points\"\n[234] link \"ohy\"\n[236] link \"5 hours ago\"\n[238] link \"97 comments\"\n  cell \"9.\"\n[245] link \"\"\n[249] link \"US cybersecurity firm Kryptos Logic provided code which powered Predator spyware\"\n[251] link \"lighthousereports.com\"\n  text \"195 points\"\n[258] link \"bhrlady\"\n[260] link \"6 hours ago\"\n[262] link \"20 comments\"\n  cell \"10.\"\n[269] link \"\"\n[273] link \"Permission received from Arm to keep running this site\"\n[275] link \"jonpalmisc.com\"\n  text \"634 points\"\n[282] link \"tech234a\"\n[284] link \"5 hours ago\"\n[286] link \"77 comments\"\n  cell \"11.\"\n[293] link \"\"\n[296] link \"I got hacked and now treat local security with more care\"\n[298] link \"mrlokans.work\"\n[305] link \"MrLokans\"\n[307] link \"4 hours ago\"\n[309] link \"45 comments\"\n  cell \"12.\"\n[316] link \"\"\n[320] link \"HashiCorp HCP Terraform is still down after the weekend\"\n[322] link \"hashicorp.com\"\n  text \"522 points\"\n[329] link \"Atreiden\"\n[331] link \"10 hours ago\"\n[333] link \"323 comments\"\n  cell \"13.\"\n[340] link \"\"\n[344] link \"Simulating iOS and Android\"\n[346] link \"peachsim.com\"\n  text \"135 points\"\n[353] link \"nwienert\"\n[355] link \"5 hours ago\"\n[357] link \"18 comments\"\n  cell \"14.\"\n[364] link \"\"\n[368] link \"Ant Colony Simulation\"\n[370] link \"antcolonysimulation.com\"\n  text \"80 points\"\n[377] link \"mutexkid\"\n[379] link \"3 hours ago\"\n[381] link \"22 comments\"\n  cell \"15.\"\n[388] link \"\"\n[392] link \"Service Degradation on Microsoft 365\"\n[394] link \"cloud.microsoft\"\n  text \"245 points\"\n[401] link \"rmedaer\"\n[403] link \"8 hours ago\"\n[405] link \"104 comments\"\n  cell \"16.\"\n[412] link \"\"\n[416] link \"Show HN: Grad – open-source post-training stack for developers\"\n[418] link \"github.com/gradiated\"\n  text \"140 points\"\n[425] link \"james_impliu\"\n[427] link \"6 hours ago\"\n[429] link \"14 comments\"\n  cell \"17.\"\n[436] link \"\"\n[440] link \"Why the Vulnerability Flood Is 40 Years of Willful Technical Debt\"\n[442] link \"ieee.org\"\n  text \"10 points\"\n[449] link \"Tomte\"\n[451] link \"1 hour ago\"\n[453] link \"1 comment\"\n  cell \"18.\"\n[460] link \"\"\n[464] link \"Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log\"\n[466] link \"github.com/google-antigravity\"\n  text \"469 points\"\n[473] link \"paulgdp\"\n[475] link \"13 hours ago\"\n[477] link \"199 comments\"\n  cell \"19.\"\n[484] link \"\"\n[488] link \"LLM Memory Calculator\"\n[490] link \"sebastianraschka.com\"\n  text \"9 points\"\n[497] link \"sonabinu\"\n[499] link \"1 hour ago\"\n[501] link \"1 comment\"\n  cell \"20.\"\n[508] link \"\"\n[512] link \"NIH director says \"Havana syndrome\" research was manipulated, unethical\"\n[514] link \"arstechnica.com\"\n  text \"87 points\"\n[521] link \"rbanffy\"\n[523] link \"7 hours ago\"\n[525] link \"80 comments\"\n  cell \"21.\"\n[532] link \"\"\n[536] link \"Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web\"\n[538] link \"agentjam.com\"\n  text \"55 points\"\n[545] link \"4architmehta\"\n[547] link \"6 hours ago\"\n[549] link \"33 comments\"\n  cell \"22.\"\n[556] link \"\"\n[560] link \"Agent Orange associated with higher myelodysplastic syndromes in Vietnam vets\"\n[562] link \"miami.edu\"\n  text \"100 points\"\n[569] link \"gmays\"\n[571] link \"7 hours ago\"\n[573] link \"71 comments\"\n  cell \"23.\"\n[580] link \"\"\n[584] link \"How AI is impacting Math 55 at Harvard\"\n[586] link \"wsj.com\""
+      },
+      {
+        "step": 2,
+        "tool": "observe",
+        "tokens": 1643,
+        "ms": 63,
+        "error": false,
+        "view": true,
+        "text": "session_id: PwwT9rgCufx3jlqR\nurl: https://news.ycombinator.com/\ntitle: Hacker News\n\n[28] link \"\"\n[33] link \"Hacker News\"\n[34] link \"new\"\n[35] link \"past\"\n[36] link \"comments\"\n[37] link \"ask\"\n[38] link \"show\"\n[39] link \"jobs\"\n[40] link \"submit\"\n[43] link \"login\"\n  cell \"1.\"\n[53] link \"\"\n[57] link \"Skydive\"\n[59] link \"openai.com\"\n  text \"894 points by\"\n[66] link \"amima\"\n[68] link \"4 hours ago\"\n[70] link \"848 comments\"\n  cell \"2.\"\n[77] link \"\"\n[81] link \"DeepSeek-v4.1-Flash-1214\"\n[83] link \"deepseek.com\"\n  text \"1788 points\"\n[90] link \"dares2573\"\n[92] link \"11 hours ago\"\n[94] link \"773 comments\"\n  cell \"3.\"\n[101] link \"\"\n[105] link \"MacBooks can feel what you type: read keystrokes from the built-in motion sensor\"\n[107] link \"github.com/ds-kimi\"\n  text \"128 points\"\n[114] link \"daRealDodo\"\n[116] link \"3 hours ago\"\n[118] link \"45 comments\"\n  cell \"4.\"\n[125] link \"\"\n[129] link \"Unauthorized access to the information system of France's Ministry of Finance\"\n[131] link \"gouv.fr\"\n  text \"75 points\"\n[138] link \"LelouBil\"\n[140] link \"2 hours ago\"\n[142] link \"8 comments\"\n  cell \"5.\"\n[149] link \"\"\n[153] link \"Technical Review at Oxide\"\n[155] link \"oxide.computer\"\n  text \"103 points\"\n[162] link \"steveklabnik\"\n[164] link \"2 hours ago\"\n[166] link \"29 comments\"\n  cell \"6.\"\n[173] link \"\"\n[177] link \"No home\"\n[179] link \"ethanmarcotte.com\"\n  text \"270 points\"\n[186] link \"mikhael\"\n[188] link \"5 hours ago\"\n[190] link \"100 comments\"\n  cell \"7.\"\n[197] link \"\"\n[201] link \"Gemini Agent\"\n[203] link \"gemini.google\"\n  text \"362 points\"\n[210] link \"asdfologist\"\n[212] link \"6 hours ago\"\n[214] link \"192 comments\"\n  cell \"8.\"\n[221] link \"\"\n[225] link \"I cut GTA Online loading times by 70% (2021)\"\n[227] link \"nee.lv\"\n  text \"228 points\"\n[234] link \"ohy\"\n[236] link \"5 hours ago\"\n[238] link \"97 comments\"\n  cell \"9.\"\n[245] link \"\"\n[249] link \"US cybersecurity firm Kryptos Logic provided code which powered Predator spyware\"\n[251] link \"lighthousereports.com\"\n  text \"195 points\"\n[258] link \"bhrlady\"\n[260] link \"6 hours ago\"\n[262] link \"20 comments\"\n  cell \"10.\"\n[269] link \"\"\n[273] link \"Permission received from Arm to keep running this site\"\n[275] link \"jonpalmisc.com\"\n  text \"634 points\"\n[282] link \"tech234a\"\n[284] link \"5 hours ago\"\n[286] link \"77 comments\"\n  cell \"11.\"\n[293] link \"\"\n[296] link \"I got hacked and now treat local security with more care\"\n[298] link \"mrlokans.work\"\n[305] link \"MrLokans\"\n[307] link \"4 hours ago\"\n[309] link \"45 comments\"\n  cell \"12.\"\n[316] link \"\"\n[320] link \"HashiCorp HCP Terraform is still down after the weekend\"\n[322] link \"hashicorp.com\"\n  text \"522 points\"\n[329] link \"Atreiden\"\n[331] link \"10 hours ago\"\n[333] link \"323 comments\"\n  cell \"13.\"\n[340] link \"\"\n[344] link \"Simulating iOS and Android\"\n[346] link \"peachsim.com\"\n  text \"135 points\"\n[353] link \"nwienert\"\n[355] link \"5 hours ago\"\n[357] link \"18 comments\"\n  cell \"14.\"\n[364] link \"\"\n[368] link \"Ant Colony Simulation\"\n[370] link \"antcolonysimulation.com\"\n  text \"80 points\"\n[377] link \"mutexkid\"\n[379] link \"3 hours ago\"\n[381] link \"22 comments\"\n  cell \"15.\"\n[388] link \"\"\n[392] link \"Service Degradation on Microsoft 365\"\n[394] link \"cloud.microsoft\"\n  text \"245 points\"\n[401] link \"rmedaer\"\n[403] link \"8 hours ago\"\n[405] link \"104 comments\"\n  cell \"16.\"\n[412] link \"\"\n[416] link \"Show HN: Grad – open-source post-training stack for developers\"\n[418] link \"github.com/gradiated\"\n  text \"140 points\"\n[425] link \"james_impliu\"\n[427] link \"6 hours ago\"\n[429] link \"14 comments\"\n  cell \"17.\"\n[436] link \"\"\n[440] link \"Why the Vulnerability Flood Is 40 Years of Willful Technical Debt\"\n[442] link \"ieee.org\"\n  text \"10 points\"\n[449] link \"Tomte\"\n[451] link \"1 hour ago\"\n[453] link \"1 comment\"\n  cell \"18.\"\n[460] link \"\"\n[464] link \"Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log\"\n[466] link \"github.com/google-antigravity\"\n  text \"469 points\"\n[473] link \"paulgdp\"\n[475] link \"13 hours ago\"\n[477] link \"199 comments\"\n  cell \"19.\"\n[484] link \"\"\n[488] link \"LLM Memory Calculator\"\n[490] link \"sebastianraschka.com\"\n  text \"9 points\"\n[497] link \"sonabinu\"\n[499] link \"1 hour ago\"\n[501] link \"1 comment\"\n  cell \"20.\"\n[508] link \"\"\n[512] link \"NIH director says \"Havana syndrome\" research was manipulated, unethical\"\n[514] link \"arstechnica.com\"\n  text \"87 points\"\n[521] link \"rbanffy\"\n[523] link \"7 hours ago\"\n[525] link \"80 comments\"\n  cell \"21.\"\n[532] link \"\"\n[536] link \"Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web\"\n[538] link \"agentjam.com\"\n  text \"55 points\"\n[545] link \"4architmehta\"\n[547] link \"6 hours ago\"\n[549] link \"33 comments\"\n  cell \"22.\"\n[556] link \"\"\n[560] link \"Agent Orange associated with higher myelodysplastic syndromes in Vietnam vets\"\n[562] link \"miami.edu\"\n  text \"100 points\"\n[569] link \"gmays\"\n[571] link \"7 hours ago\"\n[573] link \"71 comments\"\n  cell \"23.\"\n[580] link \"\"\n[584] link \"How AI is impacting Math 55 at Harvard\"\n[586] link \"wsj.com\""
+      },
+      {
+        "step": 2,
+        "tool": "read",
+        "tokens": 5090,
+        "ms": 13,
+        "error": false,
+        "view": true,
+        "text": "url: https://news.ycombinator.com/\ntitle: Hacker News\n\n[![](https://news.ycombinator.com/y18.svg)](https://news.ycombinator.com/)\n\n**[Hacker News](https://news.ycombinator.com/news)**[new](https://news.ycombinator.com/newest) | [past](https://news.ycombinator.com/front) | [comments](https://news.ycombinator.com/newcomments) | [ask](https://news.ycombinator.com/ask) | [show](https://news.ycombinator.com/show) | [jobs](https://news.ycombinator.com/jobs) | [submit](https://news.ycombinator.com/submit)\n\n[login](https://news.ycombinator.com/login?goto=news)\n\n1\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50895017\\&how=up\\&goto=news)\n\n[Skydive](https://openai.com/index/meet-skydive/) ([openai.com](https://news.ycombinator.com/from?site=openai.com))\n\n894 points by [amima](https://news.ycombinator.com/user?id=amima) [4 hours ago](https://news.ycombinator.com/item?id=50895017) | [848 comments](https://news.ycombinator.com/item?id=50895017)\n\n2\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50889013\\&how=up\\&goto=news)\n\n[DeepSeek-v4.1-Flash-1214](https://api-docs.deepseek.com/zh-cn/updates/) ([deepseek.com](https://news.ycombinator.com/from?site=deepseek.com))\n\n1788 points by [dares2573](https://news.ycombinator.com/user?id=dares2573) [11 hours ago](https://news.ycombinator.com/item?id=50889013) | [773 comments](https://news.ycombinator.com/item?id=50889013)\n\n3\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50896804\\&how=up\\&goto=news)\n\n[MacBooks can feel what you type: read keystrokes from the built-in motion sensor](https://github.com/ds-kimi/keytremor) ([github.com/ds-kimi](https://news.ycombinator.com/from?site=github.com/ds-kimi))\n\n128 points by [daRealDodo](https://news.ycombinator.com/user?id=daRealDodo) [3 hours ago](https://news.ycombinator.com/item?id=50896804) | [45 comments](https://news.ycombinator.com/item?id=50896804)\n\n4\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50897197\\&how=up\\&goto=news)\n\n[Unauthorized access to the information system of France's Ministry of Finance](https://presse.economie.gouv.fr/acces-illegitime-au-systeme-dinformation-de-la-direction-generale-du-tresor/) ([gouv.fr](https://news.ycombinator.com/from?site=gouv.fr))\n\n75 points by [LelouBil](https://news.ycombinator.com/user?id=LelouBil) [2 hours ago](https://news.ycombinator.com/item?id=50897197) | [8 comments](https://news.ycombinator.com/item?id=50897197)\n\n5\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50895419\\&how=up\\&goto=news)\n\n[Technical Review at Oxide](https://rfd.shared.oxide.computer/rfd/0801) ([oxide.computer](https://news.ycombinator.com/from?site=oxide.computer))\n\n103 points by [steveklabnik](https://news.ycombinator.com/user?id=steveklabnik) [2 hours ago](https://news.ycombinator.com/item?id=50895419) | [29 comments](https://news.ycombinator.com/item?id=50895419)\n\n6\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50894248\\&how=up\\&goto=news)\n\n[No home](https://ethanmarcotte.com/wrote/no-home/) ([ethanmarcotte.com](https://news.ycombinator.com/from?site=ethanmarcotte.com))\n\n270 points by [mikhael](https://news.ycombinator.com/user?id=mikhael) [5 hours ago](https://news.ycombinator.com/item?id=50894248) | [100 comments](https://news.ycombinator.com/item?id=50894248)\n\n7\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50893169\\&how=up\\&goto=news)\n\n[Gemini Agent](https://gemini.google/overview/agent/) ([gemini.google](https://news.ycombinator.com/from?site=gemini.google))\n\n362 points by [asdfologist](https://news.ycombinator.com/user?id=asdfologist) [6 hours ago](https://news.ycombinator.com/item?id=50893169) | [192 comments](https://news.ycombinator.com/item?id=50893169)\n\n8\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50893962\\&how=up\\&goto=news)\n\n[I cut GTA Online loading times by 70% (2021)](https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/) ([nee.lv](https://news.ycombinator.com/from?site=nee.lv))\n\n228 points by [ohy](https://news.ycombinator.com/user?id=ohy) [5 hours ago](https://news.ycombinator.com/item?id=50893962) | [97 comments](https://news.ycombinator.com/item?id=50893962)\n\n9\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50893491\\&how=up\\&goto=news)\n\n[US cybersecurity firm Kryptos Logic provided code which powered Predator spyware](https://www.lighthousereports.com/investigation/hidden-exploits/) ([lighthousereports.com](https://news.ycombinator.com/from?site=lighthousereports.com))\n\n195 points by [bhrlady](https://news.ycombinator.com/user?id=bhrlady) [6 hours ago](https://news.ycombinator.com/item?id=50893491) | [20 comments](https://news.ycombinator.com/item?id=50893491)\n\n10\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50894458\\&how=up\\&goto=news)\n\n[Permission received from Arm to keep running this site](https://arm.jonpalmisc.com/?date=20261214) ([jonpalmisc.com](https://news.ycombinator.com/from?site=jonpalmisc.com))\n\n634 points by [tech234a](https://news.ycombinator.com/user?id=tech234a) [5 hours ago](https://news.ycombinator.com/item?id=50894458) | [77 comments](https://news.ycombinator.com/item?id=50894458)\n\n11\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50895210\\&how=up\\&goto=news)\n\n[I got hacked and now treat local security with more care](https://mrlokans.work/posts/towards-a-more-secure-local-environment/) ([mrlokans.work](https://news.ycombinator.com/from?site=mrlokans.work))\n\n128 points by [MrLokans](https://news.ycombinator.com/user?id=MrLokans) [4 hours ago](https://news.ycombinator.com/item?id=50895210) | [45 comments](https://news.ycombinator.com/item?id=50895210)\n\n12\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50889233\\&how=up\\&goto=news)\n\n[HashiCorp HCP Terraform is still down after the weekend](https://status.hashicorp.com/) ([hashicorp.com](https://news.ycombinator.com/from?site=hashicorp.com))\n\n522 points by [Atreiden](https://news.ycombinator.com/user?id=Atreiden) [10 hours ago](https://news.ycombinator.com/item?id=50889233) | [323 comments](https://news.ycombinator.com/item?id=50889233)\n\n13\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50894740\\&how=up\\&goto=news)\n\n[Simulating iOS and Android](https://peachsim.com/why) ([peachsim.com](https://news.ycombinator.com/from?site=peachsim.com))\n\n135 points by [nwienert](https://news.ycombinator.com/user?id=nwienert) [5 hours ago](https://news.ycombinator.com/item?id=50894740) | [18 comments](https://news.ycombinator.com/item?id=50894740)\n\n14\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50896194\\&how=up\\&goto=news)\n\n[Ant Colony Simulation](https://antcolonysimulation.com/) ([antcolonysimulation.com](https://news.ycombinator.com/from?site=antcolonysimulation.com))\n\n80 points by [mutexkid](https://news.ycombinator.com/user?id=mutexkid) [3 hours ago](https://news.ycombinator.com/item?id=50896194) | [22 comments](https://news.ycombinator.com/item?id=50896194)\n\n15\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50891222\\&how=up\\&goto=news)\n\n[Service Degradation on Microsoft 365](https://status.cloud.microsoft/#2026-12-14) ([cloud.microsoft](https://news.ycombinator.com/from?site=cloud.microsoft))\n\n245 points by [rmedaer](https://news.ycombinator.com/user?id=rmedaer) [8 hours ago](https://news.ycombinator.com/item?id=50891222) | [104 comments](https://news.ycombinator.com/item?id=50891222)\n\n16\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50893397\\&how=up\\&goto=news)\n\n[Show HN: Grad – open-source post-training stack for developers](https://github.com/gradiated/grad) ([github.com/gradiated](https://news.ycombinator.com/from?site=github.com/gradiated))\n\n140 points by [james\\_impliu](https://news.ycombinator.com/user?id=james_impliu) [6 hours ago](https://news.ycombinator.com/item?id=50893397) | [14 comments](https://news.ycombinator.com/item?id=50893397)\n\n17\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50866993\\&how=up\\&goto=news)\n\n[Why the Vulnerability Flood Is 40 Years of Willful Technical Debt](https://ieeexplore.ieee.org/document/11839121) ([ieee.org](https://news.ycombinator.com/from?site=ieee.org))\n\n10 points by [Tomte](https://news.ycombinator.com/user?id=Tomte) [1 hour ago](https://news.ycombinator.com/item?id=50866993) | [1 comment](https://news.ycombinator.com/item?id=50866993)\n\n18\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50888073\\&how=up\\&goto=news)\n\n[Google Antigravity CLI: 287 GB written in \\~3.5h for a 25 MB background task log](https://github.com/google-antigravity/antigravity-cli/issues/1641) ([github.com/google-antigravity](https://news.ycombinator.com/from?site=github.com/google-antigravity))\n\n469 points by [paulgdp](https://news.ycombinator.com/user?id=paulgdp) [13 hours ago](https://news.ycombinator.com/item?id=50888073) | [199 comments](https://news.ycombinator.com/item?id=50888073)\n\n19\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50891904\\&how=up\\&goto=news)\n\n[LLM Memory Calculator](https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/) ([sebastianraschka.com](https://news.ycombinator.com/from?site=sebastianraschka.com))\n\n9 points by [sonabinu](https://news.ycombinator.com/user?id=sonabinu) [1 hour ago](https://news.ycombinator.com/item?id=50891904) | [1 comment](https://news.ycombinator.com/item?id=50891904)\n\n20\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50892557\\&how=up\\&goto=news)\n\n[NIH director says \"Havana syndrome\" research was manipulated, unethical](https://arstechnica.com/health/2026/12/nih-director-says-havana-syndrome-research-was-manipulated-unethical/) ([arstechnica.com](https://news.ycombinator.com/from?site=arstechnica.com))\n\n87 points by [rbanffy](https://news.ycombinator.com/user?id=rbanffy) [7 hours ago](https://news.ycombinator.com/item?id=50892557) | [80 comments](https://news.ycombinator.com/item?id=50892557)\n\n21\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50891739\\&how=up\\&goto=news)\n\n[Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web](https://agentjam.com/) ([agentjam.com](https://news.ycombinator.com/from?site=agentjam.com))\n\n55 points by [4architmehta](https://news.ycombinator.com/user?id=4architmehta) [6 hours ago](https://news.ycombinator.com/item?id=50891739) | [33 comments](https://news.ycombinator.com/item?id=50891739)\n\n22\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50892628\\&how=up\\&goto=news)\n\n[Agent Orange associated with higher myelodysplastic syndromes in Vietnam vets](https://news.med.miami.edu/agent-orange-exposure-higher-risk-myelodysplastic-syndromes-vietnam-veterans/) ([miami.edu](https://news.ycombinator.com/from?site=miami.edu))\n\n100 points by [gmays](https://news.ycombinator.com/user?id=gmays) [7 hours ago](https://news.ycombinator.com/item?id=50892628) | [71 comments](https://news.ycombinator.com/item?id=50892628)\n\n23\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50886353\\&how=up\\&goto=news)\n\n[How AI is impacting Math 55 at Harvard](https://www.wsj.com/tech/ai/harvard-math-class-ai-future-34aa87fa) ([wsj.com](https://news.ycombinator.com/from?site=wsj.com))\n\n70 points by [jeffhwang](https://news.ycombinator.com/user?id=jeffhwang) [6 hours ago](https://news.ycombinator.com/item?id=50886353) | [69 comments](https://news.ycombinator.com/item?id=50886353)\n\n24\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50870150\\&how=up\\&goto=news)\n\n[Using Metadata in RTF](https://eclecticlight.co/2026/12/12/using-metadata-in-rtf/) ([eclecticlight.co](https://news.ycombinator.com/from?site=eclecticlight.co))\n\n7 points by [zdw](https://news.ycombinator.com/user?id=zdw) [1 hour ago](https://news.ycombinator.com/item?id=50870150) | [discuss](https://news.ycombinator.com/item?id=50870150)\n\n25\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50890140\\&how=up\\&goto=news)\n\n[GPUI Kit 1.0](https://github.com/longbridge/gpui-kit/releases/tag/v1.0.0) ([github.com/longbridge](https://news.ycombinator.com/from?site=github.com/longbridge))\n\n178 points by [twoquestions](https://news.ycombinator.com/user?id=twoquestions) [9 hours ago](https://news.ycombinator.com/item?id=50890140) | [45 comments](https://news.ycombinator.com/item?id=50890140)\n\n26\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50867840\\&how=up\\&goto=news)\n\n[An offline computer fed through a webcam data diode](https://dataswamp.org/~solene/2026-12-09-offline-computer-data-diode.html) ([dataswamp.org](https://news.ycombinator.com/from?site=dataswamp.org))\n\n40 points by [dverlaeckt80](https://news.ycombinator.com/user?id=dverlaeckt80) [4 hours ago](https://news.ycombinator.com/item?id=50867840) | [11 comments](https://news.ycombinator.com/item?id=50867840)\n\n27\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50855993\\&how=up\\&goto=news)\n\n[Generating Images Without Neural Networks: A Probabilistic Approach](https://medium.com/@sofiane.beloucif.contact/generating-images-without-neural-networks-a-probabilistic-approach-3a4ed5771a69) ([medium.com/sofiane.beloucif.contact](https://news.ycombinator.com/from?site=medium.com/sofiane.beloucif.contact))\n\n55 points by [relaxyoureloved](https://news.ycombinator.com/user?id=relaxyoureloved) [5 hours ago](https://news.ycombinator.com/item?id=50855993) | [5 comments](https://news.ycombinator.com/item?id=50855993)\n\n28\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50892409\\&how=up\\&goto=news)\n\n[Tell Congress: No ID Checks for Open Models](https://osaidefense.org/campaigns/stop-the-trace-act/) ([osaidefense.org](https://news.ycombinator.com/from?site=osaidefense.org))\n\n392 points by [bilsbie](https://news.ycombinator.com/user?id=bilsbie) [7 hours ago](https://news.ycombinator.com/item?id=50892409) | [72 comments](https://news.ycombinator.com/item?id=50892409)\n\n29\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50851329\\&how=up\\&goto=news)\n\n[German, Anyone? (2006)](https://www.science.org/content/blog-post/german-anyone) ([science.org](https://news.ycombinator.com/from?site=science.org))\n\n20 points by [theanonymousone](https://news.ycombinator.com/user?id=theanonymousone) [2 hours ago](https://news.ycombinator.com/item?id=50851329) | [17 comments](https://news.ycombinator.com/item?id=50851329)\n\n30\\.\n\n[&#10;&#10;&#10;&#10;](https://news.ycombinator.com/vote?id=50897868\\&how=up\\&goto=news)\n\n[360-JEPA: Latent Prediction Is All You Need (2026)](https://deepcybo-physai.github.io/360-JEPA/) ([deepcybo-physai.github.io](https://news.ycombinator.com/from?site=deepcybo-physai.github.io))\n\n12 points by [typerandom](https://news.ycombinator.com/user?id=typerandom) [1 hour ago](https://news.ycombinator.com/item?id=50897868) | [3 comments](https://news.ycombinator.com/item?id=50897868)\n\n[More](https://news.ycombinator.com/?p=2)\n\n![](https://news.ycombinator.com/s.gif)\n\n  \n\n[Consider applying for YC's Spring 2027 batch! Applications are open till February 15.](https://www.ycombinator.com/apply/)\n\n  \n\n[Guidelines](https://news.ycombinator.com/newsguidelines.html) | [FAQ](https://news.ycombinator.com/newsfaq.html) | [Lists](https://news.ycombinator.com/lists) | [API](https://github.com/HackerNews/API) | [Security](https://news.ycombinator.com/security.html) | [Legal](https://www.ycombinator.com/legal/) | [Apply to YC](https://www.ycombinator.com/apply/) | [Contact](mailto:hn@ycombinator.com)  \n  \n\nSearch:"
+      },
+      {
+        "step": 3,
+        "tool": "observe",
+        "tokens": 1643,
+        "ms": 66,
+        "error": false,
+        "view": true,
+        "text": "session_id: PwwT9rgCufx3jlqR\nurl: https://news.ycombinator.com/\ntitle: Hacker News\n\n[28] link \"\"\n[33] link \"Hacker News\"\n[34] link \"new\"\n[35] link \"past\"\n[36] link \"comments\"\n[37] link \"ask\"\n[38] link \"show\"\n[39] link \"jobs\"\n[40] link \"submit\"\n[43] link \"login\"\n  cell \"1.\"\n[53] link \"\"\n[57] link \"Skydive\"\n[59] link \"openai.com\"\n  text \"894 points by\"\n[66] link \"amima\"\n[68] link \"4 hours ago\"\n[70] link \"848 comments\"\n  cell \"2.\"\n[77] link \"\"\n[81] link \"DeepSeek-v4.1-Flash-1214\"\n[83] link \"deepseek.com\"\n  text \"1788 points\"\n[90] link \"dares2573\"\n[92] link \"11 hours ago\"\n[94] link \"773 comments\"\n  cell \"3.\"\n[101] link \"\"\n[105] link \"MacBooks can feel what you type: read keystrokes from the built-in motion sensor\"\n[107] link \"github.com/ds-kimi\"\n  text \"128 points\"\n[114] link \"daRealDodo\"\n[116] link \"3 hours ago\"\n[118] link \"45 comments\"\n  cell \"4.\"\n[125] link \"\"\n[129] link \"Unauthorized access to the information system of France's Ministry of Finance\"\n[131] link \"gouv.fr\"\n  text \"75 points\"\n[138] link \"LelouBil\"\n[140] link \"2 hours ago\"\n[142] link \"8 comments\"\n  cell \"5.\"\n[149] link \"\"\n[153] link \"Technical Review at Oxide\"\n[155] link \"oxide.computer\"\n  text \"103 points\"\n[162] link \"steveklabnik\"\n[164] link \"2 hours ago\"\n[166] link \"29 comments\"\n  cell \"6.\"\n[173] link \"\"\n[177] link \"No home\"\n[179] link \"ethanmarcotte.com\"\n  text \"270 points\"\n[186] link \"mikhael\"\n[188] link \"5 hours ago\"\n[190] link \"100 comments\"\n  cell \"7.\"\n[197] link \"\"\n[201] link \"Gemini Agent\"\n[203] link \"gemini.google\"\n  text \"362 points\"\n[210] link \"asdfologist\"\n[212] link \"6 hours ago\"\n[214] link \"192 comments\"\n  cell \"8.\"\n[221] link \"\"\n[225] link \"I cut GTA Online loading times by 70% (2021)\"\n[227] link \"nee.lv\"\n  text \"228 points\"\n[234] link \"ohy\"\n[236] link \"5 hours ago\"\n[238] link \"97 comments\"\n  cell \"9.\"\n[245] link \"\"\n[249] link \"US cybersecurity firm Kryptos Logic provided code which powered Predator spyware\"\n[251] link \"lighthousereports.com\"\n  text \"195 points\"\n[258] link \"bhrlady\"\n[260] link \"6 hours ago\"\n[262] link \"20 comments\"\n  cell \"10.\"\n[269] link \"\"\n[273] link \"Permission received from Arm to keep running this site\"\n[275] link \"jonpalmisc.com\"\n  text \"634 points\"\n[282] link \"tech234a\"\n[284] link \"5 hours ago\"\n[286] link \"77 comments\"\n  cell \"11.\"\n[293] link \"\"\n[296] link \"I got hacked and now treat local security with more care\"\n[298] link \"mrlokans.work\"\n[305] link \"MrLokans\"\n[307] link \"4 hours ago\"\n[309] link \"45 comments\"\n  cell \"12.\"\n[316] link \"\"\n[320] link \"HashiCorp HCP Terraform is still down after the weekend\"\n[322] link \"hashicorp.com\"\n  text \"522 points\"\n[329] link \"Atreiden\"\n[331] link \"10 hours ago\"\n[333] link \"323 comments\"\n  cell \"13.\"\n[340] link \"\"\n[344] link \"Simulating iOS and Android\"\n[346] link \"peachsim.com\"\n  text \"135 points\"\n[353] link \"nwienert\"\n[355] link \"5 hours ago\"\n[357] link \"18 comments\"\n  cell \"14.\"\n[364] link \"\"\n[368] link \"Ant Colony Simulation\"\n[370] link \"antcolonysimulation.com\"\n  text \"80 points\"\n[377] link \"mutexkid\"\n[379] link \"3 hours ago\"\n[381] link \"22 comments\"\n  cell \"15.\"\n[388] link \"\"\n[392] link \"Service Degradation on Microsoft 365\"\n[394] link \"cloud.microsoft\"\n  text \"245 points\"\n[401] link \"rmedaer\"\n[403] link \"8 hours ago\"\n[405] link \"104 comments\"\n  cell \"16.\"\n[412] link \"\"\n[416] link \"Show HN: Grad – open-source post-training stack for developers\"\n[418] link \"github.com/gradiated\"\n  text \"140 points\"\n[425] link \"james_impliu\"\n[427] link \"6 hours ago\"\n[429] link \"14 comments\"\n  cell \"17.\"\n[436] link \"\"\n[440] link \"Why the Vulnerability Flood Is 40 Years of Willful Technical Debt\"\n[442] link \"ieee.org\"\n  text \"10 points\"\n[449] link \"Tomte\"\n[451] link \"1 hour ago\"\n[453] link \"1 comment\"\n  cell \"18.\"\n[460] link \"\"\n[464] link \"Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log\"\n[466] link \"github.com/google-antigravity\"\n  text \"469 points\"\n[473] link \"paulgdp\"\n[475] link \"13 hours ago\"\n[477] link \"199 comments\"\n  cell \"19.\"\n[484] link \"\"\n[488] link \"LLM Memory Calculator\"\n[490] link \"sebastianraschka.com\"\n  text \"9 points\"\n[497] link \"sonabinu\"\n[499] link \"1 hour ago\"\n[501] link \"1 comment\"\n  cell \"20.\"\n[508] link \"\"\n[512] link \"NIH director says \"Havana syndrome\" research was manipulated, unethical\"\n[514] link \"arstechnica.com\"\n  text \"87 points\"\n[521] link \"rbanffy\"\n[523] link \"7 hours ago\"\n[525] link \"80 comments\"\n  cell \"21.\"\n[532] link \"\"\n[536] link \"Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web\"\n[538] link \"agentjam.com\"\n  text \"55 points\"\n[545] link \"4architmehta\"\n[547] link \"6 hours ago\"\n[549] link \"33 comments\"\n  cell \"22.\"\n[556] link \"\"\n[560] link \"Agent Orange associated with higher myelodysplastic syndromes in Vietnam vets\"\n[562] link \"miami.edu\"\n  text \"100 points\"\n[569] link \"gmays\"\n[571] link \"7 hours ago\"\n[573] link \"71 comments\"\n  cell \"23.\"\n[580] link \"\"\n[584] link \"How AI is impacting Math 55 at Harvard\"\n[586] link \"wsj.com\""
+      }
+    ]
+  }
+}

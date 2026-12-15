@@ -2,6 +2,18 @@
 
 How much an agent has to read to see and work a web page, and whether it can, for the browser tools agents use today. Every reader runs on the same live pages in the same Chrome, one after another, three times over, and is scored on what the page held while it ran.
 
+## Results
+
+From the run in [`results/runs/2026-12-14T23-45-20/`](results/runs/2026-12-14T23-45-20/report.md): 20 pages, seven readers, three runs of each, Trased built from `b4e4c57`. The five pages with a consent step (bbc-news, guardian, youtube-search, shop-search, gov-uk) were run again, every reader, on `b918a3a`, after a fix to how the driver accepts consent; the report says so.
+
+- **Tokens per task.** On the tasks both finished, Trased used 97% fewer tokens than Playwright MCP (15 tasks), DevTools MCP (16) and agent-browser (12), 96% fewer than agent-browser with `snapshot -i` (9) and 94% fewer than Playwright MCP tuned (15).
+- **First look.** Median 419 tokens; the other readers 3,960 to 9,570.
+- **Whole page.** Median 2,492 tokens to see all of a page; the other readers 3,960 to 9,570.
+- **Tasks finished.** Trased 19 of 20 (55 of 60 runs). DevTools MCP 16, Playwright MCP 15 with either setting, agent-browser 13, agent-browser with `snapshot -i` 9. The one task another reader finished and Trased did not is guardian (agent-browser, two runs of three).
+- **Tool definitions.** Trased's 16 browser tools take 1,792 tokens; Playwright MCP's 25 take 4,700 and DevTools MCP's 37 take 7,849.
+
+Each run's folder holds every reader's calls and replies, so every figure can be checked against what was returned.
+
 ## What is measured
 
 For each page, each reader is scored four ways.

@@ -1,0 +1,599 @@
+{
+  "coverage": {
+    "firstLook": 588,
+    "served": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details",
+        "title": "&lt;details&gt; HTML details disclosure element - HTML | MDN"
+      },
+      {
+        "url": "about:blank",
+        "title": "about:blank"
+      }
+    ],
+    "facts": [
+      {
+        "fact": "<details> HTML details disclosure element",
+        "found": true
+      },
+      {
+        "fact": "Try it",
+        "found": true
+      },
+      {
+        "fact": "OUTPUT",
+        "found": true
+      },
+      {
+        "fact": "Usage notes",
+        "found": true
+      },
+      {
+        "fact": "Events",
+        "found": true
+      },
+      {
+        "fact": "Result",
+        "found": true
+      },
+      {
+        "fact": "Multiple named disclosure boxes",
+        "found": true
+      },
+      {
+        "fact": "HTML",
+        "found": true
+      },
+      {
+        "fact": "Technical summary",
+        "found": true
+      },
+      {
+        "fact": "Browser compatibility",
+        "found": true
+      },
+      {
+        "fact": "This feature is well established and works across",
+        "found": false
+      },
+      {
+        "fact": "* Some parts of this feature may have",
+        "found": false
+      },
+      {
+        "fact": "A disclosure widget is typically presented onscreen using",
+        "found": true
+      },
+      {
+        "fact": "This element includes the",
+        "found": true
+      },
+      {
+        "fact": "You have to remove this attribute entirely to",
+        "found": true
+      },
+      {
+        "fact": "attribute specifies a group name — give multiple",
+        "found": true
+      },
+      {
+        "fact": "elements don't have to be adjacent to one",
+        "found": true
+      },
+      {
+        "fact": "When the user clicks on the widget or",
+        "found": true
+      },
+      {
+        "fact": "You can programmatically open and close the widget",
+        "found": true
+      },
+      {
+        "fact": "element is automatically given a",
+        "found": true
+      },
+      {
+        "fact": "In addition to the usual events supported by",
+        "found": true
+      },
+      {
+        "fact": "You can use an event listener for the",
+        "found": true
+      },
+      {
+        "fact": "box in its open state, add the Boolean",
+        "found": true
+      },
+      {
+        "fact": "boxes, all with the same name so only",
+        "found": true
+      },
+      {
+        "fact": "This example uses CSS to customize the appearance",
+        "found": true
+      },
+      {
+        "fact": "In browsers that don't support the",
+        "found": true
+      },
+      {
+        "fact": "example of customizing the disclosure widget",
+        "found": true
+      },
+      {
+        "fact": "None, both the starting and ending tag are",
+        "found": true
+      },
+      {
+        "fact": "Any element that accepts",
+        "found": true
+      },
+      {
+        "fact": "Has more compatibility info.",
+        "found": true
+      }
+    ],
+    "controls": [
+      {
+        "control": {
+          "name": "Baseline WIDELY AVAILABLE *"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "HTML"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "accessible description"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Usage notes"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Technical summary"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "See also"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "AD"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "global attributes"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "name"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Styling the <details> element"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "list-style-type"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "::marker"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Events"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "A basic disclosure example"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "hint": "https://developer.mozilla.org/en-US/play?uuid=9e6054cb53c627da9dfa8903c3720b292cb87d7d&state=TZDBasNADER%2FZdA5te%2FBBPoLbY%2B5LF7F3naldVfaFFP678VOQnsaxMw8GH3T7JLpSENkDykbysJ6OiswWBMJdT29ruYseOHPlioLq9vQP8w9ueyCR8QQMBZZmnNFbapJJwTd0DX4dtiO7PA2819SmjnmcGVYEb4RhaXUFUEjUuSQ87qb%2BEgaUS7IRacn5yowLzVM3OFZkXRpjsjXNDKC4YtzvvGC3fqXUmXrl%2Bb%2FoslQeSwirJFjt2%2Frt3FDf3%2FP6ax0oNGMjkQHer%2BrzyxMR8ppmp1%2BfgE%3D&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "hint": "https://developer.mozilla.org/en-US/play?uuid=2290bee577f24928e4689df44ddc2eddeb2d7148&state=rVLBjhMxDP0VK%2Bdsy4FTVVZCHEAr9kL32IubeGdMkzjYmVYD4t%2FRpK3YC4dKnJ6jPD%2F7PfmXG1tObuO2kRpyMiiY6cPeKf2YWClTabZ3j%2FsCsLUpZ9T58bNinLCxFPj2hrZd3widXTvAjWLw%2Fh0EpcjNPHAJaYpcBkCoaLZUg2Ik4AIjYWqjh4FkUKzj7C9KI1sTnT1QkCKZg3nAEuEsEsFGqas%2BeL1M3q6vhpb6Dm%2B72Rrlu3whBMl1aqSgUyndVAGppNiWh3XJFbyM9JeZJ2sw4onAJNNFMVMWnbsljoQpzf0TjlwiyCskKcNDI82w5IADreBjAS51ahDpxIEADc6U0kUP7dL%2FKpqXfpnaGyobKAXJmUqk%2BB%2Bie5LDXbkdi5wTxYGW3b68PH%2F18Gm38%2FCEJ9wF5do8YAhkxgdO3GYPZzpAJV0MYQl0vYuqfMIwezAKk3Ziz7A00tLvFBP%2F7IW%2FJbQgQmRLfFwWuCgdVEKQxP9Iw3kXzNzGOe%2B%2BX7GNlMltXOJhbO73Hw%3D%3D&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "hint": "https://developer.mozilla.org/en-US/play?uuid=f7f618f79c8383e780f35ff74b0d8c9cac183ded&state=jVHBbtswDP0VQrvGidNtOahBgGEfMGDd0RdFom0tEqWJUuOg6L8PlpO22HqoAEkg%2Bfj4SD6JMXsnpNgbzMo6PnQEsOfivUqXw8OFM3r4iX%2BKTeiRMu83t2BFxvrBDcKgQAcfS8YEqRBZGkARhIhJ5dngSrmGXyO%2BIn3hDKN6RODgcWH06EO6gCID1qBy7lKDcLJkIPTgAg1NxuSBc0hqwDV8I7AUSwaDj1YjKIYzOrfwKV7y%2B5D8nB9KfgO1DAl18B7JoFnX3jZzc%2FvN62TESmhmIcXVBU8zrg%2BU5VJju4sTdOJHRIIHRdyJ1RLoxHfl7DHZFw8r4oYx2f5%2BdpytyaOE3V0bp%2FuOnjvq6FblANeRL%2FWiMsbSIOEuTrCr8Jf87Vf01T4qfRpSKGQaHVxIEj6ZepZoSAaTBAqEV8fU8KhMOEv4HKd6v8QJjk7pU0XoknimicFSxvS%2FxrioW6ibpIwtLKGFFrZtnOrzAWXvNudVGixJaD%2Bk9a0uGeZV%2FDPAdxRorXXfL8liJX7PSxYrkUf0KKRwdhizeP4L&srcPrefix=%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%2F"
+        },
+        "found": false
+      },
+      {
+        "control": {
+          "name": "Content categories"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "group"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "Report problems with this compatibility data"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "12"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "15"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "18"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "1"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "130"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "17.2"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "49"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "148 more"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "68"
+        },
+        "found": true
+      },
+      {
+        "control": {
+          "name": "MDN contributors"
+        },
+        "found": true
+      }
+    ],
+    "tokens": 3439,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 588,
+        "ms": 901,
+        "error": false,
+        "view": true,
+        "text": "session_id: IDk4xU02sGUBc3dR\nurl: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details\ntitle: <details> HTML details disclosure element - HTML | MDN\n(image: Otari) Meet Otari, the open source LLM Control Plane that helps developers control LLM infrastructure.\nDiscover Otari\n[3 AD]\n[4 Don't want to see ads?]\n[5 MDN] [6 button HTML] [7 button CSS] [8 button JavaScript] [9 button Web APIs] [10 button All] [11 button Learn] [12 button Tools] [13 button About] [14 Blog]\n[15 button Search the site]\n[16 Log in]\n[17 Web]\n[18 HTML]\n[19 Reference]\n[20 Elements]\n[21 <details>]\n[22 button Switch color theme] [23 button English (US)]\n# <details> HTML details disclosure element\n[24 Baseline Check Baseline WIDELY AVAILABLE * Chrome check Edge check Firefox check…]\nThe <details> [25 HTML] element creates a disclosure widget in which information is visible only when the widget is toggled into an open state. A summary or label must be provided using the [26 <summary>] element.\nA disclosure widget is typically presented onscreen using a small triangle that rotates (or twists) to indicate open/closed state, with a label next to the triangle. The contents of the <summary> element are used as the label for the disclosure widget. The contents of the <details> provide the\n[27 accessible description] for the <summary>\n## In this article\n[28 Try it]\n[29 Attributes]\n[30 Usage notes]\n[31 Examples]\n[32 Technical summary]\n[33 Specifications]\n[34 Browser compatibility]\n[35 See also]\n[36 Otari Control Your LLM Infrastructure Meet Otari, the open source LLM Control Pl…] [37 AD]\n[39 Try it]\n#### HTML Demo: <details>\n[40 button Reset]\n[41 tab HTML (selected)] [42 tab CSS]\n#### OUTPUT\n[156 textbox Filter sidebar]\n[186 <caption>]\n[187 <center> Deprecated]\n[188 <cite>]\n[189 <code>]\n[190 <col>]\n[191 <colgroup>]\n[192 <data>]\n[193 <datalist>]\n[194 <dd>]\n[195 <del>]\n[196 <details>]\n[197 <dfn>]\n[198 <dialog>]\n[199 <dir> Deprecated]\n[200 <div>]\n[201 <dl>]\n[202 <dt>]\n[203 <em>]\n[204 <embed>]\n[205 <fencedframe> Deprecated, pending removal]\n[206 <fieldset>]\nframe: embedded frame\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 157,
+        "ms": 645,
+        "error": false,
+        "view": true,
+        "text": "[38 Don't want to see ads?]\n[43 textbox = \"<details> <summary>Details</summary> Something small enough to escape casual not…\"]\n[44 Attributes]\nThis element includes the [45 global attributes]\n[46 open]\nThis Boolean attribute indicates whether the details — that is, the contents of the <details> element — are currently visible. The details are shown when this attribute exists, or hidden when this attribute is absent. By default this attribute is absent which means the details are not visible.\nNote: You have to remove this attribute entirely to make the details hidden. open=\"false\" makes the details visible because this attribute is Boolean.\n[47 name]\n[207 <figcaption>]\n[208 <figure>]\n[332 Details]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 248,
+        "ms": 605,
+        "error": false,
+        "view": true,
+        "text": "This attribute enables multiple <details> elements to be connected, with only one open at a time. This allows developers to easily create UI features such as accordions without scripting.\nThe name attribute specifies a group name — give multiple <details> elements the same name value to group them. Only one of the grouped <details> elements can be open at a time — opening one will cause another to close. If multiple grouped <details> elements are given the open\nattribute, only the first one in the source order will be rendered open.\nNote: <details> elements don't have to be adjacent to one another in the source to be part of the same group.\n[48 Usage notes]\nA <details> widget can be in one of two states. The default closed state displays only the triangle and the label inside <summary> (or a [49 user agent] -defined default string if no <summary>\nWhen the user clicks on the widget or focuses it then presses the space bar, it \"twists\" open, revealing its contents. The common use of a triangle which rotates or twists around to represent opening …\nYou can programmatically open and close the widget by setting/removing its [50 open] attribute.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 263,
+        "ms": 634,
+        "error": false,
+        "view": true,
+        "text": "[51 Styling the <details> element]\nThe <details> element can be thought of as a container of two elements: the <summary> element, which is visible both when expanded and collapsed; and the [52 ::details-content] pseudo-element, whose contents are hidden when collapsed.\nThe <summary> element is automatically given a [53 display] value of list-item. You can style the marker just like a list marker, using [54 list-style-type] [55 list-style-position] [56 ::marker], etc. See also [57 Changing the summary's icon]\nThe [58 ::details-content] pseudo-element enables you to animate the transition between open and closed. See the [59 ::details-content reference page] for an example.\n[60 Events]\nIn addition to the usual events supported by HTML elements, the <details> element supports the [61 toggle] event, which is dispatched to the <details> element whenever its state changes between open and closed. It is sent after\nthe state is changed, although if the state changes multiple times before the browser can dispatch the event, the events are coalesced so that only one is sent.\nYou can use an event listener for the toggle event to detect when the widget changes state:\nJS\n[62 button Copy]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 112,
+        "ms": 632,
+        "error": false,
+        "view": true,
+        "text": "details addEventListener \"toggle\" event if details open /* the element was toggled open */ else /* the element was toggled closed */\n[63 Examples]\n[64 A basic disclosure example]\nThis example shows a basic <details> element with a <summary>\nHTML\n[65 button Copy] [66 Play]\ndetails summary System Requirements summary p Requires a computer running an operating system. The computer must have some memory and ideally some kind of long-term storage. An input device as well as some form of output device is recommended. p\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 145,
+        "ms": 621,
+        "error": false,
+        "view": true,
+        "text": "frame: embedded frame (on top of the page)\n[333 System Requirements]\nRequires a computer running an operating system. The computer must have some memory and ideally some kind of long-term storage. An input device as well as some form of output device is recommended. p details\n#### Result\n[67 Play]\n[68 Creating an open disclosure box]\nTo start the <details> box in its open state, add the Boolean open attribute:\n[69 button Copy] [70 Play]\ndetails open summary System Requirements summary p Requires a computer running an operating system. The computer must have some memory and ideally some kind of long-term storage. An input device as well as some form of output device is recommended.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 143,
+        "ms": 647,
+        "error": false,
+        "view": true,
+        "text": "[334 System Requirements (expanded)]\nRequires a computer running an operating system. The computer must have some memory and ideally some kind of long-term storage. An input device as well as some form of output device is recommended.\nsummary System Requirements summary p Requires a computer running an operating system. The computer must have some memory and ideally some kind of long-term storage. An input device as well as some form of output device is recommended. p details\n[71 Play]\n[72 Multiple named disclosure boxes]\nWe include several <details> boxes, all with the same name so only one can be open at a time:\n[73 button Copy] [74 Play]\ndetails name requirements summary Graduation Requirements summary\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 121,
+        "ms": 638,
+        "error": false,
+        "view": true,
+        "text": "details name requirements summary Graduation Requirements summary p Requires 40 credits, including a passing grade in health, geography, history, economics, and wood shop. p details name requirements summary System Requirements summary p\nRequires a computer running an operating system. The computer must have some memory and ideally some kind of long-term storage. An input device as well as some form of output device is recommended. p details name requirements summary Job Requirements summary p\nRequires knowledge of HTML, CSS, JavaScript, accessibility, web performance, privacy, security, and internationalization, as well as a dislike of broccoli.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 108,
+        "ms": 637,
+        "error": false,
+        "view": true,
+        "text": "[335 Graduation Requirements]\n[336 System Requirements]\n[337 Job Requirements]\nRequires knowledge of HTML, CSS, JavaScript, accessibility, web performance, privacy, security, and internationalization, as well as a dislike of broccoli. p details\n[75 Play]\nTry opening all the disclosure widgets. When you open one, all the others automatically close.\n[76 Customizing the appearance]\nThis example uses CSS to customize the appearance of the disclosure box.\n#### HTML\n[77 button Copy] [78 Play]\ndetails\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 92,
+        "ms": 618,
+        "error": false,
+        "view": true,
+        "text": "details summary System Requirements summary p Requires a computer running an operating system. The computer must have some memory and ideally some kind of long-term storage. An input device as well as some form of output device is recommended. p details\n#### CSS\nCSS\n[79 button Copy] [80 Play]\ndetails font 16px \"Open Sans\" \"Calibri\" sans-serif width 620px details > summary padding 2px 6px\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 159,
+        "ms": 617,
+        "error": false,
+        "view": true,
+        "text": "width 620px details > summary padding 2px 6px width 15em background-color #dddddd border none box-shadow 3px 3px 4px black cursor pointer details > p border-radius 0 0 10px 10px background-color #dddddd padding 2px 6px margin 0 box-shadow 3px 3px 4px black details:open > summary background-color #ccccff\nThis CSS creates a look similar to a tabbed interface, where clicking the tab opens it to reveal its contents.\nNote: In browsers that don't support the [81 :open] pseudo-class, you can use the attribute selector details[open] to style the <details> element when it is in the open state.\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 103,
+        "ms": 644,
+        "error": false,
+        "view": true,
+        "text": "[338 System Requirements]\n[82 Play]\nSee the [83 <summary>] page for an [84 example of customizing the disclosure widget]\n[85 Technical summary]\n[86 Content categories] [87 Flow content], sectioning root, interactive content, palpable content.\nPermitted content One [88 <summary>] element followed by [89 flow content]\nTag omission None, both the starting and ending tag are mandatory.\nPermitted parents Any element that accepts [90 flow content]\nImplicit ARIA role\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 419,
+        "ms": 625,
+        "error": false,
+        "view": true,
+        "text": "Implicit ARIA role [91 group]\nPermitted ARIA roles No role permitted\nDOM interface [92 HTMLDetailsElement]\n[93 Specifications]\n[94 HTML # the-details-element (external)]\n[95 Browser compatibility]\n[96 Report problems with this compatibility data (external)] [97 View data on GitHub (external)]\n[98 button Settings]\ndesktop | mobile\nChrome | Edge | Firefox | Opera | Safari | Chrome Android | Firefox for Android | Opera Android | Safari on iOS | Samsung Browser | WebView Android | WebView on iOS\ndetails | [99 button Chrome – Full support 12] | [100 button Edge – Full support 79] | [101 button Firefox – Full support 49 footnote] | [102 button Opera – Full support 15] | [103 button Safari – Full support 6] | [104 button Chrome Android – Full support 18] | [105 button Firefox for Android – Full support 49 footnote]\n[106 button Opera Android – Full support 14] | [107 button Safari on iOS – Full support 6] | [108 button Samsung Browser – Full support 1] | [109 button WebView Android – Full support 4.4] | [110 button WebView on iOS – Full support 6]\nname | [111 button Chrome – Full support 120] | [112 button Edge – Full support 120] | [113 button Firefox – Full support 130] | [114 button Opera – Full support 106] | [115 button Safari – Full support 17.2] | [116 button Chrome Android – Full support 120] | [117 button Firefox for Android – Full support 130]\n[118 button Opera Android – Full support 80] | [119 button Safari on iOS – Full support 17.2] | [120 button Samsung Browser – Full support 25] | [121 button WebView Android – Full support 120] | [122 button WebView on iOS – Full support 17.2]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 433,
+        "ms": 623,
+        "error": false,
+        "view": true,
+        "text": "open | [123 button Chrome – Full support 12] | [124 button Edge – Full support 79] | [125 button Firefox – Full support 49] | [126 button Opera – Full support 15] | [127 button Safari – Full support 6] | [128 button Chrome Android – Full support 18] | [129 button Firefox for Android – Full support 49]\n[130 button Opera Android – Full support 14] | [131 button Safari on iOS – Full support 6] | [132 button Samsung Browser – Full support 1] | [133 button WebView Android – Full support 4.4] | [134 button WebView on iOS – Full support 6]\nAuto-opens when matched via page search | [135 button Chrome – Full support 97] | [136 button Edge – Full support 97] | [137 button Firefox – Full support 148 more] | [138 button Opera – Full support 83] | [139 button Safari – Partial support 26.2] | [140 button Chrome Android – Full support 97]\n[141 button Firefox for Android – Full support 148 more] | [142 button Opera Android – Full support 68] | [143 button Safari on iOS – Partial support 26.2] | [144 button Samsung Browser – Full support 18] | [145 button WebView Android – Full support 97] | [146 button WebView on iOS – Partial support 26.2]\n### Legend\nTip: you can click/tap on a cell for more information.\nFull support\nPartial support\nSee implementation notes.\nHas more compatibility info.\n[147 See also]\n[148 <summary>]\n[149 ::details-content]\n## Help improve MDN\nWas this page helpful to you?\n[150 button Yes] [151 button No]\n[152 Learn how to contribute]\nThis page was last modified on Nov 12, 2026 by [153 MDN contributors]\n[154 View this page on GitHub (external)] [155 Report a problem with this content (external)]\n↓ more below"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 344,
+        "ms": 624,
+        "error": false,
+        "view": true,
+        "text": "[36 Otari Control Your LLM Infrastructure Meet Otari, the open source LLM Control Pl…]\n[209 <font> Deprecated]\n[210 <footer>]\n[211 <form>]\n[212 <frame> Deprecated]\n[213 <frameset> Deprecated]\n[214 <geolocation> Experimental]\n[215 <h1>–<h6>]\n[216 <head>]\n[217 <header>]\n[218 <hgroup>]\n[219 <hr>]\n[220 <html>]\n[221 <i>]\n[301 Descope] [302 AD]\n[303 MDN logo]\nYour blueprint for a better internet.\n[304 MDN on GitHub]\n[305 MDN on Bluesky]\n[306 MDN on X]\n[307 MDN on Mastodon]\n[308 MDN blog RSS feed]\n[309 About]\n[310 Blog]\n[311 Mozilla careers (external)]\n[312 Advertise with us]\n[313 MDN Plus]\n[314 Product help (external)]\nContribute\n[315 MDN Community]\n[316 Community resources]\n[317 Writing guidelines]\n[318 MDN Discord (external)]\n[319 MDN on GitHub (external)]\nDevelopers\n[320 Web technologies]\n[321 Learn web development]\n[322 Guides]\n[323 Tutorials]\n[324 Glossary]\n[325 Hacks blog (external)]\n[326 Mozilla logo]\n[327 Website Privacy Notice (external)]\n[328 Telemetry Settings (external)]\n[329 Legal (external)]\n[330 Community Participation Guidelines (external)]\nPortions of this content are ©1998–2026 by individual mozilla.org contributors. Content available under [331 a Creative Commons license]"
+      },
+      {
+        "step": 1,
+        "tool": "scroll",
+        "tokens": 4,
+        "ms": 561,
+        "error": false,
+        "view": true,
+        "text": "Nothing more below."
+      }
+    ]
+  },
+  "task": {
+    "steps": [
+      {
+        "step": "open",
+        "ok": true
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 13
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 161
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 565
+      },
+      {
+        "step": "type",
+        "ok": true,
+        "note": "",
+        "tokens": 549
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      },
+      {
+        "step": "click",
+        "ok": true,
+        "note": "",
+        "tokens": 549
+      },
+      {
+        "step": "read",
+        "ok": true,
+        "note": "",
+        "tokens": 0
+      }
+    ],
+    "success": true,
+    "finalUrls": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary",
+      "about:blank"
+    ],
+    "tokens": 2423,
+    "calls": [
+      {
+        "step": 0,
+        "tool": "open",
+        "tokens": 586,
+        "ms": 854,
+        "error": false,
+        "view": true,
+        "text": "session_id: tgv4hJgfwFgO64sy\nurl: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details\ntitle: <details> HTML details disclosure element - HTML | MDN\n(image: Otari) Meet Otari, the open source LLM Control Plane that helps developers control LLM infrastructure.\nDiscover Otari\n[3 AD]\n[4 Don't want to see ads?]\n[5 MDN] [6 button HTML] [7 button CSS] [8 button JavaScript] [9 button Web APIs] [10 button All] [11 button Learn] [12 button Tools] [13 button About] [14 Blog]\n[15 button Search the site]\n[16 Log in]\n[17 Web]\n[18 HTML]\n[19 Reference]\n[20 Elements]\n[21 <details>]\n[22 button Switch color theme] [23 button English (US)]\n# <details> HTML details disclosure element\n[24 Baseline Check Baseline WIDELY AVAILABLE * Chrome check Edge check Firefox check…]\nThe <details> [25 HTML] element creates a disclosure widget in which information is visible only when the widget is toggled into an open state. A summary or label must be provided using the [26 <summary>] element.\nA disclosure widget is typically presented onscreen using a small triangle that rotates (or twists) to indicate open/closed state, with a label next to the triangle. The contents of the <summary> element are used as the label for the disclosure widget. The contents of the <details> provide the\n[27 accessible description] for the <summary>\n## In this article\n[28 Try it]\n[29 Attributes]\n[30 Usage notes]\n[31 Examples]\n[32 Technical summary]\n[33 Specifications]\n[34 Browser compatibility]\n[35 See also]\n[36 Otari Control Your LLM Infrastructure Meet Otari, the open source LLM Control Pl…] [37 AD]\n[39 Try it]\n#### HTML Demo: <details>\n[40 button Reset]\n[41 tab HTML (selected)] [42 tab CSS]\n#### OUTPUT\n[156 textbox Filter sidebar]\n[186 <caption>]\n[187 <center> Deprecated]\n[188 <cite>]\n[189 <code>]\n[190 <col>]\n[191 <colgroup>]\n[192 <data>]\n[193 <datalist>]\n[194 <dd>]\n[195 <del>]\n[196 <details>]\n[197 <dfn>]\n[198 <dialog>]\n[199 <dir> Deprecated]\n[200 <div>]\n[201 <dl>]\n[202 <dt>]\n[203 <em>]\n[204 <embed>]\n[205 <fencedframe> Deprecated, pending removal]\n[206 <fieldset>]\nframe: embedded frame\n↓ more below"
+      },
+      {
+        "step": 2,
+        "tool": "find",
+        "tokens": 13,
+        "ms": 144,
+        "error": false,
+        "view": true,
+        "text": "(below) Has more compatibility info.\n[147 See also]"
+      },
+      {
+        "step": 3,
+        "tool": "click",
+        "tokens": 161,
+        "ms": 15514,
+        "error": false,
+        "view": true,
+        "text": "url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#examples\ntitle: <details> HTML details disclosure element - HTML | MDN\n[38 Don't want to see ads?]\n/* the element was toggled closed */\n[63 Examples]\n[64 A basic disclosure example]\nThis example shows a basic <details> element with a <summary>\nHTML\n[65 button Copy] [66 Play]\ndetails summary System Requirements summary p Requires a computer running an operating system. The computer must have some memory and ideally some kind of long-term storage. An input device as well as some form of output device is recommended. p details\n#### Result\n[67 Play]\n[207 <figcaption>]\n[208 <figure>]\n[333 System Requirements]"
+      },
+      {
+        "step": 5,
+        "tool": "observe",
+        "tokens": 470,
+        "ms": 133,
+        "error": false,
+        "view": true,
+        "text": "url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#examples\ntitle: <details> HTML details disclosure element - HTML | MDN\n↑ more above\n[5 MDN] [6 button HTML] [7 button CSS] [8 button JavaScript] [9 button Web APIs] [10 button All] [11 button Learn] [12 button Tools] [13 button About] [14 Blog]\n[15 button Search the site]\n[16 Log in]\n[17 Web]\n[18 HTML]\n[19 Reference]\n[20 Elements]\n[21 <details>]\n[22 button Switch color theme] [23 button English (US)]\n## In this article\n[28 Try it]\n[29 Attributes]\n[30 Usage notes]\n[31 Examples]\n[32 Technical summary]\n[33 Specifications]\n[34 Browser compatibility]\n[35 See also]\n[36 Otari Control Your LLM Infrastructure Meet Otari, the open source LLM Control Pl…] [37 AD]\n[38 Don't want to see ads?]\n/* the element was toggled closed */\n[63 Examples]\n[64 A basic disclosure example]\nThis example shows a basic <details> element with a <summary>\nHTML\n[65 button Copy] [66 Play]\ndetails summary System Requirements summary p Requires a computer running an operating system. The computer must have some memory and ideally some kind of long-term storage. An input device as well as some form of output device is recommended. p details\n#### Result\n[67 Play]\n[156 textbox Filter sidebar]\n[188 <cite>]\n[189 <code>]\n[190 <col>]\n[191 <colgroup>]\n[192 <data>]\n[193 <datalist>]\n[194 <dd>]\n[195 <del>]\n[196 <details>]\n[197 <dfn>]\n[198 <dialog>]\n[199 <dir> Deprecated]\n[200 <div>]\n[201 <dl>]\n[202 <dt>]\n[203 <em>]\n[204 <embed>]\n[205 <fencedframe> Deprecated, pending removal]\n[206 <fieldset>]\n[207 <figcaption>]\n[208 <figure>]\nframe: embedded frame\n[333 System Requirements]\n↓ more below"
+      },
+      {
+        "step": 5,
+        "tool": "click",
+        "tokens": 95,
+        "ms": 801,
+        "error": false,
+        "view": true,
+        "text": "[334 combobox Search (focused)]\ngone: [5 MDN] [6 button HTML] [7 button CSS] [8 button JavaScript] [9 button Web APIs] [10 button All] [11 button Learn] [12 button Tools] [13 button About] [14 Blog]\ngone: [15 button Search the site]\ngone: [16 Log in]\ngone: [17 Web]\ngone: [18 HTML]\ngone: 48 more lines"
+      },
+      {
+        "step": 6,
+        "tool": "type",
+        "tokens": 549,
+        "ms": 795,
+        "error": false,
+        "view": true,
+        "text": "url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary\ntitle: <summary> HTML disclosure summary element - HTML | MDN\n(image: Otari) Meet Otari, the open source LLM Control Plane that helps developers control LLM infrastructure.\nDiscover Otari\n[3 AD]\n[4 Don't want to see ads?]\n[5 MDN] [6 button HTML] [7 button CSS] [8 button JavaScript] [9 button Web APIs] [10 button All] [11 button Learn] [12 button Tools] [13 button About] [14 Blog]\n[15 button Search the site]\n[16 Log in]\n[17 Web]\n[18 HTML]\n[19 Reference]\n[20 Elements]\n[21 <summary>]\n[22 button Switch color theme] [23 button English (US)]\n# <summary> HTML disclosure summary element\n[24 Baseline Check Baseline WIDELY AVAILABLE * Chrome check Edge check Firefox check…]\nThe <summary> [25 HTML] element specifies a summary, caption, or legend for a [26 <details>] element's disclosure box. Clicking the <summary> element toggles the state of the parent <details> element open and closed.\n## In this article\n[27 Try it]\n[28 Attributes]\n[29 Usage notes]\n[30 Examples]\n[31 Technical summary]\n[32 Specifications]\n[33 Browser compatibility]\n[34 See also]\n[35 Otari Control Your LLM Infrastructure Meet Otari, the open source LLM Control Pl…] [36 AD]\n[38 Try it]\n#### HTML Demo: <summary>\n[39 button Reset]\n[40 tab HTML (selected)] [41 tab CSS]\n[42 textbox = \"<details> <summary> I have keys but no doors. I have space but no room. You can …\"]\n#### OUTPUT\n[133 textbox Filter sidebar]\n[243 <select>]\n[244 <selectedcontent>]\n[245 <slot>]\n[246 <small>]\n[247 <source>]\n[248 <span>]\n[249 <strike> Deprecated]\n[250 <strong>]\n[251 <style>]\n[252 <sub>]\n[253 <summary>]\n[254 <sup>]\n[255 <table>]\n[256 <tbody>]\n[257 <td>]\n[258 <template>]\n[259 <textarea>]\n[260 <tfoot>]\n[261 <th>]\n[262 <thead>]\n[263 <time>]\nframe: embedded frame\n[309 I have keys but no doors. I have space but no room. You can enter but can't leav…]\n↓ more below"
+      },
+      {
+        "step": 8,
+        "tool": "click",
+        "tokens": 549,
+        "ms": 839,
+        "error": false,
+        "view": true,
+        "text": "url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary\ntitle: <summary> HTML disclosure summary element - HTML | MDN\n(image: Otari) Meet Otari, the open source LLM Control Plane that helps developers control LLM infrastructure.\nDiscover Otari\n[3 AD]\n[4 Don't want to see ads?]\n[5 MDN] [6 button HTML] [7 button CSS] [8 button JavaScript] [9 button Web APIs] [10 button All] [11 button Learn] [12 button Tools] [13 button About] [14 Blog]\n[15 button Search the site]\n[16 Log in]\n[17 Web]\n[18 HTML]\n[19 Reference]\n[20 Elements]\n[21 <summary>]\n[22 button Switch color theme] [23 button English (US)]\n# <summary> HTML disclosure summary element\n[24 Baseline Check Baseline WIDELY AVAILABLE * Chrome check Edge check Firefox check…]\nThe <summary> [25 HTML] element specifies a summary, caption, or legend for a [26 <details>] element's disclosure box. Clicking the <summary> element toggles the state of the parent <details> element open and closed.\n## In this article\n[27 Try it]\n[28 Attributes]\n[29 Usage notes]\n[30 Examples]\n[31 Technical summary]\n[32 Specifications]\n[33 Browser compatibility]\n[34 See also]\n[35 Otari Control Your LLM Infrastructure Meet Otari, the open source LLM Control Pl…] [36 AD]\n[38 Try it]\n#### HTML Demo: <summary>\n[39 button Reset]\n[40 tab HTML (selected)] [41 tab CSS]\n[42 textbox = \"<details> <summary> I have keys but no doors. I have space but no room. You can …\"]\n#### OUTPUT\n[133 textbox Filter sidebar]\n[243 <select>]\n[244 <selectedcontent>]\n[245 <slot>]\n[246 <small>]\n[247 <source>]\n[248 <span>]\n[249 <strike> Deprecated]\n[250 <strong>]\n[251 <style>]\n[252 <sub>]\n[253 <summary>]\n[254 <sup>]\n[255 <table>]\n[256 <tbody>]\n[257 <td>]\n[258 <template>]\n[259 <textarea>]\n[260 <tfoot>]\n[261 <th>]\n[262 <thead>]\n[263 <time>]\nframe: embedded frame\n[309 I have keys but no doors. I have space but no room. You can enter but can't leav…]\n↓ more below"
+      }
+    ]
+  }
+}
