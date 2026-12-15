@@ -128,12 +128,12 @@ export default function Hero() {
 						<>
 							<div className="flex max-w-[520px] flex-wrap gap-2">
 								<label htmlFor="email-hero" className="sr-only">
-									Work email
+									Email
 								</label>
 								<input
 									id="email-hero"
 									type="email"
-									placeholder="you@company.com"
+									placeholder="you@example.com"
 									value={email}
 									onChange={onEmail}
 									onKeyDown={onKey}

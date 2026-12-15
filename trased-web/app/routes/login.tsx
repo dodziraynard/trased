@@ -99,7 +99,7 @@ export default function Login() {
 						)}
 						<form onSubmit={submit} className={google ? "" : "mt-8"} noValidate>
 							<label htmlFor="email" className="mb-2 block text-[13px] text-neutral-400">
-								Work email
+								Email
 							</label>
 							<input
 								id="email"
@@ -109,7 +109,7 @@ export default function Login() {
 								autoFocus
 								value={email}
 								onChange={(e) => setEmail(e.target.value)}
-								placeholder="you@company.com"
+								placeholder="you@example.com"
 								className="h-12 w-full rounded border border-neutral-700 bg-neutral-950 px-3.5 text-[15px] text-white placeholder:text-neutral-600 focus:border-white focus:outline-none"
 							/>
 							<button
