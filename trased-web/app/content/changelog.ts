@@ -24,6 +24,13 @@ export const changelog: Change[] = [
 	{
 		date: "2026-12-15",
 		tag: "New",
+		title: "Shorter pages and seven more tools",
+		body: "Pages come back in about a third of the text. Your agent can now scroll, find, hover, drag, select, upload and switch tabs.",
+		link: { href: "/docs/mcp", label: "MCP guide" }
+	},
+	{
+		date: "2026-12-15",
+		tag: "New",
 		title: "Your customer can take over the browser",
 		body: "Create a guest hand-off link and your customer signs in or enters a code, with no Trased account. Show it in your own app.",
 		link: { href: "/docs/api", label: "API reference" }
