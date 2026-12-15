@@ -1,4 +1,5 @@
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import CookieBanner from "./components/cookie-banner";
 import "./lib/posthog.client";
 import "./app.css";
 
@@ -25,6 +26,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 			</head>
 			<body>
 				{children}
+				<CookieBanner />
 				<ScrollRestoration />
 				<Scripts />
 			</body>

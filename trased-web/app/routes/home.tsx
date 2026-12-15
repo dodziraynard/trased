@@ -1,3 +1,4 @@
+import { openCookieSettings } from "~/lib/consent";
 import PricingTable from "~/components/pricing-table";
 import { useEffect, useState, type ChangeEvent, type KeyboardEvent } from "react";
 import type { MetaFunction } from "react-router";
@@ -1279,6 +1280,9 @@ export default function Home() {
 							<a href="/terms" style={{ color: "#777" }}>
 								{"Terms"}
 							</a>
+							<button type="button" onClick={openCookieSettings} style={{ color: "#777", background: "none", border: 0, padding: 0, font: "inherit", cursor: "pointer" }}>
+								{"Cookie settings"}
+							</button>
 							<span>{"© 2026 Trased"}</span>
 						</span>
 					</div>

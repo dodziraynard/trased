@@ -1,4 +1,5 @@
 import posthog from "posthog-js";
+import { getConsent } from "./consent";
 
 // Project tokens are public; baked in since the Docker build has no .env.
 // Trased reports to the same PostHog project as Kario, told apart by `site`.
@@ -46,8 +47,8 @@ if (isPostHogEnabled) {
 		api_host: "https://r.karioai.com",
 		ui_host: "https://eu.posthog.com",
 		defaults: "2026-01-30",
-		// The site has no cookie banner, so nothing is written to cookies or localStorage.
-		persistence: "memory",
+		// Nothing is written to cookies or localStorage until the visitor accepts the banner.
+		persistence: getConsent() === "granted" ? "localStorage+cookie" : "memory",
 		// Dev-server noise (HMR, half-edited modules) would swamp the real issues.
 		capture_exceptions: import.meta.env.PROD && {
 			capture_unhandled_errors: true,
