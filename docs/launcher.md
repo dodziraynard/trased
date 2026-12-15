@@ -80,7 +80,7 @@ None of this comes from the caller; it is fixed in the launcher (`crates/trased-
 
 | Variable | What it is |
 | --- | --- |
-| `TRASED_LAUNCHER_URL` | e.g. `http://<launcher container name>:7500`. Set: launcher mode. Unset or empty: the fixed list in `TRASED_BROWSER_SLOTS`, exactly as before. |
+| `TRASED_LAUNCHER_URL` | `http://trased-launcher:7500` (the alias the compose file gives the launcher). Set: launcher mode. Unset or empty: the fixed list in `TRASED_BROWSER_SLOTS`, exactly as before. |
 | `TRASED_LAUNCHER_TOKEN` | The launcher's `LAUNCHER_TOKEN`. |
 
 The admin overview and System page show the launcher's counts (in use, ready, starting, the
