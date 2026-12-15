@@ -110,7 +110,7 @@ export default function Teams() {
 							"Show it inside your own app, on the sites you name when you create the link.",
 							"Your page is told when the link is opened and when the step is done.",
 							"What your customer types goes to the site. Your agent never reads it.",
-							"The link belongs to the first browser that opens it, and ends in 15 minutes or on Done."
+							"The link belongs to the first browser that opens it. It waits 15 minutes to be opened, and ends on Done."
 						]}
 					/>
 				</div>
@@ -122,7 +122,7 @@ export default function Teams() {
 						<Panel label="What comes back">
 							{"{ "}
 							<B>"url"</B>
-							{': "https://.../handoff/...", '}
+							{': "https://api.trased.dev/handoff/g/…", '}
 							<B>"status"</B>
 							{': "waiting" }'}
 						</Panel>
