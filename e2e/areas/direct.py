@@ -47,10 +47,17 @@ def pages(browser):
 
 
 def blocked(page, url, timeout=20000):
-    """Whether the page could not load `url`. A page that loads is returned as its text, for the failure's detail."""
+    """Whether the page could not load `url`. A page that loads is returned as its text, for the failure's detail.
+
+    Playwright reports a failed navigation before Chrome has shown its error page for it, and a
+    navigation started in that gap is cut short when the error page arrives. So wait for it."""
     try:
         page.goto(url, timeout=timeout)
     except Exception:
+        try:
+            page.wait_for_url("chrome-error://**", timeout=3000)
+        except Exception:
+            pass
         return True
     return page.content()[:200]
 
@@ -119,6 +126,11 @@ for name, url in [("this machine's API, beside the practice site", API_FROM_BROW
                   ("a link-local metadata address", "http://169.254.169.254/latest/meta-data/"), ("an address on a private network", "http://10.0.0.1/"),
                   ("loopback over IPv6", "http://[::1]:7400/health"), ("a private address written as IPv4-in-IPv6", f"http://[::ffff:{HOST_FROM_CONTAINER}]:{a.port}/health")]:
     check(f"a directly driven page cannot open {name}", blocked(page, url) is True, blocked(page, url))
+# Refusals stay one request each: a run of them leaves the browser's way out working for the next page.
+for _ in range(3):
+    for url in (API_FROM_BROWSER, "http://127.0.0.1:7400/health", "http://10.0.0.1/", "http://nowhere.invalid/"):
+        blocked(page, url)
+check("after many refused requests in a row, the allowed site still loads", blocked(page, site.url + "/login") is not True and page.title() == "Sign in", page.url)
 page.goto(site.url + "/")
 got = page.evaluate("""async (u) => { try { const r = await fetch(u, {mode: 'no-cors'}); return 'reached ' + r.type } catch (e) { return 'failed' } }""", API_FROM_BROWSER)
 check("nor fetch it from a page's script", got == "failed", got)

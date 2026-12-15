@@ -586,6 +586,8 @@ def guard(context):
     def stop(route):
         analytics_attempts.append(route.request.url); route.abort()
     context.route(ANALYTICS, stop)
+    # The tests visit as someone who has already answered the cookie notice, so it does not sit over the page.
+    context.add_init_script("try { localStorage.setItem('trased_cookie_consent', 'granted') } catch (e) {}")
     # Web fonts are decoration; without the network they would only slow each page down.
     context.route(re.compile(r"https://fonts\.(googleapis|gstatic)\.com/"), lambda r: r.abort())
     return context
