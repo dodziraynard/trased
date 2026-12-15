@@ -278,6 +278,9 @@ export function Pill({ children, strong }: { children: ReactNode; strong?: boole
 }
 
 /** Sessions as a table: when, where, which key, how long, how it ended. `who` adds the account column the admin sees. */
+const VIA: Record<string, string> = { mcp: "MCP", api: "API" };
+const via = (s: SessionRow) => VIA[s.via ?? ""] ?? "—";
+
 /** The address a session opened, linked to the page when it is a web address. */
 function SessionUrl({ url }: { url: string }) {
 	const text = url.replace(/^https?:\/\//, "");
@@ -308,6 +311,7 @@ export function SessionTable({ sessions, who }: { sessions: (SessionRow & { emai
 						</div>
 						<div className="mt-1 truncate text-[13px] text-neutral-500">
 							{when(s.started_at)} · {who ? (s.email ?? `key "${s.key_name ?? "deleted"}"`) : (s.key_name ?? "deleted key")}
+							{who && ` · ${via(s)}`}
 							{!s.open && ` · ${ENDED[s.end_reason ?? ""] ?? s.end_reason ?? ""}`}
 						</div>
 					</li>
@@ -321,6 +325,7 @@ export function SessionTable({ sessions, who }: { sessions: (SessionRow & { emai
 						<th className={TH}>Started</th>
 						{who && <th className={TH}>Account</th>}
 						<th className={TH}>Opened on</th>
+						{who && <th className={TH}>Via</th>}
 						{!who && <th className={`${TH} hidden md:table-cell`}>Key</th>}
 						<th className={`${TH} text-right`}>Length</th>
 						<th className={TH}>Ended</th>
@@ -334,6 +339,7 @@ export function SessionTable({ sessions, who }: { sessions: (SessionRow & { emai
 							<td className={`${TD} max-w-[220px] truncate font-mono text-[13px] sm:max-w-[360px]`} title={s.url}>
 								<SessionUrl url={s.url} />
 							</td>
+							{who && <td className={`${TD} text-neutral-400`}>{via(s)}</td>}
 							{!who && <td className={`${TD} hidden text-neutral-400 md:table-cell`}>{s.key_name ?? "deleted key"}</td>}
 							<td className={`${TD} text-right tabular-nums`}>{length(s.seconds)}</td>
 							<td className={TD}>{s.open ? <Pill strong>Open now</Pill> : <span className="text-neutral-400">{ENDED[s.end_reason ?? ""] ?? s.end_reason ?? ""}</span>}</td>

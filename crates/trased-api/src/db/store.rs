@@ -55,6 +55,9 @@ async fn migrate(pool: &PgPool) -> anyhow::Result<()> {
     .execute(pool)
     .await?;
 
+    // How the session was asked for: "mcp" or "api". Older rows have none.
+    sqlx::query("ALTER TABLE browser_sessions ADD COLUMN IF NOT EXISTS via TEXT").execute(pool).await?;
+
     sqlx::query("CREATE INDEX IF NOT EXISTS idx_browser_sessions_key ON browser_sessions (api_key_id, started_at)")
         .execute(pool)
         .await?;

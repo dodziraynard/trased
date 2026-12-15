@@ -429,6 +429,22 @@ impl Sessions {
     }
 }
 
+/// How a session was asked for, kept with its usage row.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Via {
+    Mcp,
+    Api,
+}
+
+impl Via {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Via::Mcp => "mcp",
+            Via::Api => "api",
+        }
+    }
+}
+
 /// How a session is set up. The defaults suit an agent working in an app.
 #[derive(Clone)]
 pub struct OpenOptions {
@@ -446,13 +462,13 @@ pub enum Refused {
 }
 
 /// `open`, after checking the key's account is inside its plan.
-pub async fn open_within_plan(browser: &Browser, db: &PgPool, key_id: &str, raw_url: &str, opts: OpenOptions) -> Result<(Arc<Session>, Value), Refused> {
+pub async fn open_within_plan(browser: &Browser, db: &PgPool, key_id: &str, raw_url: &str, opts: OpenOptions, via: Via) -> Result<(Arc<Session>, Value), Refused> {
     let owner = match crate::server::plans::admit(db, browser, key_id).await {
         Ok(Ok(owner)) => owner,
         Ok(Err(over)) => return Err(Refused::Plan(over.message())),
         Err(e) => return Err(Refused::Open(OpenError::Failed(e))),
     };
-    open(browser, db, key_id, owner, raw_url, opts).await.map_err(Refused::Open)
+    open(browser, db, key_id, owner, raw_url, opts, via).await.map_err(Refused::Open)
 }
 
 impl Default for OpenOptions {
@@ -488,7 +504,7 @@ pub enum OpenError {
 }
 
 /// Leases a browser, opens `url` in it and registers the session.
-pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<String>, raw_url: &str, opts: OpenOptions) -> Result<(Arc<Session>, Value), OpenError> {
+pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<String>, raw_url: &str, opts: OpenOptions, via: Via) -> Result<(Arc<Session>, Value), OpenError> {
     let url = super::net::check_url(raw_url, browser.allow_private).await.map_err(OpenError::Rejected)?;
 
     // A profile is one browser's state: claim it before anything else, so two sessions never share one.
@@ -624,7 +640,7 @@ pub async fn open(browser: &Browser, db: &PgPool, key_id: &str, owner: Option<St
     };
 
     let recorded = async {
-        db::browser_sessions::started(db, &session.id, key_id, url.as_str(), leased_at.elapsed()).await?;
+        db::browser_sessions::started(db, &session.id, key_id, url.as_str(), via.as_str(), leased_at.elapsed()).await?;
         // From here another run of the server can pick the session up.
         if let Some(k) = &keeper {
             k.opened(&session).await?;
