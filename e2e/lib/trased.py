@@ -237,6 +237,8 @@ class Launcher:
                  LAUNCHER_MEMORY_MB="1536", LAUNCHER_START_TIMEOUT_SECONDS="40",
                  LAUNCHER_EGRESS_ALLOW=",".join([f"{HOST_FROM_CONTAINER}:{port_for('E2E_SITE_PORT')}", *self.allow]))
         if self.grace is not None: e["LAUNCHER_ORPHAN_SECONDS"] = str(self.grace)
+        # E2E_LAUNCHER_DOCKER_HOST runs the launcher through a socket proxy, as production does.
+        if os.environ.get("E2E_LAUNCHER_DOCKER_HOST"): e["DOCKER_HOST"] = os.environ["E2E_LAUNCHER_DOCKER_HOST"]
         return e
 
     def start(self, wait_idle=True):

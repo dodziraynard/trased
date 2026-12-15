@@ -163,9 +163,12 @@ impl Backend for Docker {
             let Some(container) = c.id else { continue };
             match self.found(&container, c.created).await {
                 Ok(f) => found.push(f),
-                // Gone between the list and the look, or with no address: it goes.
+                // Gone between the list and the look, or with no address: it goes. By name, the only
+                // way the socket proxy lets the launcher remove a container.
                 Err(_) => {
-                    let _ = self.docker.remove_container(&container, Some(RemoveContainerOptionsBuilder::default().force(true).build())).await;
+                    if let Some(name) = c.names.unwrap_or_default().first() {
+                        let _ = self.docker.remove_container(name.trim_start_matches('/'), Some(RemoveContainerOptionsBuilder::default().force(true).build())).await;
+                    }
                 }
             }
         }
