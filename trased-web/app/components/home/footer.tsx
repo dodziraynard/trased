@@ -1,3 +1,4 @@
+import { openCookieSettings } from "~/lib/consent";
 import WaveField from "~/components/wave-field";
 
 /** The homepage footer: the wave, the link columns, the legal line. */
@@ -79,6 +80,9 @@ export default function Footer() {
 					<a href="/terms" style={{ color: "#777" }}>
 						{"Terms"}
 					</a>
+					<button type="button" onClick={openCookieSettings} style={{ color: "#777", background: "none", border: 0, padding: 0, font: "inherit", cursor: "pointer" }}>
+						{"Cookie settings"}
+					</button>
 					<span>{"© 2026 Trased"}</span>
 				</span>
 			</div>
