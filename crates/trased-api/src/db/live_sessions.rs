@@ -178,10 +178,12 @@ pub async fn end_unkept(pool: &PgPool) -> anyhow::Result<u64> {
     Ok(ended)
 }
 
-/// The hand-off open on a session, if there is one: its id, what was asked, seconds since it was made, and seconds since the person opened it.
-pub async fn open_handoff(pool: &PgPool, session_id: &str) -> anyhow::Result<Option<(String, String, f64, Option<f64>)>> {
+/// The hand-off open on a session, if there is one: its id, what was asked, seconds since it was made, seconds since the person
+/// opened it, and for a guest link how many seconds from its making it may be opened.
+pub async fn open_handoff(pool: &PgPool, session_id: &str) -> anyhow::Result<Option<(String, String, f64, Option<f64>, Option<f64>)>> {
     Ok(sqlx::query_as(
-        "SELECT id, reason, EXTRACT(EPOCH FROM (NOW() - created_at))::float8, EXTRACT(EPOCH FROM (NOW() - opened_at))::float8
+        "SELECT id, reason, EXTRACT(EPOCH FROM (NOW() - created_at))::float8, EXTRACT(EPOCH FROM (NOW() - opened_at))::float8,
+                CASE WHEN guest THEN EXTRACT(EPOCH FROM (expires_at - created_at))::float8 END
          FROM handoffs WHERE session_id = $1 AND ended_at IS NULL ORDER BY created_at DESC LIMIT 1",
     )
     .bind(session_id)

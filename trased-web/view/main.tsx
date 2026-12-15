@@ -11,7 +11,7 @@ import { HandoffScreen, type Opening } from "../app/components/handoff-screen";
 import "./view.css";
 
 /** What the `handoff` tool's result says about the hand-off this view is for. */
-type Named = { id: string; session_id: string; status?: string; link?: string | null };
+type Named = { id: string; session_id: string; status?: string; link?: string | null; guest?: boolean };
 /** How the hand-off stands, as Trased tells the view. */
 type Standing = {
 	status: string;
@@ -210,6 +210,11 @@ function View() {
 				<>
 					<h1>Your agent needs you</h1>
 					<p>Use the link your agent gave you in this conversation to open its browser.</p>
+				</>
+			) : handoff.guest && waiting ? (
+				<>
+					<h1>A link for someone else</h1>
+					<p data-testid="card-guest">Your agent made a link for another person to do this step. It opens for whoever uses it first, so pass it on unopened.</p>
 				</>
 			) : waiting ? (
 				<>
