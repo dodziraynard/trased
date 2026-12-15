@@ -64,7 +64,9 @@ pub struct AskRequest {
 
 /// A guest link may be opened for this long unless it says otherwise.
 pub const GUEST_OPEN_FOR: u64 = 15 * 60;
-const GUEST_OPEN_LIMITS: std::ops::RangeInclusive<u64> = 10..=24 * 60 * 60;
+/// A guest link can wait no longer than a session can live.
+pub const GUEST_OPEN_MAX: u64 = 20 * 60;
+const GUEST_OPEN_LIMITS: std::ops::RangeInclusive<u64> = 10..=GUEST_OPEN_MAX;
 
 /// `origin` as a site that may frame a guest link: a scheme and a host, a port if it has one, nothing after.
 /// Encrypted sites only, and this machine for building against.
@@ -98,7 +100,7 @@ pub fn guest_options(whom: Option<&str>, expires_in: Option<u64>, embed_origins:
     }
     let seconds = expires_in.unwrap_or(GUEST_OPEN_FOR);
     if !GUEST_OPEN_LIMITS.contains(&seconds) {
-        return Err("expires_in is a number of seconds from 10 to 86400.".into());
+        return Err(format!("expires_in is a number of seconds from 10 to {GUEST_OPEN_MAX}."));
     }
     let given = embed_origins.unwrap_or_default();
     if given.len() > 5 {
@@ -269,12 +271,12 @@ fn attribute(text: &str) -> String {
 
 /// The guest page for one link: what it should know before it connects, a script that only this answer may run,
 /// and the sites that may frame it. `origins` empty: no site may.
-fn guest_document(public_url: &str, standing: &str, label: &str, origins: &[String]) -> (String, String) {
+fn guest_document(public_url: &str, standing: &str, label: &str, reason: &str, site: &str, origins: &[String]) -> (String, String) {
     use rand::RngCore;
     let mut raw = [0u8; 16];
     rand::rngs::OsRng.fill_bytes(&mut raw);
     let nonce = hex::encode(raw);
-    let known = json!({ "state": standing, "label": label, "origins": origins }).to_string();
+    let known = json!({ "state": standing, "label": label, "reason": reason, "site": site, "origins": origins }).to_string();
     let html = GUEST_HTML.replacen("<script", &format!("<script nonce=\"{nonce}\""), 1).replacen(GUEST_DATA, &attribute(&known), 1);
     let base = public_url.trim_end_matches('/');
     let socket = if let Some(rest) = base.strip_prefix("https://") { format!("wss://{rest}") } else { base.replacen("http://", "ws://", 1) };
@@ -288,12 +290,20 @@ fn guest_document(public_url: &str, standing: &str, label: &str, origins: &[Stri
 /// GET /handoff/g/{token}: the page behind a guest link. It shows nothing of the browser until it has connected and been let in.
 pub async fn guest_page(State(state): State<Arc<AppState>>, Path(token): Path<String>) -> Response {
     let record = if token.len() == 64 && token.bytes().all(|b| b.is_ascii_hexdigit()) { db::handoffs::by_token(&state.db, &token).await.ok().flatten().filter(|r| r.guest) } else { None };
-    let (status, standing, label, origins) = match &record {
-        Some(r) if r.ended => (StatusCode::GONE, "ended", r.label.as_str(), r.embed_origins.as_slice()),
-        Some(r) => (StatusCode::OK, "open", r.label.as_str(), r.embed_origins.as_slice()),
-        None => (StatusCode::NOT_FOUND, "unknown", "", [].as_slice()),
+    // The start screen names the site before anything connects. Looking costs nothing and claims nothing.
+    let mut site = String::new();
+    if let Some(r) = record.as_ref().filter(|r| !r.ended)
+        && let Some(s) = state.browser.sessions.get(&r.session_id, &r.key_id).await
+        && let Ok(Ok(tree)) = tokio::time::timeout(Duration::from_secs(2), s.call("Page.getFrameTree", json!({}))).await
+    {
+        site = tree["frameTree"]["frame"]["url"].as_str().unwrap_or_default().to_string();
+    }
+    let (status, standing, label, reason, origins) = match &record {
+        Some(r) if r.ended => (StatusCode::GONE, "ended", r.label.as_str(), "", r.embed_origins.as_slice()),
+        Some(r) => (StatusCode::OK, "open", r.label.as_str(), r.reason.as_str(), r.embed_origins.as_slice()),
+        None => (StatusCode::NOT_FOUND, "unknown", "", "", [].as_slice()),
     };
-    let (html, policy) = guest_document(&state.config.public_url, standing, label, origins);
+    let (html, policy) = guest_document(&state.config.public_url, standing, label, reason, &site, origins);
     let mut res = (status, html).into_response();
     let h = res.headers_mut();
     h.insert(CONTENT_TYPE, HeaderValue::from_static("text/html; charset=utf-8"));
@@ -449,7 +459,13 @@ async fn serve(state: Arc<AppState>, door: Door, mut socket: WebSocket) {
             (s, record.id, record.reason)
         }
     };
-    // One view at a time.
+    // One view at a time. A page that is reloading closes its old view a moment after the new one arrives, so wait that moment out first.
+    for _ in 0..30 {
+        if !s.handoff.lock().await.as_ref().is_some_and(|h| h.live) {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(100)).await;
+    }
     let (mut ended, deadline) = {
         let mut held = s.handoff.lock().await;
         let Some(h) = held.as_mut() else { return };
@@ -685,7 +701,8 @@ mod tests {
         assert_eq!(guest_options(Some("guest"), None, None, None).unwrap().unwrap().open_for.as_secs(), GUEST_OPEN_FOR);
         assert_eq!(guest_options(Some("guest"), Some(120), None, None).unwrap().unwrap().open_for.as_secs(), 120);
         assert!(guest_options(Some("guest"), Some(1), None, None).is_err());
-        assert!(guest_options(Some("guest"), Some(7 * 24 * 60 * 60), None, None).is_err());
+        assert!(guest_options(Some("guest"), Some(GUEST_OPEN_MAX), None, None).is_ok());
+        assert!(guest_options(Some("guest"), Some(GUEST_OPEN_MAX + 1), None, None).is_err());
     }
 
     #[test]
@@ -714,27 +731,27 @@ mod tests {
 
     #[test]
     fn a_guest_page_is_framed_only_where_its_link_says() {
-        let (_, alone) = guest_document("https://api.example.test", "open", "", &[]);
+        let (_, alone) = guest_document("https://api.example.test", "open", "", "", "", &[]);
         assert_eq!(policy_part(&alone, "frame-ancestors"), "'none'");
-        let (_, framed) = guest_document("https://api.example.test", "open", "", &["https://app.example.com".to_string(), "https://admin.example.com".to_string()]);
+        let (_, framed) = guest_document("https://api.example.test", "open", "", "", "", &["https://app.example.com".to_string(), "https://admin.example.com".to_string()]);
         assert_eq!(policy_part(&framed, "frame-ancestors"), "https://app.example.com https://admin.example.com");
     }
 
     #[test]
     fn a_guest_page_runs_only_its_own_script_and_talks_only_to_this_server() {
-        let (html, policy) = guest_document("https://api.example.test", "open", "", &[]);
+        let (html, policy) = guest_document("https://api.example.test", "open", "", "", "", &[]);
         let nonce = policy_part(&policy, "script-src").trim_start_matches("'nonce-").trim_end_matches('\'').to_string();
         assert!(nonce.len() >= 32 && html.contains(&format!("<script nonce=\"{nonce}\"")));
         assert_eq!(policy_part(&policy, "default-src"), "'none'");
         assert_eq!(policy_part(&policy, "connect-src"), "'self' wss://api.example.test");
         // Each answer has a script pass of its own.
-        assert_ne!(guest_document("https://api.example.test", "open", "", &[]).1, policy);
+        assert_ne!(guest_document("https://api.example.test", "open", "", "", "", &[]).1, policy);
     }
 
     #[test]
     fn what_a_guest_page_is_told_cannot_break_out_of_the_page() {
-        let (html, _) = guest_document("https://api.example.test", "open", "\"><script>alert(1)</script>", &[]);
-        assert!(!html.contains("<script>alert(1)"));
+        let (html, _) = guest_document("https://api.example.test", "open", "\"><script>alert(1)</script>", "</script><script>alert(2)</script>", "", &[]);
+        assert!(!html.contains("<script>alert(1)") && !html.contains("<script>alert(2)"));
         assert!(!html.contains(GUEST_DATA));
     }
 }

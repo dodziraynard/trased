@@ -118,7 +118,7 @@ If you press **Done** with a password typed and the site's own button not yet pr
 
 ### When the step belongs to someone else
 
-An agent working for your product may need one of your customers to sign in. Ask for a guest link: `handoff` with `for: "guest"`. The link opens with no Trased account, for the first browser that opens it, and your customer sees the real site, your `label` and the same Done button. Name your site in `embed_origins` to show the browser inside your own page. The [API reference](/docs/api#tag/hand-off) has the request and a frame example.
+An agent working for your product may need one of your customers to sign in. Ask for a guest link: `handoff` with `for: "guest"`. The link opens with no Trased account. Your customer sees the site and your `label`, presses **Open the browser**, and that browser keeps the link; then the same live view and Done button. The link waits up to 20 minutes for that press. Name your site in `embed_origins` to show the browser inside your own page. The [API reference](/docs/api#tag/hand-off) has the request and a frame example.
 
 ## Staying signed in
 

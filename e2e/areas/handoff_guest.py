@@ -62,7 +62,7 @@ async def main():
     s, _, v = ask(sid, reason="x", expires_in=60); check("a guest's settings without asking for a guest link are refused, and nothing is started", s == 400 and v.get("error") and look(sid)[0] == 200, (s, v))
     for bad in (["*"], ["https://*.example.com"], ["http://app.example.com"], ["https://app.example.com/path"]):
         s, _, v = ask(sid, **{"for": "guest", "embed_origins": bad}); check(f"a framing site of {bad[0]} is refused", s == 400 and v.get("error"), (s, v))
-    s, _, v = ask(sid, **{"for": "guest", "expires_in": 999999}); check("a link that would last longer than a day is refused", s == 400, (s, v))
+    s, _, v = ask(sid, **{"for": "guest", "expires_in": 1201}); check("a link that would wait longer than a session can live is refused", s == 400 and v.get("error"), (s, v))
     check("none of those started a hand-off", psql("select count(*) from handoffs") == "0" and look(sid)[0] == 200)
 
     s, _, h = ask(sid, **{"for": "guest", "reason": "Sign in to Acme", "label": "Northwind Assistant", "expires_in": 600})
@@ -198,6 +198,11 @@ def rects(browser, path, box, phone):
     p = c.new_page(); p.goto(site.local + path)
     out = p.evaluate("()=>Object.fromEntries([...document.querySelectorAll('input:not([type=hidden]),button')].map(e=>{const r=e.getBoundingClientRect();return [e.name||e.id||e.textContent.trim(),{x:r.x+r.width/2,y:r.y+r.height/2}]}))")
     c.close(); return out
+def press(p, frame=None):
+    """The person presses the one button on the start screen."""
+    where = frame or p
+    where.wait_for_selector("main[data-handoff=start]", timeout=10000); where.locator("[data-testid=start]").click()
+def bound(hid): return psql(f"select viewer_hash is not null from handoffs where id='{hid}'") == "t"
 def painted(p): p.wait_for_function("()=>{const c=document.querySelector('canvas');return c && c.width>300 && c.getContext('2d').getImageData(c.width/2|0,40,1,1).data[3]===255}", timeout=10000)
 
 PARENT = """<!doctype html><meta name=viewport content="width=device-width, initial-scale=1"><title>Northwind</title>
@@ -215,9 +220,20 @@ ALLOWED = host_site(); STRANGER = host_site()
 pw = sync_playwright().start(); b = pw.chromium.launch(channel="chromium")
 # -- alone, on a phone
 sid = session(); s, _, h = ask(sid, **{"for": "guest", "reason": "Sign in to Acme so Northwind can fetch your invoices", "label": "Northwind Assistant"}); hid = h["id"]; link = h["url"]
+# A link checker or preview: a browser that loads the page and runs its scripts, and presses nothing.
+pc = guard(b.new_context()); scanner = pc.new_page(); scanner.goto(link); time.sleep(2.5)
+check("a browser that loads the link and runs it without pressing anything sees the start screen", scanner.locator("main[data-handoff=start]").count() == 1, scanner.content()[:200])
+scanner.reload(); time.sleep(1.0); pc.close()
+check("loading the link, any number of times, claims nothing and opens nothing", not bound(hid) and psql(f"select opened_at is null from handoffs where id='{hid}'") == "t")
+check("and the agent's hand-off is still waiting", status(sid, hid) == "waiting")
 c = ctx(b, True); p = c.new_page(); errors = []; p.on("pageerror", lambda e: errors.append(str(e))); p.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-p.goto(link)
-check("a guest's phone opens the link straight into the live browser, with no sign-in on the way", phase(p, "live") and p.url == link, p.url)
+p.goto(link); p.wait_for_selector("main[data-handoff=start]", timeout=10000)
+check("the start screen names the site, says what is asked, and offers one button", p.inner_text("[data-testid=start-site]").strip().startswith(site.host) and "invoices" in p.inner_text("main") and "Northwind Assistant" in p.inner_text("header") and p.locator("button").count() == 1, p.inner_text("main"))
+check("the start screen claims nothing", not bound(hid))
+shot(p, "handoff_guest-00-phone-start")
+press(p)
+check("pressing the button opens the live browser, with no sign-in on the way", phase(p, "live") and p.url == link, p.url)
+check("and claims the link for this browser", bound(hid))
 painted(p)
 check("the bar names the real site and what the maker asked for", p.inner_text("[data-testid=site]").startswith(site.host) and "invoices" in p.inner_text("[data-testid=reason]"), p.inner_text("header"))
 check("the page links nowhere: no way from it into an account or a dashboard", p.locator("a[href]").count() == 0)
@@ -228,10 +244,10 @@ at = rects(b, "/login", box, True)
 p.touchscreen.tap(box["x"] + at["email"]["x"], box["y"] + at["email"]["y"]); p.keyboard.type("guest@acme.test", delay=15)
 p.touchscreen.tap(box["x"] + at["password"]["x"], box["y"] + at["password"]["y"]); p.keyboard.type(PW, delay=15)
 shot(p, "handoff_guest-02-phone-typing")
-c2 = ctx(b, True); p2 = c2.new_page(); p2.goto(link)
-check("a second phone that opens the same link is turned away, and told why", phase(p2, "refused") and bool(p2.inner_text("[data-testid=refused]").strip()), p2.inner_text("main") if p2.locator("main").count() else "")
+c2 = ctx(b, True); p2 = c2.new_page(); p2.goto(link); press(p2)
+check("after the press, a second phone that opens the same link and presses is turned away, and told why", phase(p2, "refused") and bool(p2.inner_text("[data-testid=refused]").strip()), p2.inner_text("main") if p2.locator("main").count() else "")
 shot(p2, "handoff_guest-03-phone-second-browser"); c2.close()
-p.reload(); check("the guest's own tab comes back after a reload", phase(p, "live"), p.get_attribute("main", "data-handoff"))
+p.reload(); check("the guest's own tab comes back after a reload, straight to the browser", phase(p, "live") and p.locator("main[data-handoff=start]").count() == 0, p.get_attribute("main", "data-handoff"))
 painted(p); box = p.locator("canvas").bounding_box(); n = len(site.debug()["last"]["attempts"])
 # The site's own sign-in button: what was typed before the reload is still in the page.
 p.touchscreen.tap(box["x"] + at["go"]["x"], box["y"] + at["go"]["y"])
@@ -242,6 +258,22 @@ shot(p, "handoff_guest-04-phone-done")
 check("the agent is told, and is back on a signed-in page", until(lambda: status(sid, hid) == "done", 10) and "Signed in as guest@acme.test" in json.dumps(look(sid)[2]))
 check("no script errors on the guest's phone, and nothing its policy had to block", errors == [], errors)
 p.reload(); check("the used link shows a plain ending", phase(p, "refused"), p.inner_text("body")[:200]); shot(p, "handoff_guest-05-phone-used-link")
+c.close(); http("DELETE", f"/v1/sessions/{sid}", tok=KEY)
+
+# -- loaded in one browser and never pressed: another browser can still take it; and one nobody presses runs out
+sid = session(); s, _, h = ask(sid, **{"for": "guest"}); hid = h["id"]; link = h["url"]
+c = ctx(b, False); first_look = c.new_page(); first_look.goto(link); first_look.wait_for_selector("main[data-handoff=start]", timeout=10000)
+shot(first_look, "handoff_guest-00b-desktop-start")
+c2 = ctx(b, True); p2 = c2.new_page(); p2.goto(link); press(p2)
+check("a link loaded in one browser but never pressed can still be opened by another browser", phase(p2, "live") and bound(hid), p2.get_attribute("main", "data-handoff"))
+first_look.locator("[data-testid=start]").click()
+check("the browser that only looked is turned away when it presses later", phase(first_look, "refused"), first_look.inner_text("main"))
+c.close(); c2.close(); http("DELETE", f"/v1/sessions/{sid}", tok=KEY)
+sid = session(); s, _, h = ask(sid, **{"for": "guest", "expires_in": 12}); hid = h["id"]; link = h["url"]
+c = ctx(b, True); p = c.new_page(); p.goto(link); p.wait_for_selector("main[data-handoff=start]", timeout=10000)
+check("until it is pressed, the link waits as long as it was given", until(lambda: psql(f"select outcome from handoffs where id='{hid}'") == "expired", 25))
+press(p); check("a link nobody pressed in time has ended when it is pressed", phase(p, "refused"), p.inner_text("main"))
+p.reload(); check("and its page says so before anything is pressed", p.locator("[data-testid=refused]").count() == 1, p.inner_text("body")[:200])
 c.close(); http("DELETE", f"/v1/sessions/{sid}", tok=KEY)
 
 # -- inside the maker's own page
@@ -261,9 +293,14 @@ pn = c.new_page(); pn.goto(ALLOWED + "/?u=" + plain_link); time.sleep(1.5)
 check("a link made without a framing site can't be framed even by a site that frames others", not in_frame(pn, "live", 2) and frame_of(pn).locator("canvas").count() == 0, frame_of(pn).url)
 ps.close(); pn.close()
 p = c.new_page(); p.on("pageerror", lambda e: errors.append(str(e))); p.goto(ALLOWED + "/?u=" + link)
-check("the site the link named shows the live browser in its own page", in_frame(p, "live"), frame_of(p).url)
+check("the site the link named shows the start screen in its own page", in_frame(p, "start"), frame_of(p).url)
+shown = until(lambda: [m for m in p.evaluate("msgs") if m["data"].get("source") == "trased"], 5)
+check("the page that frames it is told the link is shown, and nothing is claimed", shown and shown[0]["data"]["state"] == "shown" and not bound(hid), shown)
+shot(p, "handoff_guest-05b-desktop-framed-start")
+press(p, frame_of(p))
+check("pressing inside the frame shows the live browser", in_frame(p, "live"), frame_of(p).url)
 f = frame_of(p); f.wait_for_function("()=>{const c=document.querySelector('canvas');return c && c.width>300 && c.getContext('2d').getImageData(c.width/2|0,40,1,1).data[3]===255}", timeout=10000)
-heard_open = until(lambda: [m for m in p.evaluate("msgs") if m["data"].get("source") == "trased"], 5)
+heard_open = until(lambda: [m for m in p.evaluate("msgs") if m["data"].get("source") == "trased" and m["data"]["state"] == "opened"], 5)
 check("the page that frames it is told the browser was opened, by the API's own origin", heard_open and heard_open[0] == {"origin": a.B, "data": {"source": "trased", "type": "handoff", "state": "opened"}}, heard_open)
 shot(p, "handoff_guest-06-desktop-framed")
 box = f.locator("canvas").bounding_box(); at = rects(b, "/login", box, False)
@@ -273,7 +310,7 @@ p.mouse.click(box["x"] + at["password"]["x"], box["y"] + at["password"]["y"]); t
 check("typing inside the frame reaches the site", until(lambda: site.debug()["last"]["attempts"][n:] == [PW2], 8), site.debug()["last"]["attempts"])
 time.sleep(1.0); f.get_by_role("button", name="Done").click()
 check("Done inside the frame ends it", in_frame(p, "ended"))
-said = until(lambda: [m["data"]["state"] for m in p.evaluate("msgs") if m["data"].get("source") == "trased" and m["data"]["state"] != "opened"], 5)
+said = until(lambda: [m["data"]["state"] for m in p.evaluate("msgs") if m["data"].get("source") == "trased" and m["data"]["state"] not in ("shown", "opened")], 5)
 check("and the page that frames it is told it is done", said == ["done"], p.evaluate("msgs"))
 shot(p, "handoff_guest-07-desktop-framed-done")
 check("the agent is told too", until(lambda: status(sid, hid) == "done", 10))
@@ -282,7 +319,8 @@ c.close()
 # -- framed, on a phone
 s, _, h = ask(sid, **{"for": "guest", "reason": "Approve the sign-in", "label": "Northwind Assistant", "embed_origins": [ALLOWED]})
 c = ctx(b, True); p = c.new_page(); p.goto(ALLOWED + "/?u=" + h["url"])
-check("framed on a phone, the browser still comes up", in_frame(p, "live")); time.sleep(1.2); shot(p, "handoff_guest-08-phone-framed")
+in_frame(p, "start"); time.sleep(0.5); shot(p, "handoff_guest-08a-phone-framed-start"); press(p, frame_of(p))
+check("framed on a phone, the browser comes up after the press", in_frame(p, "live")); time.sleep(1.2); shot(p, "handoff_guest-08-phone-framed")
 http("DELETE", f"/v1/sessions/{sid}/handoff", tok=KEY)
 check("a link taken back while framed tells the page that frames it", until(lambda: "withdrawn" in [m["data"].get("state") for m in p.evaluate("msgs")], 8), p.evaluate("msgs"))
 c.close(); b.close(); pw.stop()

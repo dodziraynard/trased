@@ -105,8 +105,8 @@ pub fn list(ui: bool) -> Value {
                 "session_id": session,
                 "reason": { "type": "string", "description": "One line the person will see, saying what you need them to do." },
                 "handoff_id": { "type": "string", "description": "The id a previous call returned, to wait for that hand-off." },
-                "for": { "type": "string", "enum": ["owner", "guest"], "description": "Leave out for the person whose Trased account this is. \"guest\" makes a link for someone else, such as a customer of the product you work for: it opens with no Trased account, for the first browser that opens it." },
-                "expires_in": { "type": "integer", "description": "guest only: seconds the link may be opened for. 900 unless you say." },
+                "for": { "type": "string", "enum": ["owner", "guest"], "description": "Leave out for the person whose Trased account this is. \"guest\" makes a link for someone else, such as a customer of the product you work for: it opens with no Trased account, for the browser that presses Open the browser on it first." },
+                "expires_in": { "type": "integer", "description": "guest only: seconds the link waits for the person to open it, up to 1200. 900 unless you say." },
                 "embed_origins": { "type": "array", "items": { "type": "string" }, "description": "guest only: sites that may show the link inside a frame of theirs, such as https://app.example.com." },
                 "label": { "type": "string", "description": "guest only: a short line the person sees, such as the product's name." }
             }, "required": ["session_id"] },
@@ -262,8 +262,8 @@ pub async fn call(state: &AppState, key_id: &str, name: &str, args: &Value, ui: 
             return Some(match ask(state, &s, args["reason"].as_str().unwrap_or_default(), Some(g)).await {
                 Ok(Asked::Started { id, url }) => {
                     let mut said = text(format!(
-                        "handoff_id: {id}\nlink: {url}\n\nThis link opens this browser for whoever opens it first, with no Trased account, so give it only to the person who should do the step. \
-                         It can be opened for the next {} seconds. Then call {waiter} with this handoff_id to wait for them.",
+                        "handoff_id: {id}\nlink: {url}\n\nThis link opens this browser for whoever presses Open the browser on it first, with no Trased account, so give it only to the person who should do the step. \
+                         It waits {} seconds for them to open it. Then call {waiter} with this handoff_id to wait for them.",
                         g.open_for.as_secs()
                     ));
                     if ui && name == "handoff" {
