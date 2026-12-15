@@ -39,12 +39,6 @@ export const changelog: Change[] = [
 	},
 	{
 		date: "2026-12-14",
-		tag: "Improved",
-		title: "A sharp live view",
-		body: "The hand-off view shows motion as it happens and switches to a crisp picture the moment the page holds still, at up to three pixels per point. Small text reads clearly on a phone."
-	},
-	{
-		date: "2026-12-14",
 		tag: "New",
 		title: "A vault, and a login tool that keeps passwords from the model",
 		body: "Your agent calls login on a sign-in or sign-up form and Trased types the password for that site. The agent sees that it worked and never sees the password.",
@@ -63,38 +57,6 @@ export const changelog: Change[] = [
 		tag: "New",
 		title: "A new home for your account",
 		body: "The signed-in app has a sidebar with a page for each job: Overview, API keys, Sessions, Vault, Profiles, Plan and billing, and Account. Overview shows your usage and recent activity at a glance."
-	},
-	{
-		date: "2026-12-14",
-		tag: "Improved",
-		title: "Saved profiles are encrypted",
-		body: "The cookies and site storage in a saved profile are encrypted with a key that belongs to your account."
-	},
-	{
-		date: "2026-12-14",
-		tag: "Improved",
-		title: "Every tool says what it does",
-		body: "Each MCP tool now carries a title and a label saying whether it reads a page or changes it. Clients use these to show clearer names and ask for approval at the right moments.",
-		link: { href: "/docs/mcp", label: "The tools" }
-	},
-	{
-		date: "2026-12-14",
-		tag: "Fixed",
-		title: "Short captures are counted correctly",
-		body: "Browser time now starts the moment a session's browser starts, so a quick capture shows its real length on your Sessions page."
-	},
-	{
-		date: "2026-12-14",
-		tag: "Improved",
-		title: "Sign-up asks for a permanent email address",
-		body: "New accounts are created with an address you keep, by email link or with Google."
-	},
-	{
-		date: "2026-12-14",
-		tag: "Improved",
-		title: "Privacy policy covers profiles, logins and hand-offs",
-		body: "The policy now says what a saved profile and a saved login hold, how each is encrypted, what is recorded when a login is used or a browser is handed over, and how to delete any of it.",
-		link: { href: "/privacy-policy", label: "Privacy policy" }
 	},
 	{
 		date: "2026-12-14",

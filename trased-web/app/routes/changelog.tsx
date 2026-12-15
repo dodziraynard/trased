@@ -4,7 +4,7 @@ import { changeId, changelog, changelogByDay, longDate, type ChangeTag } from "~
 import { SITE } from "~/lib/site";
 
 export const meta: MetaFunction = () =>
-	pageMeta("/changelog", "Changelog | Trased", "What's new in Trased: every feature, improvement and fix, newest first.", [
+	pageMeta("/changelog", "Changelog | Trased", "What's new in Trased: every new feature, newest first.", [
 		{ tagName: "link", rel: "alternate", type: "application/atom+xml", title: "Trased changelog", href: `${SITE}/changelog.xml` }
 	]);
 
@@ -17,10 +17,10 @@ const TAG_STYLE: Record<ChangeTag, string> = {
 export default function Changelog() {
 	const days = changelogByDay();
 	return (
-		<SitePage eyebrow="Changelog" title="What's new in Trased" lead="Every feature, improvement and fix, newest first.">
+		<SitePage eyebrow="Changelog" title="What's new in Trased" lead="Every new feature, newest first.">
 			<p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-neutral-500">
 				<span>
-					{changelog.length} changes since {longDate(days[days.length - 1].date)}
+					{changelog.length} features since {longDate(days[days.length - 1].date)}
 				</span>
 				<a href="/changelog.xml" className="text-neutral-300 underline underline-offset-4 hover:text-white">
 					Follow by feed
