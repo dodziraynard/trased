@@ -86,6 +86,41 @@ async function pagesOpen(chrome) {
   return list.filter((t) => t.type === 'page').map((t) => ({ url: t.url, title: t.title }));
 }
 
+/** Evaluates `expression` in the tab the reader works in, asked of Chrome itself. Null when there is none or it does not answer. */
+async function inPage(chrome, expression) {
+  const list = await fetch(chrome.http + '/json/list').then((r) => r.json(), () => []);
+  const tab = list.find((t) => t.type === 'page' && /^https?:/.test(t.url));
+  if (!tab) return null;
+  const ws = new WebSocket(tab.webSocketDebuggerUrl);
+  try {
+    return await new Promise((ok) => {
+      setTimeout(() => ok(null), 1000);
+      ws.onerror = () => ok(null);
+      ws.onopen = () => ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression, returnByValue: true } }));
+      ws.onmessage = (m) => ok(JSON.parse(m.data).result?.result?.value ?? null);
+    });
+  } finally {
+    ws.close();
+  }
+}
+
+/**
+ * Waits, up to 8 s, until that tab has loaded and stopped adding elements. Accepting a consent
+ * prompt can reload the page after the reader has answered; an agent's next call comes seconds
+ * later, the driver's at once. Returns the document's start time, to tell whether it was reloaded.
+ */
+async function pageSettled(chrome) {
+  let last = null;
+  let still = 0;
+  for (const deadline = Date.now() + 8000; Date.now() < deadline && still < 2; ) {
+    const n = await inPage(chrome, "document.readyState === 'complete' ? document.getElementsByTagName('*').length : null");
+    still = n != null && n === last ? still + 1 : 0;
+    last = n;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  return inPage(chrome, 'performance.timeOrigin');
+}
+
 /** The URLs the browser's tabs are on now. */
 async function tabs(chrome) {
   return (await pagesOpen(chrome)).map((t) => t.url);
@@ -211,10 +246,16 @@ async function task(make, page, url, steps) {
         if (!whole && !seen.length) saw(await t.call(i, 'observe', () => reader.observe()));
         const prompt = seen.map((text) => findControl(reader.format, text, { name: CONSENT, role: ['button', 'link'] })).find(Boolean);
         if (prompt) {
+          const before = await inPage(chrome, 'performance.timeOrigin');
           const r = await t.call(i, 'click', () => reader.click(prompt.ref, prompt.name));
           saw(r);
           ok = !r.error;
           note = 'accepted ' + prompt.name;
+          // The page reloaded: what the agent saw of it is gone, and it looks again.
+          if ((await pageSettled(chrome)) !== before) {
+            seen = [];
+            whole = false;
+          }
         } else ok = true;
       } else if (step.click) {
         const c = await locate(i, step.click);
