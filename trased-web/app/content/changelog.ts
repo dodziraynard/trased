@@ -67,12 +67,6 @@ export const changelog: Change[] = [
 	{
 		date: "2026-12-14",
 		tag: "Improved",
-		title: "Sessions stay open while we ship updates",
-		body: "An open browser keeps its page, its sign-ins and its place when a new version of Trased goes out. Your agent's next call picks up where the last one ended."
-	},
-	{
-		date: "2026-12-14",
-		tag: "Improved",
 		title: "Saved profiles are encrypted",
 		body: "The cookies and site storage in a saved profile are encrypted with a key that belongs to your account."
 	},
