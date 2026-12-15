@@ -396,12 +396,33 @@ def secret_in(blob, *secrets):
 
 # How one control reads in a page's text. This is the only place that knows the format:
 # a change to how pages are written is a change here and nowhere else.
-CONTROL = re.compile(r'\[(\d+)\] (\w+) "((?:[^"\\]|\\.)*)"')
+# A control is `[id role name (states) = "value"]`: a link, or a clickable thing with no role of its own,
+# carries no role word; states and value are there only when it has them. Names hold no brackets.
+CONTROL = re.compile(r'\[(\d+)(?: ([^\[\]]*))?\]')
+ROLES = {"button", "link", "textbox", "combobox", "checkbox", "radio", "menuitem", "tab", "searchbox", "switch", "slider", "option",
+         "menuitemcheckbox", "menuitemradio", "spinbutton", "treeitem"}
+STATES = {"focused", "disabled", "expanded", "checked", "selected"}
+
+
+def _control(i, inner):
+    """(id, role, name, states, value) of one control; value is None when it shows none."""
+    inner = inner or ""
+    value = None
+    m = re.search(r' = "((?:[^"\\]|\\.)*)"$', inner) or re.match(r'= "((?:[^"\\]|\\.)*)"$', inner)
+    if m:
+        value, inner = m.group(1), inner[:m.start()]
+    states = []
+    m = re.search(r'(?:^| )\(([a-z, ]+)\)$', inner)
+    if m and all(w.strip() in STATES for w in m.group(1).split(",")):
+        states, inner = [w.strip() for w in m.group(1).split(",")], inner[:m.start()]
+    first, _, rest = inner.partition(" ")
+    role, name = (first, rest) if first in ROLES else ("link", inner)
+    return int(i), role, name.strip(), states, value
 
 
 def controls(text):
     """Every control in a page's text, as (id, role, name)."""
-    return [(int(i), role, name) for i, role, name in CONTROL.findall(text)]
+    return [_control(i, inner)[:3] for i, inner in CONTROL.findall(text)]
 
 
 def control_id(text, label, role=None):
@@ -411,7 +432,12 @@ def control_id(text, label, role=None):
 
 def values(text):
     """What each field on the page shows as its value: {name: value}. A field with no value is left out."""
-    return {name: v for name, v in re.findall(r'\[\d+\] \w+ "((?:[^"\\]|\\.)*)" value="((?:[^"\\]|\\.)*)"', text)}
+    out = {}
+    for i, inner in CONTROL.findall(text):
+        _, _, name, _, value = _control(i, inner)
+        if value is not None:
+            out.setdefault(name, value)
+    return out
 
 
 # What a field holding something the agent may not see shows in place of its value.

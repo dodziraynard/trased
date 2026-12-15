@@ -27,6 +27,7 @@ t=s.text(); v=values(t); check("after create, look shows the username and masks 
 s.click("Create account"); t=s.text(); check("the site accepted the generated password", "Account created for dana@acme.test" in t, t)
 PW=site.debug()["users"].get("dana@acme.test"); check("the site received a long password with a symbol in it", PW and len(PW)>=16 and re.search(r"[^A-Za-z0-9]",PW), PW and len(PW))
 s.nav(site.url+"/reveal"); t=s.text(); check("a page that prints the password: look hides it", "Your password is" in t and not secret_in(t,PW), t)
+code,f=s.a.http("GET",f"/v1/sessions/{s.id}/look?find=password",tok=s.k); check("and find hides it too", code==200 and "password" in f.get("text","").lower() and not secret_in(json.dumps(f),PW), (code,f))
 m=s.md(); check("and read (markdown) hides it", "Your password is" in m.get("markdown","") and not secret_in(json.dumps(m),PW), m)
 code,png=s.shot(); check("and a screenshot of it is refused with a reason", code>=400, (code,png[:200]))
 code,sn=s.snap(); check("and so is a snapshot", code>=400, code)
