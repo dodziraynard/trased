@@ -3,7 +3,7 @@ import WaveField from "~/components/wave-field";
 import { sendSignInLink } from "~/lib/api";
 import { MCP_URL } from "~/lib/plans";
 import { capture } from "~/lib/posthog.client";
-import { CopyButton, Eyebrow } from "./ui";
+import { CopyButton } from "./ui";
 
 const HINT = "No card needed. 100 browser minutes free every month.";
 export const CONNECT = `claude mcp add --transport http trased ${MCP_URL}`;
@@ -107,9 +107,10 @@ export default function Hero() {
 	return (
 		<section id="top" className="relative overflow-hidden border-b border-[#1a1a1a]">
 			<div className="relative z-[2] mx-auto max-w-[1280px] px-8 pt-[72px]">
-				<Eyebrow solid>Cloud browser for AI agents</Eyebrow>
 				<h1 className="m-0 max-w-[900px] text-[64px] leading-[1.06] font-medium tracking-[-1.8px]">
-					The browser that gets your agent through sign-in.
+					Cloud browsers for AI agents.
+					<br />
+					<span className="text-neutral-400">Even behind a login.</span>
 				</h1>
 				<div aria-hidden="true" className="mt-[22px] h-0.5 w-[18px] bg-white" />
 			</div>
@@ -163,9 +164,10 @@ export default function Hero() {
 							<span>Add it to your agent</span>
 							<CopyButton text={CONNECT} />
 						</div>
-						<pre className="mono mt-3 text-[12.5px] leading-[1.7] text-neutral-200" style={{ wordBreak: "break-all" }}>
+						<pre className="mono mt-3 overflow-x-auto text-[12.5px] leading-[1.7] text-neutral-200">
 							<span className="text-neutral-600">$ </span>
-							{CONNECT}
+							{"claude mcp add --transport http trased \\\n    "}
+							{MCP_URL}
 						</pre>
 					</div>
 					<div className="mt-px grid gap-px">
