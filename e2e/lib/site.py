@@ -74,6 +74,12 @@ class H(http.server.BaseHTTPRequestHandler):
         if u.path == "/box": return s.send(page("Box", "<p id=o>before</p><button onclick=\"setTimeout(()=>{alert('hello there'); document.getElementById('o').textContent='after the box'}, 2500)\">Later box</button>"))
         if u.path == "/logout": return s.send(page("Signed out", "<p>Bye.</p>"), headers=[("Set-Cookie", "sid=; Path=/; Max-Age=0")])
         if u.path.startswith("/demo/"): return demo(s, u, q)
+        # Pages that block an agent, for the session trail's tests (see crates/trased-api/src/browser/trail.rs).
+        if u.path == "/forbidden": return s.send(page("Forbidden", "<p>You may not see this.</p>"), 403)
+        if u.path == "/challenge": return s.send(b"<!doctype html><title>Just a moment...</title><div id=challenge-form><p>Checking your browser before accessing the site.</p></div>")
+        if u.path == "/captcha": return s.send(page("Sign in", f"<p>Prove you are human.</p><iframe src=\"{OTHER}/blank?from=hcaptcha.com\" width=300 height=80 title=\"captcha\"></iframe>"))
+        if u.path == "/blank": return s.send(page("Blank", "<p>.</p>"))
+        if u.path == "/plain": return s.send(page("Plain", "<label>Note <input name=note></label><button onclick=\"document.title='Pressed'\">Press me</button>"))
         who = [k for k in USERS if f"sid={k}" in c]
         return s.send(page("App", f"<p>{'Signed in as ' + who[0] if who else 'Signed out'}</p>"))
     def do_POST(s):

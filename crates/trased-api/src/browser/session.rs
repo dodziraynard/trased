@@ -70,6 +70,8 @@ pub struct Session {
     pub direct: std::sync::atomic::AtomicUsize,
     /// The only sites its pages may load, as origins, when set (the homepage demo): any other document is refused before it is requested.
     pub hosts: Option<Vec<String>>,
+    /// How many steps of this session have been recorded (see browser/trail.rs): the first navigation is its open.
+    pub steps: std::sync::atomic::AtomicU32,
 }
 
 /// A hand-off in progress: the agent has stepped back and its person has, or is about to take, the browser.
@@ -254,6 +256,7 @@ impl Session {
             handoff_told: Mutex::default(),
             direct: Default::default(),
             hosts: p.hosts,
+            steps: Default::default(),
         }
     }
 
@@ -900,14 +903,23 @@ async fn tab_closed(s: &Session, target_id: &str) {
     };
     s.frames.lock().await.retain(|f| f.tab != gone.session);
     if let Some(back) = back
-        && switch_tab(s, back).await.is_ok()
+        && switch_tab_raw(s, back).await.is_ok()
     {
         s.notes.lock().await.push(format!("Tab {} closed; you are on tab {back}.", gone.number));
     }
 }
 
 /// Moves work to the tab numbered `number`, keeping the ids of the one left.
+/// `switch_tab`, recorded in the session's trail.
 pub async fn switch_tab(s: &Session, number: usize) -> Result<(), String> {
+    let r = switch_tab_raw(s, number).await;
+    let (result, detail) = match &r { Ok(()) => ("ok", None), Err(_) => ("refused", Some("no such tab".to_string())) };
+    let here = page::info(s).await.ok().and_then(|p| p["url"].as_str().map(str::to_string));
+    super::trail::note(s, "tab", here.as_deref(), result, None, detail);
+    r
+}
+
+async fn switch_tab_raw(s: &Session, number: usize) -> Result<(), String> {
     // A profile keeps each site's local storage: note the tab's before leaving it.
     super::profile::remember_storage(s).await;
     let target_id = {
@@ -960,6 +972,7 @@ pub async fn close(browser: &Browser, db: &PgPool, id: &str, reason: &str) {
     // Anyone waiting on a hand-off is told the session went away under it.
     if let Some(handoff) = session.handoff.lock().await.take() {
         db::handoffs::finish(db, &handoff.id, "session closed").await;
+        super::trail::note(&session, "handoff", None, "closed", None, Some("session closed".into()));
         *session.handoff_last.lock().await = Some((handoff.id.clone(), "session closed"));
         let _ = handoff.ended.send(Some("session closed"));
     }

@@ -8,6 +8,7 @@ pub mod live_sessions;
 pub mod logins;
 pub mod oauth;
 pub mod profiles;
+pub mod session_events;
 pub mod sessions;
 pub mod store;
 pub mod users;

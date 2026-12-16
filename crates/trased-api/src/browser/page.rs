@@ -135,7 +135,14 @@ pub async fn info(s: &Session) -> anyhow::Result<Value> {
     Ok(s.hide(json!({ "url": parsed[0], "title": parsed[1], "viewport": { "width": parsed[2], "height": parsed[3] } })).await)
 }
 
+/// `navigate`, recorded in the session's trail (see browser/trail.rs).
 pub async fn navigate(s: &Session, url: &str) -> anyhow::Result<Value> {
+    let r = navigate_raw(s, url).await;
+    super::trail::navigated(s, &r).await;
+    r
+}
+
+async fn navigate_raw(s: &Session, url: &str) -> anyhow::Result<Value> {
     super::profile::remember_storage(s).await;
     let events = s.cdp.subscribe();
     let r = s.call("Page.navigate", json!({ "url": url })).await?;
@@ -530,8 +537,15 @@ async fn mouse(s: &Session, kind: &str, (x, y): (f64, f64), held: bool) -> anyho
     Ok(())
 }
 
-/// A real mouse click at the element's centre. Refused when something else is on top of it.
+/// `click`, recorded in the session's trail (see browser/trail.rs).
 pub async fn click(s: &Session, id: i64) -> anyhow::Result<Value> {
+    let r = click_raw(s, id).await;
+    super::trail::acted(s, "click", &r).await;
+    r
+}
+
+/// A real mouse click at the element's centre. Refused when something else is on top of it.
+async fn click_raw(s: &Session, id: i64) -> anyhow::Result<Value> {
     let aimed = match aim(s, id).await? {
         Ok(aimed) => aimed,
         Err(refusal) => return Ok(refusal),
@@ -544,8 +558,15 @@ pub async fn click(s: &Session, id: i64) -> anyhow::Result<Value> {
     done(s).await
 }
 
-/// The mouse moved over the element's centre, and left there.
+/// `hover`, recorded in the session's trail (see browser/trail.rs).
 pub async fn hover(s: &Session, id: i64) -> anyhow::Result<Value> {
+    let r = hover_raw(s, id).await;
+    super::trail::acted(s, "hover", &r).await;
+    r
+}
+
+/// The mouse moved over the element's centre, and left there.
+async fn hover_raw(s: &Session, id: i64) -> anyhow::Result<Value> {
     let aimed = match aim(s, id).await? {
         Ok(aimed) => aimed,
         Err(refusal) => return Ok(refusal),
@@ -608,10 +629,17 @@ async fn drop_spot(s: &Session, to: &Onto<'_>, show: bool) -> anyhow::Result<Opt
     }
 }
 
+/// `drag`, recorded in the session's trail (see browser/trail.rs).
+pub async fn drag(s: &Session, id: i64, to: Onto<'_>) -> anyhow::Result<Value> {
+    let r = drag_raw(s, id, to).await;
+    super::trail::acted(s, "drag", &r).await;
+    r
+}
+
 /// Drags the element `id` onto `to` with the mouse, scrolling with it held when the drop is
 /// off screen. A page that uses the browser's own drag and drop gets its drag events; one that
 /// follows the mouse gets the moves.
-pub async fn drag(s: &Session, id: i64, to: Onto<'_>) -> anyhow::Result<Value> {
+async fn drag_raw(s: &Session, id: i64, to: Onto<'_>) -> anyhow::Result<Value> {
     let aimed = match aim(s, id).await? {
         Ok(aimed) => aimed,
         Err(refusal) => return Ok(refusal),
@@ -700,8 +728,15 @@ const CHOOSE: &str = r#"function(want) {
   return { chosen: o.text.trim() };
 }"#;
 
-/// Chooses an option in a dropdown by the words it shows.
+/// `select`, recorded in the session's trail (see browser/trail.rs).
 pub async fn select(s: &Session, id: i64, option: &str) -> anyhow::Result<Value> {
+    let r = select_raw(s, id, option).await;
+    super::trail::acted(s, "select", &r).await;
+    r
+}
+
+/// Chooses an option in a dropdown by the words it shows.
+async fn select_raw(s: &Session, id: i64, option: &str) -> anyhow::Result<Value> {
     let Some(t) = target(s, id).await else { return Ok(refused(GONE)) };
     let frame = t.frame.as_deref();
     let Ok(obj) = s.call_in(frame, "DOM.resolveNode", json!({ "backendNodeId": t.node })).await else { return Ok(refused(GONE)) };
@@ -828,9 +863,16 @@ async fn give_file(s: &Session, frame: Option<&str>, node: i64, mut file: Fetchi
 /// Run on an element: whether it is a file field.
 const IS_FILE_FIELD: &str = "function() { return this.tagName === 'INPUT' && this.type === 'file'; }";
 
+/// `upload`, recorded in the session's trail (see browser/trail.rs).
+pub async fn upload(s: &Session, id: i64, url: &str, allow_private: bool) -> anyhow::Result<Value> {
+    let r = upload_raw(s, id, url, allow_private).await;
+    super::trail::acted(s, "upload", &r).await;
+    r
+}
+
 /// Gives a file field the file at `url`. `id` may be the field, or the button that opens it:
 /// that is clicked and the field it opens takes the file.
-pub async fn upload(s: &Session, id: i64, url: &str, allow_private: bool) -> anyhow::Result<Value> {
+async fn upload_raw(s: &Session, id: i64, url: &str, allow_private: bool) -> anyhow::Result<Value> {
     let Some(t) = target(s, id).await else { return Ok(refused(GONE)) };
     let file = match fetch_file(s, url, allow_private).await? {
         Ok(file) => file,
@@ -851,7 +893,7 @@ async fn give_to(s: &Session, id: i64, t: &Target, file: Fetching) -> anyhow::Re
         for &f in &frames {
             s.call_in(f, "Page.setInterceptFileChooserDialog", json!({ "enabled": true })).await?;
         }
-        let clicked = click(s, id).await;
+        let clicked = click_raw(s, id).await;
         let opened = tokio::time::timeout(Duration::from_secs(2), async {
             loop {
                 match events.recv().await {
@@ -896,8 +938,15 @@ const TAKES_TEXT: &str = r#"function() {
   return ok;
 }"#;
 
-/// Replaces the field's contents with `text`, as typing would.
+/// `type_text`, recorded in the session's trail (see browser/trail.rs).
 pub async fn type_text(s: &Session, id: i64, text: &str) -> anyhow::Result<Value> {
+    let r = type_text_raw(s, id, text).await;
+    super::trail::acted(s, "type", &r).await;
+    r
+}
+
+/// Replaces the field's contents with `text`, as typing would.
+async fn type_text_raw(s: &Session, id: i64, text: &str) -> anyhow::Result<Value> {
     const NOT_A_FIELD: &str = "That element can't take text. Look again.";
     let Some(t) = target(s, id).await else { return Ok(refused(NOT_A_FIELD)) };
     let frame = t.frame.as_deref();
@@ -1033,8 +1082,15 @@ pub async fn login_fields(s: &Session, creating: bool, username_id: Option<i64>,
     Ok(Ok(fields))
 }
 
-/// Presses one of the keys a form needs.
+/// `press`, recorded in the session's trail (see browser/trail.rs).
 pub async fn press(s: &Session, key: &str) -> anyhow::Result<Value> {
+    let r = press_raw(s, key).await;
+    super::trail::acted(s, "press", &r).await;
+    r
+}
+
+/// Presses one of the keys a form needs.
+async fn press_raw(s: &Session, key: &str) -> anyhow::Result<Value> {
     let (code, text) = match key {
         "Enter" => (13, Some("\r")),
         "Tab" => (9, None),
@@ -1066,8 +1122,15 @@ const SCROLL_THROUGH: &str = r#"(async () => {
 /// The tallest full-page capture, in CSS pixels. Past this the picture is cut off.
 const MAX_FULL_PAGE: f64 = 16_000.0;
 
-/// A PNG of the viewport, or of the whole page from top to bottom.
+/// `screenshot`, recorded in the session's trail (see browser/trail.rs).
 pub async fn screenshot(s: &Session, full_page: bool) -> anyhow::Result<Vec<u8>> {
+    let r = screenshot_raw(s, full_page).await;
+    super::trail::read(s, "screenshot", &r).await;
+    r
+}
+
+/// A PNG of the viewport, or of the whole page from top to bottom.
+async fn screenshot_raw(s: &Session, full_page: bool) -> anyhow::Result<Vec<u8>> {
     accept_banners(s).await;
     let mut params = json!({ "format": "png" });
     if full_page {
@@ -1202,8 +1265,15 @@ fn to_markdown(html: &str) -> anyhow::Result<String> {
     converter.convert(html).map_err(|e| anyhow::anyhow!("the page could not be turned into markdown ({e})"))
 }
 
-/// The whole page as markdown, on screen or not, cut to `max_chars`.
+/// `markdown`, recorded in the session's trail (see browser/trail.rs).
 pub async fn markdown(s: &Session, max_chars: usize) -> anyhow::Result<Value> {
+    let r = markdown_raw(s, max_chars).await;
+    super::trail::read(s, "read", &r).await;
+    r
+}
+
+/// The whole page as markdown, on screen or not, cut to `max_chars`.
+async fn markdown_raw(s: &Session, max_chars: usize) -> anyhow::Result<Value> {
     accept_banners(s).await;
     let page = info(s).await?;
     let r = s.call("Runtime.evaluate", json!({ "expression": VISIBLE_HTML, "returnByValue": true })).await?;

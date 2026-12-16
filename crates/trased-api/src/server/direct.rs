@@ -188,6 +188,7 @@ async fn pass(state: Arc<AppState>, session: Arc<Session>, mut client: WebSocket
     let (mut to_browser, mut from_browser) = browser.split();
     session.direct.fetch_add(1, Ordering::Relaxed);
     tracing::info!(session = session.id, "direct connection opened");
+    crate::browser::trail::note(&session, "direct", None, "ok", None, Some("connected".into()));
 
     let mut beat = tokio::time::interval(BEAT);
     let farewell = loop {
@@ -210,6 +211,11 @@ async fn pass(state: Arc<AppState>, session: Arc<Session>, mut client: WebSocket
             },
             frame = from_browser.next() => match frame {
                 Some(Ok(BrowserMsg::Text(text))) => {
+                    // The trail sees the pages the code loads, from the browser's own answers, if the
+                    // code has network events on. A cheap test first: most messages are not these.
+                    if text.contains("Network.responseReceived") && text.contains("\"Document\"") {
+                        main_document(&session, text.as_str());
+                    }
                     if client.send(Message::Text(text.as_str().into())).await.is_err() {
                         break None;
                     }
@@ -237,7 +243,33 @@ async fn pass(state: Arc<AppState>, session: Arc<Session>, mut client: WebSocket
     }
     let _ = to_browser.close().await;
     session.direct.fetch_sub(1, Ordering::Relaxed);
+    crate::browser::trail::note(&session, "direct", None, "ok", None, Some("disconnected".into()));
     tracing::info!(session = session.id, "direct connection closed");
+}
+
+/// Records a page the code connected directly loaded in the session's first tab: its status, and
+/// a moment later whether it shows a wall.
+fn main_document(session: &std::sync::Arc<crate::browser::Session>, text: &str) {
+    let Ok(msg) = serde_json::from_str::<serde_json::Value>(text) else { return };
+    let p = &msg["params"];
+    if msg["method"] != "Network.responseReceived" || p["type"] != "Document" || p["frameId"].as_str() != Some(session.target_id.as_str()) {
+        return;
+    }
+    let url = p["response"]["url"].as_str().unwrap_or_default().to_string();
+    let status = p["response"]["status"].as_i64();
+    if let Some(code @ (401 | 403 | 429)) = status {
+        crate::browser::trail::note(session, "navigate", Some(&url), "blocked", status, Some(format!("HTTP {code}")));
+        return;
+    }
+    let outcome = if status.is_some_and(|c| c >= 500) { "error" } else { "ok" };
+    crate::browser::trail::note(session, "navigate", Some(&url), outcome, status, None);
+    let session = session.clone();
+    tokio::spawn(async move {
+        tokio::time::sleep(std::time::Duration::from_millis(1500)).await;
+        if let Some(wall) = crate::browser::trail::wall(&session).await {
+            crate::browser::trail::note(&session, "blocked", Some(&url), "blocked", None, Some(wall));
+        }
+    });
 }
 
 #[cfg(test)]

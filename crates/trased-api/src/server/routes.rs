@@ -75,6 +75,7 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/api/billing/create-portal-session", post(billing::portal))
         .route("/api/webhooks/stripe", post(billing::webhook))
         .route("/api/admin/overview", get(admin::overview))
+        .route("/api/admin/sessions/{id}", get(admin::session))
         // MCP, and the sign-in that connects a client to an API key
         .route("/mcp", post(mcp::handle).get(mcp::not_a_stream))
         .route("/.well-known/oauth-protected-resource", get(mcp::oauth::protected_resource))
@@ -120,6 +121,7 @@ pub async fn serve(config: ServerConfig) -> anyhow::Result<()> {
     // Sessions a previous run left open are picked up here, before the first call is answered.
     let keeper = crate::browser::survive::Keeper::start(&browser, db.clone()).await?;
     browser.spawn_reaper(db.clone());
+    crate::browser::trail::start(db.clone());
     tracing::info!(slots = browser.pool.len(), launcher = browser.pool.is_launcher(), "browser pool ready");
     let state = Arc::new(AppState { db, browser, config: Arc::new(config), codes: Default::default(), view_tickets: Default::default(), oauth_states: Default::default(), demo: super::demo::Demos::from_env() });
 

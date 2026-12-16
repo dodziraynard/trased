@@ -35,9 +35,10 @@ pub async fn overview(State(state): State<Arc<AppState>>, headers: HeaderMap) ->
         let users = db::admin::users(&state.db).await?;
         let sessions = db::admin::sessions(&state.db).await?;
         let sealed = db::profiles::sealed_counts(&state.db).await?;
-        anyhow::Ok((totals, days, users, sessions, sealed))
+        let outcomes = db::admin::outcomes(&state.db).await?;
+        anyhow::Ok((totals, days, users, sessions, sealed, outcomes))
     };
-    let (totals, days, users, sessions, (sealed, plain)) = match read.await {
+    let (totals, days, users, sessions, (sealed, plain), outcomes) = match read.await {
         Ok(v) => v,
         Err(e) => return server_error(e),
     };
@@ -67,8 +68,21 @@ pub async fn overview(State(state): State<Arc<AppState>>, headers: HeaderMap) ->
         "days": days,
         "users": users,
         "sessions": sessions,
+        "outcomes": outcomes,
     }))
     .into_response()
+}
+
+/// GET /api/admin/sessions/{id}: one session and every step it took.
+pub async fn session(State(state): State<Arc<AppState>>, headers: HeaderMap, axum::extract::Path(id): axum::extract::Path<String>) -> Response {
+    if let Err(r) = admin(&state, &headers).await {
+        return r;
+    }
+    match db::admin::session(&state.db, &id).await {
+        Ok(Some(s)) => Json(s).into_response(),
+        Ok(None) => (StatusCode::NOT_FOUND, Json(json!({ "error": "No such session" }))).into_response(),
+        Err(e) => server_error(e),
+    }
 }
 
 #[cfg(test)]

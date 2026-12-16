@@ -348,6 +348,8 @@ impl Keeper {
             storage: sensitive.storage,
             hosts: None,
         }));
+        // Its open was recorded by the run that started it.
+        session.steps.store(1, std::sync::atomic::Ordering::Relaxed);
         // While nobody was connected the browser's own daemon answered any message box the page put up
         // (a box left unanswered freezes the page). It says how many, so the agent can be told.
         match browser.pool.boxes_accepted(slot).await {

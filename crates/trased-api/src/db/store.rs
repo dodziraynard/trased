@@ -62,6 +62,9 @@ async fn migrate(pool: &PgPool) -> anyhow::Result<()> {
         .execute(pool)
         .await?;
 
+    // What each session did, step by step (see db/session_events.rs).
+    super::session_events::migrate(pool).await?;
+
     sqlx::query(
         "CREATE TABLE IF NOT EXISTS oauth_clients (
             id            TEXT PRIMARY KEY,

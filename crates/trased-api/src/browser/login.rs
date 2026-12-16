@@ -176,8 +176,43 @@ pub fn vault_link(site_url: &str, site: &str, key_id: &str, adding: bool) -> Str
     }
 }
 
-/// Creates or fills a login on the page the session is on.
+/// Creates or fills a login on the page the session is on, and records how it went in the
+/// session's trail: filled, created, or why not. Never what was typed.
 pub async fn login(browser: &Browser, db: &PgPool, s: &Session, req: Request<'_>) -> anyhow::Result<Value> {
+    let action = if req.action == "create" { "created" } else { "filled" };
+    let r = login_raw(browser, db, s, req).await;
+    let (result, detail) = match &r {
+        Ok(v) if v["ok"] == true => ("ok", action.to_string()),
+        Ok(v) => ("refused", login_refusal(v["error"].as_str().unwrap_or_default()).to_string()),
+        Err(_) => ("error", "failed".to_string()),
+    };
+    let url = super::page::info(s).await.ok().and_then(|p| p["url"].as_str().map(str::to_string));
+    super::trail::note(s, "login", url.as_deref(), result, None, Some(detail));
+    r
+}
+
+/// Why a login was not typed, as a short label of our own.
+fn login_refusal(error: &str) -> &'static str {
+    if error.starts_with("No login is saved") {
+        "none saved"
+    } else if error.contains("has not been given access") {
+        "not allowed"
+    } else if error.contains("direct connection") {
+        "direct connection"
+    } else if error.contains("not switched on") {
+        "vault off"
+    } else if error.contains("only used on https") {
+        "not https"
+    } else if error.contains("field") {
+        "no login form"
+    } else if error.starts_with("Several logins") {
+        "several saved"
+    } else {
+        "refused"
+    }
+}
+
+async fn login_raw(browser: &Browser, db: &PgPool, s: &Session, req: Request<'_>) -> anyhow::Result<Value> {
     let Some(vault) = browser.vault.as_deref() else {
         return Ok(refused("Saved logins are not switched on for this server."));
     };

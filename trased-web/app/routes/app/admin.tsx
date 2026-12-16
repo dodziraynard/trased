@@ -43,6 +43,8 @@ export type AdminData = {
 	days: (ActivityDay & { signups: number })[];
 	users: AdminUser[];
 	sessions: (SessionRow & { email: string | null })[];
+	/** Today's sessions by outcome, and the sites that blocked agents most in the last 7 days. */
+	outcomes?: { today: Record<string, number>; blocking_hosts: { host: string; sessions: number; times: number; latest: string | null }[] };
 };
 export type Admin = App & { data: AdminData; refresh: () => Promise<void>; refreshing: boolean };
 export const useAdmin = () => useOutletContext<Admin>();

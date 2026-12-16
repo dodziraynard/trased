@@ -11,6 +11,7 @@ pub mod profile;
 pub mod session;
 pub mod snapshot;
 pub mod survive;
+pub mod trail;
 pub mod view;
 
 use std::sync::Arc;
