@@ -187,6 +187,8 @@ pub async fn start(browser: &Browser, db: &PgPool, s: &Session, owner: &str, rea
         Some(_) => format!("{}/handoff/g/{token}", public_url.trim_end_matches('/')),
         None => format!("{}/handoff/{token}", site_url.trim_end_matches('/')),
     };
+    let here = super::page::info(s).await.ok().and_then(|p| p["url"].as_str().map(str::to_string));
+    super::trail::note(s, "handoff", here.as_deref(), "started", None, Some(if guest.is_some() { "guest".into() } else { "owner".into() }));
     Ok(Started::New { id, url })
 }
 
@@ -348,7 +350,20 @@ pub async fn finish(browser: &Browser, db: &PgPool, s: &Session, outcome: &'stat
         }
     }
     db::handoffs::finish(db, &handoff.id, outcome).await;
+    let here = super::page::info(s).await.ok().and_then(|p| p["url"].as_str().map(str::to_string));
+    super::trail::note(s, "handoff", here.as_deref(), handoff_result(outcome), None, Some(outcome.to_string()));
     *s.handoff_last.lock().await = Some((handoff.id.clone(), outcome));
     let _ = handoff.ended.send(Some(outcome));
     tracing::info!(session = s.id, handoff = handoff.id, outcome, "hand-off ended");
+}
+
+/// A hand-off's ending as the trail records it.
+pub fn handoff_result(outcome: &str) -> &'static str {
+    match outcome {
+        "done" => "done",
+        "cancelled" => "cancelled",
+        "expired" => "expired",
+        "withdrawn" => "withdrawn",
+        _ => "closed",
+    }
 }

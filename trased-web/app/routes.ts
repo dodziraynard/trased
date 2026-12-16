@@ -34,6 +34,7 @@ export default [
 			route("/admin", "routes/app/admin-overview.tsx"),
 			route("/admin/accounts", "routes/app/admin-accounts.tsx"),
 			route("/admin/sessions", "routes/app/admin-sessions.tsx"),
+			route("/admin/sessions/:id", "routes/app/admin-session.tsx"),
 			route("/admin/system", "routes/app/admin-system.tsx")
 		])
 	]),

@@ -90,11 +90,12 @@ pub async fn users(pool: &PgPool) -> anyhow::Result<Value> {
 
 /// The latest sessions, newest first, with who opened each.
 pub async fn sessions(pool: &PgPool) -> anyhow::Result<Value> {
+    let outcome = crate::db::session_events::outcome_sql("b.id");
     json(
         pool,
         &format!(
             "SELECT COALESCE(json_agg(s), '[]'::json)::text FROM (
-                SELECT b.id, b.url, to_char(b.started_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') AS started_at,
+                SELECT b.id, b.url, to_char(b.started_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') AS started_at, {outcome} AS outcome,
                        ROUND(({SECONDS})::numeric) AS seconds, b.ended_at IS NULL AS open, b.end_reason, COALESCE(b.via, CASE WHEN b.end_reason = 'captured' THEN 'api' END) AS via, u.email, k.name AS key_name
                 FROM browser_sessions b
                 LEFT JOIN api_keys k ON k.id = b.api_key_id
@@ -103,6 +104,59 @@ pub async fn sessions(pool: &PgPool) -> anyhow::Result<Value> {
                 ORDER BY b.started_at DESC
                 LIMIT 100
             ) s"
+        ),
+    )
+    .await
+}
+
+/// One session as its own admin page shows it: who opened it, how, how long it ran, how it went,
+/// and every step it took. None when there is no such session.
+pub async fn session(pool: &PgPool, id: &str) -> anyhow::Result<Option<Value>> {
+    let row: Option<(String,)> = sqlx::query_as(&format!(
+        "SELECT json_build_object(
+            'id', b.id, 'url', b.url,
+            'started_at', to_char(b.started_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"'),
+            'seconds', ROUND(({SECONDS})::numeric), 'open', b.ended_at IS NULL, 'end_reason', b.end_reason,
+            'via', COALESCE(b.via, CASE WHEN b.end_reason = 'captured' THEN 'api' END),
+            'email', u.email, 'key_name', k.name, 'demo', b.api_key_id = 'demo'
+        )::text
+        FROM browser_sessions b
+        LEFT JOIN api_keys k ON k.id = b.api_key_id
+        LEFT JOIN users u ON u.id = k.user_id
+        WHERE b.id = $1"
+    ))
+    .bind(id)
+    .fetch_optional(pool)
+    .await?;
+    let Some((text,)) = row else { return Ok(None) };
+    let mut session: Value = serde_json::from_str(&text)?;
+    let trail = crate::db::session_events::timeline(pool, id).await?;
+    session["outcome"] = trail["outcome"].clone();
+    session["counts"] = trail["counts"].clone();
+    session["capped"] = trail["capped"].clone();
+    session["events"] = trail["events"].clone();
+    Ok(Some(session))
+}
+
+/// How sessions went: today's by outcome, and the sites that blocked agents most in the last 7 days.
+pub async fn outcomes(pool: &PgPool) -> anyhow::Result<Value> {
+    let outcome = crate::db::session_events::outcome_sql("b.id");
+    json(
+        pool,
+        &format!(
+            "SELECT json_build_object(
+                'today', (SELECT COALESCE(json_object_agg(label, n), '{{}}'::json) FROM (
+                    SELECT COALESCE(({outcome})->>'label', 'Not recorded') AS label, COUNT(*) AS n
+                    FROM browser_sessions b WHERE ({REAL}) AND b.started_at >= date_trunc('day', NOW()) GROUP BY 1
+                ) t),
+                'blocking_hosts', (SELECT COALESCE(json_agg(h ORDER BY h.sessions DESC, h.host), '[]'::json) FROM (
+                    SELECT split_part(e.page, '/', 1) AS host, COUNT(DISTINCT e.session_id) AS sessions, COUNT(*) AS times,
+                           (array_agg(COALESCE(e.detail, e.status::text) ORDER BY e.id DESC))[1] AS latest
+                    FROM session_events e JOIN browser_sessions b ON b.id = e.session_id
+                    WHERE e.result = 'blocked' AND e.at >= NOW() - INTERVAL '7 days' AND e.page IS NOT NULL AND ({REAL})
+                    GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 10
+                ) h)
+            )::text"
         ),
     )
     .await

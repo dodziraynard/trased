@@ -148,7 +148,12 @@ export type SessionRow = {
 	/** How the session was asked for; null for sessions from before this was kept. */
 	via?: "mcp" | "api" | "demo" | null;
 	key_name: string | null;
+	/** How it went, from its recorded steps; null when none were recorded. */
+	outcome?: SessionOutcome | null;
 };
+export type SessionOutcome = { label: "Worked" | "Blocked" | "Errors" | "Handed off" | "Opened only" | string; detail: string | null };
+/** One recorded step of a session: never what a page said or what was typed. */
+export type SessionEvent = { id: number; at: string; kind: string; page: string | null; result: string; status: number | null; detail: string | null };
 export type ActivityDay = { day: string; sessions: number; minutes: number };
 export type Activity = { total_sessions: number; days: ActivityDay[]; sessions: SessionRow[] };
 export type SavedProfile = { name: string; cookies: number; created_at: string; updated_at: string };

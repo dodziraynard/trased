@@ -850,8 +850,15 @@ fn screen_text(r: &Reading, lines: &[Line]) -> String {
     out.join("\n")
 }
 
-/// The page as it is on screen, or the part of it `narrow` asks for.
+/// `look`, recorded in the session's trail (see browser/trail.rs).
 pub async fn look(s: &Session, narrow: &Narrow) -> anyhow::Result<Value> {
+    let r = look_raw(s, narrow).await;
+    super::trail::read(s, "look", &r).await;
+    r
+}
+
+/// The page as it is on screen, or the part of it `narrow` asks for.
+async fn look_raw(s: &Session, narrow: &Narrow) -> anyhow::Result<Value> {
     page::accept_banners(s).await;
     let r = read(s).await?;
     let (lines, plain) = match &narrow.section {
@@ -899,8 +906,15 @@ async fn position(s: &Session) -> String {
     s.call("Runtime.evaluate", json!({ "expression": POSITION, "returnByValue": true })).await.ok().and_then(|r| r["result"]["value"].as_str().map(str::to_string)).unwrap_or_default()
 }
 
-/// Scrolls most of a screen down (or up), and answers with what came into view.
+/// `scroll`, recorded in the session's trail (see browser/trail.rs).
 pub async fn scroll(s: &Session, down: bool) -> anyhow::Result<Value> {
+    let r = scroll_raw(s, down).await;
+    super::trail::read(s, "scroll", &r).await;
+    r
+}
+
+/// Scrolls most of a screen down (or up), and answers with what came into view.
+async fn scroll_raw(s: &Session, down: bool) -> anyhow::Result<Value> {
     page::accept_banners(s).await;
     let before = position(s).await;
     s.call("Runtime.evaluate", json!({ "expression": format!("({SCROLL})({})", if down { 0.85 } else { -0.85 }) })).await?;
@@ -953,9 +967,16 @@ pub async fn scroll(s: &Session, down: bool) -> anyhow::Result<Value> {
 /// The most lines `find` answers with.
 const MAX_FOUND: usize = 15;
 
+/// `find`, recorded in the session's trail (see browser/trail.rs).
+pub async fn find(s: &Session, query: &str) -> anyhow::Result<Value> {
+    let r = find_raw(s, query).await;
+    super::trail::read(s, "find", &r).await;
+    r
+}
+
 /// Lines anywhere on the page with all of the words in `query`, each with the line after it (a story's
 /// links under its title, a price under a product), marked if they are above or below the screen.
-pub async fn find(s: &Session, query: &str) -> anyhow::Result<Value> {
+async fn find_raw(s: &Session, query: &str) -> anyhow::Result<Value> {
     page::accept_banners(s).await;
     let r = read(s).await?;
     let want = words(query);

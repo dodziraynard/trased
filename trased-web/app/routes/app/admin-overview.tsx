@@ -1,6 +1,6 @@
 import { ArrowRight, RefreshCw } from "lucide-react";
 import { Link } from "react-router";
-import { BTN, DayBars, PageHeader, Panel, Pill, SectionTitle, Stat, StatGrid, when } from "~/components/app/ui";
+import { BTN, DayBars, Outcome, PageHeader, Panel, Pill, SectionTitle, Stat, StatGrid, when } from "~/components/app/ui";
 import { useAdmin, type AdminData } from "./admin";
 import { securityIssues } from "./admin-system";
 
@@ -92,6 +92,8 @@ export default function AdminOverview() {
 				</section>
 			</div>
 
+			{data.outcomes && <Outcomes outcomes={data.outcomes} />}
+
 			{(totals.waitlist_entries ?? []).length > 0 && (
 				<section aria-labelledby="waitlist" className="mt-10">
 					<SectionTitle id="waitlist">Waitlist</SectionTitle>
@@ -113,5 +115,64 @@ export default function AdminOverview() {
 				</section>
 			)}
 		</>
+	);
+}
+
+/** The order outcomes are listed in. */
+const ORDER = ["Worked", "Blocked", "Errors", "Handed off", "Opened only", "Not recorded"];
+
+/** How today's sessions went, and the sites that blocked agents most this week. */
+function Outcomes({ outcomes }: { outcomes: NonNullable<AdminData["outcomes"]> }) {
+	const today = ORDER.filter((label) => outcomes.today[label]).map((label) => [label, outcomes.today[label]] as const);
+	return (
+		<div className="mt-10 grid gap-8 xl:grid-cols-[3fr_2fr]">
+			<section aria-labelledby="outcomes">
+				<SectionTitle
+					id="outcomes"
+					aside={
+						<Link to="/admin/sessions" className="inline-flex items-center gap-1 text-[13px] text-neutral-400 hover:text-white">
+							All sessions <ArrowRight size={13} aria-hidden="true" />
+						</Link>
+					}
+				>
+					How today's sessions went
+				</SectionTitle>
+				<Panel className="mt-3">
+					{today.length === 0 ? (
+						<p className="p-5 text-sm text-neutral-500">No sessions yet today.</p>
+					) : (
+						<ul className="divide-y divide-neutral-900">
+							{today.map(([label, n]) => (
+								<li key={label} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
+									{label === "Not recorded" ? <span className="text-neutral-500">Not recorded</span> : <Outcome outcome={{ label, detail: null }} />}
+									<span className="tabular-nums text-neutral-300">{n}</span>
+								</li>
+							))}
+						</ul>
+					)}
+				</Panel>
+			</section>
+			<section aria-labelledby="blocking">
+				<SectionTitle id="blocking">Sites that blocked agents, last 7 days</SectionTitle>
+				<Panel className="mt-3">
+					{outcomes.blocking_hosts.length === 0 ? (
+						<p className="p-5 text-sm text-neutral-500">No site has blocked an agent this week.</p>
+					) : (
+						<ul className="divide-y divide-neutral-900">
+							{outcomes.blocking_hosts.map((h) => (
+								<li key={h.host} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
+									<span className="min-w-0 truncate font-mono text-[13px]" title={h.host}>
+										{h.host}
+									</span>
+									<span className="shrink-0 text-[13px] text-neutral-500">
+										{h.latest ?? "blocked"} · {h.sessions} {h.sessions === 1 ? "session" : "sessions"}
+									</span>
+								</li>
+							))}
+						</ul>
+					)}
+				</Panel>
+			</section>
+		</div>
 	);
 }

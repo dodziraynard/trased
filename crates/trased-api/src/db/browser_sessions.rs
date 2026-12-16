@@ -43,6 +43,7 @@ pub async fn seconds_this_month(pool: &PgPool, user_id: &str) -> anyhow::Result<
 pub async fn activity(pool: &PgPool, user_id: &str) -> anyhow::Result<serde_json::Value> {
     const SECONDS: &str = "EXTRACT(EPOCH FROM (COALESCE(b.ended_at, NOW()) - b.started_at))";
     const STAMP: &str = "'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"'";
+    let outcome = crate::db::session_events::outcome_sql("mine.id");
     let sql = format!(
         "WITH mine AS (
             SELECT b.id, b.url, b.started_at, b.ended_at, b.end_reason, COALESCE(b.via, CASE WHEN b.end_reason = 'captured' THEN 'api' END) AS via, k.name AS key_name, {SECONDS} AS seconds
@@ -58,7 +59,7 @@ pub async fn activity(pool: &PgPool, user_id: &str) -> anyhow::Result<serde_json
             ) d),
             'sessions', (SELECT COALESCE(json_agg(s), '[]'::json) FROM (
                 SELECT id, url, to_char(started_at AT TIME ZONE 'UTC', {STAMP}) AS started_at, ROUND(seconds::numeric) AS seconds,
-                       ended_at IS NULL AS open, end_reason, via, key_name
+                       ended_at IS NULL AS open, end_reason, via, key_name, {outcome} AS outcome
                 FROM mine ORDER BY started_at DESC LIMIT 100
             ) s)
         )::text"

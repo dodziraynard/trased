@@ -1,7 +1,8 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { Check, Copy as CopyIcon, X } from "lucide-react";
-import { useState, type ReactNode } from "react";
-import type { ActivityDay, SessionRow } from "~/lib/api";
+import { useState, type MouseEvent, type ReactNode } from "react";
+import { Link, useNavigate } from "react-router";
+import type { ActivityDay, SessionOutcome, SessionRow } from "~/lib/api";
 
 export const BTN = {
 	primary:
@@ -282,7 +283,28 @@ export function Pill({ children, strong }: { children: ReactNode; strong?: boole
 
 /** Sessions as a table: when, where, which key, how long, how it ended. `who` adds the account column the admin sees. */
 const VIA: Record<string, string> = { mcp: "MCP", api: "API", demo: "Demo" };
-const via = (s: SessionRow) => VIA[s.via ?? ""] ?? "—";
+export const via = (s: Pick<SessionRow, "via">) => VIA[s.via ?? ""] ?? "—";
+
+/** The colour of each outcome's dot. */
+const OUTCOME_DOT: Record<string, string> = {
+	Worked: "bg-emerald-400",
+	Blocked: "bg-red-400",
+	Errors: "bg-amber-400",
+	"Handed off": "bg-amber-400",
+	"Opened only": "bg-neutral-500"
+};
+
+/** How a session went, as a dot and a word; its reason shows on hover. */
+export function Outcome({ outcome, open, reason }: { outcome?: SessionOutcome | null; open?: boolean; reason?: boolean }) {
+	if (!outcome) return <span className="text-neutral-600">{open ? "Running" : "—"}</span>;
+	return (
+		<span className="inline-flex items-center gap-2" title={outcome.detail ?? undefined}>
+			<span className={`h-1.5 w-1.5 shrink-0 rounded-full ${OUTCOME_DOT[outcome.label] ?? "bg-neutral-500"}`} aria-hidden="true" />
+			<span className={outcome.label === "Blocked" ? "text-red-300" : "text-neutral-300"}>{outcome.label}</span>
+			{reason && outcome.detail && <span className="text-neutral-500">{outcome.detail}</span>}
+		</span>
+	);
+}
 
 /** The address a session opened, linked to the page when it is a web address. */
 function SessionUrl({ url }: { url: string }) {
@@ -300,14 +322,21 @@ function SessionUrl({ url }: { url: string }) {
 	);
 }
 
-export function SessionTable({ sessions, who }: { sessions: (SessionRow & { email?: string | null })[]; who?: boolean }) {
+export function SessionTable({ sessions, who, href }: { sessions: (SessionRow & { email?: string | null })[]; who?: boolean; href?: (s: SessionRow) => string }) {
+	const navigate = useNavigate();
+	/** The whole row opens the session's own page; a link inside it (the address) still does its own thing. */
+	const open = (s: SessionRow) => (e: MouseEvent) => {
+		if (!href || (e.target as HTMLElement).closest("a")) return;
+		if (e.metaKey || e.ctrlKey) window.open(href(s), "_blank");
+		else navigate(href(s));
+	};
 	return (
 		<>
 		{/* Phones: each session as two lines. */}
 		<Panel className="sm:hidden">
 			<ul className="divide-y divide-neutral-900" aria-label="Sessions">
 				{sessions.map((s) => (
-					<li key={s.id} className="px-4 py-3">
+					<li key={s.id} className={`px-4 py-3 ${href ? "cursor-pointer hover:bg-neutral-900/60" : ""}`} onClick={open(s)}>
 						<div className="flex items-center justify-between gap-3">
 							<span className="min-w-0 truncate font-mono text-[13px]"><SessionUrl url={s.url} /></span>
 							{s.open ? <Pill strong>Open now</Pill> : <span className="shrink-0 text-[13px] tabular-nums text-neutral-300">{length(s.seconds)}</span>}
@@ -317,6 +346,7 @@ export function SessionTable({ sessions, who }: { sessions: (SessionRow & { emai
 							{who && ` · ${via(s)}`}
 							{!s.open && ` · ${ENDED[s.end_reason ?? ""] ?? s.end_reason ?? ""}`}
 						</div>
+						{s.outcome && <div className="mt-1 text-[13px]"><Outcome outcome={s.outcome} /></div>}
 					</li>
 				))}
 			</ul>
@@ -331,12 +361,13 @@ export function SessionTable({ sessions, who }: { sessions: (SessionRow & { emai
 						{who && <th className={TH}>Via</th>}
 						{!who && <th className={`${TH} hidden md:table-cell`}>Key</th>}
 						<th className={`${TH} text-right`}>Length</th>
+						<th className={TH}>Outcome</th>
 						<th className={TH}>Ended</th>
 					</tr>
 				</thead>
 				<tbody className="divide-y divide-neutral-900">
 					{sessions.map((s) => (
-						<tr key={s.id}>
+						<tr key={s.id} className={href ? "cursor-pointer hover:bg-neutral-900/60" : undefined} onClick={open(s)}>
 							<td className={`${TD} text-neutral-400`}>{when(s.started_at)}</td>
 							{who && <td className={TD}>{s.via === "demo" ? <span className="text-neutral-500">Homepage demo</span> : (s.email ?? <span className="text-neutral-500">key "{s.key_name ?? "deleted"}"</span>)}</td>}
 							<td className={`${TD} max-w-[220px] truncate font-mono text-[13px] sm:max-w-[360px]`} title={s.url}>
@@ -345,6 +376,15 @@ export function SessionTable({ sessions, who }: { sessions: (SessionRow & { emai
 							{who && <td className={`${TD} text-neutral-400`}>{via(s)}</td>}
 							{!who && <td className={`${TD} hidden text-neutral-400 md:table-cell`}>{s.key_name ?? "deleted key"}</td>}
 							<td className={`${TD} text-right tabular-nums`}>{length(s.seconds)}</td>
+							<td className={TD}>
+								{href ? (
+									<Link to={href(s)} className="hover:underline hover:underline-offset-2" onClick={(e) => e.stopPropagation()}>
+										<Outcome outcome={s.outcome} open={s.open} />
+									</Link>
+								) : (
+									<Outcome outcome={s.outcome} open={s.open} />
+								)}
+							</td>
 							<td className={TD}>{s.open ? <Pill strong>Open now</Pill> : <span className="text-neutral-400">{ENDED[s.end_reason ?? ""] ?? s.end_reason ?? ""}</span>}</td>
 						</tr>
 					))}
