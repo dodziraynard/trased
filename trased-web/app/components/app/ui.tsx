@@ -36,6 +36,8 @@ export const ENDED: Record<string, string> = {
 	demo_left: "Visitor left",
 	demo_time: "Demo time up"
 };
+/** The same for admin. A one-call page fetch can return text, a picture or both, so admin does not name it after one of them. */
+export const ADMIN_ENDED: Record<string, string> = { ...ENDED, captured: "Snapshot finished" };
 
 /** The top of every page: what it is, one line on what it is for, and the page's main action. */
 export function PageHeader({ title, lead, action }: { title: string; lead?: ReactNode; action?: ReactNode }) {
@@ -324,6 +326,8 @@ function SessionUrl({ url }: { url: string }) {
 
 export function SessionTable({ sessions, who, href }: { sessions: (SessionRow & { email?: string | null })[]; who?: boolean; href?: (s: SessionRow) => string }) {
 	const navigate = useNavigate();
+	/** Only admin lists say whose session it is, so `who` also picks admin's wording. */
+	const ended = who ? ADMIN_ENDED : ENDED;
 	/** The whole row opens the session's own page; a link inside it (the address) still does its own thing. */
 	const open = (s: SessionRow) => (e: MouseEvent) => {
 		if (!href || (e.target as HTMLElement).closest("a")) return;
@@ -344,7 +348,7 @@ export function SessionTable({ sessions, who, href }: { sessions: (SessionRow & 
 						<div className="mt-1 truncate text-[13px] text-neutral-500">
 							{when(s.started_at)} · {who ? (s.via === "demo" ? "Homepage demo" : (s.email ?? `key "${s.key_name ?? "deleted"}"`)) : (s.key_name ?? "deleted key")}
 							{who && ` · ${via(s)}`}
-							{!s.open && ` · ${ENDED[s.end_reason ?? ""] ?? s.end_reason ?? ""}`}
+							{!s.open && ` · ${ended[s.end_reason ?? ""] ?? s.end_reason ?? ""}`}
 						</div>
 						{s.outcome && <div className="mt-1 text-[13px]"><Outcome outcome={s.outcome} /></div>}
 					</li>
@@ -385,7 +389,7 @@ export function SessionTable({ sessions, who, href }: { sessions: (SessionRow & 
 									<Outcome outcome={s.outcome} open={s.open} />
 								)}
 							</td>
-							<td className={TD}>{s.open ? <Pill strong>Open now</Pill> : <span className="text-neutral-400">{ENDED[s.end_reason ?? ""] ?? s.end_reason ?? ""}</span>}</td>
+							<td className={TD}>{s.open ? <Pill strong>Open now</Pill> : <span className="text-neutral-400">{ended[s.end_reason ?? ""] ?? s.end_reason ?? ""}</span>}</td>
 						</tr>
 					))}
 				</tbody>

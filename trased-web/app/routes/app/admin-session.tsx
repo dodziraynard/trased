@@ -1,7 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
-import { ENDED, Empty, Loading, Outcome, PageHeader, Panel, Problem, TD, TH, length, via, when } from "~/components/app/ui";
+import { ADMIN_ENDED, Empty, Loading, Outcome, PageHeader, Panel, Problem, TD, TH, length, via, when } from "~/components/app/ui";
 import { ApiError, call, type SessionEvent, type SessionOutcome, type SessionRow } from "~/lib/api";
 import { useAdmin } from "./admin";
 
@@ -131,7 +131,7 @@ export default function AdminSession() {
 					</div>
 					<div>
 						<dt className="text-xs text-neutral-500">Ended</dt>
-						<dd className="mt-1">{data.open ? "Open now" : (ENDED[data.end_reason ?? ""] ?? data.end_reason ?? "")}</dd>
+						<dd className="mt-1">{data.open ? "Open now" : (ADMIN_ENDED[data.end_reason ?? ""] ?? data.end_reason ?? "")}</dd>
 					</div>
 					<div className="col-span-2">
 						<dt className="text-xs text-neutral-500">Outcome</dt>
