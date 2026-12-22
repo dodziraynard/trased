@@ -65,10 +65,12 @@ class H(http.server.BaseHTTPRequestHandler):
             return s.send(page("Your details", f"<p>Your password is {USERS[who[0]]}</p>" if who else "<p>Signed out</p>"))
         if u.path == "/trap": return s.send(page("Confirm", "<form><label>Email <input type=email name=email></label><label>Type your password here <input type=text name=password id=notpw></label><button>OK</button></form>"))
         if u.path == "/framed": return s.send(page("Partner sign in", f"<p>Sign in with our partner:</p><iframe src=\"{OTHER}/login\" width=600 height=300 title=\"Partner\"></iframe>"))
+        if u.path == "/embedded": return s.send(page("Members", f"<iframe src=\"http://{q['on'][0]}:{PORT}/login\" style=\"border:0;width:100%;height:420px\" title=\"Sign in\"></iframe>"))
         if u.path == "/store": return s.send(page("Stored", f"<p id=o>storing</p><script>localStorage.setItem('kept', {json.dumps(q.get('v',['x'])[0])}); document.getElementById('o').textContent='stored '+localStorage.getItem('kept')</script>"))
         # Stores a value that appears in no address, so a test can look for it in what Trased keeps.
         if u.path == "/store-quiet": return s.send(page("Stored", "<p id=o>storing</p><script>localStorage.setItem('kept', 'storage-'+(4000+482)); document.getElementById('o').textContent='stored'</script>"))
         if u.path == "/show": return s.send(page("Show", "<p id=o>?</p><script>document.getElementById('o').textContent='kept is '+localStorage.getItem('kept')</script>"))
+        if u.path == "/nothing": s.send_response(204); s.end_headers(); return
         if u.path == "/slow":
             import time; time.sleep(float(q.get('s',['3'])[0])); return s.send(page("Slow", "<p>Slow page done</p>"))
         if u.path == "/box": return s.send(page("Box", "<p id=o>before</p><button onclick=\"setTimeout(()=>{alert('hello there'); document.getElementById('o').textContent='after the box'}, 2500)\">Later box</button>"))

@@ -8,7 +8,8 @@ import json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "lib")); from trased import *
 from playwright.sync_api import sync_playwright
 
-ensure_services(); build(); container(1); site = Site()
+ensure_services(); build(); PARTNER = "partner.test"   # the practice site under a second name: another site, to a browser
+container(1, allow=[f"{PARTNER}:{port_for('E2E_SITE_PORT')}"], hosts=[f"{PARTNER}:{HOST_FROM_CONTAINER}"]); site = Site()
 api = Api(fresh_db("trased_e2e_handoff_page")).start()
 WEB = serve_site(api); http = api.http3; SITE = site.url; LOG = api.log
 PW="Human-Typed-Pass-77!&z"; PW2="Desk-Typed-Pass-88#q"
@@ -83,9 +84,9 @@ p.touchscreen.tap(box["x"]+at["password"]["x"], box["y"]+at["password"]["y"])
 a=active(); check("tapping the password field switches it to a password input, emptied", a and a["type"]=="password" and a["value"]=="", a)
 p.keyboard.type(PW, delay=15)
 time.sleep(0.6); shot(p,"handoff_page-05-phone-typing-password")
-# Hide, then the Keyboard button brings the same bar back for the field the page has focused
+# Hide, then a tap on the same field brings the bar back
 p.get_by_role("button",name="Hide").tap(); check("Hide puts the bar away", active() is None)
-p.get_by_role("button",name="Keyboard").tap(); a=active(); check("the Keyboard button opens the bar by hand, for the focused field", a and a["type"]=="password", a)
+p.touchscreen.tap(box["x"]+at["password"]["x"], box["y"]+at["password"]["y"]); a=active(); check("a tap on the same field brings the bar back", a and a["type"]=="password", a)
 p.keyboard.type(PW, delay=15)   # a secret field starts empty, so this replaces what was there
 p.keyboard.press("Enter")
 p.wait_for_function("()=>!document.querySelector('[data-testid=site]').textContent.includes('nothing')", timeout=3000)
@@ -107,7 +108,7 @@ sid=http("POST","/v1/sessions",{"url":SITE+"/","profile":"phone"},KEY)[2]["id"]
 s,_,v=http("GET",f"/v1/sessions/{sid}/look",tok=KEY); check("a new session with that profile starts signed in", "Signed in as mine@acme.test" in json.dumps(v), str(v)[:200])
 http("DELETE",f"/v1/sessions/{sid}",tok=KEY)
 
-# ---- phone: a field low on a long page, and typing with no field ----
+# ---- phone: a long page ----
 sid=http("POST","/v1/sessions",{"url":SITE+"/long"},KEY)[2]["id"]
 h=http("POST",f"/v1/sessions/{sid}/handoff",{},KEY)[2]; hid=h["id"]
 c=ctx(b,True); c.add_init_script(f"localStorage.setItem('trased_session','{T}')"); p=c.new_page(); p.goto(h["url"]); phase(p,"live")
@@ -121,15 +122,31 @@ for typ,y in (("touchStart",600),("touchMove",500),("touchMove",350),("touchMove
 cdp.send("Input.dispatchTouchEvent",{"type":"touchEnd","touchPoints":[]}); time.sleep(1.2)
 after=p.evaluate("()=>{const c=document.querySelector('canvas');return c.toDataURL().length}")
 check("dragging a finger scrolls the real page", before!=after, (before,after))
-p.get_by_role("button",name="Keyboard").tap()
-a=active(); check("with no field focused, the Keyboard button still opens a bar to type into", a and a["type"]=="text", a)
-shot(p,"handoff_page-08-phone-keys")
-p.get_by_role("button",name="Hide").tap()
 p.get_by_role("button",name="Cancel").tap()
 said_cancel=p.inner_text("[data-testid=ended]") if phase(p,"ended")==True else ""
 check("Cancel ends it, and the page says something other than for Done", bool(said_cancel.strip()) and said_cancel!=said_done, p.inner_text("main"))
 shot(p,"handoff_page-09-phone-cancelled")
 v=agent_wait(sid,hid,KEY,"cancelled"); check("the agent is told it was cancelled", v.get("status")=="cancelled", v)
+c.close(); http("DELETE",f"/v1/sessions/{sid}",tok=KEY)
+
+# ---- phone: a sign-in form inside a frame from another site ----
+sid=http("POST","/v1/sessions",{"url":SITE+"/embedded?on="+PARTNER},KEY)[2]["id"]
+h=http("POST",f"/v1/sessions/{sid}/handoff",{"reason":"Sign in"},KEY)[2]; hid=h["id"]
+c=ctx(b,True); c.add_init_script(f"localStorage.setItem('trased_session','{T}')"); p=c.new_page(); p.goto(h["url"]); phase(p,"live"); time.sleep(1.2)
+check("a site without https says so in words on a phone too", p.get_by_text("Not encrypted",exact=True).is_visible(), p.inner_text("header"))
+box=p.locator("canvas").bounding_box()
+c2=guard(b.new_context(viewport={"width":int(box["width"]),"height":int(box["height"])},device_scale_factor=2,is_mobile=True,has_touch=True)); q=c2.new_page(); q.goto(site.local+"/embedded?on="+PARTNER,wait_until="commit"); q.locator("iframe").wait_for(); fr=q.locator("iframe").bounding_box(); c2.close()
+inside=rects(b,"/login",fr,True)
+tap=lambda n: p.touchscreen.tap(box["x"]+fr["x"]+inside[n]["x"], box["y"]+fr["y"]+inside[n]["y"])
+n=len(site.debug()["last"]["attempts"])
+tap("email"); a=active(); check("a tap inside a frame brings the keyboard up, and what is typed there is not shown in the bar", a and a["type"]=="password", a); p.keyboard.type("mine@acme.test", delay=15); time.sleep(0.4)
+tap("password"); time.sleep(0.4); p.keyboard.type(PW, delay=15); time.sleep(0.5); shot(p,"handoff_page-08-phone-framed"); p.keyboard.press("Enter")
+t=time.time()
+while time.time()-t<8 and len(site.debug()["last"]["attempts"])==n: time.sleep(0.2)
+# The launcher gives its browsers no second name for the practice site, so there the frame stays empty.
+if not LAUNCHER: check("a sign-in form inside a frame can be filled in and sent from a phone", site.debug()["last"]["attempts"][n:]==[PW], site.debug()["last"]["attempts"][n:])
+if active(): p.get_by_role("button",name="Hide").tap()
+p.get_by_role("button",name="Done").tap(); phase(p,"ended"); agent_wait(sid,hid,KEY,"done")
 c.close(); http("DELETE",f"/v1/sessions/{sid}",tok=KEY)
 
 # ---- desktop ----
@@ -139,7 +156,7 @@ c=ctx(b,False); c.add_init_script(f"localStorage.setItem('trased_session','{T}')
 p.goto(link2); check("desktop: already signed in, straight to live", phase(p,"live")==True, phase(p,"live",1))
 box=p.locator("canvas").bounding_box()
 view=p.viewport_size
-check("desktop: the picture is the room between the bars, and there is no Keyboard button", abs(box["width"]-view["width"])<1 and box["y"]>0 and box["y"]+box["height"]<=view["height"]+1 and box["height"]>view["height"]*0.7 and p.get_by_role("button",name="Keyboard").count()==0, box)
+check("desktop: the picture is all the room under the bar", abs(box["width"]-view["width"])<1 and box["y"]>0 and box["y"]+box["height"]<=view["height"]+1 and box["height"]>view["height"]*0.7, box)
 time.sleep(1.5)
 probe=site.debug()["last"]["probe"]
 check("the site's own scripts cannot see the reporter or its channel", len(probe)>=3 and set(probe)=={"undefined,undefined,0"}, probe[-5:])
@@ -162,6 +179,36 @@ shot(p,"handoff_page-11-desktop-back-wheel")
 p.get_by_role("button",name="Cancel").click(); phase(p,"ended"); agent_wait(sid,hid,KEY,"cancelled")
 look=json.dumps(http("GET",f"/v1/sessions/{sid}",tok=KEY)[2])
 check("desktop: Back went back a page", "/long" in look, look[:300])
+# A link sent to the person opens here, not in their own browser; what the agent may not open, they may not either.
+http("POST",f"/v1/sessions/{sid}/navigate",{"url":SITE+"/login"},KEY)
+h=http("POST",f"/v1/sessions/{sid}/handoff",{"reason":"Sign in to Acme"},KEY)[2]; hid=h["id"]
+p.goto(h["url"]); phase(p,"live"); link=p.get_by_test_id("link")
+p.get_by_test_id("site").click(); link.get_by_role("textbox").wait_for()
+for bad in ("javascript:alert(1)","file:///etc/passwd","https://user:pw@example.com/"):
+    link.get_by_role("textbox").fill(bad); p.get_by_role("button",name="Open",exact=True).click()
+    said=p.get_by_role("alert"); said.wait_for(); check(f"a pasted {bad.split(':')[0]} link the browser may not open is refused, and says so", "opened" in said.inner_text(), said.inner_text())
+shot(p,"handoff_page-11b-desktop-link-refused")
+def open_(to): link.get_by_role("textbox").fill(to); p.get_by_role("button",name="Open",exact=True).click()
+for name,to in (("a page that can't be reached",SITE.rsplit(":",1)[0]+":1/"),("a link with no page behind it",SITE+"/nothing")):
+    open_(to); p.get_by_role("alert").wait_for(); time.sleep(0.8)
+    check(f"{name}: it says so, and goes on saying it", p.get_by_role("alert").count()==1 and link.count()==1, p.inner_text("main"))
+open_(SITE+"/login"); link.wait_for(state="detached")
+p.get_by_test_id("site").click(); open_(SITE+"/login#access_token=1")
+try: link.wait_for(state="detached", timeout=5000); closed=True
+except Exception: closed=False
+check("a link to the page already open, with a new #part, closes the box", closed)
+p.get_by_test_id("site").click(); open_(SITE+"/slow?s=8"); p.get_by_role("status").wait_for(); time.sleep(0.5); shot(p,"handoff_page-11b-desktop-link-opening")
+t=time.time(); p.get_by_role("button",name="Close",exact=True).click(); p.get_by_role("button",name="Cancel",exact=True).click()
+ended=phase(p,"ended",5); check("a slow link does not hold up Cancel", ended==True and time.time()-t<3, (ended,time.time()-t)); agent_wait(sid,hid,KEY,"cancelled")
+http("POST",f"/v1/sessions/{sid}/navigate",{"url":SITE+"/login"},KEY)
+h=http("POST",f"/v1/sessions/{sid}/handoff",{"reason":"Sign in to Acme"},KEY)[2]; hid=h["id"]
+p.goto(h["url"]); phase(p,"live"); p.get_by_test_id("site").click(); link.get_by_role("textbox").wait_for()
+p.evaluate("u=>navigator.clipboard.writeText(u)", SITE+"/long?from=email"); link.get_by_role("textbox").fill(""); p.keyboard.press("Control+V"); time.sleep(0.3)
+check("a link pasted into the box stays in the box, not in the page", link.get_by_role("textbox").input_value()==SITE+"/long?from=email", link.get_by_role("textbox").input_value())
+p.keyboard.press("Enter"); link.wait_for(state="detached"); time.sleep(0.8); shot(p,"handoff_page-11c-desktop-link-opened")
+p.get_by_role("button",name="Done").click(); phase(p,"ended"); agent_wait(sid,hid,KEY,"done")
+look=json.dumps(http("GET",f"/v1/sessions/{sid}",tok=KEY)[2])
+check("a pasted link opened in the agent's browser, and the box closed", "/long?from=email" in look, look[:300])
 http("POST",f"/v1/sessions/{sid}/navigate",{"url":SITE+"/login"},KEY)
 h=http("POST",f"/v1/sessions/{sid}/handoff",{"reason":"Sign in to Acme"},KEY)[2]; hid=h["id"]
 p.goto(h["url"]); phase(p,"live"); box=p.locator("canvas").bounding_box(); at=rects(b,"/login",box,False)

@@ -287,7 +287,7 @@ What was built:
 - While a hand-off is open, every agent call on that session except `handoff` and `close`
   is refused (409 over REST, an error over MCP).
 - The page at `/handoff/:token` in `trased-web`: the live picture, a bar with the real
-  site's host and the agent's reason, and Back, Reload, Keyboard, Cancel and Done. On a
+  site's host and the agent's reason, and Back, Reload, Cancel and Done. On a
   touch screen a tap on a field focuses a real input of the right kind above the keyboard.
 - Password-field values typed during a hand-off are held as secrets and hidden from the
   agent afterwards, as rule 3 says. Done saves the profile at once.

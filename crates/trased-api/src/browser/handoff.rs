@@ -82,6 +82,12 @@ const REPORTER: &str = r#"(() => {
       for (const el of root.querySelectorAll('*')) if (el.shadowRoot) walk(el.shadowRoot);
     };
     walk(document);
+    // What is inside a frame can't be seen from here, and a sign-in form often is. Challenges are pressed, not typed into.
+    for (const el of document.querySelectorAll('iframe')) {
+      if (/captcha|challenges\.cloudflare\.com|arkoselabs\.com|awswaf\.com/i.test(el.src)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width >= 30 && r.height >= 20 && r.bottom > 0 && r.top < innerHeight) out.push({ x: r.x, y: r.y, w: r.width, h: r.height, kind: 'frame', mode: '', auto: '', secret: false, multi: true });
+    }
     send({ t: 'fields', list: out.slice(0, 80) });
   };
   let timer = 0;

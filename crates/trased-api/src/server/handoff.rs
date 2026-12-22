@@ -1,6 +1,8 @@
 //! The hand-off's doors: the agent's side (ask, then wait) and the person's
 //! side (a live view of the browser over a WebSocket).
 
+use std::future::Future;
+use std::pin::Pin;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -18,6 +20,7 @@ use super::auth::api_key;
 use super::server_error;
 use super::state::AppState;
 use crate::browser::handoff::{self, Screen, Started};
+use crate::browser::net;
 use crate::browser::session::Session;
 use crate::db;
 
@@ -530,7 +533,7 @@ async fn serve(state: Arc<AppState>, door: Door, mut socket: WebSocket) {
             .await;
             // A server that is stopping drops the view; the hand-off stays open and the person's page connects again to the next run.
             tokio::select! {
-                outcome = run(&s, &mut socket, &mut events, &mut ended, deadline) => outcome,
+                outcome = run(&state, &s, &mut socket, &mut events, &mut ended, deadline) => outcome,
                 _ = state.browser.sessions.stopping() => None,
             }
         }
@@ -559,6 +562,7 @@ async fn serve(state: Arc<AppState>, door: Door, mut socket: WebSocket) {
 
 /// The live view's loop. Returns how the hand-off ended, or None when the connection simply went away.
 async fn run(
+    state: &AppState,
     s: &Session,
     socket: &mut WebSocket,
     events: &mut tokio::sync::broadcast::Receiver<trased_cdp::Event>,
@@ -572,6 +576,8 @@ async fn run(
     let mut last_frame: Option<tokio::time::Instant> = None;
     let mut echo_until = tokio::time::Instant::now();
     let mut echoes_left = 1u8;
+    // A pasted link on its way. A slow site must not hold up the picture, Done or Cancel, so it is waited for beside them.
+    let mut opening: Option<Pin<Box<dyn Future<Output = Result<(), String>> + Send + '_>>> = None;
     loop {
         tokio::select! {
             _ = tokio::time::sleep_until(until) => return Some("expired"),
@@ -589,6 +595,16 @@ async fn run(
                 echo_until = tokio::time::Instant::now() + Duration::from_millis(120);
             }
             _ = ended.changed() => return None,
+            opened = async { match opening.as_mut() { Some(link) => link.await, None => std::future::pending().await } } => {
+                opening = None;
+                let news = match opened {
+                    Ok(()) => json!({ "t": "opened" }),
+                    Err(why) => json!({ "t": "unopened", "message": why }),
+                };
+                if !tell(socket, news).await {
+                    return None;
+                }
+            }
             event = events.recv() => {
                 let event = match event {
                     Ok(event) => event,
@@ -686,6 +702,13 @@ async fn run(
                     Some("nav") => match m["a"].as_str() {
                         Some("reload") => s.call("Page.reload", json!({})).await.map(|_| ()),
                         Some(way @ ("back" | "forward")) => go(s, way == "back").await,
+                        // A link sent to the person, such as a sign-in link in an email: it has to open here, not in their own browser.
+                        Some("open") => {
+                            opening = Some(Box::pin(open_link(state, s, m["url"].as_str().unwrap_or_default().to_string())));
+                            Ok(())
+                        }
+                        // The person changed their mind about a link that is still on its way.
+                        Some("stop") if opening.take().is_some() => s.call("Page.stopLoading", json!({})).await.map(|_| ()),
                         _ => Ok(()),
                     },
                     _ => Ok(()),
@@ -694,6 +717,27 @@ async fn run(
                     tracing::debug!(session = s.id, error = format!("{e:#}"), "hand-off input not delivered");
                 }
             }
+        }
+    }
+}
+
+/// Opens a link the person pasted, held to the same rules as an address from the agent. Err says why not, to them.
+async fn open_link(state: &AppState, s: &Session, link: String) -> Result<(), String> {
+    // The homepage demo is kept to its own sites, and nobody gives it an address.
+    if s.hosts.is_some() {
+        return Err("Links can't be opened here.".into());
+    }
+    let url = net::check_url(link.trim(), state.browser.allow_private).await?;
+    match s.call("Page.navigate", json!({ "url": url.as_str() })).await {
+        Ok(r) => match r["errorText"].as_str().unwrap_or_default() {
+            "" => Ok(()),
+            // A download, or an answer with no page in it.
+            "net::ERR_ABORTED" => Err("That link didn't open a page.".into()),
+            _ => Err("That page didn't open. Check the link and try again.".into()),
+        },
+        Err(_) => {
+            let _ = s.call("Page.stopLoading", json!({})).await;
+            Err("That page took too long to open. Try again.".into())
         }
     }
 }

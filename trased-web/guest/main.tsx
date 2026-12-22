@@ -79,18 +79,16 @@ function siteOf(url: string): { name: string; safe: boolean } | null {
 function Start({ onOpen }: { onOpen: () => void }) {
 	const site = siteOf(known.site);
 	return (
-		<main className="fixed inset-0 flex flex-col bg-black font-sans text-white" data-handoff="start">
-			<header className="flex h-14 shrink-0 items-center border-b border-white/10 px-4">
-				<span className="truncate text-[15px] font-medium leading-5">{known.label || "Secure browser"}</span>
-			</header>
-			<div className="flex min-h-0 flex-1 items-center justify-center overflow-y-auto bg-neutral-950 px-6 py-8">
+		<main className="fixed inset-0 overflow-y-auto bg-neutral-950 font-sans text-white" data-handoff="start">
+			<div className="flex min-h-full items-center justify-center px-6 py-10">
 				<div className="w-full max-w-sm text-center">
-					<p role="heading" aria-level={1} className="text-[22px] font-medium leading-7">
+					<header className="truncate text-[15px] text-neutral-400">{known.label || "Secure browser"}</header>
+					<p role="heading" aria-level={1} className="mt-2 text-balance text-[28px] font-semibold leading-9 tracking-tight">
 						{known.reason || "A step that needs you"}
 					</p>
 					{site && (
-						<p className="mt-3 flex items-center justify-center gap-1.5 text-[15px] text-neutral-300" data-testid="start-site">
-							<svg viewBox="0 0 16 16" className={`h-3.5 w-3.5 shrink-0 ${site.safe ? "text-emerald-400" : "text-amber-400"}`} fill="currentColor" aria-hidden="true">
+						<p className="mx-auto mt-5 flex h-9 w-fit max-w-full items-center gap-1.5 rounded-full bg-white/10 px-4 text-[14px] text-neutral-200" data-testid="start-site">
+							<svg viewBox="0 0 16 16" className={`h-3.5 w-3.5 shrink-0 ${site.safe ? "text-neutral-400" : "text-amber-400"}`} fill="currentColor" aria-hidden="true">
 								{site.safe ? (
 									<path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 14h8a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z" />
 								) : (
@@ -100,14 +98,14 @@ function Start({ onOpen }: { onOpen: () => void }) {
 							<span className="truncate">{site.name}</span>
 						</p>
 					)}
-					<p className="mx-auto mt-3 max-w-xs text-[15px] leading-6 text-neutral-400">
-						The browser opens here. You type straight into the site, and you finish by pressing Done.
+					<p className="mx-auto mt-5 max-w-xs text-pretty text-[15px] leading-6 text-neutral-400">
+						Sign in or finish the step on the site itself, then press Done. If the site emails you a link, paste it in the address bar.
 					</p>
 					<button
 						type="button"
 						onClick={onOpen}
 						data-testid="start"
-						className="mt-7 h-12 w-full rounded-full bg-white px-6 text-[16px] font-medium text-black active:bg-neutral-300 [@media(hover:hover)]:hover:bg-neutral-200"
+						className="mt-8 h-12 w-full rounded-full bg-white px-6 text-[16px] font-medium text-black active:bg-neutral-300 [@media(hover:hover)]:hover:bg-neutral-200"
 					>
 						Open the browser
 					</button>
