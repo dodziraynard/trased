@@ -240,6 +240,7 @@ for name, size in (("desktop", {"width": 1440, "height": 900}), ("phone", {"widt
     took = until(lambda: page.locator("[data-handoff=live]").count() == 1, 20)
     check(f"{name}: take over puts the browser in the visitor's hands", took)
     page.wait_for_timeout(500); page.locator("#demo").screenshot(path=str(WORK / "shots" / f"demo-{name}-takeover.png"))
+    check(f"{name}: the visitor is not offered a link to open", page.get_by_test_id("site").is_disabled())
     page.get_by_role("button", name="Done").click()
     back = until(lambda: page.get_by_test_id("demo-frame").count() == 1, 20)
     check(f"{name}: Done gives the browser back to the agent", back)

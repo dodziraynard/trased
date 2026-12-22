@@ -110,6 +110,8 @@ function typingFor(f: Field | null): {
 	// A code texted to this phone can be offered by its keyboard.
 	const autoComplete = f?.auto.includes("one-time-code") ? "one-time-code" : "off";
 	switch (f?.kind) {
+		// Nothing says which field of a frame is the password, so nothing typed into one is shown here. The page shows it as the site would.
+		case "frame":
 		case "password":
 			return { type: "password", inputMode: mode ?? "text", autoComplete: "off" };
 		case "email":
@@ -153,6 +155,7 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 	// What is typed in the address, for a link sent to the person such as an emailed sign-in link: null while it only names the site.
 	const [link, setLink] = useState<string | null>(null);
 	const [linkError, setLinkError] = useState("");
+	const [opening, setOpening] = useState(false);
 
 	const stage = useRef<HTMLDivElement>(null);
 	const canvas = useRef<HTMLCanvasElement>(null);
@@ -233,6 +236,7 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 				setReason(m.reason ?? "");
 				setUrl(m.url ?? "");
 				setLeft(m.seconds_left ?? null);
+				setOpening(false);
 				setPhase("live");
 				again.current = 0;
 				drops.current = 0;
@@ -240,17 +244,20 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 				given.current.onLive?.();
 			} else if (m.t === "pass") {
 				if (typeof m.pass === "string") given.current.onPass?.(m.pass);
+			} else if (m.t === "opened") {
+				setOpening(false);
+				setLink(null);
 			} else if (m.t === "unopened") {
+				setOpening(false);
 				setLinkError(m.message ?? "That page didn't open.");
 			} else if (m.t === "page") {
 				setUrl(m.url ?? "");
-				setLink(null);
 				// A new page starts with nothing focused, and whatever was typed has been sent on its way.
 				focused.current = null;
 				fields.current = [];
 				secretTyped.current = false;
 				setUnsent(false);
-				if (typed.current.mode === "field") closeTyping();
+				if (typed.current.mode) closeTyping();
 			} else if (m.t === "fields") {
 				fields.current = Array.isArray(m.list) ? m.list : [];
 				// A site that signs in without loading a new page takes its password field away instead.
@@ -391,7 +398,7 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 		if (!el) return;
 		// A plain field is typed as a whole, so autocorrect and paste behave. Anything else gets keystrokes.
 		const mode = f && !f.multi ? "field" : "keys";
-		const want = typingFor(mode === "field" ? f : null);
+		const want = typingFor(mode === "field" || f?.kind === "frame" ? f : null);
 		if (el.type !== want.type) el.type = want.type;
 		el.inputMode = want.inputMode;
 		el.autocomplete = want.autoComplete as AutoFill;
@@ -470,7 +477,8 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 		if (f.moved || Date.now() - f.at > 700) return;
 		const p = at(clientX, clientY);
 		const hit = fieldAt(p.x, p.y);
-		if (hit) openTyping(hit);
+		// A frame is taller than what was tapped in it: keep the spot in sight, not the frame's foot.
+		if (hit) openTyping(hit.kind === "frame" ? { ...hit, y: p.y - 20, h: 40 } : hit);
 		else if (typed.current.mode) closeTyping();
 	};
 
@@ -569,12 +577,6 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 			const text = e.clipboardData?.getData("text/plain");
 			if (!text) return;
 			e.preventDefault();
-			// A link with no field to go in is meant for the address.
-			if (!focused.current && /^https?:\/\/\S+$/.test(text.trim())) {
-				setLinkError("");
-				setLink(text.trim());
-				return;
-			}
 			if (focused.current?.secret) secretTyped.current = true;
 			send({ t: "char", v: text.slice(0, 5000) });
 		};
@@ -600,12 +602,20 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 
 	const openLink = () => {
 		const url = link?.trim();
-		if (!url) return;
+		if (!url || opening) return;
 		setLinkError("");
+		setOpening(true);
 		send({ t: "nav", a: "open", url: /^[a-z][a-z0-9+.-]*:/i.test(url) ? url : `https://${url}` });
 	};
 
+	const closeLink = () => {
+		if (opening) send({ t: "nav", a: "stop" });
+		setOpening(false);
+		setLink(null);
+	};
+
 	const site = host(url);
+	const plain = !site.safe && site.name !== "A blank page";
 	const live = phase === "live";
 	const clock = left === null ? "" : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
 	const ending = ENDINGS[where][message] ?? ENDINGS[where].done;
@@ -634,7 +644,7 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 						className={icon}
 						disabled={!live}
 						aria-label={editing ? "Close" : "Cancel"}
-						onClick={() => (editing ? setLink(null) : send({ t: "cancel" }))}
+						onClick={() => (editing ? closeLink() : send({ t: "cancel" }))}
 					>
 						{glyph("m5.5 5.5 9 9M14.5 5.5l-9 9")}
 					</button>
@@ -647,12 +657,13 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 								autoFocus
 								aria-label="Address"
 								value={link}
+								readOnly={opening}
 								onChange={(e) => {
 									setLink(e.target.value);
 									setLinkError("");
 								}}
 								onKeyDown={(e) => {
-									if (e.key === "Escape") setLink(null);
+									if (e.key === "Escape") closeLink();
 									if (e.key === "Enter") openLink();
 								}}
 								inputMode="url"
@@ -681,15 +692,16 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 								</button>
 								<button
 									type="button"
-									disabled={!live}
-									title="Open a link here"
+									// The demo keeps to its own sites.
+									disabled={!live || where === "demo"}
+									title={where === "demo" ? undefined : "Open a link here"}
 									onClick={() => {
 										closeTyping();
 										setLinkError("");
 										setLink("");
 									}}
 									data-testid="site"
-									className="flex h-full min-w-0 flex-1 cursor-text items-center justify-center gap-1.5 text-[15px]"
+									className="flex h-full min-w-0 flex-1 cursor-text items-center justify-center disabled:cursor-default gap-1.5 text-[15px]"
 								>
 									{live && (
 										<svg viewBox="0 0 16 16" className={`h-3 w-3 shrink-0 ${site.safe ? "text-neutral-400" : "text-amber-400"}`} fill="currentColor" aria-hidden="true">
@@ -701,7 +713,7 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 										</svg>
 									)}
 									<span className={`truncate ${live ? "" : "text-neutral-500"}`}>{live ? site.name : "Connecting"}</span>
-									{live && !site.safe && site.name !== "A blank page" && (
+									{live && plain && (
 										<span className="sr-only shrink-0 text-xs text-amber-400 sm:not-sr-only">not encrypted</span>
 									)}
 								</button>
@@ -721,7 +733,7 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 						)}
 					</div>
 					{editing ? (
-						<button type="button" className={primary} disabled={!link.trim()} onClick={openLink}>
+						<button type="button" className={primary} disabled={opening || !link.trim()} onClick={openLink}>
 							Open
 						</button>
 					) : (
@@ -731,6 +743,12 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 					)}
 				</div>
 				<p className="flex h-7 items-start justify-center gap-1.5 px-4 text-[13px] leading-4 text-neutral-400">
+					{/* The bar has no room for this on a phone, where it is said here. */}
+					{live && plain && (
+						<span className="shrink-0 text-amber-400 sm:hidden" aria-hidden="true">
+							Not encrypted
+						</span>
+					)}
 					<span className="truncate" data-testid="reason" onClick={() => live && reason && setWhole((w) => !w)}>
 						{live
 							? reason || (guest ? label || "This step needs you." : "Your agent needs you for this step.")
@@ -778,11 +796,15 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 					}}
 				/>
 				{editing && (
-					<div className="absolute inset-0 z-10 bg-black/60 px-4 pt-4 backdrop-blur-sm" onClick={() => setLink(null)}>
+					<div className="absolute inset-0 z-10 bg-black/60 px-4 pt-4 backdrop-blur-sm" onClick={closeLink}>
 						<div className="mx-auto max-w-sm text-center text-[15px] leading-6" onClick={(e) => e.stopPropagation()}>
 							{linkError ? (
 								<p role="alert" className="text-amber-300">
 									{linkError}
+								</p>
+							) : opening ? (
+								<p role="status" className="text-neutral-200">
+									Opening…
 								</p>
 							) : (
 								<p className="text-neutral-200">Emailed a sign-in link? Copy it without opening it, and paste it above.</p>
