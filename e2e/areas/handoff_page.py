@@ -162,6 +162,21 @@ shot(p,"handoff_page-11-desktop-back-wheel")
 p.get_by_role("button",name="Cancel").click(); phase(p,"ended"); agent_wait(sid,hid,KEY,"cancelled")
 look=json.dumps(http("GET",f"/v1/sessions/{sid}",tok=KEY)[2])
 check("desktop: Back went back a page", "/long" in look, look[:300])
+# A link sent to the person opens here, not in their own browser; what the agent may not open, they may not either.
+http("POST",f"/v1/sessions/{sid}/navigate",{"url":SITE+"/login"},KEY)
+h=http("POST",f"/v1/sessions/{sid}/handoff",{"reason":"Sign in to Acme"},KEY)[2]; hid=h["id"]
+p.goto(h["url"]); phase(p,"live"); link=p.get_by_test_id("link")
+p.get_by_role("button",name="Paste link").click(); link.get_by_role("textbox").wait_for()
+for bad in ("javascript:alert(1)","file:///etc/passwd","https://user:pw@example.com/"):
+    link.get_by_role("textbox").fill(bad); link.get_by_role("button",name="Open").click()
+    said=link.get_by_role("alert"); said.wait_for(); check(f"a pasted {bad.split(':')[0]} link the browser may not open is refused, and says so", "opened" in said.inner_text(), said.inner_text())
+shot(p,"handoff_page-11b-desktop-link-refused")
+p.evaluate("u=>navigator.clipboard.writeText(u)", SITE+"/long?from=email"); link.get_by_role("textbox").fill(""); p.keyboard.press("Control+V"); time.sleep(0.3)
+check("a link pasted into the box stays in the box, not in the page", link.get_by_role("textbox").input_value()==SITE+"/long?from=email", link.get_by_role("textbox").input_value())
+p.keyboard.press("Enter"); link.wait_for(state="detached"); time.sleep(0.8); shot(p,"handoff_page-11c-desktop-link-opened")
+p.get_by_role("button",name="Done").click(); phase(p,"ended"); agent_wait(sid,hid,KEY,"done")
+look=json.dumps(http("GET",f"/v1/sessions/{sid}",tok=KEY)[2])
+check("a pasted link opened in the agent's browser, and the box closed", "/long?from=email" in look, look[:300])
 http("POST",f"/v1/sessions/{sid}/navigate",{"url":SITE+"/login"},KEY)
 h=http("POST",f"/v1/sessions/{sid}/handoff",{"reason":"Sign in to Acme"},KEY)[2]; hid=h["id"]
 p.goto(h["url"]); phase(p,"live"); box=p.locator("canvas").bounding_box(); at=rects(b,"/login",box,False)

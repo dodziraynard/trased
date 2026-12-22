@@ -151,6 +151,10 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 	// Done was pressed with a password typed and the site's own button not yet used.
 	const [unsent, setUnsent] = useState(false);
 
+	// The box for a link sent to the person, such as an emailed sign-in link: null while it is put away.
+	const [link, setLink] = useState<string | null>(null);
+	const [linkError, setLinkError] = useState("");
+
 	const stage = useRef<HTMLDivElement>(null);
 	const canvas = useRef<HTMLCanvasElement>(null);
 	const input = useRef<HTMLInputElement>(null);
@@ -239,8 +243,11 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 				given.current.onLive?.();
 			} else if (m.t === "pass") {
 				if (typeof m.pass === "string") given.current.onPass?.(m.pass);
+			} else if (m.t === "unopened") {
+				setLinkError(m.message ?? "That page didn't open.");
 			} else if (m.t === "page") {
 				setUrl(m.url ?? "");
+				setLink(null);
 				// A new page starts with nothing focused, and whatever was typed has been sent on its way.
 				focused.current = null;
 				fields.current = [];
@@ -337,6 +344,9 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 		if (!box || !w || !h) return;
 		setFit({ w, h, k: Math.min(box.width / w, box.height / h, 1) });
 	};
+
+	// The link box takes room from the picture while it is open.
+	useEffect(layout, [link === null]);
 
 	/** Puts the typing bar on top of the keyboard and keeps the field being typed in above it. */
 	const place = () => {
@@ -549,7 +559,7 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 		if (phase !== "live") return;
 		const inBar = (e: Event) => e.target === input.current;
 		const keydown = (e: KeyboardEvent) => {
-			if (inBar(e) || (e.target as HTMLElement | null)?.closest?.("button")) return;
+			if (inBar(e) || (e.target as HTMLElement | null)?.closest?.("button, [data-testid=link]")) return;
 			if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
 			if (KEYS.has(e.key)) {
 				e.preventDefault();
@@ -561,7 +571,7 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 			}
 		};
 		const paste = (e: ClipboardEvent) => {
-			if (inBar(e)) return;
+			if (inBar(e) || (e.target as HTMLElement | null)?.closest?.("[data-testid=link]")) return;
 			const text = e.clipboardData?.getData("text/plain");
 			if (!text) return;
 			e.preventDefault();
@@ -586,6 +596,13 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 		}
 		setUnsent(false);
 		send({ t: "done" });
+	};
+
+	const openLink = () => {
+		const url = link?.trim();
+		if (!url) return;
+		setLinkError("");
+		send({ t: "nav", a: "open", url: /^[a-z][a-z0-9+.-]*:/i.test(url) ? url : `https://${url}` });
 	};
 
 	const site = host(url);
@@ -634,6 +651,14 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 					<span className="shrink-0 font-mono text-[13px] tabular-nums text-neutral-400" aria-label="Time left">
 						{clock}
 					</span>
+				)}
+				{/* A phone's bar has no room for it at the bottom. */}
+				{live && (
+					<button type="button" aria-label="Cancel" className={`${tool} -mr-3 sm:hidden`} onClick={() => send({ t: "cancel" })}>
+						<svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+							<path d="m5 5 10 10M15 5 5 15" />
+						</svg>
+					</button>
 				)}
 			</header>
 
@@ -736,6 +761,61 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 				</div>
 			)}
 
+			{/* Not a form: a chat app's sandboxed frame may not submit one. */}
+			{live && link !== null && !unsent && (
+				<div
+					data-testid="link"
+					className="shrink-0 border-t border-white/10 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]"
+				>
+					<div className="flex items-start justify-between gap-3">
+						<label htmlFor="handoff-link" className="text-[15px] font-medium leading-6">
+							Got a sign-in link by email?
+							<span className="block text-[13px] font-normal leading-5 text-neutral-400">Copy it without opening it, then paste it here.</span>
+						</label>
+						<button type="button" aria-label="Close" className={`${tool} -mr-3 -mt-2`} onClick={() => setLink(null)}>
+							<svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+								<path d="m5 5 10 10M15 5 5 15" />
+							</svg>
+						</button>
+					</div>
+					<div className="mt-3 flex items-center gap-2">
+						<input
+							id="handoff-link"
+							autoFocus
+							value={link}
+							onChange={(e) => {
+								setLink(e.target.value);
+								setLinkError("");
+							}}
+							onKeyDown={(e) => {
+								if (e.key === "Escape") setLink(null);
+								if (e.key === "Enter") openLink();
+							}}
+							inputMode="url"
+							autoComplete="off"
+							autoCapitalize="none"
+							autoCorrect="off"
+							spellCheck={false}
+							placeholder="https://"
+							className="h-11 min-w-0 flex-1 select-text rounded-lg border border-white/15 bg-black px-3 text-[16px] text-white outline-none placeholder:text-neutral-600 focus:border-white/40"
+						/>
+						<button
+							type="button"
+							onClick={openLink}
+							disabled={!link.trim()}
+							className="h-11 shrink-0 rounded-full bg-white px-5 text-[15px] font-medium text-black active:bg-neutral-300 disabled:opacity-30"
+						>
+							Open
+						</button>
+					</div>
+					{linkError && (
+						<p role="alert" className="mt-2 text-[13px] leading-5 text-amber-400">
+							{linkError}
+						</p>
+					)}
+				</div>
+			)}
+
 			{/* Always in the page, so a tap can focus it at once. Off screen until then. */}
 			<div
 				className="fixed inset-x-0 z-20 flex items-center gap-2 border-t border-white/10 bg-neutral-900 px-3"
@@ -788,7 +868,7 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 
 			<footer
 				ref={footer}
-				className={`${phase === "ended" || phase === "refused" ? "hidden" : "flex"} shrink-0 items-center gap-1 border-t border-white/10 px-2 pb-[env(safe-area-inset-bottom)]`}
+				className={`${phase === "ended" || phase === "refused" || (live && link !== null && !unsent) ? "hidden" : "flex"} shrink-0 items-center sm:gap-1 border-t border-white/10 px-2 pb-[env(safe-area-inset-bottom)]`}
 				style={{ minHeight: BAR }}
 			>
 				<button
@@ -860,8 +940,21 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 						</svg>
 					</button>
 				)}
+				<button
+					type="button"
+					className={`${tool} whitespace-nowrap`}
+					disabled={!live}
+					onClick={(e) => {
+						e.currentTarget.blur();
+						closeTyping();
+						setLinkError("");
+						setLink("");
+					}}
+				>
+					Paste link
+				</button>
 				<span className="flex-1" />
-				<button type="button" className={tool} disabled={!live} onClick={() => send({ t: "cancel" })}>
+				<button type="button" className={`${tool} hidden sm:flex`} disabled={!live} onClick={() => send({ t: "cancel" })}>
 					Cancel
 				</button>
 				<button

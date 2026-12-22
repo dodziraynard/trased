@@ -18,6 +18,7 @@ use super::auth::api_key;
 use super::server_error;
 use super::state::AppState;
 use crate::browser::handoff::{self, Screen, Started};
+use crate::browser::net;
 use crate::browser::session::Session;
 use crate::db;
 
@@ -530,7 +531,7 @@ async fn serve(state: Arc<AppState>, door: Door, mut socket: WebSocket) {
             .await;
             // A server that is stopping drops the view; the hand-off stays open and the person's page connects again to the next run.
             tokio::select! {
-                outcome = run(&s, &mut socket, &mut events, &mut ended, deadline) => outcome,
+                outcome = run(&state, &s, &mut socket, &mut events, &mut ended, deadline) => outcome,
                 _ = state.browser.sessions.stopping() => None,
             }
         }
@@ -559,6 +560,7 @@ async fn serve(state: Arc<AppState>, door: Door, mut socket: WebSocket) {
 
 /// The live view's loop. Returns how the hand-off ended, or None when the connection simply went away.
 async fn run(
+    state: &AppState,
     s: &Session,
     socket: &mut WebSocket,
     events: &mut tokio::sync::broadcast::Receiver<trased_cdp::Event>,
@@ -686,6 +688,16 @@ async fn run(
                     Some("nav") => match m["a"].as_str() {
                         Some("reload") => s.call("Page.reload", json!({})).await.map(|_| ()),
                         Some(way @ ("back" | "forward")) => go(s, way == "back").await,
+                        // A link sent to the person, such as a sign-in link in an email: it has to open here, not in their own browser.
+                        Some("open") => match open_link(state, s, m["url"].as_str().unwrap_or_default()).await {
+                            Ok(()) => Ok(()),
+                            Err(why) => {
+                                if !tell(socket, json!({ "t": "unopened", "message": why })).await {
+                                    return None;
+                                }
+                                Ok(())
+                            }
+                        },
                         _ => Ok(()),
                     },
                     _ => Ok(()),
@@ -695,6 +707,15 @@ async fn run(
                 }
             }
         }
+    }
+}
+
+/// Opens a link the person pasted, held to the same rules as an address from the agent. Err says why not, to them.
+async fn open_link(state: &AppState, s: &Session, link: &str) -> Result<(), String> {
+    let url = net::check_url(link.trim(), state.browser.allow_private).await?;
+    match s.call("Page.navigate", json!({ "url": url.as_str() })).await {
+        Ok(r) if r["errorText"].as_str().is_none_or(|e| e.is_empty() || e == "net::ERR_ABORTED") => Ok(()),
+        _ => Err("That page didn't open. Check the link and try again.".into()),
     }
 }
 
