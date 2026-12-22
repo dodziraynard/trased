@@ -42,7 +42,7 @@ type Field = {
 };
 type Phase = "connecting" | "live" | "lost" | "ended" | "refused";
 
-const BAR = 56;
+const BAR = 84;
 const TYPING = 60;
 const KEYS = new Set([
 	"Enter",
@@ -137,7 +137,6 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 	const [reason, setReason] = useState("");
 	const [url, setUrl] = useState("");
 	const [left, setLeft] = useState<number | null>(null);
-	const [touch, setTouch] = useState(false);
 	const [typing, setTyping] = useState<null | "field" | "keys">(null);
 	const [secretField, setSecretField] = useState(false);
 	// React writes an input's type on every render, so the kind chosen inside a tap is kept here too.
@@ -151,14 +150,13 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 	// Done was pressed with a password typed and the site's own button not yet used.
 	const [unsent, setUnsent] = useState(false);
 
-	// The box for a link sent to the person, such as an emailed sign-in link: null while it is put away.
+	// What is typed in the address, for a link sent to the person such as an emailed sign-in link: null while it only names the site.
 	const [link, setLink] = useState<string | null>(null);
 	const [linkError, setLinkError] = useState("");
 
 	const stage = useRef<HTMLDivElement>(null);
 	const canvas = useRef<HTMLCanvasElement>(null);
 	const input = useRef<HTMLInputElement>(null);
-	const footer = useRef<HTMLElement>(null);
 	const ws = useRef<WebSocket | null>(null);
 	const view = useRef({ w: 0, h: 0 });
 	const fields = useRef<Field[]>([]);
@@ -191,10 +189,9 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 		const begin = (opening: Opening) => {
 		const box = stage.current?.getBoundingClientRect();
 		const coarse = window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
-		setTouch(coarse);
 		const screen = {
 			w: Math.round(Math.min(Math.max(box?.width ?? window.innerWidth, 320), 1440)),
-			h: Math.round(Math.min(Math.max(box?.height ?? window.innerHeight - 2 * BAR, 320), 1200)),
+			h: Math.round(Math.min(Math.max(box?.height ?? window.innerHeight - BAR, 320), 1200)),
 			scale: Math.min(Math.max(window.devicePixelRatio || 1, 1), 3),
 			touch: coarse
 		};
@@ -345,16 +342,13 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 		setFit({ w, h, k: Math.min(box.width / w, box.height / h, 1) });
 	};
 
-	// The link box takes room from the picture while it is open.
-	useEffect(layout, [link === null]);
-
 	/** Puts the typing bar on top of the keyboard and keeps the field being typed in above it. */
 	const place = () => {
 		const vv = window.visualViewport;
-		// On top of the keyboard when there is one, and above the buttons when there is not.
+		// On top of the keyboard when there is one, and at the foot of the page when there is not.
 		const bottom = Math.min(
 			vv ? vv.offsetTop + vv.height : window.innerHeight,
-			footer.current?.getBoundingClientRect().top ?? window.innerHeight
+			stage.current?.getBoundingClientRect().bottom ?? window.innerHeight
 		);
 		const top = bottom - TYPING;
 		setTypingTop(top);
@@ -575,6 +569,12 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 			const text = e.clipboardData?.getData("text/plain");
 			if (!text) return;
 			e.preventDefault();
+			// A link with no field to go in is meant for the address.
+			if (!focused.current && /^https?:\/\/\S+$/.test(text.trim())) {
+				setLinkError("");
+				setLink(text.trim());
+				return;
+			}
 			if (focused.current?.secret) secretTyped.current = true;
 			send({ t: "char", v: text.slice(0, 5000) });
 		};
@@ -609,67 +609,154 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 	const live = phase === "live";
 	const clock = left === null ? "" : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
 	const ending = ENDINGS[where][message] ?? ENDINGS[where].done;
-	const tool =
-		"flex h-11 min-w-11 items-center justify-center rounded-lg px-3 text-[15px] text-neutral-200 active:bg-white/10 disabled:opacity-30 [@media(hover:hover)]:hover:bg-white/10";
+	const editing = live && link !== null && !unsent;
+	const finished = phase === "ended" || phase === "refused";
+	const icon =
+		"flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-neutral-300 transition-colors active:bg-white/15 disabled:opacity-30 [@media(hover:hover)]:hover:bg-white/10 [@media(hover:hover)]:hover:text-white";
+	const primary =
+		"h-10 shrink-0 rounded-full bg-white px-4 text-[15px] font-medium text-black transition-colors active:bg-neutral-300 disabled:opacity-30 sm:px-5 [@media(hover:hover)]:hover:bg-neutral-200";
+	const glyph = (d: string) => (
+		<svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+			<path d={d} />
+		</svg>
+	);
 
 	return (
 		<main
-			className={`ph-no-capture ${fill === "window" ? "fixed" : "absolute"} inset-0 flex touch-none select-none flex-col overflow-hidden bg-black font-sans text-white`}
+			className={`ph-no-capture ${fill === "window" ? "fixed" : "absolute"} inset-0 flex touch-none select-none flex-col overflow-hidden bg-neutral-950 font-sans text-white`}
 			data-handoff={phase}
 		>
-			<header className="flex shrink-0 items-center gap-3 border-b border-white/10 px-4" style={{ height: BAR }}>
-				<div className="min-w-0 flex-1">
-					<div className="flex items-center gap-1.5 text-[15px] font-medium leading-5" data-testid="site">
-						{live && (
-							<svg
-								viewBox="0 0 16 16"
-								className={`h-3.5 w-3.5 shrink-0 ${site.safe ? "text-emerald-400" : "text-amber-400"}`}
-								fill="currentColor"
-								aria-hidden="true"
-							>
-								{site.safe ? (
-									<path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 14h8a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z" />
-								) : (
-									<path d="M8 1.5 15 14H1L8 1.5Zm-.75 4.75v4h1.5v-4h-1.5Zm0 5.25V13h1.5v-1.5h-1.5Z" />
-								)}
-							</svg>
-						)}
-						<span className="truncate">{live ? site.name : guest ? label || "Secure browser" : "trased"}</span>
-						{live && !site.safe && site.name !== "A blank page" && (
-							<span className="shrink-0 text-xs font-normal text-amber-400">not encrypted</span>
+			<header className={`shrink-0 pt-[env(safe-area-inset-top)] ${finished ? "invisible" : ""}`}>
+				{/* One bar, for one thing at a time: the site, or the address being typed. */}
+				<div className="flex h-14 items-center gap-1.5 px-2 sm:gap-2 sm:px-3">
+					<button
+						type="button"
+						className={icon}
+						disabled={!live}
+						aria-label={editing ? "Close" : "Cancel"}
+						onClick={() => (editing ? setLink(null) : send({ t: "cancel" }))}
+					>
+						{glyph("m5.5 5.5 9 9M14.5 5.5l-9 9")}
+					</button>
+					<div
+						className={`mx-auto flex h-10 min-w-0 max-w-xl flex-1 items-center rounded-full bg-white/10 ${editing ? "ring-1 ring-white/30" : ""}`}
+						data-testid={editing ? "link" : undefined}
+					>
+						{editing ? (
+							<input
+								autoFocus
+								aria-label="Address"
+								value={link}
+								onChange={(e) => {
+									setLink(e.target.value);
+									setLinkError("");
+								}}
+								onKeyDown={(e) => {
+									if (e.key === "Escape") setLink(null);
+									if (e.key === "Enter") openLink();
+								}}
+								inputMode="url"
+								enterKeyHint="go"
+								autoComplete="off"
+								autoCapitalize="none"
+								autoCorrect="off"
+								spellCheck={false}
+								placeholder="Paste a link"
+								// 16px keeps iOS from zooming the page when the field takes focus.
+								className="h-full w-full min-w-0 select-text bg-transparent px-4 text-[16px] text-white outline-none placeholder:text-neutral-500"
+							/>
+						) : (
+							<>
+								<button
+									type="button"
+									className={`${icon} max-[359px]:w-7`}
+									disabled={!live}
+									aria-label="Back"
+									onClick={(e) => {
+										e.currentTarget.blur();
+										send({ t: "nav", a: "back" });
+									}}
+								>
+									{glyph("M12 5 7 10l5 5")}
+								</button>
+								<button
+									type="button"
+									disabled={!live}
+									title="Open a link here"
+									onClick={() => {
+										closeTyping();
+										setLinkError("");
+										setLink("");
+									}}
+									data-testid="site"
+									className="flex h-full min-w-0 flex-1 cursor-text items-center justify-center gap-1.5 text-[15px]"
+								>
+									{live && (
+										<svg viewBox="0 0 16 16" className={`h-3 w-3 shrink-0 ${site.safe ? "text-neutral-400" : "text-amber-400"}`} fill="currentColor" aria-hidden="true">
+											{site.safe ? (
+												<path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 14h8a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z" />
+											) : (
+												<path d="M8 1.5 15 14H1L8 1.5Zm-.75 4.75v4h1.5v-4h-1.5Zm0 5.25V13h1.5v-1.5h-1.5Z" />
+											)}
+										</svg>
+									)}
+									<span className={`truncate ${live ? "" : "text-neutral-500"}`}>{live ? site.name : "Connecting"}</span>
+									{live && !site.safe && site.name !== "A blank page" && (
+										<span className="sr-only shrink-0 text-xs text-amber-400 sm:not-sr-only">not encrypted</span>
+									)}
+								</button>
+								<button
+									type="button"
+									className={`${icon} max-[359px]:w-7`}
+									disabled={!live}
+									aria-label="Reload"
+									onClick={(e) => {
+										e.currentTarget.blur();
+										send({ t: "nav", a: "reload" });
+									}}
+								>
+									{glyph("M15 10a5 5 0 1 1-1.5-3.6M15 4v3h-3")}
+								</button>
+							</>
 						)}
 					</div>
-					<p
-						className="truncate text-[13px] leading-4 text-neutral-400"
-						data-testid="reason"
-						onClick={() => live && reason && setWhole((w) => !w)}
-					>
-						{live ? reason || (guest ? label || "This step needs you." : "Your agent needs you for this step.") : guest ? "A step that needs you" : "Your agent's browser"}
-					</p>
+					{editing ? (
+						<button type="button" className={primary} disabled={!link.trim()} onClick={openLink}>
+							Open
+						</button>
+					) : (
+						<button type="button" className={primary} disabled={!live} onClick={finish}>
+							Done
+						</button>
+					)}
 				</div>
-				{live && clock && (
-					<span className="shrink-0 font-mono text-[13px] tabular-nums text-neutral-400" aria-label="Time left">
-						{clock}
+				<p className="flex h-7 items-start justify-center gap-1.5 px-4 text-[13px] leading-4 text-neutral-400">
+					<span className="truncate" data-testid="reason" onClick={() => live && reason && setWhole((w) => !w)}>
+						{live
+							? reason || (guest ? label || "This step needs you." : "Your agent needs you for this step.")
+							: guest
+								? label || "A step that needs you"
+								: "Your agent's browser"}
 					</span>
-				)}
-				{/* A phone's bar has no room for it at the bottom. */}
-				{live && (
-					<button type="button" aria-label="Cancel" className={`${tool} -mr-3 sm:hidden`} onClick={() => send({ t: "cancel" })}>
-						<svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-							<path d="m5 5 10 10M15 5 5 15" />
-						</svg>
-					</button>
-				)}
+					{live && clock && (
+						<>
+							<span aria-hidden="true">·</span>
+							<span className="shrink-0 tabular-nums" aria-label="Time left">
+								{clock}
+							</span>
+						</>
+					)}
+				</p>
 			</header>
 
-			<div ref={stage} className="relative min-h-0 flex-1 overflow-hidden bg-neutral-950">
+			<div ref={stage} className="relative min-h-0 flex-1 overflow-hidden rounded-t-2xl bg-neutral-900">
 				{/* A long reason is cut to one line in the bar. A tap on it shows all of it. */}
 				{live && whole && (
 					<button
 						type="button"
 						onClick={() => setWhole(false)}
 						data-testid="whole-reason"
-						className="absolute inset-x-0 top-0 z-10 select-text border-b border-white/10 bg-neutral-900 px-4 py-3 text-left text-[14px] leading-5 text-neutral-200"
+						className="absolute inset-x-0 top-0 z-10 select-text bg-neutral-900 px-4 py-3 text-left text-[14px] leading-5 text-neutral-200"
 					>
 						<span className="block text-[12px] text-neutral-500">{guest ? label || "What is needed" : "Your agent says"}</span>
 						{reason}
@@ -690,6 +777,19 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 						transition: "transform 160ms ease-out"
 					}}
 				/>
+				{editing && (
+					<div className="absolute inset-0 z-10 bg-black/60 px-4 pt-4 backdrop-blur-sm" onClick={() => setLink(null)}>
+						<div className="mx-auto max-w-sm text-center text-[15px] leading-6" onClick={(e) => e.stopPropagation()}>
+							{linkError ? (
+								<p role="alert" className="text-amber-300">
+									{linkError}
+								</p>
+							) : (
+								<p className="text-neutral-200">Emailed a sign-in link? Copy it without opening it, and paste it above.</p>
+							)}
+						</div>
+					</div>
+				)}
 				{!live && (
 					<div className="absolute inset-0 flex items-center justify-center px-8 text-center">
 						{phase === "connecting" && (
@@ -740,8 +840,7 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 					role="alertdialog"
 					aria-labelledby="unsent-question"
 					data-testid="unsent"
-					className="absolute inset-x-0 z-30 border-t border-white/10 bg-neutral-900 px-4 pb-4 pt-4"
-					style={{ bottom: 0 }}
+					className="absolute inset-x-0 bottom-0 z-30 mx-auto rounded-t-2xl bg-neutral-900 p-5 shadow-2xl sm:bottom-4 sm:max-w-md sm:rounded-2xl"
 				>
 					<p id="unsent-question" className="text-[15px] leading-6 text-white">
 						You haven't pressed the site's sign-in button yet. Finish anyway?
@@ -754,71 +853,16 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 						>
 							Go back
 						</button>
-						<button type="button" onClick={finish} className={tool}>
+						<button type="button" onClick={finish} className="h-11 rounded-full px-4 text-[15px] text-neutral-300 active:bg-white/10">
 							Finish anyway
 						</button>
 					</div>
 				</div>
 			)}
 
-			{/* Not a form: a chat app's sandboxed frame may not submit one. */}
-			{live && link !== null && !unsent && (
-				<div
-					data-testid="link"
-					className="shrink-0 border-t border-white/10 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]"
-				>
-					<div className="flex items-start justify-between gap-3">
-						<label htmlFor="handoff-link" className="text-[15px] font-medium leading-6">
-							Got a sign-in link by email?
-							<span className="block text-[13px] font-normal leading-5 text-neutral-400">Copy it without opening it, then paste it here.</span>
-						</label>
-						<button type="button" aria-label="Close" className={`${tool} -mr-3 -mt-2`} onClick={() => setLink(null)}>
-							<svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-								<path d="m5 5 10 10M15 5 5 15" />
-							</svg>
-						</button>
-					</div>
-					<div className="mt-3 flex items-center gap-2">
-						<input
-							id="handoff-link"
-							autoFocus
-							value={link}
-							onChange={(e) => {
-								setLink(e.target.value);
-								setLinkError("");
-							}}
-							onKeyDown={(e) => {
-								if (e.key === "Escape") setLink(null);
-								if (e.key === "Enter") openLink();
-							}}
-							inputMode="url"
-							autoComplete="off"
-							autoCapitalize="none"
-							autoCorrect="off"
-							spellCheck={false}
-							placeholder="https://"
-							className="h-11 min-w-0 flex-1 select-text rounded-lg border border-white/15 bg-black px-3 text-[16px] text-white outline-none placeholder:text-neutral-600 focus:border-white/40"
-						/>
-						<button
-							type="button"
-							onClick={openLink}
-							disabled={!link.trim()}
-							className="h-11 shrink-0 rounded-full bg-white px-5 text-[15px] font-medium text-black active:bg-neutral-300 disabled:opacity-30"
-						>
-							Open
-						</button>
-					</div>
-					{linkError && (
-						<p role="alert" className="mt-2 text-[13px] leading-5 text-amber-400">
-							{linkError}
-						</p>
-					)}
-				</div>
-			)}
-
 			{/* Always in the page, so a tap can focus it at once. Off screen until then. */}
 			<div
-				className="fixed inset-x-0 z-20 flex items-center gap-2 border-t border-white/10 bg-neutral-900 px-3"
+				className="fixed inset-x-0 z-20 flex items-center gap-1 bg-neutral-900 px-3"
 				style={{ height: TYPING, top: typing ? (typingTop ?? undefined) : -200, bottom: typing && typingTop === null ? 0 : undefined }}
 				aria-hidden={!typing}
 			>
@@ -854,118 +898,18 @@ export function HandoffScreen({ open, fill = "window", where = "tab", label = ""
 					aria-label={secretField ? "Type into the password field" : "Type into the page"}
 					placeholder={typing === "keys" ? "Type here" : secretField ? "Password" : ""}
 					// 16px keeps iOS from zooming the page when the field takes focus.
-					className="h-11 min-w-0 flex-1 select-text rounded-lg border border-white/15 bg-black px-3 text-[16px] text-white outline-none placeholder:text-neutral-600 focus:border-white/40"
+					className="h-11 min-w-0 flex-1 select-text rounded-full bg-white/10 px-4 text-[16px] text-white outline-none placeholder:text-neutral-500"
 				/>
 				<button
 					type="button"
 					onClick={closeTyping}
 					tabIndex={typing ? 0 : -1}
-					className="h-11 shrink-0 rounded-lg px-3 text-[15px] text-neutral-300 active:bg-white/10"
+					className="h-11 shrink-0 rounded-full px-3 text-[15px] text-neutral-300 active:bg-white/10"
 				>
 					Hide
 				</button>
 			</div>
 
-			<footer
-				ref={footer}
-				className={`${phase === "ended" || phase === "refused" || (live && link !== null && !unsent) ? "hidden" : "flex"} shrink-0 items-center sm:gap-1 border-t border-white/10 px-2 pb-[env(safe-area-inset-bottom)]`}
-				style={{ minHeight: BAR }}
-			>
-				<button
-					type="button"
-					className={tool}
-					disabled={!live}
-					onClick={(e) => {
-						e.currentTarget.blur();
-						send({ t: "nav", a: "back" });
-					}}
-					aria-label="Back"
-				>
-					<svg
-						viewBox="0 0 20 20"
-						className="h-5 w-5"
-						fill="none"
-						stroke="currentColor"
-						strokeWidth="1.8"
-						strokeLinecap="round"
-						strokeLinejoin="round"
-						aria-hidden="true"
-					>
-						<path d="M12.5 4.5 7 10l5.5 5.5" />
-					</svg>
-				</button>
-				<button
-					type="button"
-					className={tool}
-					disabled={!live}
-					onClick={(e) => {
-						e.currentTarget.blur();
-						send({ t: "nav", a: "reload" });
-					}}
-					aria-label="Reload"
-				>
-					<svg
-						viewBox="0 0 20 20"
-						className="h-5 w-5"
-						fill="none"
-						stroke="currentColor"
-						strokeWidth="1.8"
-						strokeLinecap="round"
-						strokeLinejoin="round"
-						aria-hidden="true"
-					>
-						<path d="M15.5 10a5.5 5.5 0 1 1-1.6-3.9M15.5 4v3h-3" />
-					</svg>
-				</button>
-				{touch && (
-					<button
-						type="button"
-						className={tool}
-						disabled={!live}
-						onClick={() => (typing ? closeTyping() : openTyping(focused.current))}
-						aria-label="Keyboard"
-						aria-pressed={Boolean(typing)}
-					>
-						<svg
-							viewBox="0 0 20 20"
-							className="h-5 w-5"
-							fill="none"
-							stroke="currentColor"
-							strokeWidth="1.6"
-							strokeLinecap="round"
-							aria-hidden="true"
-						>
-							<rect x="2.5" y="5" width="15" height="10" rx="2" />
-							<path d="M5.5 8.2h.01M8.5 8.2h.01M11.5 8.2h.01M14.5 8.2h.01M7 11.8h6" />
-						</svg>
-					</button>
-				)}
-				<button
-					type="button"
-					className={`${tool} whitespace-nowrap`}
-					disabled={!live}
-					onClick={(e) => {
-						e.currentTarget.blur();
-						closeTyping();
-						setLinkError("");
-						setLink("");
-					}}
-				>
-					Paste link
-				</button>
-				<span className="flex-1" />
-				<button type="button" className={`${tool} hidden sm:flex`} disabled={!live} onClick={() => send({ t: "cancel" })}>
-					Cancel
-				</button>
-				<button
-					type="button"
-					disabled={!live}
-					onClick={finish}
-					className="ml-1 h-11 rounded-full bg-white px-6 text-[15px] font-medium text-black active:bg-neutral-300 disabled:opacity-30"
-				>
-					Done
-				</button>
-			</footer>
 		</main>
 	);
 }

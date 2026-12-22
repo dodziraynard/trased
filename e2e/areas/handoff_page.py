@@ -83,9 +83,9 @@ p.touchscreen.tap(box["x"]+at["password"]["x"], box["y"]+at["password"]["y"])
 a=active(); check("tapping the password field switches it to a password input, emptied", a and a["type"]=="password" and a["value"]=="", a)
 p.keyboard.type(PW, delay=15)
 time.sleep(0.6); shot(p,"handoff_page-05-phone-typing-password")
-# Hide, then the Keyboard button brings the same bar back for the field the page has focused
+# Hide, then a tap on the same field brings the bar back
 p.get_by_role("button",name="Hide").tap(); check("Hide puts the bar away", active() is None)
-p.get_by_role("button",name="Keyboard").tap(); a=active(); check("the Keyboard button opens the bar by hand, for the focused field", a and a["type"]=="password", a)
+p.touchscreen.tap(box["x"]+at["password"]["x"], box["y"]+at["password"]["y"]); a=active(); check("a tap on the same field brings the bar back", a and a["type"]=="password", a)
 p.keyboard.type(PW, delay=15)   # a secret field starts empty, so this replaces what was there
 p.keyboard.press("Enter")
 p.wait_for_function("()=>!document.querySelector('[data-testid=site]').textContent.includes('nothing')", timeout=3000)
@@ -107,7 +107,7 @@ sid=http("POST","/v1/sessions",{"url":SITE+"/","profile":"phone"},KEY)[2]["id"]
 s,_,v=http("GET",f"/v1/sessions/{sid}/look",tok=KEY); check("a new session with that profile starts signed in", "Signed in as mine@acme.test" in json.dumps(v), str(v)[:200])
 http("DELETE",f"/v1/sessions/{sid}",tok=KEY)
 
-# ---- phone: a field low on a long page, and typing with no field ----
+# ---- phone: a long page ----
 sid=http("POST","/v1/sessions",{"url":SITE+"/long"},KEY)[2]["id"]
 h=http("POST",f"/v1/sessions/{sid}/handoff",{},KEY)[2]; hid=h["id"]
 c=ctx(b,True); c.add_init_script(f"localStorage.setItem('trased_session','{T}')"); p=c.new_page(); p.goto(h["url"]); phase(p,"live")
@@ -121,10 +121,6 @@ for typ,y in (("touchStart",600),("touchMove",500),("touchMove",350),("touchMove
 cdp.send("Input.dispatchTouchEvent",{"type":"touchEnd","touchPoints":[]}); time.sleep(1.2)
 after=p.evaluate("()=>{const c=document.querySelector('canvas');return c.toDataURL().length}")
 check("dragging a finger scrolls the real page", before!=after, (before,after))
-p.get_by_role("button",name="Keyboard").tap()
-a=active(); check("with no field focused, the Keyboard button still opens a bar to type into", a and a["type"]=="text", a)
-shot(p,"handoff_page-08-phone-keys")
-p.get_by_role("button",name="Hide").tap()
 p.get_by_role("button",name="Cancel").tap()
 said_cancel=p.inner_text("[data-testid=ended]") if phase(p,"ended")==True else ""
 check("Cancel ends it, and the page says something other than for Done", bool(said_cancel.strip()) and said_cancel!=said_done, p.inner_text("main"))
@@ -139,7 +135,7 @@ c=ctx(b,False); c.add_init_script(f"localStorage.setItem('trased_session','{T}')
 p.goto(link2); check("desktop: already signed in, straight to live", phase(p,"live")==True, phase(p,"live",1))
 box=p.locator("canvas").bounding_box()
 view=p.viewport_size
-check("desktop: the picture is the room between the bars, and there is no Keyboard button", abs(box["width"]-view["width"])<1 and box["y"]>0 and box["y"]+box["height"]<=view["height"]+1 and box["height"]>view["height"]*0.7 and p.get_by_role("button",name="Keyboard").count()==0, box)
+check("desktop: the picture is all the room under the bar", abs(box["width"]-view["width"])<1 and box["y"]>0 and box["y"]+box["height"]<=view["height"]+1 and box["height"]>view["height"]*0.7, box)
 time.sleep(1.5)
 probe=site.debug()["last"]["probe"]
 check("the site's own scripts cannot see the reporter or its channel", len(probe)>=3 and set(probe)=={"undefined,undefined,0"}, probe[-5:])
@@ -166,10 +162,10 @@ check("desktop: Back went back a page", "/long" in look, look[:300])
 http("POST",f"/v1/sessions/{sid}/navigate",{"url":SITE+"/login"},KEY)
 h=http("POST",f"/v1/sessions/{sid}/handoff",{"reason":"Sign in to Acme"},KEY)[2]; hid=h["id"]
 p.goto(h["url"]); phase(p,"live"); link=p.get_by_test_id("link")
-p.get_by_role("button",name="Paste link").click(); link.get_by_role("textbox").wait_for()
+p.get_by_test_id("site").click(); link.get_by_role("textbox").wait_for()
 for bad in ("javascript:alert(1)","file:///etc/passwd","https://user:pw@example.com/"):
-    link.get_by_role("textbox").fill(bad); link.get_by_role("button",name="Open").click()
-    said=link.get_by_role("alert"); said.wait_for(); check(f"a pasted {bad.split(':')[0]} link the browser may not open is refused, and says so", "opened" in said.inner_text(), said.inner_text())
+    link.get_by_role("textbox").fill(bad); p.get_by_role("button",name="Open",exact=True).click()
+    said=p.get_by_role("alert"); said.wait_for(); check(f"a pasted {bad.split(':')[0]} link the browser may not open is refused, and says so", "opened" in said.inner_text(), said.inner_text())
 shot(p,"handoff_page-11b-desktop-link-refused")
 p.evaluate("u=>navigator.clipboard.writeText(u)", SITE+"/long?from=email"); link.get_by_role("textbox").fill(""); p.keyboard.press("Control+V"); time.sleep(0.3)
 check("a link pasted into the box stays in the box, not in the page", link.get_by_role("textbox").input_value()==SITE+"/long?from=email", link.get_by_role("textbox").input_value())
